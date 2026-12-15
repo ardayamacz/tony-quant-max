@@ -1,12 +1,13 @@
 {
   "session": "2026-12-15",
-  "generated_utc": "2026-12-15T16:44:58.265486+00:00",
+  "generated_utc": "2026-12-15T17:02:16.186662+00:00",
   "benchmark": "XU100.IS",
   "requested": 575,
   "rows": [
     {
       "symbol": "ENERY.IS",
       "prior_close": 16.030000686645508,
+      "prior19_factor": 1.0941980275801317,
       "relative_20": 0.14429023636224003,
       "down_hit_rate": 0.6060606060606061,
       "down_excess": 0.011144706641389187,
@@ -16,6 +17,7 @@
     {
       "symbol": "AHGAZ.IS",
       "prior_close": 48.099998474121094,
+      "prior19_factor": 1.065573751096493,
       "relative_20": 0.09641682886997183,
       "down_hit_rate": 0.5757575757575758,
       "down_excess": 0.010384874477034498,
@@ -25,6 +27,7 @@
     {
       "symbol": "GMTAS.IS",
       "prior_close": 48.2599983215332,
+      "prior19_factor": 1.0724444071451822,
       "relative_20": 0.11014399755880477,
       "down_hit_rate": 0.45454545454545453,
       "down_excess": 0.019600275278154177,
@@ -34,6 +37,7 @@
     {
       "symbol": "DMRGD.IS",
       "prior_close": 7.300000190734863,
+      "prior19_factor": 1.0281690547589726,
       "relative_20": 0.11440590291912844,
       "down_hit_rate": 0.48484848484848486,
       "down_excess": 0.005156907892209098,
@@ -43,6 +47,7 @@
     {
       "symbol": "AKFIS.IS",
       "prior_close": 13.930000305175781,
+      "prior19_factor": 0.9768583507426822,
       "relative_20": 0.06055532834895183,
       "down_hit_rate": 0.5151515151515151,
       "down_excess": 0.006728123654106486,
@@ -52,6 +57,7 @@
     {
       "symbol": "ENTRA.IS",
       "prior_close": 4.570000171661377,
+      "prior19_factor": 1.0133037560387035,
       "relative_20": 0.08564462623923474,
       "down_hit_rate": 0.5454545454545454,
       "down_excess": 0.013744583481602948,
@@ -61,6 +67,7 @@
     {
       "symbol": "HRKET.IS",
       "prior_close": 7.96999979019165,
+      "prior19_factor": 1.3087027242199445,
       "relative_20": 0.4118390375436467,
       "down_hit_rate": 0.6363636363636364,
       "down_excess": 0.009800376323440083,
@@ -70,6 +77,7 @@
     {
       "symbol": "BAHKM.IS",
       "prior_close": 174.8000030517578,
+      "prior19_factor": 0.9352595439279243,
       "relative_20": 0.048682415951649016,
       "down_hit_rate": 0.5151515151515151,
       "down_excess": 0.008976125196445191,
@@ -79,6 +87,7 @@
     {
       "symbol": "CELHA.IS",
       "prior_close": 32.439998626708984,
+      "prior19_factor": 0.9890243713803262,
       "relative_20": 0.05639211057091109,
       "down_hit_rate": 0.5454545454545454,
       "down_excess": 0.012651226084550765,
@@ -88,6 +97,7 @@
     {
       "symbol": "KGYO.IS",
       "prior_close": 7.130000114440918,
+      "prior19_factor": 1.0142247370765434,
       "relative_20": 0.08412675147081283,
       "down_hit_rate": 0.45454545454545453,
       "down_excess": 0.005539294758312527,
@@ -97,6 +107,7 @@
     {
       "symbol": "MOBTL.IS",
       "prior_close": 8.949999809265137,
+      "prior19_factor": 0.9665226336982357,
       "relative_20": 0.04156400173078889,
       "down_hit_rate": 0.45454545454545453,
       "down_excess": 0.0035770851964779618,
@@ -106,6 +117,7 @@
     {
       "symbol": "CITAS.IS",
       "prior_close": 105.30000305175781,
+      "prior19_factor": 0.9261214237296052,
       "relative_20": 0.01079769083643034,
       "down_hit_rate": 0.5454545454545454,
       "down_excess": 0.017676172230377263,
@@ -115,6 +127,7 @@
     {
       "symbol": "OZYSR.IS",
       "prior_close": 14.84000015258789,
+      "prior19_factor": 1.0769231088648321,
       "relative_20": 0.14482804492071022,
       "down_hit_rate": 0.5151515151515151,
       "down_excess": 0.0161794786744282,
@@ -124,6 +137,7 @@
     {
       "symbol": "EGEGY.IS",
       "prior_close": 21.239999771118164,
+      "prior19_factor": 1.093717800601139,
       "relative_20": 0.1409983329364115,
       "down_hit_rate": 0.45454545454545453,
       "down_excess": 0.014771831423600888,
@@ -133,6 +147,7 @@
     {
       "symbol": "HKTM.IS",
       "prior_close": 13.050000190734863,
+      "prior19_factor": 1.1704036445926835,
       "relative_20": 0.14854285710432324,
       "down_hit_rate": 0.5454545454545454,
       "down_excess": 0.014337181428101614,
@@ -142,5 +157,6 @@
   ],
   "status": "READY",
   "benchmark_close": 10896.5595703125,
-  "benchmark_20": -0.06555530655068176
+  "benchmark_20": -0.06555530655068176,
+  "benchmark_prior19_factor": 0.9493926498558903
 }

@@ -155,8 +155,879 @@
       "evidence_complete": true
     }
   },
-  "replay": {},
+  "replay": {
+    "2026-12-08": {
+      "session": "2026-12-08",
+      "generated_utc": "2026-12-15T17:02:16.186662+00:00",
+      "status": "CANDIDATES",
+      "regime": "DOWN",
+      "market_return": -0.002534565200276395,
+      "fresh_equities": 575,
+      "requested": 575,
+      "rules": {
+        "min_daily_return": 0.0,
+        "min_relative_20": 0.0,
+        "min_median_turnover_try": 10000000,
+        "min_down_sessions": 10,
+        "min_down_hit_rate": 0.45,
+        "lookback": 60,
+        "max_candidates": 15,
+        "max_abs_adjusted_move": 0.25,
+        "round_trip_cost_bps": 20
+      },
+      "candidates": [
+        {
+          "daily_return": 0.060194145128565024,
+          "daily_excess": 0.06272871032884142,
+          "relative_20": 0.2867778984031458,
+          "momentum_20": 0.20132007827473286,
+          "down_hit_rate": 0.5142857142857142,
+          "down_sessions": 35,
+          "down_excess": 0.01055078538063517,
+          "median_turnover_try": 517403884.336483,
+          "volume_ratio": 1.3426016680492612,
+          "close_try": 109.19999694824219,
+          "bars_available": 62,
+          "symbol": "CITAS.IS",
+          "reference_matched": false,
+          "score": 75.5,
+          "reasons": [
+            "Pozitif günlük getiri",
+            "Günlük ve 20 seans göreli güç",
+            "Geçmiş düşüş seanslarında dayanıklılık",
+            "Medyan işlem cirosu eşiği"
+          ]
+        },
+        {
+          "daily_return": 0.013717408114656493,
+          "daily_excess": 0.016251973314932888,
+          "relative_20": 0.19009157248685027,
+          "momentum_20": 0.1046337523584373,
+          "down_hit_rate": 0.4857142857142857,
+          "down_sessions": 35,
+          "down_excess": 0.01619970550725634,
+          "median_turnover_try": 20325065.84147215,
+          "volume_ratio": 1.3628949609065661,
+          "close_try": 14.779999732971191,
+          "bars_available": 62,
+          "symbol": "OZYSR.IS",
+          "reference_matched": false,
+          "score": 66.75,
+          "reasons": [
+            "Pozitif günlük getiri",
+            "Günlük ve 20 seans göreli güç",
+            "Geçmiş düşüş seanslarında dayanıklılık",
+            "Medyan işlem cirosu eşiği"
+          ]
+        },
+        {
+          "daily_return": 0.0989583032593746,
+          "daily_excess": 0.101492868459651,
+          "relative_20": 0.4759025222202825,
+          "momentum_20": 0.39044470209186954,
+          "down_hit_rate": 0.45714285714285713,
+          "down_sessions": 35,
+          "down_excess": 0.00471653911777316,
+          "median_turnover_try": 148113644.4082954,
+          "volume_ratio": 2.673177000053373,
+          "close_try": 8.4399995803833,
+          "bars_available": 62,
+          "symbol": "FZLGY.IS",
+          "reference_matched": false,
+          "score": 64.0,
+          "reasons": [
+            "Pozitif günlük getiri",
+            "Günlük ve 20 seans göreli güç",
+            "Geçmiş düşüş seanslarında dayanıklılık",
+            "Medyan işlem cirosu eşiği"
+          ]
+        },
+        {
+          "daily_return": 0.019908060249139714,
+          "daily_excess": 0.02244262544941611,
+          "relative_20": 0.18175412572743121,
+          "momentum_20": 0.09629630559901825,
+          "down_hit_rate": 0.4857142857142857,
+          "down_sessions": 35,
+          "down_excess": 0.012808081283455392,
+          "median_turnover_try": 39094937.21504593,
+          "volume_ratio": 0.9652297439221867,
+          "close_try": 13.319999694824219,
+          "bars_available": 62,
+          "symbol": "HKTM.IS",
+          "reference_matched": false,
+          "score": 60.75,
+          "reasons": [
+            "Pozitif günlük getiri",
+            "Günlük ve 20 seans göreli güç",
+            "Geçmiş düşüş seanslarında dayanıklılık",
+            "Medyan işlem cirosu eşiği"
+          ]
+        },
+        {
+          "daily_return": 0.006561704919395117,
+          "daily_excess": 0.009096270119671512,
+          "relative_20": 0.16955680006755303,
+          "momentum_20": 0.08409897993914006,
+          "down_hit_rate": 0.6,
+          "down_sessions": 35,
+          "down_excess": 0.01310393986891048,
+          "median_turnover_try": 357166912.98870564,
+          "volume_ratio": 0.6742126740033773,
+          "close_try": 15.34000015258789,
+          "bars_available": 62,
+          "symbol": "ENERY.IS",
+          "reference_matched": false,
+          "score": 56.75,
+          "reasons": [
+            "Pozitif günlük getiri",
+            "Günlük ve 20 seans göreli güç",
+            "Geçmiş düşüş seanslarında dayanıklılık",
+            "Medyan işlem cirosu eşiği"
+          ]
+        },
+        {
+          "daily_return": 0.012619709369198873,
+          "daily_excess": 0.015154274569475268,
+          "relative_20": 0.10921501002733602,
+          "momentum_20": 0.02375718989892306,
+          "down_hit_rate": 0.6,
+          "down_sessions": 35,
+          "down_excess": 0.012115796677591798,
+          "median_turnover_try": 144419247.51539993,
+          "volume_ratio": 0.6764463135324057,
+          "close_try": 46.540000915527344,
+          "bars_available": 62,
+          "symbol": "AHGAZ.IS",
+          "reference_matched": false,
+          "score": 55.75,
+          "reasons": [
+            "Pozitif günlük getiri",
+            "Günlük ve 20 seans göreli güç",
+            "Geçmiş düşüş seanslarında dayanıklılık",
+            "Medyan işlem cirosu eşiği"
+          ]
+        },
+        {
+          "daily_return": 0.0018576276999464625,
+          "daily_excess": 0.004392192900222858,
+          "relative_20": 0.23135020230353753,
+          "momentum_20": 0.14589238217512457,
+          "down_hit_rate": 0.4857142857142857,
+          "down_sessions": 35,
+          "down_excess": 0.007826830737308667,
+          "median_turnover_try": 184745613.1011467,
+          "volume_ratio": 1.7398863806327565,
+          "close_try": 16.18000030517578,
+          "bars_available": 62,
+          "symbol": "AKFIS.IS",
+          "reference_matched": false,
+          "score": 49.75,
+          "reasons": [
+            "Pozitif günlük getiri",
+            "Günlük ve 20 seans göreli güç",
+            "Geçmiş düşüş seanslarında dayanıklılık",
+            "Medyan işlem cirosu eşiği"
+          ]
+        },
+        {
+          "daily_return": 0.09924809593189066,
+          "daily_excess": 0.10178266113216705,
+          "relative_20": 0.037280750619399394,
+          "momentum_20": -0.04817706950901357,
+          "down_hit_rate": 0.45714285714285713,
+          "down_sessions": 35,
+          "down_excess": 0.007053798349135046,
+          "median_turnover_try": 82612488.38244057,
+          "volume_ratio": 1.1221828392493784,
+          "close_try": 7.309999942779541,
+          "bars_available": 62,
+          "symbol": "KGYO.IS",
+          "reference_matched": false,
+          "score": 44.0,
+          "reasons": [
+            "Pozitif günlük getiri",
+            "Günlük ve 20 seans göreli güç",
+            "Geçmiş düşüş seanslarında dayanıklılık",
+            "Medyan işlem cirosu eşiği"
+          ]
+        },
+        {
+          "daily_return": 0.023584996902807465,
+          "daily_excess": 0.02611956210308386,
+          "relative_20": 0.07182146979225901,
+          "momentum_20": -0.013636350336153957,
+          "down_hit_rate": 0.45714285714285713,
+          "down_sessions": 35,
+          "down_excess": 0.011075107510196443,
+          "median_turnover_try": 48925169.4875586,
+          "volume_ratio": 0.5638100270207265,
+          "close_try": 2.1700000762939453,
+          "bars_available": 62,
+          "symbol": "FRIGO.IS",
+          "reference_matched": false,
+          "score": 38.5,
+          "reasons": [
+            "Pozitif günlük getiri",
+            "Günlük ve 20 seans göreli güç",
+            "Geçmiş düşüş seanslarında dayanıklılık",
+            "Medyan işlem cirosu eşiği"
+          ]
+        },
+        {
+          "daily_return": 0.011210805001615531,
+          "daily_excess": 0.013745370201891927,
+          "relative_20": 0.034931552524588905,
+          "momentum_20": -0.05052626760382406,
+          "down_hit_rate": 0.4857142857142857,
+          "down_sessions": 35,
+          "down_excess": 0.01246485256567904,
+          "median_turnover_try": 32567132.662555695,
+          "volume_ratio": 0.7464485196627094,
+          "close_try": 4.510000228881836,
+          "bars_available": 62,
+          "symbol": "ENTRA.IS",
+          "reference_matched": false,
+          "score": 38.25,
+          "reasons": [
+            "Pozitif günlük getiri",
+            "Günlük ve 20 seans göreli güç",
+            "Geçmiş düşüş seanslarında dayanıklılık",
+            "Medyan işlem cirosu eşiği"
+          ]
+        }
+      ],
+      "origin": "RETROSPECTIVE_REPLAY",
+      "evidence_complete": true
+    },
+    "2026-12-09": {
+      "session": "2026-12-09",
+      "generated_utc": "2026-12-15T17:02:16.186662+00:00",
+      "status": "CANDIDATES",
+      "regime": "UP",
+      "market_return": 0.013773676625614906,
+      "fresh_equities": 575,
+      "requested": 575,
+      "rules": {
+        "min_daily_return": 0.0,
+        "min_relative_20": 0.0,
+        "min_median_turnover_try": 10000000,
+        "min_down_sessions": 10,
+        "min_down_hit_rate": 0.45,
+        "lookback": 60,
+        "max_candidates": 15,
+        "max_abs_adjusted_move": 0.25,
+        "round_trip_cost_bps": 20
+      },
+      "candidates": [
+        {
+          "daily_return": 0.09952608937804497,
+          "daily_excess": 0.08575241275243006,
+          "relative_20": 0.5187016379924886,
+          "momentum_20": 0.4454828072725241,
+          "down_hit_rate": 0.45714285714285713,
+          "down_sessions": 35,
+          "down_excess": 0.006153332787452857,
+          "median_turnover_try": 155341477.7708807,
+          "volume_ratio": 3.910444193296781,
+          "close_try": 9.279999732971191,
+          "bars_available": 62,
+          "symbol": "FZLGY.IS",
+          "reference_matched": false,
+          "score": 73.5,
+          "reasons": [
+            "Pozitif günlük getiri",
+            "Günlük ve 20 seans göreli güç",
+            "Geçmiş düşüş seanslarında dayanıklılık",
+            "Medyan işlem cirosu eşiği"
+          ]
+        },
+        {
+          "daily_return": 0.02171137649430288,
+          "daily_excess": 0.007937699868687975,
+          "relative_20": 0.1405970991858415,
+          "momentum_20": 0.06737826846587702,
+          "down_hit_rate": 0.5142857142857142,
+          "down_sessions": 35,
+          "down_excess": 0.012743237507884963,
+          "median_turnover_try": 60007201.41725063,
+          "volume_ratio": 0.45346587102338315,
+          "close_try": 32.0,
+          "bars_available": 62,
+          "symbol": "CELHA.IS",
+          "reference_matched": false,
+          "score": 64.5,
+          "reasons": [
+            "Pozitif günlük getiri",
+            "Günlük ve 20 seans göreli güç",
+            "Geçmiş düşüş seanslarında dayanıklılık",
+            "Medyan işlem cirosu eşiği"
+          ]
+        },
+        {
+          "daily_return": 0.01465207095448906,
+          "daily_excess": 0.0008783943288741547,
+          "relative_20": 0.42691467821335183,
+          "momentum_20": 0.35369584749338734,
+          "down_hit_rate": 0.5142857142857142,
+          "down_sessions": 35,
+          "down_excess": 0.01129129459952184,
+          "median_turnover_try": 541262035.207447,
+          "volume_ratio": 0.7223606366978258,
+          "close_try": 110.80000305175781,
+          "bars_available": 62,
+          "symbol": "CITAS.IS",
+          "reference_matched": false,
+          "score": 63.5,
+          "reasons": [
+            "Pozitif günlük getiri",
+            "Günlük ve 20 seans göreli güç",
+            "Geçmiş düşüş seanslarında dayanıklılık",
+            "Medyan işlem cirosu eşiği"
+          ]
+        },
+        {
+          "daily_return": 0.05061557981605036,
+          "daily_excess": 0.036841903190435454,
+          "relative_20": 0.09995677306690987,
+          "momentum_20": 0.026737942346945376,
+          "down_hit_rate": 0.4857142857142857,
+          "down_sessions": 35,
+          "down_excess": 0.010021927156814074,
+          "median_turnover_try": 82612488.38244057,
+          "volume_ratio": 2.31422123565965,
+          "close_try": 7.679999828338623,
+          "bars_available": 62,
+          "symbol": "KGYO.IS",
+          "reference_matched": false,
+          "score": 60.0,
+          "reasons": [
+            "Pozitif günlük getiri",
+            "Günlük ve 20 seans göreli güç",
+            "Geçmiş düşüş seanslarında dayanıklılık",
+            "Medyan işlem cirosu eşiği"
+          ]
+        },
+        {
+          "daily_return": 0.033434691425482166,
+          "daily_excess": 0.01966101479986726,
+          "relative_20": 0.05304593946185299,
+          "momentum_20": -0.020172891258111503,
+          "down_hit_rate": 0.45714285714285713,
+          "down_sessions": 35,
+          "down_excess": 0.005233084395531124,
+          "median_turnover_try": 214920997.6666155,
+          "volume_ratio": 2.405157714638215,
+          "close_try": 6.800000190734863,
+          "bars_available": 62,
+          "symbol": "DMRGD.IS",
+          "reference_matched": false,
+          "score": 38.5,
+          "reasons": [
+            "Pozitif günlük getiri",
+            "Günlük ve 20 seans göreli güç",
+            "Geçmiş düşüş seanslarında dayanıklılık",
+            "Medyan işlem cirosu eşiği"
+          ]
+        }
+      ],
+      "origin": "RETROSPECTIVE_REPLAY",
+      "evidence_complete": true
+    },
+    "2026-12-10": {
+      "session": "2026-12-10",
+      "generated_utc": "2026-12-15T17:02:16.186662+00:00",
+      "status": "CANDIDATES",
+      "regime": "UP",
+      "market_return": 0.0025249074373721037,
+      "fresh_equities": 575,
+      "requested": 575,
+      "rules": {
+        "min_daily_return": 0.0,
+        "min_relative_20": 0.0,
+        "min_median_turnover_try": 10000000,
+        "min_down_sessions": 10,
+        "min_down_hit_rate": 0.45,
+        "lookback": 60,
+        "max_candidates": 15,
+        "max_abs_adjusted_move": 0.25,
+        "round_trip_cost_bps": 20
+      },
+      "candidates": [
+        {
+          "daily_return": 0.009003176072747143,
+          "daily_excess": 0.00647826863537504,
+          "relative_20": 0.16808252070189722,
+          "momentum_20": 0.08581313408205671,
+          "down_hit_rate": 0.5882352941176471,
+          "down_sessions": 34,
+          "down_excess": 0.011333745544353058,
+          "median_turnover_try": 342535778.97474337,
+          "volume_ratio": 0.9156031413470609,
+          "close_try": 15.6899995803833,
+          "bars_available": 62,
+          "symbol": "ENERY.IS",
+          "reference_matched": false,
+          "score": 78.12,
+          "reasons": [
+            "Pozitif günlük getiri",
+            "Günlük ve 20 seans göreli güç",
+            "Geçmiş düşüş seanslarında dayanıklılık",
+            "Medyan işlem cirosu eşiği"
+          ]
+        },
+        {
+          "daily_return": 0.04895103496003261,
+          "daily_excess": 0.04642612752266051,
+          "relative_20": 0.0916906750826465,
+          "momentum_20": 0.009421288462805988,
+          "down_hit_rate": 0.6176470588235294,
+          "down_sessions": 34,
+          "down_excess": 0.011285789648047839,
+          "median_turnover_try": 224989551.50043154,
+          "volume_ratio": 0.8423953373648739,
+          "close_try": 7.5,
+          "bars_available": 62,
+          "symbol": "HRKET.IS",
+          "reference_matched": false,
+          "score": 77.5,
+          "reasons": [
+            "Pozitif günlük getiri",
+            "Günlük ve 20 seans göreli güç",
+            "Geçmiş düşüş seanslarında dayanıklılık",
+            "Medyan işlem cirosu eşiği"
+          ]
+        },
+        {
+          "daily_return": 0.007653074050700814,
+          "daily_excess": 0.005128166613328711,
+          "relative_20": 0.10824342867877634,
+          "momentum_20": 0.02597404205893583,
+          "down_hit_rate": 0.5882352941176471,
+          "down_sessions": 34,
+          "down_excess": 0.011332624813144085,
+          "median_turnover_try": 137951068.70149612,
+          "volume_ratio": 0.7020697340984389,
+          "close_try": 47.400001525878906,
+          "bars_available": 62,
+          "symbol": "AHGAZ.IS",
+          "reference_matched": false,
+          "score": 56.88,
+          "reasons": [
+            "Pozitif günlük getiri",
+            "Günlük ve 20 seans göreli güç",
+            "Geçmiş düşüş seanslarında dayanıklılık",
+            "Medyan işlem cirosu eşiği"
+          ]
+        },
+        {
+          "daily_return": 0.044117603747491074,
+          "daily_excess": 0.04159269631011897,
+          "relative_20": 0.08226938661984051,
+          "momentum_20": 0.0,
+          "down_hit_rate": 0.47058823529411764,
+          "down_sessions": 34,
+          "down_excess": 0.004677313109149454,
+          "median_turnover_try": 214920997.6666155,
+          "volume_ratio": 0.48636972595491224,
+          "close_try": 7.099999904632568,
+          "bars_available": 62,
+          "symbol": "DMRGD.IS",
+          "reference_matched": false,
+          "score": 37.5,
+          "reasons": [
+            "Pozitif günlük getiri",
+            "Günlük ve 20 seans göreli güç",
+            "Geçmiş düşüş seanslarında dayanıklılık",
+            "Medyan işlem cirosu eşiği"
+          ]
+        }
+      ],
+      "origin": "RETROSPECTIVE_REPLAY",
+      "evidence_complete": true
+    },
+    "2026-12-11": {
+      "session": "2026-12-11",
+      "generated_utc": "2026-12-15T17:02:16.186662+00:00",
+      "status": "CANDIDATES",
+      "regime": "DOWN",
+      "market_return": -0.005858203791687777,
+      "fresh_equities": 575,
+      "requested": 575,
+      "rules": {
+        "min_daily_return": 0.0,
+        "min_relative_20": 0.0,
+        "min_median_turnover_try": 10000000,
+        "min_down_sessions": 10,
+        "min_down_hit_rate": 0.45,
+        "lookback": 60,
+        "max_candidates": 15,
+        "max_abs_adjusted_move": 0.25,
+        "round_trip_cost_bps": 20
+      },
+      "candidates": [
+        {
+          "daily_return": 0.026666641235351562,
+          "daily_excess": 0.03252484502703934,
+          "relative_20": 0.2410515946779035,
+          "momentum_20": 0.15097156104723708,
+          "down_hit_rate": 0.6060606060606061,
+          "down_sessions": 33,
+          "down_excess": 0.008812482665451642,
+          "median_turnover_try": 218460636.0311401,
+          "volume_ratio": 0.9507715929223072,
+          "close_try": 7.699999809265137,
+          "bars_available": 62,
+          "symbol": "HRKET.IS",
+          "reference_matched": false,
+          "score": 79.77,
+          "reasons": [
+            "Pozitif günlük getiri",
+            "Günlük ve 20 seans göreli güç",
+            "Geçmiş düşüş seanslarında dayanıklılık",
+            "Medyan işlem cirosu eşiği"
+          ]
+        },
+        {
+          "daily_return": 0.013958681824695507,
+          "daily_excess": 0.019816885616383284,
+          "relative_20": 0.20078343487541028,
+          "momentum_20": 0.11070340124474387,
+          "down_hit_rate": 0.5151515151515151,
+          "down_sessions": 33,
+          "down_excess": 0.010449821557093189,
+          "median_turnover_try": 183493800.28494263,
+          "volume_ratio": 1.609756746830771,
+          "close_try": 181.60000610351562,
+          "bars_available": 62,
+          "symbol": "BAHKM.IS",
+          "reference_matched": false,
+          "score": 67.05,
+          "reasons": [
+            "Pozitif günlük getiri",
+            "Günlük ve 20 seans göreli güç",
+            "Geçmiş düşüş seanslarında dayanıklılık",
+            "Medyan işlem cirosu eşiği"
+          ]
+        },
+        {
+          "daily_return": 0.003824118624688566,
+          "daily_excess": 0.009682322416376343,
+          "relative_20": 0.1688471287322426,
+          "momentum_20": 0.0787670951015762,
+          "down_hit_rate": 0.6060606060606061,
+          "down_sessions": 33,
+          "down_excess": 0.011811669081607646,
+          "median_turnover_try": 331893208.49751663,
+          "volume_ratio": 0.8759668757036252,
+          "close_try": 15.75,
+          "bars_available": 62,
+          "symbol": "ENERY.IS",
+          "reference_matched": false,
+          "score": 66.14,
+          "reasons": [
+            "Pozitif günlük getiri",
+            "Günlük ve 20 seans göreli güç",
+            "Geçmiş düşüş seanslarında dayanıklılık",
+            "Medyan işlem cirosu eşiği"
+          ]
+        },
+        {
+          "daily_return": 0.006784286500849834,
+          "daily_excess": 0.012642490292537611,
+          "relative_20": 0.16544234866536245,
+          "momentum_20": 0.07536231503469604,
+          "down_hit_rate": 0.5151515151515151,
+          "down_sessions": 33,
+          "down_excess": 0.016832603911963343,
+          "median_turnover_try": 18290976.866416454,
+          "volume_ratio": 1.0704597677570198,
+          "close_try": 14.84000015258789,
+          "bars_available": 62,
+          "symbol": "OZYSR.IS",
+          "reference_matched": false,
+          "score": 62.95,
+          "reasons": [
+            "Pozitif günlük getiri",
+            "Günlük ve 20 seans göreli güç",
+            "Geçmiş düşüş seanslarında dayanıklılık",
+            "Medyan işlem cirosu eşiği"
+          ]
+        },
+        {
+          "daily_return": 0.007751967785028402,
+          "daily_excess": 0.013610171576716179,
+          "relative_20": 0.16981425632074876,
+          "momentum_20": 0.07973422269008235,
+          "down_hit_rate": 0.5151515151515151,
+          "down_sessions": 33,
+          "down_excess": 0.013170919148460662,
+          "median_turnover_try": 35686058.38299656,
+          "volume_ratio": 0.4891637462429734,
+          "close_try": 13.0,
+          "bars_available": 62,
+          "symbol": "HKTM.IS",
+          "reference_matched": false,
+          "score": 60.68,
+          "reasons": [
+            "Pozitif günlük getiri",
+            "Günlük ve 20 seans göreli güç",
+            "Geçmiş düşüş seanslarında dayanıklılık",
+            "Medyan işlem cirosu eşiği"
+          ]
+        },
+        {
+          "daily_return": 0.014354053886023399,
+          "daily_excess": 0.020212257677711176,
+          "relative_20": 0.28782009487595506,
+          "momentum_20": 0.19774006124528865,
+          "down_hit_rate": 0.45454545454545453,
+          "down_sessions": 33,
+          "down_excess": 0.005462393717102015,
+          "median_turnover_try": 160987714.12519693,
+          "volume_ratio": 6.3592050949462315,
+          "close_try": 8.479999542236328,
+          "bars_available": 62,
+          "symbol": "FZLGY.IS",
+          "reference_matched": false,
+          "score": 60.45,
+          "reasons": [
+            "Pozitif günlük getiri",
+            "Günlük ve 20 seans göreli güç",
+            "Geçmiş düşüş seanslarında dayanıklılık",
+            "Medyan işlem cirosu eşiği"
+          ]
+        },
+        {
+          "daily_return": 0.02870822184792665,
+          "daily_excess": 0.03456642563961443,
+          "relative_20": 0.09475292614143793,
+          "momentum_20": 0.00467289251077152,
+          "down_hit_rate": 0.5151515151515151,
+          "down_sessions": 33,
+          "down_excess": 0.01057092715573572,
+          "median_turnover_try": 48925169.4875586,
+          "volume_ratio": 0.6770374825652978,
+          "close_try": 2.1500000953674316,
+          "bars_available": 62,
+          "symbol": "FRIGO.IS",
+          "reference_matched": false,
+          "score": 57.05,
+          "reasons": [
+            "Pozitif günlük getiri",
+            "Günlük ve 20 seans göreli güç",
+            "Geçmiş düşüş seanslarında dayanıklılık",
+            "Medyan işlem cirosu eşiği"
+          ]
+        },
+        {
+          "daily_return": 0.0022074506802507443,
+          "daily_excess": 0.008065654471938521,
+          "relative_20": 0.07703656753860921,
+          "momentum_20": -0.013043466092057199,
+          "down_hit_rate": 0.5151515151515151,
+          "down_sessions": 33,
+          "down_excess": 0.01378016732413025,
+          "median_turnover_try": 26671687.970520496,
+          "volume_ratio": 0.6778148865117443,
+          "close_try": 4.539999961853027,
+          "bars_available": 62,
+          "symbol": "ENTRA.IS",
+          "reference_matched": false,
+          "score": 45.23,
+          "reasons": [
+            "Pozitif günlük getiri",
+            "Günlük ve 20 seans göreli güç",
+            "Geçmiş düşüş seanslarında dayanıklılık",
+            "Medyan işlem cirosu eşiği"
+          ]
+        },
+        {
+          "daily_return": 0.04366196435823522,
+          "daily_excess": 0.049520168149922994,
+          "relative_20": 0.10933723677411855,
+          "momentum_20": 0.01925720314345214,
+          "down_hit_rate": 0.45454545454545453,
+          "down_sessions": 33,
+          "down_excess": 0.002274314895560615,
+          "median_turnover_try": 184178602.33596706,
+          "volume_ratio": 0.47441214036316964,
+          "close_try": 7.409999847412109,
+          "bars_available": 62,
+          "symbol": "DMRGD.IS",
+          "reference_matched": false,
+          "score": 40.91,
+          "reasons": [
+            "Pozitif günlük getiri",
+            "Günlük ve 20 seans göreli güç",
+            "Geçmiş düşüş seanslarında dayanıklılık",
+            "Medyan işlem cirosu eşiği"
+          ]
+        },
+        {
+          "daily_return": 0.0012475701533625205,
+          "daily_excess": 0.007105773945050298,
+          "relative_20": 0.1432296056849547,
+          "momentum_20": 0.053149572054288274,
+          "down_hit_rate": 0.5151515151515151,
+          "down_sessions": 33,
+          "down_excess": 0.01112329750393599,
+          "median_turnover_try": 53838583.292684555,
+          "volume_ratio": 0.5472336784842526,
+          "close_try": 32.099998474121094,
+          "bars_available": 62,
+          "symbol": "CELHA.IS",
+          "reference_matched": false,
+          "score": 40.68,
+          "reasons": [
+            "Pozitif günlük getiri",
+            "Günlük ve 20 seans göreli güç",
+            "Geçmiş düşüş seanslarında dayanıklılık",
+            "Medyan işlem cirosu eşiği"
+          ]
+        },
+        {
+          "daily_return": 0.0013680203775807698,
+          "daily_excess": 0.007226224169268547,
+          "relative_20": 0.06478042624986236,
+          "momentum_20": -0.025299607380804057,
+          "down_hit_rate": 0.45454545454545453,
+          "down_sessions": 33,
+          "down_excess": 0.006917659099276208,
+          "median_turnover_try": 91930862.64539313,
+          "volume_ratio": 0.648496240272761,
+          "close_try": 7.320000171661377,
+          "bars_available": 62,
+          "symbol": "KGYO.IS",
+          "reference_matched": false,
+          "score": 19.09,
+          "reasons": [
+            "Pozitif günlük getiri",
+            "Günlük ve 20 seans göreli güç",
+            "Geçmiş düşüş seanslarında dayanıklılık",
+            "Medyan işlem cirosu eşiği"
+          ]
+        }
+      ],
+      "origin": "RETROSPECTIVE_REPLAY",
+      "evidence_complete": true
+    },
+    "2026-12-14": {
+      "session": "2026-12-14",
+      "generated_utc": "2026-12-15T17:02:16.186662+00:00",
+      "status": "CANDIDATES",
+      "regime": "UP",
+      "market_return": 0.010421288482507451,
+      "fresh_equities": 575,
+      "requested": 575,
+      "rules": {
+        "min_daily_return": 0.0,
+        "min_relative_20": 0.0,
+        "min_median_turnover_try": 10000000,
+        "min_down_sessions": 10,
+        "min_down_hit_rate": 0.45,
+        "lookback": 60,
+        "max_candidates": 15,
+        "max_abs_adjusted_move": 0.25,
+        "round_trip_cost_bps": 20
+      },
+      "candidates": [
+        {
+          "daily_return": 0.014285731979115868,
+          "daily_excess": 0.0038644434966084162,
+          "relative_20": 0.2932527543228808,
+          "momentum_20": 0.21273289959416264,
+          "down_hit_rate": 0.6176470588235294,
+          "down_sessions": 34,
+          "down_excess": 0.00950990508785128,
+          "median_turnover_try": 218460636.0311401,
+          "volume_ratio": 0.861096765877046,
+          "close_try": 7.809999942779541,
+          "bars_available": 62,
+          "symbol": "HRKET.IS",
+          "reference_matched": false,
+          "score": 71.25,
+          "reasons": [
+            "Pozitif günlük getiri",
+            "Günlük ve 20 seans göreli güç",
+            "Geçmiş düşüş seanslarında dayanıklılık",
+            "Medyan işlem cirosu eşiği"
+          ]
+        },
+        {
+          "daily_return": 0.0526316263635227,
+          "daily_excess": 0.04221033788101525,
+          "relative_20": 0.16085232251232406,
+          "momentum_20": 0.08033246778360592,
+          "down_hit_rate": 0.47058823529411764,
+          "down_sessions": 34,
+          "down_excess": 0.0036638988148065673,
+          "median_turnover_try": 154353217.91935158,
+          "volume_ratio": 4.415316046978403,
+          "close_try": 7.800000190734863,
+          "bars_available": 62,
+          "symbol": "DMRGD.IS",
+          "reference_matched": false,
+          "score": 63.75,
+          "reasons": [
+            "Pozitif günlük getiri",
+            "Günlük ve 20 seans göreli güç",
+            "Geçmiş düşüş seanslarında dayanıklılık",
+            "Medyan işlem cirosu eşiği"
+          ]
+        },
+        {
+          "daily_return": 0.017021260362990454,
+          "daily_excess": 0.006599971880483002,
+          "relative_20": 0.11336342641964137,
+          "momentum_20": 0.03284357169092322,
+          "down_hit_rate": 0.5882352941176471,
+          "down_sessions": 34,
+          "down_excess": 0.011129960141596151,
+          "median_turnover_try": 138433448.97555542,
+          "volume_ratio": 0.8443366304921583,
+          "close_try": 47.79999923706055,
+          "bars_available": 62,
+          "symbol": "AHGAZ.IS",
+          "reference_matched": false,
+          "score": 60.0,
+          "reasons": [
+            "Pozitif günlük getiri",
+            "Günlük ve 20 seans göreli güç",
+            "Geçmiş düşüş seanslarında dayanıklılık",
+            "Medyan işlem cirosu eşiği"
+          ]
+        },
+        {
+          "daily_return": 0.01717552833919589,
+          "daily_excess": 0.006754239856688438,
+          "relative_20": 0.05939953315359636,
+          "momentum_20": -0.02112032157512178,
+          "down_hit_rate": 0.5294117647058824,
+          "down_sessions": 34,
+          "down_excess": 0.01472408593998997,
+          "median_turnover_try": 584794867.5759087,
+          "volume_ratio": 0.6245727730653684,
+          "close_try": 106.5999984741211,
+          "bars_available": 62,
+          "symbol": "CITAS.IS",
+          "reference_matched": false,
+          "score": 55.0,
+          "reasons": [
+            "Pozitif günlük getiri",
+            "Günlük ve 20 seans göreli güç",
+            "Geçmiş düşüş seanslarında dayanıklılık",
+            "Medyan işlem cirosu eşiği"
+          ]
+        }
+      ],
+      "origin": "RETROSPECTIVE_REPLAY",
+      "evidence_complete": true
+    }
+  },
   "limitations": [
-    "Actual record recovered from original commit, matched frozen publication timestamp and members. Replays will remain separate."
+    "Actual archive contains recorded selections only. Retrospective replay uses today's revised adjusted history and today's universe, not historical membership or as-published quotes.",
+    "Replays are not historical recommendations or forward-performance evidence. Missing dates are not fabricated.",
+    "A no-candidate session is distinct from missing data or non-trading dates."
   ]
 }

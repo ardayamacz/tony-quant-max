@@ -14,8 +14,71 @@
         "KGYO.IS",
         "AHGAZ.IS",
         "CELHA.IS"
-      ]
+      ],
+      "horizons": {
+        "1": {
+          "status": "PENDING",
+          "sessions_elapsed": 0
+        },
+        "3": {
+          "status": "PENDING",
+          "sessions_elapsed": 0
+        },
+        "5": {
+          "status": "PENDING",
+          "sessions_elapsed": 0
+        },
+        "20": {
+          "status": "PENDING",
+          "sessions_elapsed": 0
+        }
+      }
     }
   ],
-  "limitations": "Forward observation only, no trade orders, no validated performance index. Missing observations stay unresolved."
+  "limitations": "Equal-weight basket from next session open to close, 20 bps round-trip; compounded only on observed common sessions, missing days excluded. 3/5/20 day cohorts overlap, not independent or compounded into index. No executable fills, no validated strategy. 60 observed sessions required before preliminary evaluation.",
+  "performance": {
+    "base": 100,
+    "cohorts": 1,
+    "observed_sessions": 0,
+    "stats": {
+      "1": {
+        "observed": 0,
+        "pending_or_incomplete": 1,
+        "mean_net_proxy": null,
+        "mean_excess": null,
+        "positive_basket_fraction": null,
+        "down_market_observations": 0,
+        "positive_in_down_market_fraction": null
+      },
+      "3": {
+        "observed": 0,
+        "pending_or_incomplete": 1,
+        "mean_net_proxy": null,
+        "mean_excess": null,
+        "positive_basket_fraction": null,
+        "down_market_observations": null,
+        "positive_in_down_market_fraction": null
+      },
+      "5": {
+        "observed": 0,
+        "pending_or_incomplete": 1,
+        "mean_net_proxy": null,
+        "mean_excess": null,
+        "positive_basket_fraction": null,
+        "down_market_observations": null,
+        "positive_in_down_market_fraction": null
+      },
+      "20": {
+        "observed": 0,
+        "pending_or_incomplete": 1,
+        "mean_net_proxy": null,
+        "mean_excess": null,
+        "positive_basket_fraction": null,
+        "down_market_observations": null,
+        "positive_in_down_market_fraction": null
+      }
+    },
+    "curve": [],
+    "method": "Equal-weight basket from next session open to close, 20 bps round-trip; compounded only on observed common sessions, missing days excluded. 3/5/20 day cohorts overlap, not independent or compounded into index. No executable fills, no validated strategy. 60 observed sessions required before preliminary evaluation."
+  }
 }
