@@ -1,0 +1,135 @@
+"""TONY v2: reproducible exploratory research, never a live trading system."""
+import argparse, hashlib, json, sqlite3, math
+from pathlib import Path
+from datetime import datetime, timezone, date
+import numpy as np
+import pandas as pd
+import statsmodels.api as sm
+from scipy.stats import norm
+ROOT=Path(__file__).resolve().parent
+CFG=json.loads((ROOT/'config.json').read_text())
+
+def utc(): return datetime.now(timezone.utc).isoformat()
+def digest(x): return hashlib.sha256(x.encode()).hexdigest()
+def connect(path):
+    path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
+    db=sqlite3.connect(path)
+    db.executescript('''CREATE TABLE IF NOT EXISTS bars(symbol TEXT, day TEXT, open REAL, high REAL, low REAL, close REAL, volume REAL, adj_close REAL, source TEXT, fetched TEXT, PRIMARY KEY(symbol,day));
+    CREATE TABLE IF NOT EXISTS trials(id TEXT PRIMARY KEY, created TEXT, record TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS fetch_log(created TEXT, symbol TEXT, status TEXT, detail TEXT);''')
+    return db
+
+def normalize(df):
+    f=df.rename(columns={'Open':'open','High':'high','Low':'low','Close':'close','Volume':'volume','Adj Close':'adj_close'}).copy()
+    cols=['open','high','low','close','volume','adj_close']
+    if not set(cols).issubset(f.columns): raise ValueError('OHLCV / adjusted close missing')
+    f=f[cols].apply(pd.to_numeric,errors='coerce').dropna(); f.index=pd.to_datetime(f.index).strftime('%Y-%m-%d'); f=f[~f.index.duplicated(keep='last')].sort_index()
+    good=(f[['open','high','low','close','adj_close']]>0).all(axis=1)&(f.volume>=0)&(f.high>=f[['open','close','low']].max(axis=1))&(f.low<=f[['open','close','high']].min(axis=1))
+    return f.loc[good]
+
+def store(db,sym,f,source):
+    db.executemany('INSERT OR REPLACE INTO bars VALUES (?,?,?,?,?,?,?,?,?,?)',[(sym,d,*map(float,r),source,utc()) for d,r in zip(f.index,f.itertuples(index=False,name=None))]);db.commit()
+
+def ingest(db):
+    import yfinance as yf
+    from zoneinfo import ZoneInfo
+    # Exclude today's bar unconditionally; an unfinished session is never used.
+    end=datetime.now(ZoneInfo('Europe/Istanbul')).date().isoformat()
+    successful=0
+    for sym in CFG['symbols']+[CFG['benchmark']]:
+        try:
+            f=normalize(yf.Ticker(sym).history(start=CFG['start'],end=end,auto_adjust=False,actions=False,timeout=15,raise_errors=True));
+            if f.empty: raise ValueError('empty data')
+            store(db,sym,f,'Yahoo Finance via yfinance (unofficial)'); successful+=1; status,detail='ok',f'{len(f)} bars; last {f.index[-1]}'
+        except Exception as e: status,detail='error',str(e)[:500]
+        db.execute('INSERT INTO fetch_log VALUES (?,?,?,?)',(utc(),sym,status,detail));db.commit();print(sym,status,detail)
+
+    return successful
+
+def demo(db):
+    rng=np.random.default_rng(CFG['seed']); days=pd.bdate_range('2018-01-01','2025-12-31'); common=rng.normal(.0003,.012,len(days))
+    for j,sym in enumerate(CFG['symbols'][:5]+[CFG['benchmark']]):
+        c=100*np.exp(np.cumsum(common+rng.normal(0,.009,len(days)))); o=c*np.exp(rng.normal(0,.003,len(days))); v=rng.integers(10000,1000000,len(days));f=pd.DataFrame({'open':o,'high':np.maximum(o,c)*1.006,'low':np.minimum(o,c)*.994,'close':c,'volume':v,'adj_close':c},index=days.strftime('%Y-%m-%d'));store(db,sym,f,'SYNTHETIC DEMO - NOT MARKET DATA')
+
+def load(db,sym,cutoff=None):
+    query='SELECT day,open,high,low,close,volume,adj_close,source FROM bars WHERE symbol=?';args=[sym]
+    if cutoff: query+=' AND day<?';args.append(cutoff)
+    f=pd.read_sql_query(query+' ORDER BY day',db,params=args,index_col='day'); return f
+
+def metrics(r):
+    r=pd.Series(r).dropna();n=len(r)
+    if not n:return {}
+    eq=(1+r).cumprod();draw=eq/eq.cummax().clip(lower=1)-1;sd=r.std();down=np.sqrt(np.mean(np.minimum(r,0)**2));loss=-r[r<0].sum()
+    return {'bars':n,'net_return':float(eq.iloc[-1]-1),'cagr':float(eq.iloc[-1]**(252/n)-1),'max_drawdown':float(draw.min()),'sharpe_zero_rf':float(r.mean()/sd*np.sqrt(252)) if sd>0 else None,'sortino_zero_rf':float(r.mean()/down*np.sqrt(252)) if down>0 else None,'daily_profit_factor_proxy':float(r[r>0].sum()/loss) if loss>0 else None}
+
+def signal(f):
+    c=f.adj_close; return ((c>c.rolling(100).mean())&(c>c.shift(1).rolling(20).max())).astype(int)
+
+def backtest(f,b,cost_bps):
+    # Adjusted open-to-open total-return proxy; actual exchange fill not verified.
+    ao=f.open*f.adj_close/f.close; bo=b.open*b.adj_close/b.close
+    s=signal(f); position=s.shift(1).fillna(0); change=position.diff().abs().fillna(position.abs());ret=ao.shift(-1)/ao-1; bench=bo.shift(-1)/bo-1
+    x=pd.concat({'strategy':position*ret-change*cost_bps/10000,'benchmark':bench,'position':position,'change':change},axis=1).dropna()
+    return x
+
+def hac_t(x):
+    x=np.asarray(x,dtype=float)
+    if len(x)<30 or np.std(x)<1e-12:return None
+    z=sm.OLS(x,np.ones((len(x),1))).fit(cov_type='HAC',cov_kwds={'maxlags':5});return float(z.tvalues[0])
+
+def effective_n(x):
+    x=pd.Series(x);n=len(x); ac=[x.autocorr(i) for i in range(1,min(21,n))];den=max(1,1+2*sum(v for v in ac if pd.notna(v) and v>0));return n/den
+
+def bootstrap_p(x,reps=1000,seed=42):
+    # Centered circular block bootstrap of one prespecified series, not full max-stat selection.
+    x=np.asarray(x,dtype=float); n=len(x)
+    if n<30 or np.std(x)<1e-12:return None
+    obs=x.mean(); y=x-obs; rng=np.random.default_rng(seed); count=0; block=10
+    for _ in range(reps):
+        starts=rng.integers(0,n,size=math.ceil(n/block)); idx=(starts[:,None]+np.arange(block))%n; count+=y[idx.ravel()[:n]].mean()>=obs
+    return float((1+count)/(1+reps))
+
+def scan(db):
+    rows=[]; b=load(db,CFG['benchmark']);
+    for sym in CFG['symbols']:
+        f=load(db,sym)
+        if len(f)<101 or b.empty or b.index[-1]!=f.index[-1]:continue
+        c=f.adj_close; bench=b.adj_close.reindex(c.index); delta=c.diff(); gain=delta.clip(lower=0).ewm(alpha=1/14,adjust=False,min_periods=14).mean(); loss=(-delta.clip(upper=0)).ewm(alpha=1/14,adjust=False,min_periods=14).mean();rsi=100-100/(1+gain/loss) if loss.iloc[-1]>0 else pd.Series(np.nan,index=c.index)
+        rows.append({'symbol':sym,'last_bar':f.index[-1],'source':f.source.iloc[-1],'momentum_20':float(c.iloc[-1]/c.iloc[-21]-1),'relative_20':float(c.iloc[-1]/c.iloc[-21]-bench.iloc[-1]/bench.iloc[-21]) if pd.notna(bench.iloc[-21]) else None,'volume_ratio':float(f.volume.iloc[-1]/f.volume.shift(1).rolling(20).mean().iloc[-1]) if f.volume.shift(1).rolling(20).mean().iloc[-1]>0 else None,'rsi14':float(rsi.iloc[-1]) if pd.notna(rsi.iloc[-1]) else None,'volatility_20':float(c.pct_change().tail(20).std()*np.sqrt(252)),'above_ma100':bool(c.iloc[-1]>c.rolling(100).mean().iloc[-1])})
+    return sorted(rows,key=lambda x:x['momentum_20'],reverse=True)
+
+def research(db):
+    cutoff=CFG['holdout_start']; b=load(db,CFG['benchmark'],cutoff);result=[]
+    if b.empty:return result
+    family='breakout20_ma100_v1'; old=db.execute('SELECT record FROM trials').fetchall(); known={json.loads(x[0])['id'] for x in old}; N=len(known)+len(CFG['symbols'])
+    for sym in CFG['symbols']:
+        f=load(db,sym,cutoff)
+        if len(f)<150:continue
+        # Fixed chronological validation; untouched holdout never loaded by research.
+        x=backtest(f,b,CFG['cost_bps']); x=x.iloc[100:]; split=int(len(x)*.7);v=x.iloc[split:];ex=v.strategy-v.benchmark
+        if len(v)<30:continue
+        changes=int(v.change.sum()); exits=int(((v.position.shift(1)==1)&(v.position==0)).sum()); t=hac_t(ex);p=bootstrap_p(ex,CFG['bootstrap_reps'],CFG['seed']); threshold=max(3,float(norm.ppf(1-.05/max(1,N))))
+        data_hash=digest(f.to_csv()+b.to_csv());id=digest(f'{family}|{sym}|{data_hash}|{CFG["cost_bps"]}|{cutoff}')
+        g1=len(f)>=1260 and changes>=100;g2=t is not None and t>3 and ex.mean()>0;g3=t is not None and t>threshold
+        stress=backtest(f,b,2*CFG['cost_bps']).reindex(v.index); stress_ok=bool((stress.strategy-stress.benchmark).mean()>0)
+        rec={'id':id,'family':family,'symbol':sym,'data_hash':data_hash,'source':f.source.iloc[-1],'research_cutoff':cutoff,'validation_from':v.index[0],'validation_to':v.index[-1],'changes':changes,'closed_trades_proxy':exits,'effective_n':effective_n(ex),'hac_t':t,'individual_block_p':p,'family_trial_upper_count':N,'screening_threshold':threshold,'metrics':metrics(v.strategy),'benchmark':metrics(v.benchmark),'double_cost_positive_excess':stress_ok,'gates':[g1,g2,g3,'INCOMPLETE: full selection bootstrap and stress suite not implemented','LOCKED: holdout not evaluated'],'status':'EXPLORATORY_ONLY / NOT APPROVED'}
+        db.execute('INSERT OR IGNORE INTO trials VALUES (?,?,?)',(id,utc(),json.dumps(rec,ensure_ascii=False,allow_nan=False)));db.commit();result.append(rec)
+    return result
+
+def paper_state():
+    return {'initial_capital':CFG['capital'],'status':'NOT_STARTED_NO_APPROVED_STRATEGY','positions':[],'limits':{k:CFG[k] for k in ['position_limit','trade_risk','weekly_loss_limit','drawdown_limit','max_positions']}}
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument('mode',choices=['demo','live','report']);p.add_argument('--db');p.add_argument('--out');a=p.parse_args();dbpath=a.db or str(ROOT/'data'/('demo.sqlite' if a.mode=='demo' else 'market.sqlite'));out=Path(a.out or ROOT/'output'/('demo' if a.mode=='demo' else 'market'));out.mkdir(parents=True,exist_ok=True);db=connect(dbpath)
+    fetched=None
+    if a.mode=='demo':
+        if db.execute("SELECT COUNT(*) FROM bars WHERE source NOT LIKE 'SYNTHETIC%'").fetchone()[0]:raise SystemExit('Refusing to mix demo and live data')
+        demo(db)
+    elif a.mode=='live':
+        if db.execute("SELECT COUNT(*) FROM bars WHERE source LIKE 'SYNTHETIC%'").fetchone()[0]:raise SystemExit('Refusing to mix live and demo data')
+        fetched=ingest(db)
+    else: fetched=None
+    scanrows=scan(db); trials=research(db);latest=db.execute('SELECT MAX(day),COUNT(DISTINCT symbol),COUNT(*) FROM bars').fetchone(); sources=[r[0] for r in db.execute('SELECT DISTINCT source FROM bars')];report={'generated_utc':utc(),'mode':'SYNTHETIC' if any('SYNTHETIC' in s for s in sources) else 'MARKET_DATA_UNVERIFIED','sources':sources,'fetch_success_this_run':fetched,'fetch_log':[{ 'time':t,'symbol':s,'status':st,'detail':d} for t,s,st,d in db.execute('SELECT created,symbol,status,detail FROM fetch_log ORDER BY rowid DESC LIMIT 21')],'last_bar':latest[0],'coverage_symbols_including_benchmark':latest[1],'requested_equities':len(CFG['symbols']),'stored_bars':latest[2],'scan':scanrows,'research':trials,'paper':paper_state(),'limitations':['Fixed current watchlist; not historical BIST membership; survivorship bias','Yahoo is unofficial, adjusted open proxy, no fill validation or official total-return benchmark','Holdout never read by research; scan is separate and not a sealed security boundary','No full selection max-stat, walk-forward or validated portfolio simulation; no candidate can be approved','AKD, financials, KAP, macro, real-time quotes unavailable in this engine; use separate TONY automation','No investment recommendation; stale prices may remain in database; inspect dates and fetch log']}
+    (out/'report.json').write_text(json.dumps(report,indent=2,ensure_ascii=False,allow_nan=False));pd.DataFrame(scanrows).to_csv(out/'scan.csv',index=False);print(json.dumps({k:report[k] for k in ['mode','last_bar','coverage_symbols_including_benchmark','stored_bars']},ensure_ascii=False));print(f'{len(trials)} exploratory tests, 0 approved. {out}')
+    if a.mode=='live' and not fetched: raise SystemExit('No successful market downloads; stale data if any, no current confirmation')
+if __name__=='__main__':main()
