@@ -1,8 +1,5 @@
 """XTONY daily resistance radar; research only, not an approved trading strategy."""
-import json,math
-from market_rules import net_return
-from datetime import datetime
-from zoneinfo import ZoneInfo
+import math
 import numpy as np
 import pandas as pd
 
@@ -79,32 +76,9 @@ def radar(db,core,report):
     return out
 
 def update_history(db,core,rad,path):
-    # Append a frozen first observed candidate basket per session; never rewrite selection.
-    history=json.loads(path.read_text()) if path.exists() else {"name":"XTONY forward observation","baskets":[]}
-    b=core.load(db,core.CFG["benchmark"])
-    tz=ZoneInfo("Europe/Istanbul")
-    for rec in history["baskets"]:
-        if "observation" in rec:continue
-        # If published after the signal date, only measure the first session after actual publication.
-        publish_day=datetime.fromisoformat(rec["generated_utc"]).astimezone(tz).date().isoformat()
-        later=b.index[b.index>max(publish_day,rec["session"])]
-        if not len(later):continue
-        day=str(later[0]);ok=True;rr=[]
-        # Require the session to be complete and present for all names.
-        for sym in rec["symbols"]:
-            f=core.load(db,sym)
-            if day not in f.index:ok=False;break
-            row=f.loc[day];o=float(row.open);c=float(row.close)
-            if not math.isfinite(o) or not math.isfinite(c) or o<=0 or c<=0 or float(row.volume)<=0:ok=False;break
-            rr.append(net_return(o,c))
-        if ok and rr:
-            br=float(b.loc[day,"close"]/b.loc[day,"open"]-1)
-            rec["observation"]={"day":day,"equal_weight_open_close_net_proxy":float(np.mean(rr)),"benchmark_open_close":br,"positive_fraction":float(np.mean(np.asarray(rr)>0)),"assumption":"Unverified hypothetical next-session open-close, 20 bps total; not executable fills"}
-    if rad["status"]=="CANDIDATES" and not any(x["session"]==rad["session"] for x in history["baskets"]):
-        history["baskets"].append({"session":rad["session"],"generated_utc":rad["generated_utc"],"regime":rad["regime"],"symbols":[r["symbol"] for r in rad["candidates"]]})
-    history["limitations"]="Forward observation only, no trade orders, no validated performance index. Missing observations stay unresolved."
-    path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(history,ensure_ascii=False,indent=2,allow_nan=False))
-    return history
+    """Legacy API delegates to the same date, cost and fill checks as the terminal."""
+    from performance_xtony import update
+    return update(db,core,rad,path)
 
 def markdown(rad):
     lines=["# XTONY | Günlük direnç radarı","",f"**Seans:** {rad['session']} · **Rapor:** {rad['generated_utc']} UTC",f"**Piyasa:** {rad['regime']} · **BIST 100:** "+(f"%{rad['market_return']*100:.2f}" if rad['market_return'] is not None else "N/A"),f"**Verisi alınan:** {rad['fresh_equities']}/{rad['requested']} · **Kriterleri geçen:** {rad['eligible_count']} · **Gösterilen:** {len(rad['candidates'])}","","Sadece teknik araştırma adayları. Canlı fiyat veya onaylı alım sinyali değildir. Veri kaynağı bağımsız olarak tam doğrulanmamıştır.",""]

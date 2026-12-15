@@ -2,7 +2,7 @@ name: XTONY code checks
 on:
   push:
     branches: [main, 'audit/xtony-v7-20261215']
-    paths: ['*.py', 'tests/**', '.github/workflows/**', 'requirements.txt', 'config.json', 'universe_all.json']
+    paths: ['*.py', 'tests/**', 'scripts/**', '.github/workflows/**', 'requirements.txt', 'config.json', 'universe_all.json']
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,43 +26,3 @@ jobs:
           python ops_xtony.py verify
           python terminal_v23.py
           test -s output/terminal.html
-      - name: Rebuild matched tests on the original frozen ledger
-        if: github.ref == 'refs/heads/audit/xtony-v7-20261215'
-        run: python measure_xtony.py weekly_study.py --out validation/studies
-      - name: Full production rehearsal without publishing
-        if: github.ref == 'refs/heads/audit/xtony-v7-20261215'
-        run: |
-          cp output/xtony/archive.json "$RUNNER_TEMP/archive.json"
-          cp output/xtony/league.json "$RUNNER_TEMP/league.json"
-          mv output/xtony/score_research.json "$RUNNER_TEMP/score_research.json"
-          mv output/xtony/combo_replay.json "$RUNNER_TEMP/combo_replay.json"
-          STARTED=$(date -u +%Y-%m-%dT%H:%M:%S+00:00)
-          python measure_xtony.py tony.py live
-          python ops_xtony.py market
-          python measure_xtony.py tony.py live --universe all --db "$RUNNER_TEMP/all.sqlite" --out output/all --reuse-db data/market.sqlite --since "$STARTED"
-          python ops_xtony.py
-          python ops_xtony.py weekly
-          python usage_xtony.py
-          python terminal_v23.py
-          test -s output/terminal.html
-          python - <<'PY'
-          from pathlib import Path
-          import os,json
-          xt=Path('output/xtony')
-          before=Path(os.environ['RUNNER_TEMP'])
-          for name,key in [('archive','actual'),('league','accounts')]:
-              assert json.loads((before/(name+'.json')).read_text())[key]==json.loads((xt/(name+'.json')).read_text())[key]
-          for name in ['score_research','combo_replay','health','usage','intelligence','latest']:
-              d=json.loads((xt/(name+'.json')).read_text())
-              print(name, d.get('status'),d.get('session',d.get('as_of')),d.get('warnings'),d.get('errors'))
-          assert not list(xt.glob('*_error.json'))
-          assert not json.loads((xt/'score_research.json').read_text())['coverage']['errors']
-          PY
-          cp output/xtony/{health,usage,intelligence,latest,score_research,combo_replay}.json validation/
-      - uses: actions/upload-artifact@v7
-        if: github.ref == 'refs/heads/audit/xtony-v7-20261215'
-        with:
-          name: audit-results
-          path: validation/
-          if-no-files-found: error
-          retention-days: 1

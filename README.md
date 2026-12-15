@@ -1,3 +1,15 @@
+# XTONY PRO · TONY QUANT MAX
+
+**15 Aralık 2026 · Araştırma sürümü 7.0.2**
+Güncel çalıştırma adımları, seans saatleri, risk kuralları ve veri sınırları [V7 denetim notlarında](AUDIT_V7.md) açıklanır. [Haftalık deney sonuçları](output/xtony/studies) ve [veri kontrolü](output/xtony/health.json) ayrı dosyalardadır.
+
+Kapanış radarı üretimdeki göreli sıralamayı kullanır. Yeni puanlar deneysel olarak izlenir. Portföyler sanaldır. Sinyallerin ileri performansı, sonradan yapılan tarihsel simülasyonlardan ayrı tutulur.
+
+<details>
+<summary>Eski V2 ve ara sürüm notları · Geçmiş yapılandırma</summary>
+
+Bu arşiv önceki iş akışını açıklar. Evren, saatler, denetimler ve ekranlar için yukarıdaki güncel belge geçerlidir.
+
 # TONY QUANT MAX V2.0 — araştırma motoru (MVP)
 
 Kişisel, ücretsiz kaynaklara dayanan BIST araştırma motoru. Gerçek para veya otomatik emir yok. Mevcut ChatGPT TONY V1.2 otomasyonuna ek altyapı olarak tasarlandı; ikisi arasında otomatik veri aktarımı henüz kurulmadı.
@@ -53,3 +65,5 @@ BIST point-in-time üyelik, kurumsal aksiyon ve borsa takvimi, resmî temettü d
 - https://ranaroussi.github.io/yfinance/reference/yfinance.price_history.html
 - https://docs.github.com/en/actions/concepts/billing-and-usage
 - https://docs.github.com/en/actions/how-tos/troubleshoot-workflows
+
+</details>

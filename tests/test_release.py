@@ -189,3 +189,29 @@ class Reports(unittest.TestCase):
         r = matched_paths(pd.DataFrame(rows), b, cfg)[0]["horizons"]
         self.assertAlmostEqual(r["1"]["down_diff"], 0.002)
         self.assertIsNone(r["2"]["down_diff"])
+
+    def test_frozen_factor_cannot_be_silently_revised(self):
+        from performance_xtony import evaluate_cohort
+
+        c = dict(
+            session="2026-12-15",
+            generated_utc="2026-12-15T19:00:00+03:00",
+            symbols=["A"],
+            factors={"A": 0.96},
+        )
+        r = evaluate_cohort(c, frame(), lambda symbol: frame(), "2026-12-16")
+        self.assertEqual(r["horizons"]["1"]["status"], "INCOMPLETE")
+
+    def test_duplicate_execution_in_aggregates(self):
+        from performance_xtony import evaluate_cohort, summary
+
+        c = dict(
+            session="2026-12-15",
+            generated_utc="2026-12-15T19:00:00+03:00",
+            symbols=["A"],
+        )
+        r = evaluate_cohort(c, frame(), lambda symbol: frame(), "2026-12-16")
+        agg = summary({"baskets": [r, r]})
+        self.assertEqual(agg["stats"]["1"]["observed"], 1)
+        self.assertEqual(agg["stats"]["1"]["duplicates_excluded"], 1)
+        self.assertEqual(agg["stats"]["1"]["pending_or_incomplete"], 0)
