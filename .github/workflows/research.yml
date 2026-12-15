@@ -45,6 +45,7 @@ jobs:
           git config user.email 'tony-research[bot]@users.noreply.github.com'
           git add -f data/market.sqlite output/market/report.json output/market/scan.csv
           git diff --cached --quiet || git commit -m 'Update TONY research ledger'
+          git pull --rebase origin main
           git push origin HEAD:refs/heads/main
       - name: BIST TUM scan
         if: github.event_name == 'push' || github.event_name == 'schedule' || inputs.scope == 'all'
@@ -56,6 +57,7 @@ jobs:
           git config user.email 'tony-research[bot]@users.noreply.github.com'
           git add -f output/all/report.json output/all/scan.csv output/xtony
           git diff --cached --quiet || git commit -m 'Update BIST TUM scan'
+          git pull --rebase origin main
           git push origin HEAD:refs/heads/main
       - name: Generate private candidate terminal
         run: python terminal_v23.py
