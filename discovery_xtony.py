@@ -80,6 +80,7 @@ def freeze(db,core,rad,report):
             if not math.isfinite(factor) or factor<=0:continue
             rows.append({"symbol":s,"positive":hex(pos),"known":hex(known),"daily_excess":daily-market,"relative20":rel20,"factor":factor})
         except Exception as e:errors.append({"symbol":s,"error":str(e)[:120]})
+    if calculated/requested<.80:return None
     rows.sort(key=lambda r:(-r["daily_excess"],-r["relative20"],r["symbol"]))
     # Freeze after calculations; actual publication date controls entry, not historical bar date.
     published=datetime.now(ZoneInfo("UTC")).isoformat()
@@ -149,7 +150,7 @@ def adaptive_rules(ids,round_no,limit=256):
     rng=random.Random(20261215+round_no)
     for _ in range(4096):
         if len(new)>=limit or not parents:break
-        a=rng.choice(parents);pool=list(set(range(len(NAMES)))-set(a))
+        a=rng.choice(parents);pool=sorted(set(range(len(NAMES)))-set(a))
         if len(a)>=8:continue
         c=tuple(sorted(set(a)|set(rng.sample(pool,min(len(pool),rng.randint(max(1,4-len(a)),min(3,8-len(a))))))))
         if 4<=len(c)<=8 and c not in known:new.add(c)
@@ -212,6 +213,6 @@ def update(db,core,rad,report,root):
         "frozen_sessions":len(snapshots),"settled_sessions":len(sessions),"down_sessions":sum(o["market_return"]<0 for _,o in sessions),
         "latest_coverage":{k:latest[k] for k in ("requested","fresh","calculated","pool","unavailable","errors")},
         "eligible_count":int(ready.sum()),"exploratory_leaders":[row(i,s) for i in top],"validation":validation,
-        "method":"All 1/2/3 distinct indicator AND combinations, plus fixed seeded sample of 4096 combinations of size 4-8. Each indicator is a fixed hypothesis, not all parameters/operators. Calculated across fresh aligned symbols; selection pool requires positive daily relative/absolute return, liquidity and no extreme adjusted move. Top 3 by daily excess then 20-session relative return, 10% per stock, remaining cash, next completed session open-close proxy, 10 bps each side, no stops. Baseline same pool without indicator filter. Missing selected bars invalidate rule-day; no selection is cash. Compounding only observed days is not comparable when missingness differs. No winner before 60 common/20 common negative sessions and activity thresholds; finalists frozen for future validation. Multiple testing, correlated signals and revised data remain limitations. No real orders or production changes."}
+        "method":"All 1/2/3 distinct indicator AND combinations, plus fixed seeded sample of 4096 combinations of size 4-8, plus prospective adaptive rounds. Requires at least 90% fresh and 80% indicator-calculated coverage. Each indicator is a fixed hypothesis, not all parameters/operators. Calculated across fresh aligned symbols; selection pool requires positive daily relative/absolute return, liquidity and no extreme adjusted move. Top 3 by daily excess then 20-session relative return, 10% per stock, remaining cash, next completed session open-close proxy, 10 bps each side, no stops. Baseline same pool without indicator filter. Missing selected bars invalidate rule-day; no selection is cash. Compounding only observed days is not comparable when missingness differs. No winner before 60 common/20 common negative sessions and activity thresholds; finalists frozen for future validation. Multiple testing, correlated signals and revised data remain limitations. No real orders or production changes."}
     save(root.parent/"discovery_summary.json",out)
     return out
