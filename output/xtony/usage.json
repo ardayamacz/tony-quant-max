@@ -1,0 +1,8 @@
+{
+  "month": "2026-12",
+  "status": "ESTIMATE",
+  "note": "Completed-run wall-clock estimate only, excludes other repositories, retries, runner billing multipliers and actual account allowance. Not a guarantee of free use.",
+  "estimated_rounded_wall_minutes": 56,
+  "completed_runs": 15,
+  "truncated": false
+}

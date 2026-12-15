@@ -1,6 +1,6 @@
 # XTONY | Günlük direnç radarı
 
-**Seans:** 2026-12-15 · **Rapor:** 2026-12-15T18:30:11.856824+00:00 UTC
+**Seans:** 2026-12-15 · **Rapor:** 2026-12-15T18:51:33.999944+00:00 UTC
 **Piyasa:** UP · **BIST 100:** %0.08
 **Verisi alınan:** 575/575 · **Kriterleri geçen:** 8 · **Gösterilen:** 8
 
