@@ -10,7 +10,8 @@ import pandas as pd
 from xtony import WEIGHTS as OLD_WEIGHTS
 from market_rules import tradable_path, net_return
 
-VERSION="score-v1"
+VERSION="score-v1.1"
+CHALLENGERS=("DOWNSIDE","CAPPED","BREADTH","RVOL10_2","STOCH_RSI")
 HORIZONS=(1,3,5,10)
 WEIGHTS={
 "BALANCED":{"resilience":.30,"relative":.20,"trend":.15,"risk":.15,"liquidity":.10,"volume":.10},
@@ -36,7 +37,7 @@ def panel(f,b,symbol):
     turn=(x.close*x.volume).shift(1).rolling(20).median()
     rv=x.volume/x.volume.shift(1).rolling(20).mean()
     rel20=c.pct_change(20,fill_method=None)-bc.pct_change(20,fill_method=None)
-    daily=r-br;factor=c/x.close;ao=x.open*factor;ah=x.high*factor;al=x.low*factor
+    daily=r-br;factor=c/x.close;ah=x.high*factor;al=x.low*factor
     sd=r.rolling(20).std();var=br.rolling(60).var();beta=r.rolling(60).cov(br)/var.replace(0,np.nan)
     tr=pd.concat([ah-al,(ah-c.shift()).abs(),(al-c.shift()).abs()],axis=1).max(axis=1,skipna=False)
     atr=tr.ewm(alpha=1/14,adjust=False,min_periods=14).mean()/c
@@ -93,19 +94,28 @@ def key(spec):return "/".join(map(str,spec))
 def outcomes(p,calendar):
     # Pick from full signal-date pool BEFORE examining outcome. A missing selected bar invalidates cohort.
     result={key(s):{} for s in SPECS}
-    groups={str(day):g for day,g in p.groupby("day")}
-    for day,g in groups.items():
-        market=float(g.market.iloc[0]);exec_market=float(g.execution_market.iloc[0])
-        if not math.isfinite(exec_market):continue
-        for spec in SPECS:
-            v,n,label=spec
-            if v!="BASE" and g[v].notna().sum()==0 and g.BALANCED.notna().sum()==0:continue
-            # Missing feature is not a negative outcome. If a rule's universe has no defined value, no test.
-            if v.startswith("MA") and not g["ma"+v[2:]].notna().any():continue
-            if v.startswith("RSI") and not g["rsi"+v[3:]].notna().any():continue
-            picks=g[g[v].notna()].sort_values([v,"daily_excess","symbol"],ascending=[False,False,True]).head(3)
-            if picks[label].isna().any():continue
-            result[key(spec)][day]={"net":float(picks[label].sum()*.10),"active":bool(len(picks)),"down":exec_market<0,"setup_regime":"DOWN" if market<=-.0025 else "UP" if market>=.0025 else "FLAT"}
+    # Rank once per variant across all sessions. Exit variants share the exact picks.
+    for v in dict.fromkeys(spec[0] for spec in SPECS):
+        eligible=p.loc[p[v].notna()].sort_values(["day",v,"daily_excess","symbol"],
+                                                   ascending=[True,False,False,True])
+        picks=eligible.groupby("day",sort=False).head(3)
+        groups=picks.groupby("day",sort=False)
+        size=groups.size()
+        valid_days=p.groupby("day").BALANCED.count().gt(0)
+        if v.startswith(("MA","RSI")):
+            column=v.lower()
+            valid_days &= p.groupby("day")[column].count().gt(0)
+        if v=="BASE":valid_days=p.groupby("day").size().gt(0)
+        meta=p.groupby("day")[["market","execution_market"]].first()
+        for spec in (s for s in SPECS if s[0]==v):
+            label=spec[2]
+            values=groups[label].sum().where(groups[label].count()==size)
+            for day,(market,execution) in zip(meta.index,meta.to_numpy()):
+                if not math.isfinite(execution) or not valid_days.at[day]:continue
+                value=values.get(day,0.)
+                if not math.isfinite(value):continue
+                result[key(spec)][str(day)]={"net":float(value*.10),"active":day in values.index,
+                    "down":bool(execution<0),"setup_regime":"DOWN" if market<=-.0025 else "UP" if market>=.0025 else "FLAT"}
     return result
 def metric(pairs):
     if not pairs:return {"common":0,"down":0,"active":0,"mean":None,"down_mean":None,"down_hit":None,"diff":None,"down_diff":None}
@@ -137,7 +147,8 @@ def research(p,calendar):
 def live_snapshot(p,day,valid_symbols):
     x=p[(p.day==day)&p.symbol.isin(valid_symbols)].copy()
     out={}
-    for k in ("BASE",*WEIGHTS,"REGIME"):
+    for k in ("BASE",*WEIGHTS,"REGIME",*CHALLENGERS):
+        if k not in x:continue
         y=x[x[k].notna()].sort_values([k,"daily_excess","symbol"],ascending=[False,False,True]).head(15)
         out[k]=[{"symbol":r["symbol"],"score":round(float(r[k]),2),"components":{c:round(float(r[c]),2) if pd.notna(r[c]) else None for c in WEIGHTS["BALANCED"]},"close":float(r["close"]),"factor":float(r["factor"])} for _,r in y.iterrows()]
     return out
@@ -169,7 +180,7 @@ def forward(root,db,core,b,day):
             save(op,o)
         if o["day"] not in seen:records.append(o);seen.add(o["day"])
     scores={}
-    for name in ("BASE",*WEIGHTS,"REGIME","MACRO"):
+    for name in ("BASE",*WEIGHTS,"REGIME","MACRO",*CHALLENGERS):
         pairs=[(r["returns"][name],r["returns"]["BASE"]) for r in records if r["returns"].get(name) is not None and r["returns"].get("BASE") is not None]
         scores[name]=metric(pairs)
     return {"frozen":len(snapshots),"observed":len(records),"scores":scores,"note":"Actual frozen selections, 1-day next-open close proxy, 30% maximum exposure. Not historical simulation. No automatic promotion."}
@@ -181,22 +192,50 @@ def run(db,core,rad,report,root):
     if rad.get("status") not in ("CANDIDATES","NO_QUALIFYING_CANDIDATES"):return None
     day=rad["session"];b=core.load(db,core.CFG["benchmark"]).loc[:day].tail(320)
     ok={r["symbol"] for r in report["fetch_log"] if r["status"]=="ok"};bad={r["symbol"] for r in report.get("audit",{}).get("reference_check",{}).get("rows",[]) if not r["match"]}
-    parts=[];errors=[]
+    from research_features import regime_frame,extra_factors,challengers,patterns
+    from indicators_xtony import calculate
+    parts=[];errors=[];last={};closes={};signals={}
+
     for s in core.CFG["symbols"]:
         if s not in ok or s in bad:continue
         try:
             f=core.load(db,s).loc[:day]
+            if not f.empty:closes[s]=f.adj_close
             if len(f)>=62:
                 x=panel(f,b,s)
-                if not x.empty:parts.append(x)
+                if not x.empty:
+                    parts.append(x)
+                    if day in x.index:
+                        aligned=f.reindex(b.index)
+                        d=calculate(aligned)
+                        last[s]=extra_factors(aligned,b,d).iloc[-1].to_dict()
+                        last[s]["rvol10"]=float(f.volume.iloc[-1]/f.volume.iloc[-11:-1].mean()) if f.volume.iloc[-11:-1].mean()>0 else np.nan
+                        last[s]["stoch"]=float(d["Stoch RSI"].iloc[-1])
+                        signal=patterns(d).iloc[-1]
+                        signals[s]=signal.index[signal].tolist()
         except Exception as e:errors.append({"symbol":s,"error":str(e)[:100]})
-    if not parts:return None
+    if not parts and (rad.get("status")=="CANDIDATES" or errors):
+        raise ValueError("No usable score panel for a nonempty or failed radar")
+    if not parts:
+        # Zero candidates in the entire window is distinguishable from failed feature generation.
+        empty=panel(b,b,core.CFG["benchmark"]).iloc[:0]
+        parts=[empty]
     p=add_scores(pd.concat(parts,ignore_index=True))
-    live=live_snapshot(p,day,ok-bad)
+    today=p[p.day==day].copy()
+    regime=regime_frame(b,pd.DataFrame(closes)).iloc[-1]
+    if not today.empty and last:
+        today=today.join(pd.DataFrame.from_dict(last,orient="index"),on="symbol")
+        today["regime"]=regime
+        today=pd.concat([today,challengers(today)],axis=1)
+        today["RVOL10_2"]=today.BALANCED.where(today.rvol10>2)
+        today["STOCH_RSI"]=today.BALANCED.where((today.stoch>50)&(today.stoch<80))
+    live=live_snapshot(today,day,ok-bad)
+    if set(p.loc[p.day==day,"symbol"])!={r["symbol"] for r in rad.get("candidates",[])} and rad.get("eligible_count",0)<=15:
+        raise ValueError("Score panel and production universe disagree")
     macro=read_macro(core,day)
     live["MACRO"]=live[macro["variant"]]
     snapshot=root/("score-"+day+".json")
-    if not snapshot.exists():
+    if not snapshot.exists() and not errors:
         save(snapshot,{"session":day,"published":datetime.now(ZoneInfo("UTC")).isoformat(),"version":VERSION,"rankings":live,"macro_context":macro})
     # Historical research once per session, never overwrites earlier frozen forward selections.
     hist=research(p,b.index)
@@ -204,13 +243,19 @@ def run(db,core,rad,report,root):
     quality_by_symbol={r["symbol"]:round(float(r["BALANCED"]),2) for _,r in today.iterrows() if pd.notna(r["BALANCED"])}
     fw=forward(root,db,core,core.load(db,core.CFG["benchmark"]).loc[:day],day)
     result={"version":VERSION,"session":day,"generated_utc":datetime.now(ZoneInfo("UTC")).isoformat(),"weights":WEIGHTS,"current":live,"quality_by_symbol":quality_by_symbol,"history":hist,"forward":fw,"coverage":{"symbols_with_historical_candidates":len(parts),"eligible_today":int((p.day==day).sum()),"errors":errors},"production_changed":False,"macro_context":read_macro(core,day)}
+    result.update(challengers=list(CHALLENGERS),breadth_regime=regime,patterns=signals,
+                  frozen_this_session=snapshot.exists(),diagnostics_only=True)
     save(root.parent/"score_research.json",result)
     return result
 def read_macro(core,day):
     path=Path(core.ROOT)/"output"/"market"/"report.json"
     try:
         m=json.loads(path.read_text()).get("macro",{})
+        stamp=datetime.fromisoformat(m.get("generated_utc",""))
+        if stamp.tzinfo is None or stamp>datetime.now(ZoneInfo("UTC")):raise ValueError("Future/missing macro vintage")
         observations=[x for x in m.get("observations",[]) if x.get("day","9999")<=day]
+        for obs in observations:
+            obs["age_days"]=(datetime.fromisoformat(day)-datetime.fromisoformat(obs["day"])).days
         # Fixed prospective VIX-only risk overlay; no retrospectively revised macro training.
         v=next((x for x in observations if x.get("series")=="VIXCLS" and isinstance(x.get("value"),(int,float)) and 0<=x.get("age_days",999)<=4),None)
         variant="DEFENSIVE" if v and v["value"]>=25 else "MOMENTUM" if v and v["value"]<=15 else "BALANCED"

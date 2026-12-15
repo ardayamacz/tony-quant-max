@@ -6,7 +6,7 @@ from urllib.parse import urlencode
 import xml.etree.ElementTree as ET
 from zoneinfo import ZoneInfo
 
-FRED={"DGS10":"US Treasury 10Y (%)","DGS2":"US Treasury 2Y (%)","VIXCLS":"VIX (index)","DCOILBRENTEU":"Brent (USD/barrel)","DEXTRUS":"TRY per USD","FEDFUNDS":"Effective federal funds rate (%)"}
+FRED={"DGS10":"US Treasury 10Y (%)","DGS2":"US Treasury 2Y (%)","VIXCLS":"VIX (index)","DCOILBRENTEU":"Brent (USD/barrel)","DTWEXBGS":"Broad USD index (not DXY)","SP500":"S&P 500 close","FEDFUNDS":"Effective federal funds rate (%)"}
 def fetch(url):
     req=Request(url,headers={"User-Agent":"TONY personal research/2.3","Accept":"text/csv,application/xml,text/xml,*/*"})
     with urlopen(req,timeout=12) as r:
