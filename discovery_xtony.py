@@ -139,6 +139,50 @@ def ranked(s,mask,limit=30):
     score=np.divide(s["paired_down"],s["common_down"],out=np.full(len(s["obs"]),-np.inf),where=s["common_down"]>0)
     return sorted(ids.tolist(),key=lambda i:(-score[i],-s["down_hit"][i]/max(1,s["down"][i]),i))[:limit]
 
+def adaptive_rules(ids,round_no,limit=256):
+    # New hypotheses formed only from previously observed leaders, then tested prospectively.
+    parents=[RULES[i] for i in ids]
+    known=set(RULES);new=set()
+    for a,b in itertools.combinations(parents,2):
+        c=tuple(sorted(set(a)|set(b)))
+        if 4<=len(c)<=8 and c not in known:new.add(c)
+    rng=random.Random(20261215+round_no)
+    for _ in range(4096):
+        if len(new)>=limit or not parents:break
+        a=rng.choice(parents);pool=list(set(range(len(NAMES)))-set(a))
+        if len(a)>=8:continue
+        c=tuple(sorted(set(a)|set(rng.sample(pool,min(len(pool),rng.randint(max(1,4-len(a)),min(3,8-len(a))))))))
+        if 4<=len(c)<=8 and c not in known:new.add(c)
+    return sorted(new,key=lambda r:(len(r),r))[:limit]
+
+def validation_rounds(root,sessions,top,day):
+    path=root/"validation_rounds.json"
+    rounds=json.loads(path.read_text()) if path.exists() else []
+    if rounds and rounds[-1]["manifest"]!=fingerprint():raise ValueError("Validation manifest changed")
+    def register():
+        no=len(rounds)+1
+        parents=top[:20]
+        combos=[list(RULES[i]) for i in parents]+[list(x) for x in adaptive_rules(parents,no)]
+        return {"round":no,"manifest":fingerprint(),"registered_utc":datetime.now(ZoneInfo("UTC")).isoformat(),"registered_session":day,"parent_ids":parents,"rules":combos,"status":"FORWARD_VALIDATION"}
+    if not rounds and top:rounds.append(register())
+    if rounds and rounds[-1]["status"]=="COMPLETE" and top and rounds[-1]["completed_session"]<day:rounds.append(register())
+    if not rounds:return None
+    v=rounds[-1]
+    if v["status"]!="COMPLETE":
+        cutoff=max(v["registered_session"],datetime.fromisoformat(v["registered_utc"]).astimezone(ZoneInfo("Europe/Istanbul")).date().isoformat())
+        future=[(a,o) for a,o in sessions if a["session"]>cutoff and o["day"]>cutoff]
+        rs=[tuple(x) for x in v["rules"]];vs=stats(future,rs)
+        v["observed_sessions"]=len(future);v["down_sessions"]=sum(o["market_return"]<0 for _,o in future)
+        mask=eligible(vs)
+        order=ranked(vs,mask,30)
+        v["results"]=[row(i,vs,rs) for i in order]
+        v["eligible_count"]=int(mask.sum())
+        v["sample_results"]=[row(i,vs,rs) for i in range(min(len(v["parent_ids"]),len(rs)))]
+        if v["observed_sessions"]>=60 and v["down_sessions"]>=20:
+            v["status"]="COMPLETE";v["completed_session"]=day
+    save(path,rounds)
+    return {k:v[k] for k in ("round","registered_session","registered_utc","status","observed_sessions","down_sessions","eligible_count","results","sample_results") if k in v}|{"rules_count":len(v["rules"]),"adaptive_count":len(v["rules"])-len(v["parent_ids"]),"rounds":len(rounds),"note":"Finalists and new combinations are frozen before future testing. Rounds do not reuse previous validation sessions for their own evaluation. Selection remains exploratory; no automatic promotion."}
+
 def save(path,value):
     tmp=path.with_suffix(".tmp");tmp.write_text(json.dumps(value,ensure_ascii=False,separators=(",",":"),allow_nan=False),encoding="utf-8");tmp.replace(path)
 
@@ -162,16 +206,7 @@ def update(db,core,rad,report,root):
     s=stats(sessions);ready=eligible(s)
     # A daily exploratory ranking is not the future validation ranking.
     top=ranked(s,ready)
-    vp=root/"validation.json"
-    if not vp.exists() and top:
-        save(vp,{"registered_utc":datetime.now(ZoneInfo("UTC")).isoformat(),"registered_session":day,"ids":top[:20],"manifest":fingerprint()})
-    validation=None
-    if vp.exists():
-        v=json.loads(vp.read_text())
-        cutoff=max(v["registered_session"],datetime.fromisoformat(v["registered_utc"]).astimezone(ZoneInfo("Europe/Istanbul")).date().isoformat())
-        future=[(a,o) for a,o in sessions if a["session"]>cutoff and o["day"]>cutoff]
-        vs=stats(future)
-        validation=dict(v,observed_sessions=len(future),rows=[row(i,vs) for i in v["ids"]],note="Fixed finalists; untouched subsequent signals only. Descriptive, not corrected statistical proof; no automatic promotion.")
+    validation=validation_rounds(root,sessions,top,day)
     latest=snapshots[-1]
     out={"version":VERSION,"manifest":fingerprint(),"as_of":day,"rules_count":len(RULES),"counts":{str(k):sum(len(c)==k for c in RULES) for k in range(1,9)},
         "frozen_sessions":len(snapshots),"settled_sessions":len(sessions),"down_sessions":sum(o["market_return"]<0 for _,o in sessions),
