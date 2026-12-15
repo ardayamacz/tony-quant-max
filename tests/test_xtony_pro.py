@@ -22,6 +22,13 @@ class TestXtonyPro(unittest.TestCase):
         self.assertTrue(set(names).issubset(calculate(f.iloc[:250]).columns))
         pd.testing.assert_frame_equal(d.iloc[:250],calculate(f.iloc[:250]),check_exact=False,rtol=1e-9,atol=1e-9)
         self.assertTrue(d["RSI 14"].dropna().between(0,100).all())
+    def test_supertrend_copy_on_write(self):
+        f=fixture(381)
+        with pd.option_context("mode.copy_on_write",True):
+            before=f.copy(deep=True)
+            d=calculate(f)
+            self.assertGreater(d["Supertrend 10/3"].notna().sum(),350)
+            pd.testing.assert_frame_equal(f,before)
     def test_forward_only_and_frozen_result(self):
         f=fixture(30);b=f.copy();s=f.index[3]
         rec={"session":s,"generated_utc":s+"T18:00:00+03:00","symbols":["A.IS"]}
