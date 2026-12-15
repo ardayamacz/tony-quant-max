@@ -39,7 +39,20 @@ def train_predict(train,test,target,alpha=100.):
     avg=y.mean();coef=np.linalg.solve(x.T@x+alpha*np.eye(x.shape[1]),x.T@(y-avg))
     return avg+z@coef
 
-def evaluate(panel,calendar,horizon,current):
+ALPHAS=(10.,100.,500.)
+def select_alpha(train,train_days,horizon,target):
+    # Inner validation uses last 20 completed training dates; purge labels across boundary.
+    if len(train_days)<65:return 100.
+    inner=train[train.day.isin(train_days[:-20-horizon])]
+    validation=train[train.day.isin(train_days[-20:])]
+    if len(inner)<100 or validation.day.nunique()<5:return 100.
+    losses=[]
+    for alpha in ALPHAS:
+        pred=train_predict(inner,validation,target,alpha)
+        losses.append((float(np.abs(pred-validation[target].to_numpy()).mean()),alpha))
+    return min(losses,key=lambda a:(a[0],a[1]))[1]
+
+def evaluate(panel,calendar,horizon,current,optimize=False):
     target=f"target{horizon}";net=f"net{horizon}"
     days=list(calendar);rows=[];folds=[]
     if panel.empty:return {"status":"INSUFFICIENT_DATA","folds":[]}
@@ -51,14 +64,15 @@ def evaluate(panel,calendar,horizon,current):
         train=labeled[labeled.day.isin(days[:i-horizon])]
         test=labeled[labeled.day.isin(days[i:i+20])].copy()
         if len(train)<100 or test.day.nunique()<5:continue
-        test["pred"]=train_predict(train,test,target)
+        alpha=select_alpha(train,days[:i-horizon],horizon,target) if optimize else 100.
+        test["pred"]=train_predict(train,test,target,alpha)
         daily=[]
         for day,g in test.groupby("day"):
             a=g.sort_values(["pred","symbol"],ascending=[False,True]).head(5)
             b=g.sort_values(["base_score","symbol"],ascending=[False,True]).head(5)
             daily.append({"day":day,"model":float(a[net].mean()),"baseline":float(b[net].mean()),"model_excess":float(a[target].mean()),"baseline_excess":float(b[target].mean()),"market_down":bool(g.market.iloc[0]<0)})
         rows.extend(daily)
-        folds.append({"train_end":days[i-horizon-1],"test_start":days[i],"test_end":days[i+19],"train_rows":len(train),"test_rows":len(test),"days":len(daily),"model_mae":float(np.abs(test.pred-test[target]).mean()),"zero_mae":float(np.abs(test[target]).mean()),"mean_model":float(np.mean([r["model"] for r in daily])),"mean_baseline":float(np.mean([r["baseline"] for r in daily]))})
+        folds.append({"alpha":alpha,"train_end":days[i-horizon-1],"test_start":days[i],"test_end":days[i+19],"train_rows":len(train),"test_rows":len(test),"days":len(daily),"model_mae":float(np.abs(test.pred-test[target]).mean()),"zero_mae":float(np.abs(test[target]).mean()),"mean_model":float(np.mean([r["model"] for r in daily])),"mean_baseline":float(np.mean([r["baseline"] for r in daily]))})
     if not rows:return {"status":"INSUFFICIENT_DATA","folds":folds}
     model_mean=float(np.mean([x["model"] for x in rows]));base_mean=float(np.mean([x["baseline"] for x in rows]))
     mae=float(np.average([x["model_mae"] for x in folds],weights=[x["test_rows"] for x in folds]));zero=float(np.average([x["zero_mae"] for x in folds],weights=[x["test_rows"] for x in folds]))
@@ -69,12 +83,13 @@ def evaluate(panel,calendar,horizon,current):
     train=labeled[labeled.day.isin(days[:-horizon])]
     pred_rows=p[(p.day==current)]
     if passed and len(train)>=100 and len(pred_rows):
-        preds=train_predict(train,pred_rows,target)
+        alpha=select_alpha(train,days[:-horizon],horizon,target) if optimize else 100.
+        preds=train_predict(train,pred_rows,target,alpha)
         out["estimates"]={s:float(v) for s,v in zip(pred_rows.symbol,preds) if math.isfinite(v)}
     return out
 
 def run(db,core,rad):
-    out={"status":"NO_FRESH_DATA","horizons":{},"method":"Fixed ridge, causal features, purged expanding chronological folds; compares top five by model to top five by original XTONY score among available historical candidates. Current universe/revised data bias; missing outcomes excluded; overlapping 5-day cohorts; not validated forecasts. No production ranking change."}
+    out={"status":"NO_FRESH_DATA","horizons":{},"method":"Fixed ridge, causal features, purged expanding chronological folds; compares top five by model to top five by original XTONY score among available historical candidates. Current universe/revised data bias; missing outcomes excluded; overlapping 5-day cohorts; not validated forecasts. No production ranking change. A separate nested optimization chooses alpha from 10/100/500 on purged inner training validation; outer folds remain untouched."}
     if rad.get("status") not in ("CANDIDATES","NO_QUALIFYING_CANDIDATES"):return out
     b=core.load(db,core.CFG["benchmark"]).loc[:rad["session"]].tail(300)
     if len(b)<160:return out
@@ -91,4 +106,7 @@ def run(db,core,rad):
         eligible={x["symbol"] for x in rad["candidates"]}
         r["estimates"]={s:v for s,v in r.get("estimates",{}).items() if s in eligible}
         out["horizons"][str(n)]=r
+        opt=evaluate(panel,b.index,n,rad["session"],optimize=True)
+        opt.pop("estimates",None)
+        out.setdefault("optimization",{})[str(n)]=opt
     return out
