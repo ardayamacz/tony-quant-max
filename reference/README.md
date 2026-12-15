@@ -1,0 +1,2 @@
+# Reference reconciliation
+Rows are manually collected dated closing values from separately published sources, not a licensed or automated independent feed. Use unadjusted close and exact session date. A match does not establish historical OHLCV or membership quality. Missing references never count as verified. Append new rows with symbol,day,close,source; duplicate dates/symbols are rejected. Source independence of underlying upstream feeds is not established.
