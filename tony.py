@@ -160,7 +160,7 @@ def main():
         report['scan']=scanrows;report['quality']['scan_eligible_equities']=len(scanrows)
     report['limitations']=['Dated current constituent snapshot, not historical membership; survivorship bias','Yahoo is unofficial; adjusted open proxy, no verified fills or official total-return benchmark','No independent price source verification; weekday freshness heuristic, holidays not modeled','Holdout not used in research; no sealed security boundary','Joint fixed-family bootstrap and chronological blocks are exploratory; full selection/walk-forward fitting/stress suite incomplete; no approval','AKD, financials, KAP, macro, real-time quotes unavailable in engine','All-universe mode is scan only, not historical backtest; data coverage may be partial']
     import quality_v22
-    report['version']='2.2'
+    report['version']='2.3'
     report['audit']=quality_v22.quality_audit(db, __import__('sys').modules[__name__], report)
     bad={r['symbol'] for r in report['audit']['reference_check']['rows'] if not r['match']}
     if CFG['benchmark'] in bad:
@@ -175,6 +175,22 @@ def main():
         report['walk_forward']=research_v21.LAST_WALK_FORWARD
         report['paper']=quality_v22.paper_ledger(db,__import__('sys').modules[__name__],report)
     report['limitations'].append('V2.2 external comparison limited to dated reference rows, source upstream independence not established; walk-forward is exploratory on previously observed data; no orders permitted')
+    # Separate short-history coverage; never treat unavailable MA100 as false.
+    report['short_history_scan']=[]
+    if a.mode=='live' and report.get('quality',{}).get('benchmark_fresh'):
+        bench=load(db,CFG['benchmark']);day=bench.index[-1]
+        for sym in CFG['symbols']:
+            if sym not in ok or sym in bad:continue
+            x=load(db,sym)
+            if not 21<=len(x)<101 or x.index[-1]!=day or not x.index[-21:].equals(bench.index[-21:]):continue
+            c=x.adj_close;vol=c.pct_change().tail(20).std()*np.sqrt(252)
+            report['short_history_scan'].append({'symbol':sym,'last_bar':day,'bars':len(x),'momentum_20':float(c.iloc[-1]/c.iloc[-21]-1),'relative_20':float(c.iloc[-1]/c.iloc[-21]-bench.adj_close.iloc[-1]/bench.adj_close.iloc[-21]),'volatility_20':float(vol),'above_ma100':None,'status':'SHORT_HISTORY_NOT_APPROVED'})
+        report['short_history_scan'].sort(key=lambda r:r['momentum_20'],reverse=True)
+    if a.universe!='all' and a.mode=='live':
+        import macro_v23,ml_v23
+        report['macro']=macro_v23.collect(db)
+        report['ml_diagnostic']=ml_v23.run(db,__import__('sys').modules[__name__])
+    report['limitations'].append('V2.3 short-history scans and ML diagnostics are exploratory; paper execution primitives not enabled; macro observations are not used as historical point-in-time model inputs')
     (out/'report.json').write_text(json.dumps(report,indent=2,ensure_ascii=False,allow_nan=False));pd.DataFrame(scanrows).to_csv(out/'scan.csv',index=False);print(json.dumps({k:report[k] for k in ['mode','last_bar','coverage_symbols_including_benchmark','stored_bars']},ensure_ascii=False));print(f'{len(trials)} exploratory tests, 0 approved. {out}')
     if a.mode=='live' and not fetched: raise SystemExit('No successful market downloads; stale data if any, no current confirmation')
 if __name__=='__main__':main()
