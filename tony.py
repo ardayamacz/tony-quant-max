@@ -195,6 +195,7 @@ def main():
         import xtony,intraday_xtony,performance_xtony,archive_xtony
         import diagnostics_xtony,model_xtony,sector_xtony
         import lab_xtony,paper_xtony,league_xtony,discovery_xtony
+        import score_xtony,combo_replay_xtony
         radar=xtony.radar(db,__import__('sys').modules[__name__],report)
         xtony_dir=ROOT/'output'/'xtony';xtony_dir.mkdir(parents=True,exist_ok=True)
         diagnostics_xtony.attach(db,__import__('sys').modules[__name__],radar)
@@ -215,6 +216,18 @@ def main():
             paper_xtony.update(db,__import__('sys').modules[__name__],radar,lab,xtony_dir/'paper_experimental.json')
             league_xtony.update(db,__import__('sys').modules[__name__],radar,xtony_dir/'league.json')
             discovery_xtony.update(db,__import__('sys').modules[__name__],radar,report,xtony_dir/'discovery')
+            # Isolate optional research so a failure cannot block production outputs.
+            if not (xtony_dir/'score_research.json').exists() or json.loads((xtony_dir/'score_research.json').read_text()).get('session')!=radar['session']:
+                try:score_xtony.run(db,__import__('sys').modules[__name__],radar,report,xtony_dir/'score_research')
+                except Exception as e:
+                    (xtony_dir/'score_research_error.json').write_text(json.dumps({'session':radar['session'],'error':str(e)[:200]}))
+                    print('OPTIONAL SCORE RESEARCH ERROR:',str(e)[:200])
+            replay_path=xtony_dir/'combo_replay.json'
+            if radar['status'] in ('CANDIDATES','NO_QUALIFYING_CANDIDATES') and (not replay_path.exists() or __import__('datetime').datetime.now(__import__('zoneinfo').ZoneInfo('Europe/Istanbul')).weekday()==5):
+                try:combo_replay_xtony.run(db,__import__('sys').modules[__name__],radar,report,replay_path)
+                except Exception as e:
+                    (xtony_dir/'combo_replay_error.json').write_text(json.dumps({'session':radar['session'],'error':str(e)[:200]}))
+                    print('OPTIONAL COMBINATION REPLAY ERROR:',str(e)[:200])
         print('XTONY:',radar['status'],len(radar['candidates']))
     (out/'report.json').write_text(json.dumps(report,indent=2,ensure_ascii=False,allow_nan=False));pd.DataFrame(scanrows).to_csv(out/'scan.csv',index=False);print(json.dumps({k:report[k] for k in ['mode','last_bar','coverage_symbols_including_benchmark','stored_bars']},ensure_ascii=False));print(f'{len(trials)} exploratory tests, 0 approved. {out}')
     if a.mode=='live' and not fetched: raise SystemExit('No successful market downloads; stale data if any, no current confirmation')
