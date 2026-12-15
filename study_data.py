@@ -166,7 +166,8 @@ def build(path, tail=None):
             20, fill_method=None
         ) - b.adj_close.pct_change(20, fill_method=None)
         z["symbol"] = sym
-        z["net1"] = y.net1
+        for horizon in HORIZONS:
+            z[f"net{horizon}"] = y[f"net{horizon}"]
         z["day"] = z.index
         pool.append(z)
         if p.empty:

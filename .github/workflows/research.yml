@@ -1,17 +1,12 @@
 name: TONY research
-# XTONY daily full-market radar; keep all research private
-# XTONY scoring challengers and periodic historical validation
 on:
   workflow_dispatch:
     inputs:
       scope:
-        description: 'BIST 100 research or also full-market scan'
+        description: 'BIST 100 or include the daily full-market radar'
         type: choice
         options: [bist100, all]
         default: bist100
-  push:
-    branches: [main]
-    paths: ['.github/workflows/research.yml']
   schedule:
     - cron: '17 16 * * 1-5'
     - cron: '37 16 * * 6'
@@ -23,56 +18,89 @@ concurrency:
   cancel-in-progress: false
 jobs:
   research:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      FULL: ${{ github.event_name == 'schedule' || inputs.scope == 'all' }}
+      WEEKLY: ${{ github.event.schedule == '37 16 * * 6' }}
     steps:
       - uses: actions/checkout@v6
         with:
           ref: main
-          fetch-depth: 0
+          fetch-depth: 1
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
-      - run: pip install -r requirements.txt
+      - name: Check exchange calendar
+        id: gate
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          from datetime import datetime
+          from market_rules import TZ, trading_end, completed_session
+          import os
+          now = datetime.now(TZ)
+          regular = trading_end(now.date()) and completed_session(now) == now.date().isoformat()
+          print("go=" + str(bool(regular or os.environ["WEEKLY"] == "true" or os.environ["GITHUB_EVENT_NAME"] == "workflow_dispatch")).lower())
+          PY
+      - name: Prepare and test
+        if: steps.gate.outputs.go == 'true'
+        run: |
+          pip install -q -r requirements.txt
+          python -m compileall -q .
+          python -m unittest discover -s tests -v
+      - name: Read BIST 100 ledger and update only on daily runs
+        if: steps.gate.outputs.go == 'true'
+        id: market
+        run: |
+          if [ "$WEEKLY" != "true" ]; then
+            echo "started=$(date -u +%Y-%m-%dT%H:%M:%S+00:00)" >> "$GITHUB_OUTPUT"
+            python measure_xtony.py tony.py live
+          fi
+          python ops_xtony.py market
+      - name: Full market and frozen forward accounts
+        if: steps.gate.outputs.go == 'true' && env.FULL == 'true'
         env:
-          PIP_DISABLE_PIP_VERSION_CHECK: '1'
-      - run: python -m unittest discover -s tests -v
-      - name: Compile modules
-        run: python -m compileall -q tony.py research_v21.py quality_v22.py macro_v23.py ml_v23.py paper_v23.py terminal_v23.py xtony.py intraday_xtony.py indicators_xtony.py chart_xtony.py company_xtony.py performance_xtony.py archive_xtony.py diagnostics_xtony.py model_xtony.py sector_xtony.py timeframe_xtony.py intel_view_xtony.py kap_xtony.py telegram_xtony.py lab_xtony.py paper_xtony.py lab_view_xtony.py indicator_experiments.py league_xtony.py league_view_xtony.py discovery_xtony.py discovery_view_xtony.py score_xtony.py score_view_xtony.py combo_replay_xtony.py usage_xtony.py app.py
-      - name: BIST 100 research
-        if: github.event.schedule != '37 16 * * 6'
-        run: python tony.py live
-      - name: Persist BIST 100
-        if: github.event.schedule != '37 16 * * 6'
+          SINCE: ${{ steps.market.outputs.started }}
+        run: |
+          args=()
+          if [ -n "$SINCE" ]; then args=(--reuse-db data/market.sqlite --since "$SINCE"); fi
+          python measure_xtony.py tony.py live --universe all --db "$RUNNER_TEMP/tony-all.sqlite" --out output/all "${args[@]}"
+          python ops_xtony.py
+      - name: Weekly extended research
+        if: env.WEEKLY == 'true'
+        run: |
+          python measure_xtony.py weekly_study.py
+          python ops_xtony.py weekly
+      - name: Measure resource use
+        if: steps.gate.outputs.go == 'true' && env.FULL == 'true'
+        run: python usage_xtony.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Generate and check private terminal
+        if: steps.gate.outputs.go == 'true'
+        run: |
+          python terminal_v23.py
+          test -s output/terminal.html
+      - name: Publish one consistent set of reports
+        if: steps.gate.outputs.go == 'true'
         run: |
           git config user.name 'tony-research[bot]'
           git config user.email 'tony-research[bot]@users.noreply.github.com'
           git add -f data/market.sqlite output/market/report.json output/market/scan.csv
-          git diff --cached --quiet || git commit -m 'Update TONY research ledger'
-          git pull --rebase origin main
-          git push origin HEAD:refs/heads/main
-      - name: BIST TUM scan
-        if: github.event_name == 'push' || github.event_name == 'schedule' || inputs.scope == 'all'
-        run: python tony.py live --universe all --db "$RUNNER_TEMP/tony-all.sqlite" --out output/all
-      - name: Estimate repository runtime
-        if: github.event_name == 'push' || github.event_name == 'schedule' || inputs.scope == 'all'
-        run: python usage_xtony.py
-        env:
-          GH_TOKEN: ${{ github.token }}
-      - name: Persist BIST TUM scan
-        if: github.event_name == 'push' || github.event_name == 'schedule' || inputs.scope == 'all'
-        run: |
-          git config user.name 'tony-research[bot]'
-          git config user.email 'tony-research[bot]@users.noreply.github.com'
-          git add -f output/all/report.json output/all/scan.csv output/xtony
-          git diff --cached --quiet || git commit -m 'Update BIST TUM scan'
-          git pull --rebase origin main
-          git push origin HEAD:refs/heads/main
-      - name: Generate private candidate terminal
-        run: python terminal_v23.py
+          if [ "$FULL" = "true" ]; then git add -f output/all/report.json output/all/scan.csv output/xtony; fi
+          if ! git diff --cached --quiet; then
+            git commit -m 'Update audited XTONY research ledger'
+            git push origin HEAD:refs/heads/main
+          fi
       - uses: actions/upload-artifact@v7
+        if: steps.gate.outputs.go == 'true'
         with:
           name: tony-private-terminal
           path: output/terminal.html
-          retention-days: 7
+          retention-days: 3
           if-no-files-found: error
+      - name: Report failed publication
+        if: failure()
+        run: echo "::error::Check the failed step and the last confirmed session before using any reports."

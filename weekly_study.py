@@ -13,13 +13,17 @@ from study_models import test_models, pattern_results
 import study_scores
 import study_combos
 
-VERSION = "7.0.1"
+VERSION = "7.0.2"
 
 
 def calculate(frames, export=None):
     b, p, pool, events = frames
     scores = study_scores.run(b, p, export)
+    from study_followup import matched_paths, stock_diagnostics
+
     combos = study_combos.run(pool, b)
+    combos["matched"] = matched_paths(pool, b, combos)
+    combos["per_stock"] = stock_diagnostics(pool, b, combos)
     return {
         "version": VERSION,
         "as_of": b.index[-1],

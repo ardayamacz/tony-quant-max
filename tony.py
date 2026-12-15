@@ -254,7 +254,10 @@ def main():
                     print('::warning::OPTIONAL SCORE RESEARCH ERROR:',str(e)[:200])
             replay_path=xtony_dir/'combo_replay.json'
             if radar['status'] in ('CANDIDATES','NO_QUALIFYING_CANDIDATES') and (not replay_path.exists() or __import__('datetime').datetime.now(__import__('zoneinfo').ZoneInfo('Europe/Istanbul')).weekday()==5):
-                try:combo_replay_xtony.run(db,__import__('sys').modules[__name__],radar,report,replay_path)
+                try:
+                    new_replay=combo_replay_xtony.run(db,__import__('sys').modules[__name__],radar,report,replay_path)
+                    marker=xtony_dir/'combo_replay_error.json'
+                    if new_replay and not new_replay['errors'] and marker.exists() and json.loads(marker.read_text())['session']==radar['session']:marker.unlink()
                 except Exception as e:
                     (xtony_dir/'combo_replay_error.json').write_text(json.dumps({'session':radar['session'],'error':str(e)[:200]}))
                     print('::warning::OPTIONAL COMBINATION REPLAY ERROR:',str(e)[:200])

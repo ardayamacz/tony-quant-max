@@ -118,3 +118,74 @@ class Release(unittest.TestCase):
         for name in app.radio[0].options:
             app.radio[0].set_value(name).run()
             self.assertFalse(app.exception, name)
+
+
+class Reports(unittest.TestCase):
+    def test_missing_publication_is_not_cash(self):
+        from league_xtony import paired
+
+        def a(st):
+            return {"sessions": [{"day": "2026-12-15", "signal_status": st}]}
+
+        base = a("SELECTED")
+        self.assertFalse(paired(a("NO_PUBLISHED_SETUP"), base))
+        self.assertFalse(paired(base, a("NO_PUBLISHED_SETUP")))
+        self.assertEqual(len(paired(a("NO_SELECTION"), base)), 1)
+
+    def test_stale_report(self):
+        from ops_xtony import check_market
+
+        with tempfile.TemporaryDirectory() as t:
+            target = Path(t) / "market"
+            target.mkdir()
+            (target / "report.json").write_text(
+                json.dumps(
+                    dict(
+                        last_bar="2026-12-14",
+                        quality=dict(
+                            benchmark_last_bar="2026-12-14", benchmark_fresh=True
+                        ),
+                    )
+                )
+            )
+            with self.assertRaises(ValueError):
+                check_market(Path(t) / "xtony", "2026-12-15")
+
+    def test_future_archived_result(self):
+        from score_xtony import forward
+
+        with tempfile.TemporaryDirectory() as t:
+            path = Path(t)
+            (path / "score-2026-12-15.json").write_text('{"session":"2026-12-15"}')
+            (path / "result-2026-12-15.json").write_text(
+                '{"day":"2026-12-16","returns":{}}'
+            )
+            self.assertEqual(
+                forward(path, None, None, None, "2026-12-15")["observed"], 0
+            )
+
+    def test_exposure_matched_basket(self):
+        from study_followup import matched_paths, NAMES, HORIZONS
+
+        days = ["2026-12-14", "2026-12-15"]
+        b = pd.DataFrame({"adj_close": [12.0, 10.0]}, index=days)
+        rows = []
+        for name, val, hit in [
+            ("A", 0.01, False),
+            ("B", 0.03, True),
+            ("C", -0.05, False),
+        ]:
+            row = {k: False for k in NAMES}
+            row.update(day=days[0], excess=1.0, rel20=0.2, symbol=name)
+            row[NAMES[0]] = hit
+            for h in HORIZONS:
+                row["net" + str(h)] = val if h == 1 else float("nan")
+            rows.append(row)
+        cfg = {
+            "splits": [[days[0]]],
+            "rules": 1,
+            "results": [dict(operator="AND", indicators=[NAMES[0]])],
+        }
+        r = matched_paths(pd.DataFrame(rows), b, cfg)[0]["horizons"]
+        self.assertAlmostEqual(r["1"]["down_diff"], 0.002)
+        self.assertIsNone(r["2"]["down_diff"])

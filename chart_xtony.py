@@ -68,10 +68,10 @@ def chart_view(item,session,intraday=False,archive=False):
             else:fig.add_trace(go.Scatter(x=x,y=d[k],name=k,connectgaps=False),row=i,col=1)
         if any(k.startswith("RSI") or k.startswith("Özel RSI") for k in group):
             for y in (30,70):fig.add_hline(y=y,line_dash="dot",line_color="#94a3b8",row=i,col=1)
-    fig.update_layout(height=max(540,420+160*len(panels)),template="plotly_dark",margin=dict(l=15,r=15,t=60,b=20),legend=dict(orientation="h",y=1.04),hovermode="x unified",paper_bgcolor="#101722",plot_bgcolor="#101722")
-    fig.update_xaxes(type="category",nticks=10,rangeslider_visible=False)
+    fig.update_layout(height=max(540,420+160*len(panels)),template="plotly_dark",margin=dict(l=15,r=15,t=60,b=20),legend=dict(orientation="h",y=-.14,yanchor="top",x=0,font=dict(size=10)),hovermode="x unified",paper_bgcolor="#101722",plot_bgcolor="#101722")
+    fig.update_xaxes(type="category",nticks=5,tickangle=-35,rangeslider_visible=False)
     fig.update_yaxes(type="log" if scale=="Logaritmik" else "linear",row=1,col=1)
-    st.plotly_chart(fig,width="stretch",config={"displaylogo":False,"scrollZoom":True})
+    st.plotly_chart(fig,width="stretch",config={"displaylogo":False,"scrollZoom":False})
     with st.expander("Tüm indikatör değerleri"):
         rows=[]
         for group,names in GROUPS.items():

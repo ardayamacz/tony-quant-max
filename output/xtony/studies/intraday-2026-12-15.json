@@ -1,0 +1,189 @@
+{
+  "version": "intraday-study-1",
+  "as_of": "2026-12-15",
+  "symbols_requested": 4,
+  "symbols_with_data": 4,
+  "days": [
+    {
+      "session": "2026-11-25",
+      "pool": 2,
+      "fresh": 2,
+      "symbols": [
+        "ENERY.IS"
+      ],
+      "bar": "2026-11-25T10:45:00+03:00",
+      "status": "TRADED",
+      "net": -0.0015166055183091444,
+      "market_down": true
+    },
+    {
+      "session": "2026-11-26",
+      "pool": 2,
+      "fresh": 2,
+      "symbols": [],
+      "bar": "2026-11-26T10:45:00+03:00",
+      "status": "CASH",
+      "net": 0.0,
+      "market_down": false
+    },
+    {
+      "session": "2026-11-27",
+      "pool": 2,
+      "fresh": 2,
+      "symbols": [
+        "ENTRA.IS"
+      ],
+      "bar": "2026-11-27T10:45:00+03:00",
+      "status": "TRADED",
+      "net": 0.0017962071802709147,
+      "market_down": false
+    },
+    {
+      "session": "2026-11-30",
+      "pool": 2,
+      "fresh": 2,
+      "symbols": [],
+      "bar": "2026-11-30T10:45:00+03:00",
+      "status": "CASH",
+      "net": 0.0,
+      "market_down": true
+    },
+    {
+      "session": "2026-12-01",
+      "pool": 2,
+      "fresh": 2,
+      "symbols": [],
+      "bar": "2026-12-01T10:45:00+03:00",
+      "status": "CASH",
+      "net": 0.0,
+      "market_down": false
+    },
+    {
+      "session": "2026-12-02",
+      "pool": 2,
+      "fresh": 2,
+      "symbols": [],
+      "bar": "2026-12-02T10:45:00+03:00",
+      "status": "CASH",
+      "net": 0.0,
+      "market_down": true
+    },
+    {
+      "session": "2026-12-03",
+      "pool": 2,
+      "fresh": 2,
+      "symbols": [
+        "AHGAZ.IS",
+        "ENERY.IS"
+      ],
+      "bar": "2026-12-03T10:45:00+03:00",
+      "status": "TRADED",
+      "net": 0.00012579952269760054,
+      "market_down": true
+    },
+    {
+      "session": "2026-12-04",
+      "pool": 3,
+      "fresh": 3,
+      "symbols": [
+        "AHGAZ.IS",
+        "ENERY.IS"
+      ],
+      "bar": "2026-12-04T10:45:00+03:00",
+      "status": "TRADED",
+      "net": 0.0006583661589681267,
+      "market_down": false
+    },
+    {
+      "session": "2026-12-07",
+      "pool": 3,
+      "fresh": 3,
+      "symbols": [
+        "AHGAZ.IS",
+        "ENERY.IS"
+      ],
+      "bar": "2026-12-07T10:45:00+03:00",
+      "status": "TRADED",
+      "net": -0.0016338071531289524,
+      "market_down": true
+    },
+    {
+      "session": "2026-12-08",
+      "pool": 3,
+      "fresh": 3,
+      "symbols": [
+        "ENERY.IS",
+        "AHGAZ.IS",
+        "ENTRA.IS"
+      ],
+      "bar": "2026-12-08T10:45:00+03:00",
+      "status": "TRADED",
+      "net": 1.5236873480706238e-07,
+      "market_down": true
+    },
+    {
+      "session": "2026-12-09",
+      "pool": 3,
+      "fresh": 3,
+      "symbols": [
+        "ENERY.IS",
+        "AHGAZ.IS"
+      ],
+      "bar": "2026-12-09T10:45:00+03:00",
+      "status": "TRADED",
+      "net": -0.00024814369913167544,
+      "market_down": false
+    },
+    {
+      "session": "2026-12-10",
+      "pool": 3,
+      "fresh": 3,
+      "symbols": [
+        "ENERY.IS",
+        "AHGAZ.IS"
+      ],
+      "bar": "2026-12-10T10:45:00+03:00",
+      "status": "TRADED",
+      "net": 0.00019339634763237967,
+      "market_down": false
+    },
+    {
+      "session": "2026-12-11",
+      "pool": 3,
+      "fresh": 3,
+      "symbols": [
+        "ENERY.IS",
+        "AHGAZ.IS",
+        "ENTRA.IS"
+      ],
+      "bar": "2026-12-11T10:45:00+03:00",
+      "status": "UNOBSERVABLE"
+    },
+    {
+      "session": "2026-12-14",
+      "pool": 3,
+      "fresh": 3,
+      "symbols": [],
+      "bar": "2026-12-14T10:45:00+03:00",
+      "status": "CASH",
+      "net": 0.0,
+      "market_down": false
+    },
+    {
+      "session": "2026-12-15",
+      "pool": 3,
+      "fresh": 3,
+      "symbols": [
+        "ENERY.IS",
+        "ENTRA.IS",
+        "AHGAZ.IS"
+      ],
+      "bar": "2026-12-15T10:45:00+03:00",
+      "status": "TRADED",
+      "net": 5.7481077620780145e-05,
+      "market_down": false
+    }
+  ],
+  "errors": [],
+  "note": "15 recent sessions, 10:50 snapshot, 11:00 open to 17:00 close. Unverified timing, current membership, no actual execution."
+}

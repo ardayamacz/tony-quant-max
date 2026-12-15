@@ -97,7 +97,7 @@ def averages(rows):
 def paired(a,base):
     # Use only common processed dates; unavailable data isn't zero. Explicit cash days are zero.
     x={r["day"]:r for r in a["sessions"]};y={r["day"]:r for r in base["sessions"]}
-    return [(d,x[d],y[d]) for d in sorted(x.keys()&y.keys()) if x[d]["signal_status"]!="PAUSED"]
+    return [(d,x[d],y[d]) for d in sorted(x.keys()&y.keys()) if all(r["signal_status"] not in ("PAUSED","NO_PUBLISHED_SETUP") for r in (x[d],y[d]))]
 
 def review(a,base):
     if a["strategy"]=="BASE" or a["review"]["paused_after"]:return
@@ -118,13 +118,14 @@ def review(a,base):
         a["review"]["paused_after"]=a["sessions"][-1]["day"];a["status"]="PAUSED_WEAK_EVIDENCE"
 
 def summarize(a,base):
-    rows=a["sessions"];p=paired(a,base);downs=[r for r in rows if r["market_down"]]
+    rows=a["sessions"];p=paired(a,base);observed=[r for r in rows if r["signal_status"] not in ("PAUSED","NO_PUBLISHED_SETUP")];downs=[r for r in observed if r["market_down"]]
     peak=CAPITAL;dd=0.
     for r in rows:
         peak=max(peak,r["equity"]);dd=min(dd,r["equity"]/peak-1)
     d={"strategy":a["strategy"],"status":a["status"],"equity":a["equity"],"total_net":a["equity"]/CAPITAL-1,"max_drawdown":dd,
        "days":len(rows),"trades":len(a["orders"]),"active_days":sum(r["orders"]>0 for r in rows),"down":averages(downs),
-       "regimes":{k:averages([r for r in rows if r["market_regime"]==k]) for k in ("DOWN","FLAT","UP")},
+       "unpublished_days":sum(r["signal_status"]=="NO_PUBLISHED_SETUP" for r in rows),
+       "regimes":{k:averages([r for r in observed if r["market_regime"]==k]) for k in ("DOWN","FLAT","UP")},
        "common_days":len(p),"common_down_days":sum(y["market_down"] for _,_,y in p),
        "common_mean_difference":float(np.mean([x["net_return"]-y["net_return"] for _,x,y in p])) if p else None,
        "common_down_difference":float(np.mean([x["net_return"]-y["net_return"] for _,x,y in p if y["market_down"]])) if any(y["market_down"] for _,_,y in p) else None,
@@ -162,7 +163,7 @@ def update(db,core,rad,path):
     d["scoreboard"]=[summarize(a,base) for a in d["accounts"].values()]
     d["stock_stats"]=stock_stats(d["accounts"]);d["definitions"]=DEFINITIONS
     d["as_of"]=rad["session"];d["generated_utc"]=rad["generated_utc"]
-    d["policy"]="Independent 100,000 TRY accounts; up to 3 stocks selected from the actual XTONY shortlist. Same rules/cost/risk as paper-v1. Cash days explicit; missing required bars block that account. Candle strategies require next close confirmation then following open. Regime thresholds +/-0.25% describe known signal-session market; evaluation also counts all negative realized sessions. Weak strategies paused prospectively after two nonoverlapping 60-common-session reviews with sufficient active/down data and negative paired results; this is an operational heuristic, not statistical proof. No winner or auto-promotion. Correlated hypotheses, multiple testing, revised OHLC and proxy fills limit interpretation."
+    d["policy"]="Independent 100,000 TRY accounts; up to 3 stocks selected from the actual XTONY shortlist. Same rules/cost/risk as paper-v1. Cash days explicit; missing required bars block that account. Candle strategies require next close confirmation then following open. Unavailable setups and paused days excluded from paired comparisons. Regime thresholds +/-0.25% describe known signal-session market. All negative realized sessions count as down days. Weak strategies paused prospectively after two nonoverlapping 60-common-session reviews with sufficient active/down data and negative paired results; this is an operational heuristic, not statistical proof. No winner or auto-promotion. Correlated hypotheses, multiple testing, revised OHLC and proxy fills limit interpretation."
     path.parent.mkdir(parents=True,exist_ok=True)
     temp=path.with_suffix(".tmp");temp.write_text(json.dumps(d,ensure_ascii=False,indent=2,allow_nan=False));temp.replace(path)
     compact={k:d[k] for k in ("version","as_of","generated_utc","scoreboard","policy")}

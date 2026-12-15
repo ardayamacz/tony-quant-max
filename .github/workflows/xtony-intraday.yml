@@ -10,23 +10,39 @@ concurrency:
   cancel-in-progress: false
 jobs:
   scan:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:
       - uses: actions/checkout@v6
         with:
           ref: main
-          fetch-depth: 0
+          fetch-depth: 1
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
-      - run: pip install 'numpy>=1.26,<3' 'pandas>=2.1,<4' 'yfinance>=0.2.54,<2'
-      - run: python intraday_xtony.py
+      - name: Check session before downloading data
+        id: gate
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          from datetime import datetime
+          from market_rules import TZ, intraday_open
+          now = datetime.now(TZ)
+          print("go="+str(intraday_open(now) and now.hour*60+now.minute>=620).lower())
+          PY
+      - name: Read and check delayed bars
+        if: steps.gate.outputs.go == 'true'
+        run: |
+          pip install -q 'numpy>=1.26,<3' 'pandas>=2.1,<4' 'yfinance>=0.2.54,<2'
+          python intraday_xtony.py
+          python ops_xtony.py intraday
       - name: Persist delayed radar
+        if: steps.gate.outputs.go == 'true'
         run: |
           git config user.name 'tony-research[bot]'
           git config user.email 'tony-research[bot]@users.noreply.github.com'
           git add -f output/xtony/intraday.json output/xtony/intraday_events.json
-          git diff --cached --quiet || git commit -m 'Update XTONY delayed intraday radar'
-          git pull --rebase origin main
-          git push origin HEAD:refs/heads/main
+          if ! git diff --cached --quiet; then
+            git commit -m 'Update XTONY delayed intraday radar'
+            git push origin HEAD:refs/heads/main
+          fi

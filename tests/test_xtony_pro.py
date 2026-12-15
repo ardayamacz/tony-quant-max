@@ -24,7 +24,9 @@ class TestXtonyPro(unittest.TestCase):
         self.assertTrue(d["RSI 14"].dropna().between(0,100).all())
     def test_supertrend_copy_on_write(self):
         f=fixture(381)
-        with pd.option_context("mode.copy_on_write",True):
+        from contextlib import nullcontext
+        ctx=nullcontext() if int(pd.__version__.split(".")[0])>=3 else pd.option_context("mode.copy_on_write",True)
+        with ctx:
             before=f.copy(deep=True)
             d=calculate(f)
             self.assertGreater(d["Supertrend 10/3"].notna().sum(),350)

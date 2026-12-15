@@ -192,6 +192,10 @@ def audit(root, day, strict=True):
         "Missing archived signal or intraday base",
     )
     require(any(c["session"] == day for c in get("lab")["cohorts"]), "Missing cohort")
+    require(
+        league["generated_utc"] == rad["generated_utc"] == summary["generated_utc"],
+        "League provenance mismatch",
+    )
     require(league["as_of"] == summary["as_of"] == day, "Outdated league")
     require(
         set(league["accounts"]) == set(DEFINITIONS)
@@ -207,6 +211,11 @@ def audit(root, day, strict=True):
     for key, a in league["accounts"].items():
         require(a["strategy"] == key, "Wrong account")
         check_account(a)
+        entry = next(r for r in summary["scoreboard"] if r["strategy"] == key)
+        require(
+            equal(entry["equity"], a["equity"]) and entry["trades"] == len(a["orders"]),
+            "Scoreboard reconciliation failed",
+        )
         if a.get("blocked"):
             blocked.append(key)
     check_account(paper)
@@ -246,6 +255,16 @@ def audit(root, day, strict=True):
             or score["history"]["variants"] != 64
         ):
             warnings.append("Score module incomplete")
+    if (root / "combo_replay.json").exists():
+        replay = get("combo_replay")
+        if (
+            replay.get("errors")
+            or replay.get("as_of", "") > day
+            or replay.get("manifest") != fingerprint()
+        ):
+            warnings.append("Combination research incomplete")
+    else:
+        warnings.append("Missing combination replay")
     for path in root.glob("*_error.json"):
         if read(path).get("session") == day:
             warnings.append(path.name)
@@ -286,6 +305,14 @@ def validate_intraday(root, now):
         or not intraday_open(now),
         "No current intraday data",
     )
+    if x["status"] in ("CANDIDATES", "NO_QUALIFYING_CANDIDATES"):
+        require(x.get("bar_end"), "Missing intraday stamp")
+        require(
+            x.get("fresh_equities", 0) >= 0.9 * x.get("prefiltered", 0),
+            "Insufficient intraday coverage",
+        )
+        if x.get("errors"):
+            print("::warning::Partial intraday source error")
     if x.get("bar_end"):
         require(
             0 <= (now - datetime.fromisoformat(x["bar_end"])).total_seconds() <= 2700,
@@ -294,11 +321,66 @@ def validate_intraday(root, now):
     return x
 
 
+def check_market(root, day):
+    m = read(root.parent / "market" / "report.json")
+    q = m["quality"]
+    require(
+        m["last_bar"] == q["benchmark_last_bar"] == day and q["benchmark_fresh"],
+        "BIST 100 report not current",
+    )
+    require(
+        m["mode"] == "MARKET_DATA_UNVERIFIED" and m["requested_equities"] == 100,
+        "Unexpected market or mode",
+    )
+    require(q["fresh_fetch_equities"] >= 90, "Insufficient market coverage")
+    if m["macro"].get("errors"):
+        print("::warning::Partial macro data")
+    return day
+
+
+def check_weekly(root, day):
+    from weekly_study import VERSION
+    from discovery_xtony import fingerprint
+
+    short = read(root / "combo_replay.json")
+    require(
+        short["as_of"] == day
+        and short["manifest"] == fingerprint()
+        and not short["errors"],
+        "Short replay failed",
+    )
+    study = read(root / "studies" / f"v{VERSION}-{day}.json")
+    require(
+        study["version"] == VERSION
+        and study["as_of"] == day
+        and study["production_changed"] is False,
+        "Wrong research vintage",
+    )
+    require(
+        study["score"]["tests"] >= 4000
+        and study["combinations"]["rules"] >= 83253
+        and study["models"]
+        and study["accounts"],
+        "Insufficient research output",
+    )
+    return day
+
+
 if __name__ == "__main__":
     root = Path("output/xtony")
     now = datetime.now(TZ)
     day = completed_session(now)
-    if "intraday" in sys.argv:
+    if "market" in sys.argv:
+        print("Market checked", check_market(root, day))
+    elif "weekly" in sys.argv:
+        print("Weekly checked", check_weekly(root, day))
+    elif "verify" in sys.argv:
+        frozen = read(root / "latest.json")["session"]
+        data = audit(root, frozen, strict=False)
+        if frozen != day:
+            print("::warning::Archived report predates the expected session")
+        print("Archive checked", frozen, data["status"], data["warnings"])
+    elif "intraday" in sys.argv:
         print(validate_intraday(root, now)["status"])
     else:
         data = audit(root, day, strict="baseline" not in sys.argv)

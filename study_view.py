@@ -172,6 +172,79 @@ def weekly(data):
             width="stretch",
             hide_index=True,
         )
+    if combo.get("matched"):
+        with st.expander("Kombinasyonlarda eşit sayıda pozisyonla karşılaştırma"):
+            st.caption(
+                f"İlk gün endeksin düştüğü ve iki sepetin de ölçülebildiği işlemler · {h} seans. Aynı tarihlerde aynı sayıda pozisyon alan likit havuzla fark gösterilir. Kurallar bir seansa göre seçildi. Diğer vadeler ek incelemedir."
+            )
+            rows = []
+            for rule in combo["matched"]:
+                stats = rule["horizons"][str(h)]
+                rows.append(
+                    {
+                        "Kural": " · ".join(rule["indicators"]),
+                        "Koşul": rule["operator"],
+                        "İşlemli düşüş": stats["active_down"],
+                        "Net": pct(stats["down_mean"]),
+                        "Pozitif": pct(stats["hit"]),
+                        "Eşit ağırlıklı fark": pct(stats["down_diff"]),
+                        "Örtüşmeyen düşüş": stats["nonoverlap_down"],
+                        "Örtüşmeyen fark": pct(stats["nonoverlap_diff"]),
+                    }
+                )
+            st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
+        with st.expander("Hisseye göre gösterge araştırması"):
+            per = combo["per_stock"]
+            st.caption(
+                f"Bir seanslık net hisse getirisi · {per['tested_indicator_symbol_pairs']} hisse ve gösterge eşleşmesi. Her hisse için eğitim döneminde tek gösterge seçildi. Düşüş günleri sonuçları az gözlem içerebilir."
+            )
+            st.dataframe(
+                pd.DataFrame(
+                    [
+                        {
+                            "Hisse": r["symbol"],
+                            "Gösterge": r["indicator"],
+                            "Eğitim n": r["train"]["n"],
+                            "Doğrulama n": r["validation"]["n"],
+                            "Doğrulama": pct(r["validation"]["mean"]),
+                            "Test n": r["test"]["n"],
+                            "Test": pct(r["test"]["mean"]),
+                            "Filtresiz hisse": pct(r["test"]["baseline"]),
+                        }
+                        for r in per["frozen"]
+                    ]
+                ),
+                width="stretch",
+                hide_index=True,
+            )
+    if data.get("accounts"):
+        with st.expander("Sürekli sanal hesapların tarihsel testi"):
+            st.caption(
+                "Başlangıç 100.000 TL · Gün içi kapanan pozisyonlar · Her hesap ilk çözülemeyen veride durur. Bu simülasyon ileri hesapları değiştirmez."
+            )
+            st.dataframe(
+                pd.DataFrame(
+                    [
+                        {
+                            "Model": k,
+                            "İlk gün": x["first"],
+                            "Son gün": x["last"],
+                            "İşlem": x["trades"],
+                            "Bakiye TL": round(x["end_cash"], 2),
+                            "Toplam net": pct(x["net"]),
+                            "Azami düşüş": pct(x["max_drawdown"]),
+                            "İsabet": pct(x["win_rate"]),
+                            "Kâr faktörü": x["profit_factor"],
+                            "Durduğu gün": x["blocked"][0]["day"]
+                            if x["blocked"]
+                            else "—",
+                        }
+                        for k, x in data["accounts"].items()
+                    ]
+                ),
+                width="stretch",
+                hide_index=True,
+            )
     with st.expander("Model hataları ve formasyonlar"):
         targets = {
             "beat": "Endeksi geçme",

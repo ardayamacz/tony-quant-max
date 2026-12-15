@@ -178,7 +178,7 @@ def forward(root,db,core,b,day):
                 returns[name]=None if values is None else {"net":float(sum(values)*.10),"active":bool(values),"down":market<0}
             o={"day":execution,"returns":returns,"market":market,"macro_context":snap.get("macro_context",{})}
             save(op,o)
-        if o["day"] not in seen:records.append(o);seen.add(o["day"])
+        if o["day"]<=day and o["day"] not in seen:records.append(o);seen.add(o["day"])
     scores={}
     for name in ("BASE",*WEIGHTS,"REGIME","MACRO",*CHALLENGERS):
         pairs=[(r["returns"][name],r["returns"]["BASE"]) for r in records if r["returns"].get(name) is not None and r["returns"].get("BASE") is not None]
