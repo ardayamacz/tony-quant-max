@@ -34,4 +34,31 @@ class TestTony(unittest.TestCase):
                 x=family_backtest(f,b,10,family)
                 np.testing.assert_array_equal(x.position,family_signal(f,family).shift(1).fillna(0).reindex(x.index))
                 self.assertTrue((family_backtest(f,b,20,family).strategy<=x.strategy+1e-12).all())
+    def test_reference_comparison(self):
+        from quality_v22 import compare_reference
+        with tempfile.TemporaryDirectory() as p:
+            db=tony.connect(Path(p)/'x.sqlite');tony.demo(db)
+            sym=tony.CFG['symbols'][0];f=tony.load(db,sym);day=f.index[-1];c=f.close.iloc[-1]
+            ref=Path(p)/'ref.csv'
+            ref.write_text('symbol,day,close,source\n'+f'{sym},{day},{c},https://example.org/reference\n')
+            result=compare_reference(db,tony,ref,day)
+            self.assertEqual(result['matched'],1)
+            ref.write_text('symbol,day,close,source\n'+f'{sym},{day},{c*2},https://example.org/reference\n')
+            self.assertEqual(compare_reference(db,tony,ref,day)['mismatched'],1)
+    def test_walk_forward_no_future_selection(self):
+        from quality_v22 import walk_forward_selector
+        x=pd.DataFrame({'a':[.02]*126+[-.05]*63,'b':[.01]*126+[.1]*63})
+        r=walk_forward_selector(x,126,63)
+        self.assertEqual(r['folds'][0]['selected'],'a')
+        self.assertEqual(r['oos_days'],63)
+        self.assertAlmostEqual(r['mean_daily_excess'],-.05)
+    def test_paper_baseline_idempotence(self):
+        from quality_v22 import paper_ledger
+        with tempfile.TemporaryDirectory() as p:
+            db=tony.connect(Path(p)/'x.sqlite')
+            r={'mode':'MARKET_DATA_UNVERIFIED','quality':{'benchmark_last_bar':'2026-12-14','benchmark_fresh':True}}
+            state=paper_ledger(db,tony,r);state=paper_ledger(db,tony,r)
+            self.assertEqual(len(state['ledger']),1)
+            self.assertEqual(state['cash_baseline'],100000)
+            self.assertFalse(state['orders_enabled'])
 if __name__=='__main__':unittest.main()
