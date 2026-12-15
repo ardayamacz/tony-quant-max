@@ -163,4 +163,11 @@ def update(db,core,rad,path):
     d["policy"]="Independent 100,000 TRY accounts; up to 3 stocks selected from the actual XTONY shortlist. Same rules/cost/risk as paper-v1. Cash days explicit; missing required bars block that account. Candle strategies require next close confirmation then following open. Regime thresholds +/-0.25% describe known signal-session market; evaluation also counts all negative realized sessions. Weak strategies paused prospectively after two nonoverlapping 60-common-session reviews with sufficient active/down data and negative paired results; this is an operational heuristic, not statistical proof. No winner or auto-promotion. Correlated hypotheses, multiple testing, revised OHLC and proxy fills limit interpretation."
     path.parent.mkdir(parents=True,exist_ok=True)
     temp=path.with_suffix(".tmp");temp.write_text(json.dumps(d,ensure_ascii=False,indent=2,allow_nan=False));temp.replace(path)
+    compact={k:d[k] for k in ("version","as_of","generated_utc","scoreboard","policy")}
+    compact["accounts_count"]=len(d["accounts"])
+    compact["cohort_count"]=len(d["cohorts"])
+    compact["stock_stats_count"]=len(d["stock_stats"])
+    compact["latest_selection"]=d["cohorts"][-1]["strategies"] if d["cohorts"] else {}
+    summary_path=path.parent/"league_summary.json"
+    tmp=summary_path.with_suffix(".tmp");tmp.write_text(json.dumps(compact,ensure_ascii=False,indent=2,allow_nan=False));tmp.replace(summary_path)
     return d
