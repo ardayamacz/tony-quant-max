@@ -152,6 +152,31 @@ def update(db,core,rad,path):
     if rad["session"]>=START and not any(c["session"]==rad["session"] for c in d["cohorts"]):
         d["cohorts"].append(freeze(rad))
     d["scoreboard"]=scoreboard(d["cohorts"])
+    # Common realized sessions avoid comparing disjoint market regimes as if equivalent.
+    base={};other={};pattern_results={};symbol_results={}
+    for c in d["cohorts"]:
+        items={x["symbol"]:x for x in c["items"]}
+        for k,o in c["outcomes"].items():
+            if o.get("status")!="OBSERVED":continue
+            other.setdefault(k,{}).setdefault(o["entry"],o)
+            if k=="BASE":base.setdefault(o["entry"],o)
+            for r in o["members"]:
+                symbol_results.setdefault((k,r["symbol"]),[]).append(r["net"])
+                if k=="CANDLE":
+                    for pat in items[r["symbol"]]["patterns"]:
+                        pattern_results.setdefault(pat,[]).append(r["net"])
+    for row in d["scoreboard"]:
+        k=row["strategy"];o=other.get(k,{})
+        days=sorted(set(base)&set(o))
+        row["common_sessions_vs_base"]=len(days)
+        row["common_mean_difference"]=float(np.mean([o[day]["net"]-base[day]["net"] for day in days])) if days else None
+        downs=[day for day in days if base[day]["market_down"]]
+        row["common_down_sessions"]=len(downs)
+        row["common_down_mean_difference"]=float(np.mean([o[day]["net"]-base[day]["net"] for day in downs])) if downs else None
+    def stats(key,rr):
+        return {"key":key,"observations":len(rr),"mean_net":float(np.mean(rr)),"hit_rate":float(np.mean(np.array(rr)>0))}
+    d["pattern_stats"]=[stats(p,rr) for p,rr in sorted(pattern_results.items())]
+    d["symbol_stats"]=[dict(stats(s,rr),strategy=k) for (k,s),rr in sorted(symbol_results.items())]
     d["rules"]=RULES
     d["policy"]="10 fixed variants on published XTONY shortlist, top 3 each; daily forward observations, 20 bps cost; candle confirmation requires next completed close above pattern high, no low breach, then following open. No lookahead or retrospective performance. Different strategies may trade different days; comparisons descriptive, not proof. No automatic promotion. At least 60 observed sessions and 20 down sessions plus common-day validation required."
     path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(d,ensure_ascii=False,indent=2,allow_nan=False))
