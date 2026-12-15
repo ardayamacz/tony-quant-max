@@ -4,6 +4,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import norm
 
+LAST_WALK_FORWARD=None
 FAMILIES=("breakout20_ma100_v1","trend50_ma200_v1","pullback5_ma100_v1")
 def family_signal(f,family):
     c=f.adj_close
@@ -45,6 +46,8 @@ def max_stat(series,reps=1000,seed=42,block=10):
     return ((1+(maxima[:,None]>=obs).sum(axis=0))/(1+reps)).tolist()
 
 def research(db,core):
+    global LAST_WALK_FORWARD
+    LAST_WALK_FORWARD=None
     cfg=core.CFG; cutoff=cfg["holdout_start"];b=core.load(db,cfg["benchmark"],cutoff)
     if len(b)<260:return []
     # One fixed benchmark-derived chronological validation window; no candidate-dependent dates.
@@ -77,6 +80,9 @@ def research(db,core):
             result.append(row)
             if np.std(ex)>1e-12:common.append(ex.to_numpy());common_rows.append(row)
     if common:
+        from quality_v22 import walk_forward_selector
+        matrix=pd.DataFrame(np.column_stack(common),index=dates,columns=[r["symbol"]+"|"+r["family"] for r in common_rows])
+        LAST_WALK_FORWARD=walk_forward_selector(matrix,train_min=126,test_days=63)
         ps=max_stat(np.column_stack(common),cfg["bootstrap_reps"],cfg["seed"])
         if ps is not None:
             for row,p in zip(common_rows,ps):row["joint_fixed_family_p"]=p;row["joint_family_size"]=len(common_rows)
