@@ -141,7 +141,7 @@ def live_snapshot(p,day,valid_symbols):
     out={}
     for k in ("BASE",*WEIGHTS,"REGIME"):
         y=x[x[k].notna()].sort_values([k,"daily_excess","symbol"],ascending=[False,False,True]).head(15)
-        out[k]=[{"symbol":r["symbol"],"score":round(float(r[k]),2),"components":{c:round(float(r[c]),2) if pd.notna(r[c]) else None for c in WEIGHTS["BALANCED"]},"close":float(r["close"])} for _,r in y.iterrows()]
+        out[k]=[{"symbol":r["symbol"],"score":round(float(r[k]),2),"components":{c:round(float(r[c]),2) if pd.notna(r[c]) else None for c in WEIGHTS["BALANCED"]},"close":float(r["close"]),"factor":float(r["factor"])} for _,r in y.iterrows()]
     return out
 def forward(root,db,core,b,day):
     from lab_xtony import quote
@@ -163,7 +163,7 @@ def forward(root,db,core,b,day):
                 for r in rows[:3]:
                     f=core.load(db,r["symbol"]);q=quote(f,execution)
                     prior=quote(f,snap["session"])
-                    if q is None or prior is None or q["high"]==q["low"] or abs((q["adj_close"]/q["close"])/(prior["adj_close"]/prior["close"])-1)>.001:
+                    if q is None or prior is None or q["high"]==q["low"] or abs((q["adj_close"]/q["close"])/r.get("factor",prior["adj_close"]/prior["close"])-1)>.001:
                         values=None;break
                     values.append(q["close"]*(1-COST)/(q["open"]*(1+COST))-1)
                 returns[name]=None if values is None else {"net":float(sum(values)*.10),"active":bool(values),"down":market<0}
@@ -171,7 +171,7 @@ def forward(root,db,core,b,day):
             save(op,o)
         if o["day"] not in seen:records.append(o);seen.add(o["day"])
     scores={}
-    for name in ("BASE",*WEIGHTS,"REGIME"):
+    for name in ("BASE",*WEIGHTS,"REGIME","MACRO"):
         pairs=[(r["returns"][name],r["returns"]["BASE"]) for r in records if r["returns"].get(name) is not None and r["returns"].get("BASE") is not None]
         scores[name]=metric(pairs)
     return {"frozen":len(snapshots),"observed":len(records),"scores":scores,"note":"Actual frozen selections, 1-day next-open close proxy, 30% maximum exposure. Not historical simulation. No automatic promotion."}
@@ -195,9 +195,11 @@ def run(db,core,rad,report,root):
     if not parts:return None
     p=add_scores(pd.concat(parts,ignore_index=True))
     live=live_snapshot(p,day,ok-bad)
+    macro=read_macro(core,day)
+    live["MACRO"]=live[macro["variant"]]
     snapshot=root/("score-"+day+".json")
     if not snapshot.exists():
-        save(snapshot,{"session":day,"published":datetime.now(ZoneInfo("UTC")).isoformat(),"version":VERSION,"rankings":live,"macro_context":read_macro(core,day)})
+        save(snapshot,{"session":day,"published":datetime.now(ZoneInfo("UTC")).isoformat(),"version":VERSION,"rankings":live,"macro_context":macro})
     # Historical research once per session, never overwrites earlier frozen forward selections.
     hist=research(p,b.index)
     fw=forward(root,db,core,core.load(db,core.CFG["benchmark"]).loc[:day],day)
@@ -208,5 +210,9 @@ def read_macro(core,day):
     path=Path(core.ROOT)/"output"/"market"/"report.json"
     try:
         m=json.loads(path.read_text()).get("macro",{})
-        return {"source_report_generated":m.get("generated_utc"),"observations":[x for x in m.get("observations",[]) if x.get("day","9999")<=day],"note":"As retrieved today, may be revised. Not used for historical model or ranking. Frozen for future macro-regime analysis."}
-    except (OSError,ValueError):return {"observations":[],"note":"Macro data unavailable"}
+        observations=[x for x in m.get("observations",[]) if x.get("day","9999")<=day]
+        # Fixed prospective VIX-only risk overlay; no retrospectively revised macro training.
+        v=next((x for x in observations if x.get("series")=="VIXCLS" and isinstance(x.get("value"),(int,float)) and 0<=x.get("age_days",999)<=4),None)
+        variant="DEFENSIVE" if v and v["value"]>=25 else "MOMENTUM" if v and v["value"]<=15 else "BALANCED"
+        return {"source_report_generated":m.get("generated_utc"),"observations":observations,"variant":variant,"vix":v,"note":"Fixed forward-only VIX overlay: >=25 defensive, <=15 momentum, else balanced; missing/stale fallback balanced. Not used in retrospective tests or production. Provider revisions possible."}
+    except (OSError,ValueError):return {"observations":[],"variant":"BALANCED","note":"Macro data unavailable; balanced fallback"}
