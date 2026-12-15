@@ -19,6 +19,7 @@ def baseline(db,core,report):
     if down.sum()<10:return out
     out["benchmark_close"]=float(b.close.iloc[-1])
     out["benchmark_20"]=float(b.adj_close.iloc[-1]/b.adj_close.iloc[-21]-1)
+    out["benchmark_prior19_factor"]=float(b.adj_close.iloc[-1]/b.adj_close.iloc[-20])
     ok={r["symbol"] for r in report["fetch_log"] if r["status"]=="ok"}
     bad={r["symbol"] for r in report.get("audit",{}).get("reference_check",{}).get("rows",[]) if not r["match"]}
     for sym in cfg["symbols"]:
@@ -32,8 +33,8 @@ def baseline(db,core,report):
         rel=float(c.iloc[-1]/c.iloc[-21]-1-out["benchmark_20"])
         close=float(f.close.iloc[-1])
         if not all(math.isfinite(v) for v in (hit,ex,turnover,rel,close)):continue
-        if hit<.45 or ex<=0 or turnover<10000000 or rel<=0 or close<=0:continue
-        out["rows"].append({"symbol":sym,"prior_close":close,"relative_20":rel,"down_hit_rate":hit,"down_excess":ex,"median_turnover_try":turnover,"down_sessions":int(down.sum())})
+        if hit<.45 or ex<=0 or turnover<10000000 or rel<-.03 or close<=0:continue
+        out["rows"].append({"symbol":sym,"prior_close":close,"prior19_factor":float(c.iloc[-1]/c.iloc[-20]),"relative_20":rel,"down_hit_rate":hit,"down_excess":ex,"median_turnover_try":turnover,"down_sessions":int(down.sum())})
     out["status"]="READY";return out
 
 def completed(frame,now):
@@ -48,7 +49,7 @@ def completed(frame,now):
 
 def scan_snapshot(base,frames,now):
     expected=(pd.Timestamp(now.date())-pd.offsets.BDay(1)).strftime("%Y-%m-%d")
-    out={"name":"XTONY intraday","mode":"DELAYED_15_MIN","generated_utc":now.astimezone(ZoneInfo("UTC")).isoformat(),"session":now.date().isoformat(),"prior_session":base.get("session"),"status":"NO_FRESH_DATA","requested":base.get("requested",0),"prefiltered":len(base.get("rows",[])),"fresh_equities":0,"market_return":None,"regime":"UNKNOWN","bar_end":None,"candidates":[],"limitations":["Hourly snapshots, not a real-time feed; actual provider delay is unknown","Prior close and 15-minute unadjusted quotes may be affected by corporate actions","Only prequalified prior-session symbols; newly emerging candidates may be missed","Research candidates only, no orders or approved strategy"]}
+    out={"name":"XTONY intraday","mode":"DELAYED_15_MIN","generated_utc":now.astimezone(ZoneInfo("UTC")).isoformat(),"session":now.date().isoformat(),"prior_session":base.get("session"),"status":"NO_FRESH_DATA","requested":base.get("requested",0),"prefiltered":len(base.get("rows",[])),"fresh_equities":0,"market_return":None,"regime":"UNKNOWN","bar_end":None,"candidates":[],"limitations":["Hourly snapshots, not a real-time feed; actual provider delay is unknown","Prior close and 15-minute unadjusted quotes may be affected by corporate actions","Prefilter includes stocks up to 3 percentage points behind on prior 20-day relative return; current approximate 20-day relative strength must turn positive. Other stocks may be missed","Research candidates only, no orders or approved strategy"]}
     if now.weekday()>=5 or not 10<=now.hour<18 or base.get("status")!="READY" or base.get("session")!=expected:return out
     benchmark=completed(frames.get(base["benchmark"]),now)
     if benchmark.empty:return out
@@ -64,7 +65,11 @@ def scan_snapshot(base,frames,now):
         out["fresh_equities"]+=1
         p=float(s.loc[stamp]/item["prior_close"]-1)
         if not math.isfinite(p) or not 0<p<=.15 or p<=m:continue
-        rows.append(dict(item,daily_return=p,daily_excess=p-m,price=float(s.loc[stamp])))
+        rel=item["relative_20"]
+        if "prior19_factor" in item and "benchmark_prior19_factor" in base:
+            rel=item["prior19_factor"]*(1+p)-base["benchmark_prior19_factor"]*(1+m)
+        if rel<=0:continue
+        rows.append(dict(item,relative_20=float(rel),daily_return=p,daily_excess=p-m,price=float(s.loc[stamp])))
     out["eligible_count"]=len(rows)
     if rows:
         f=pd.DataFrame(rows)
@@ -93,6 +98,21 @@ def main():
                     elif len(batch)==1 and not isinstance(data.columns,pd.MultiIndex):frames[s]=data.dropna(how="all")
             except Exception as e:errors.append(str(e)[:200])
     r=scan_snapshot(base,frames,datetime.now(TZ));r["errors"]=errors
-    p.parent.mkdir(parents=True,exist_ok=True);(p.parent/"intraday.json").write_text(json.dumps(r,ensure_ascii=False,indent=2,allow_nan=False))
+    p.parent.mkdir(parents=True,exist_ok=True)
+    events_path=p.parent/"intraday_events.json"
+    events=json.loads(events_path.read_text()) if events_path.exists() else {"events":[]}
+    # Record first observed entry for each session and candidate, not a historical backfill.
+    seen={(e["session"],e["symbol"]) for e in events["events"]}
+    for item in r["candidates"]:
+        key=(r["session"],item["symbol"])
+        item["new_today"]=key not in seen
+        if key not in seen:
+            events["events"].append({"session":r["session"],"symbol":item["symbol"],"first_seen_utc":r["generated_utc"],"bar_end":r["bar_end"],"score":item["score"],"regime":r["regime"],"daily_return":item["daily_return"],"daily_excess":item["daily_excess"]})
+            seen.add(key)
+    # Bound log size, retain up to 120 most recent distinct sessions.
+    days=sorted({e["session"] for e in events["events"]})[-120:]
+    events["events"]=[e for e in events["events"] if e["session"] in days]
+    events_path.write_text(json.dumps(events,ensure_ascii=False,indent=2,allow_nan=False))
+    (p.parent/"intraday.json").write_text(json.dumps(r,ensure_ascii=False,indent=2,allow_nan=False))
     print(r["status"],r["fresh_equities"],len(r["candidates"]))
 if __name__=="__main__":main()
