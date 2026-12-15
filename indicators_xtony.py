@@ -22,7 +22,7 @@ def rsi(c,n):
     d=c.diff();g=wild(d.clip(lower=0),n);l=wild(-d.clip(upper=0),n)
     return (100-100/(1+divide(g,l))).mask((l==0)&(g>0),100).mask((l==0)&(g==0),50)
 def supertrend(h,l,c,atr):
-    mid=(h+l)/2;u=(mid+3*atr).to_numpy();v=(mid-3*atr).to_numpy();cc=c.to_numpy();out=np.full(len(c),np.nan);trend=1
+    mid=(h+l)/2;u=(mid+3*atr).to_numpy(dtype=float,copy=True);v=(mid-3*atr).to_numpy(dtype=float,copy=True);cc=c.to_numpy(dtype=float,copy=True);out=np.full(len(c),np.nan);trend=1
     for i in range(len(c)):
         if not np.isfinite(u[i]):continue
         if i==0 or not np.isfinite(out[i-1]):out[i]=v[i];continue
