@@ -143,6 +143,39 @@ def live_snapshot(p,day,valid_symbols):
         y=x[x[k].notna()].sort_values([k,"daily_excess","symbol"],ascending=[False,False,True]).head(15)
         out[k]=[{"symbol":r["symbol"],"score":round(float(r[k]),2),"components":{c:round(float(r[c]),2) if pd.notna(r[c]) else None for c in WEIGHTS["BALANCED"]},"close":float(r["close"])} for _,r in y.iterrows()]
     return out
+def forward(root,db,core,b,day):
+    from lab_xtony import quote
+    snapshots=[json.loads(p.read_text()) for p in sorted(root.glob("score-*.json"))]
+    records=[];seen=set()
+    for snap in snapshots:
+        op=root/("result-"+snap["session"]+".json")
+        if op.exists():o=json.loads(op.read_text())
+        else:
+            pub=datetime.fromisoformat(snap["published"]).astimezone(ZoneInfo("Europe/Istanbul")).date().isoformat()
+            future=b.index[(b.index>max(pub,snap["session"]))&(b.index<=day)]
+            if not len(future):continue
+            execution=str(future[0]);i=b.index.get_loc(execution)
+            if i<1 or quote(b,execution) is None:continue
+            returns={};market=float(b.adj_close.iloc[i]/b.adj_close.iloc[i-1]-1)
+            if not math.isfinite(market):continue
+            for name,rows in snap["rankings"].items():
+                values=[]
+                for r in rows[:3]:
+                    f=core.load(db,r["symbol"]);q=quote(f,execution)
+                    prior=quote(f,snap["session"])
+                    if q is None or prior is None or q["high"]==q["low"] or abs((q["adj_close"]/q["close"])/(prior["adj_close"]/prior["close"])-1)>.001:
+                        values=None;break
+                    values.append(q["close"]*(1-COST)/(q["open"]*(1+COST))-1)
+                returns[name]=None if values is None else {"net":float(sum(values)*.10),"active":bool(values),"down":market<0}
+            o={"day":execution,"returns":returns,"market":market,"macro_context":snap.get("macro_context",{})}
+            save(op,o)
+        if o["day"] not in seen:records.append(o);seen.add(o["day"])
+    scores={}
+    for name in ("BASE",*WEIGHTS,"REGIME"):
+        pairs=[(r["returns"][name],r["returns"]["BASE"]) for r in records if r["returns"].get(name) is not None and r["returns"].get("BASE") is not None]
+        scores[name]=metric(pairs)
+    return {"frozen":len(snapshots),"observed":len(records),"scores":scores,"note":"Actual frozen selections, 1-day next-open close proxy, 30% maximum exposure. Not historical simulation. No automatic promotion."}
+
 def save(path,value):
     tmp=path.with_suffix(".tmp");tmp.write_text(json.dumps(value,ensure_ascii=False,allow_nan=False,separators=(",",":")),encoding="utf-8");tmp.replace(path)
 def run(db,core,rad,report,root):
@@ -167,7 +200,8 @@ def run(db,core,rad,report,root):
         save(snapshot,{"session":day,"published":datetime.now(ZoneInfo("UTC")).isoformat(),"version":VERSION,"rankings":live,"macro_context":read_macro(core,day)})
     # Historical research once per session, never overwrites earlier frozen forward selections.
     hist=research(p,b.index)
-    result={"version":VERSION,"session":day,"generated_utc":datetime.now(ZoneInfo("UTC")).isoformat(),"weights":WEIGHTS,"current":live,"history":hist,"coverage":{"symbols_with_historical_candidates":len(parts),"eligible_today":int((p.day==day).sum()),"errors":errors},"production_changed":False,"macro_context":read_macro(core,day)}
+    fw=forward(root,db,core,core.load(db,core.CFG["benchmark"]).loc[:day],day)
+    result={"version":VERSION,"session":day,"generated_utc":datetime.now(ZoneInfo("UTC")).isoformat(),"weights":WEIGHTS,"current":live,"history":hist,"forward":fw,"coverage":{"symbols_with_historical_candidates":len(parts),"eligible_today":int((p.day==day).sum()),"errors":errors},"production_changed":False,"macro_context":read_macro(core,day)}
     save(root.parent/"score_research.json",result)
     return result
 def read_macro(core,day):
