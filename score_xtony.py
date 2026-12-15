@@ -202,8 +202,10 @@ def run(db,core,rad,report,root):
         save(snapshot,{"session":day,"published":datetime.now(ZoneInfo("UTC")).isoformat(),"version":VERSION,"rankings":live,"macro_context":macro})
     # Historical research once per session, never overwrites earlier frozen forward selections.
     hist=research(p,b.index)
+    today=p[(p.day==day)&p.symbol.isin(ok-bad)]
+    quality_by_symbol={r["symbol"]:round(float(r["BALANCED"]),2) for _,r in today.iterrows() if pd.notna(r["BALANCED"])}
     fw=forward(root,db,core,core.load(db,core.CFG["benchmark"]).loc[:day],day)
-    result={"version":VERSION,"session":day,"generated_utc":datetime.now(ZoneInfo("UTC")).isoformat(),"weights":WEIGHTS,"current":live,"history":hist,"forward":fw,"coverage":{"symbols_with_historical_candidates":len(parts),"eligible_today":int((p.day==day).sum()),"errors":errors},"production_changed":False,"macro_context":read_macro(core,day)}
+    result={"version":VERSION,"session":day,"generated_utc":datetime.now(ZoneInfo("UTC")).isoformat(),"weights":WEIGHTS,"current":live,"quality_by_symbol":quality_by_symbol,"history":hist,"forward":fw,"coverage":{"symbols_with_historical_candidates":len(parts),"eligible_today":int((p.day==day).sum()),"errors":errors},"production_changed":False,"macro_context":read_macro(core,day)}
     save(root.parent/"score_research.json",result)
     return result
 def read_macro(core,day):
