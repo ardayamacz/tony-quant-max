@@ -1,0 +1,1264 @@
+{
+  "generated_utc": "2026-12-15T14:34:39.825160+00:00",
+  "mode": "MARKET_DATA_UNVERIFIED",
+  "sources": [
+    "Yahoo Finance via yfinance (unofficial)"
+  ],
+  "fetch_success_this_run": 21,
+  "fetch_log": [
+    {
+      "time": "2026-12-15T14:34:38.527034+00:00",
+      "symbol": "XU100.IS",
+      "status": "ok",
+      "detail": "2234 bars; last 2026-12-14"
+    },
+    {
+      "time": "2026-12-15T14:34:38.241743+00:00",
+      "symbol": "SASA.IS",
+      "status": "ok",
+      "detail": "2262 bars; last 2026-12-14"
+    },
+    {
+      "time": "2026-12-15T14:34:37.980767+00:00",
+      "symbol": "MGROS.IS",
+      "status": "ok",
+      "detail": "2261 bars; last 2026-12-14"
+    },
+    {
+      "time": "2026-12-15T14:34:37.678054+00:00",
+      "symbol": "PGSUS.IS",
+      "status": "ok",
+      "detail": "2262 bars; last 2026-12-14"
+    },
+    {
+      "time": "2026-12-15T14:34:37.364699+00:00",
+      "symbol": "ENKAI.IS",
+      "status": "ok",
+      "detail": "2261 bars; last 2026-12-14"
+    },
+    {
+      "time": "2026-12-15T14:34:37.070087+00:00",
+      "symbol": "TTKOM.IS",
+      "status": "ok",
+      "detail": "2261 bars; last 2026-12-14"
+    },
+    {
+      "time": "2026-12-15T14:34:36.834482+00:00",
+      "symbol": "TCELL.IS",
+      "status": "ok",
+      "detail": "2261 bars; last 2026-12-14"
+    },
+    {
+      "time": "2026-12-15T14:34:36.443629+00:00",
+      "symbol": "TOASO.IS",
+      "status": "ok",
+      "detail": "2261 bars; last 2026-12-14"
+    },
+    {
+      "time": "2026-12-15T14:34:36.140228+00:00",
+      "symbol": "FROTO.IS",
+      "status": "ok",
+      "detail": "2262 bars; last 2026-12-14"
+    },
+    {
+      "time": "2026-12-15T14:34:35.880208+00:00",
+      "symbol": "SISE.IS",
+      "status": "ok",
+      "detail": "2261 bars; last 2026-12-14"
+    },
+    {
+      "time": "2026-12-15T14:34:35.569590+00:00",
+      "symbol": "EREGL.IS",
+      "status": "ok",
+      "detail": "2262 bars; last 2026-12-14"
+    },
+    {
+      "time": "2026-12-15T14:34:35.181106+00:00",
+      "symbol": "TUPRS.IS",
+      "status": "ok",
+      "detail": "2261 bars; last 2026-12-14"
+    },
+    {
+      "time": "2026-12-15T14:34:34.870115+00:00",
+      "symbol": "SAHOL.IS",
+      "status": "ok",
+      "detail": "2261 bars; last 2026-12-14"
+    },
+    {
+      "time": "2026-12-15T14:34:34.592720+00:00",
+      "symbol": "KCHOL.IS",
+      "status": "ok",
+      "detail": "2261 bars; last 2026-12-14"
+    },
+    {
+      "time": "2026-12-15T14:34:34.309521+00:00",
+      "symbol": "YKBNK.IS",
+      "status": "ok",
+      "detail": "2261 bars; last 2026-12-14"
+    },
+    {
+      "time": "2026-12-15T14:34:34.051098+00:00",
+      "symbol": "ISCTR.IS",
+      "status": "ok",
+      "detail": "2261 bars; last 2026-12-14"
+    },
+    {
+      "time": "2026-12-15T14:34:33.765306+00:00",
+      "symbol": "GARAN.IS",
+      "status": "ok",
+      "detail": "2261 bars; last 2026-12-14"
+    },
+    {
+      "time": "2026-12-15T14:34:33.471822+00:00",
+      "symbol": "AKBNK.IS",
+      "status": "ok",
+      "detail": "2261 bars; last 2026-12-14"
+    },
+    {
+      "time": "2026-12-15T14:34:33.163798+00:00",
+      "symbol": "BIMAS.IS",
+      "status": "ok",
+      "detail": "2262 bars; last 2026-12-14"
+    },
+    {
+      "time": "2026-12-15T14:34:32.883738+00:00",
+      "symbol": "ASELS.IS",
+      "status": "ok",
+      "detail": "2261 bars; last 2026-12-14"
+    },
+    {
+      "time": "2026-12-15T14:34:32.485145+00:00",
+      "symbol": "THYAO.IS",
+      "status": "ok",
+      "detail": "2261 bars; last 2026-12-14"
+    }
+  ],
+  "last_bar": "2026-12-14",
+  "coverage_symbols_including_benchmark": 21,
+  "requested_equities": 20,
+  "stored_bars": 47459,
+  "scan": [
+    {
+      "symbol": "TOASO.IS",
+      "last_bar": "2026-12-14",
+      "source": "Yahoo Finance via yfinance (unofficial)",
+      "momentum_20": 0.09451219512195119,
+      "relative_20": 0.17503204985066934,
+      "volume_ratio": 0.9809349467938501,
+      "rsi14": 60.53551839948113,
+      "volatility_20": 0.5151996474944082,
+      "above_ma100": true
+    },
+    {
+      "symbol": "THYAO.IS",
+      "last_bar": "2026-12-14",
+      "source": "Yahoo Finance via yfinance (unofficial)",
+      "momentum_20": 0.02859350850077269,
+      "relative_20": 0.10911336322949083,
+      "volume_ratio": 1.2158966948161716,
+      "rsi14": 67.01709186942807,
+      "volatility_20": 0.3001553687030133,
+      "above_ma100": true
+    },
+    {
+      "symbol": "PGSUS.IS",
+      "last_bar": "2026-12-14",
+      "source": "Yahoo Finance via yfinance (unofficial)",
+      "momentum_20": 0.010793631417410632,
+      "relative_20": 0.09131348614612878,
+      "volume_ratio": 1.4171332695412928,
+      "rsi14": 65.4147651368157,
+      "volatility_20": 0.3143395191668867,
+      "above_ma100": true
+    },
+    {
+      "symbol": "ASELS.IS",
+      "last_bar": "2026-12-14",
+      "source": "Yahoo Finance via yfinance (unofficial)",
+      "momentum_20": 0.005570335220813849,
+      "relative_20": 0.08609018994953199,
+      "volume_ratio": 0.8882494906733469,
+      "rsi14": 60.016345859881,
+      "volatility_20": 0.3755077283263341,
+      "above_ma100": false
+    },
+    {
+      "symbol": "BIMAS.IS",
+      "last_bar": "2026-12-14",
+      "source": "Yahoo Finance via yfinance (unofficial)",
+      "momentum_20": -0.016476552598225558,
+      "relative_20": 0.06404330213049259,
+      "volume_ratio": 1.3093979061353576,
+      "rsi14": 58.804263719690816,
+      "volatility_20": 0.25703153163148507,
+      "above_ma100": false
+    },
+    {
+      "symbol": "EREGL.IS",
+      "last_bar": "2026-12-14",
+      "source": "Yahoo Finance via yfinance (unofficial)",
+      "momentum_20": -0.0633147373755073,
+      "relative_20": 0.01720511735321084,
+      "volume_ratio": 1.034628951243447,
+      "rsi14": 44.58432797929193,
+      "volatility_20": 0.4621060417870597,
+      "above_ma100": false
+    },
+    {
+      "symbol": "GARAN.IS",
+      "last_bar": "2026-12-14",
+      "source": "Yahoo Finance via yfinance (unofficial)",
+      "momentum_20": -0.08194538675285057,
+      "relative_20": -0.0014255320241324254,
+      "volume_ratio": 0.8100416313930764,
+      "rsi14": 46.142364253985164,
+      "volatility_20": 0.23442462077337456,
+      "above_ma100": true
+    },
+    {
+      "symbol": "TUPRS.IS",
+      "last_bar": "2026-12-14",
+      "source": "Yahoo Finance via yfinance (unofficial)",
+      "momentum_20": -0.0919943820224719,
+      "relative_20": -0.011474527293753756,
+      "volume_ratio": 1.0201573378711792,
+      "rsi14": 43.13312653115978,
+      "volatility_20": 0.4507586313737848,
+      "above_ma100": false
+    },
+    {
+      "symbol": "ENKAI.IS",
+      "last_bar": "2026-12-14",
+      "source": "Yahoo Finance via yfinance (unofficial)",
+      "momentum_20": -0.09310758443027789,
+      "relative_20": -0.012587729701559747,
+      "volume_ratio": 1.3798235564775818,
+      "rsi14": 38.71442122489794,
+      "volatility_20": 0.32801702010620315,
+      "above_ma100": false
+    },
+    {
+      "symbol": "MGROS.IS",
+      "last_bar": "2026-12-14",
+      "source": "Yahoo Finance via yfinance (unofficial)",
+      "momentum_20": -0.11360000000000003,
+      "relative_20": -0.03308014527128189,
+      "volume_ratio": 1.0632523503796847,
+      "rsi14": 46.594764343427094,
+      "volatility_20": 0.34177437138255445,
+      "above_ma100": false
+    },
+    {
+      "symbol": "FROTO.IS",
+      "last_bar": "2026-12-14",
+      "source": "Yahoo Finance via yfinance (unofficial)",
+      "momentum_20": -0.12706487716578985,
+      "relative_20": -0.046545022437071704,
+      "volume_ratio": 1.1137258091187283,
+      "rsi14": 34.822002133297715,
+      "volatility_20": 0.36016289752384767,
+      "above_ma100": false
+    },
+    {
+      "symbol": "KCHOL.IS",
+      "last_bar": "2026-12-14",
+      "source": "Yahoo Finance via yfinance (unofficial)",
+      "momentum_20": -0.12749390242453618,
+      "relative_20": -0.04697404769581803,
+      "volume_ratio": 0.7866410059464637,
+      "rsi14": 35.19918942259605,
+      "volatility_20": 0.2812291934985032,
+      "above_ma100": false
+    },
+    {
+      "symbol": "TCELL.IS",
+      "last_bar": "2026-12-14",
+      "source": "Yahoo Finance via yfinance (unofficial)",
+      "momentum_20": -0.12806521360512746,
+      "relative_20": -0.047545358876409316,
+      "volume_ratio": 1.1110632564331167,
+      "rsi14": 39.92004844823613,
+      "volatility_20": 0.3314271413112178,
+      "above_ma100": false
+    },
+    {
+      "symbol": "SAHOL.IS",
+      "last_bar": "2026-12-14",
+      "source": "Yahoo Finance via yfinance (unofficial)",
+      "momentum_20": -0.13105075412108924,
+      "relative_20": -0.0505308993923711,
+      "volume_ratio": 0.7499024211157591,
+      "rsi14": 33.86926776261495,
+      "volatility_20": 0.26707537138703524,
+      "above_ma100": false
+    },
+    {
+      "symbol": "SISE.IS",
+      "last_bar": "2026-12-14",
+      "source": "Yahoo Finance via yfinance (unofficial)",
+      "momentum_20": -0.13547644353279065,
+      "relative_20": -0.054956588804072504,
+      "volume_ratio": 1.183902438025239,
+      "rsi14": 37.74154969434093,
+      "volatility_20": 0.32620143660969714,
+      "above_ma100": false
+    },
+    {
+      "symbol": "ISCTR.IS",
+      "last_bar": "2026-12-14",
+      "source": "Yahoo Finance via yfinance (unofficial)",
+      "momentum_20": -0.15442281829487614,
+      "relative_20": -0.073902963566158,
+      "volume_ratio": 0.8552928050000386,
+      "rsi14": 30.82679380035566,
+      "volatility_20": 0.2441886705885546,
+      "above_ma100": false
+    },
+    {
+      "symbol": "YKBNK.IS",
+      "last_bar": "2026-12-14",
+      "source": "Yahoo Finance via yfinance (unofficial)",
+      "momentum_20": -0.1670224200997501,
+      "relative_20": -0.08650256537103196,
+      "volume_ratio": 0.9784106771715786,
+      "rsi14": 30.9080026389656,
+      "volatility_20": 0.26457388092171874,
+      "above_ma100": false
+    },
+    {
+      "symbol": "SASA.IS",
+      "last_bar": "2026-12-14",
+      "source": "Yahoo Finance via yfinance (unofficial)",
+      "momentum_20": -0.18238998426062536,
+      "relative_20": -0.10187012953190722,
+      "volume_ratio": 2.0357584817373406,
+      "rsi14": 31.430599991720825,
+      "volatility_20": 0.37514207968498897,
+      "above_ma100": false
+    },
+    {
+      "symbol": "TTKOM.IS",
+      "last_bar": "2026-12-14",
+      "source": "Yahoo Finance via yfinance (unofficial)",
+      "momentum_20": -0.19140623224666364,
+      "relative_20": -0.1108863775179455,
+      "volume_ratio": 0.8176225715853609,
+      "rsi14": 32.839672334273814,
+      "volatility_20": 0.3448375212906431,
+      "above_ma100": false
+    },
+    {
+      "symbol": "AKBNK.IS",
+      "last_bar": "2026-12-14",
+      "source": "Yahoo Finance via yfinance (unofficial)",
+      "momentum_20": -0.19814022870501236,
+      "relative_20": -0.11762037397629421,
+      "volume_ratio": 0.8626078536621782,
+      "rsi14": 27.9544995135289,
+      "volatility_20": 0.25680779008738486,
+      "above_ma100": false
+    }
+  ],
+  "research": [
+    {
+      "id": "7725649bbb8dd4fe72ae48ac40bc36ddfa6a7c896f4ce32b7bbcee0cd9272f33",
+      "family": "breakout20_ma100_v1",
+      "symbol": "THYAO.IS",
+      "data_hash": "c4a7cb655222a87444547483637b54d8c0681e51e942d50964602c0926e4dce6",
+      "source": "Yahoo Finance via yfinance (unofficial)",
+      "research_cutoff": "2024-01-01",
+      "validation_from": "2022-04-25",
+      "validation_to": "2023-12-28",
+      "changes": 81,
+      "closed_trades_proxy": 40,
+      "effective_n": 287.09919683477614,
+      "hac_t": -1.0905208675846603,
+      "individual_block_p": 0.8481518481518482,
+      "family_trial_upper_count": 20,
+      "screening_threshold": 3,
+      "metrics": {
+        "bars": 419,
+        "net_return": 0.9779928133555587,
+        "cagr": 0.5071588002915728,
+        "max_drawdown": -0.08290229168688046,
+        "sharpe_zero_rf": 1.863749908301362,
+        "sortino_zero_rf": 4.367293789542057,
+        "daily_profit_factor_proxy": 2.0249662337341294
+      },
+      "benchmark": {
+        "bars": 419,
+        "net_return": 2.0005664129220557,
+        "cagr": 0.9364455604828645,
+        "max_drawdown": -0.26530471474168804,
+        "sharpe_zero_rf": 1.9164204088795305,
+        "sortino_zero_rf": 2.8950126604712243,
+        "daily_profit_factor_proxy": 1.4207618390601744
+      },
+      "double_cost_positive_excess": false,
+      "gates": [
+        false,
+        false,
+        false,
+        "INCOMPLETE: full selection bootstrap and stress suite not implemented",
+        "LOCKED: holdout not evaluated"
+      ],
+      "status": "EXPLORATORY_ONLY / NOT APPROVED"
+    },
+    {
+      "id": "74612aa46a5625b6dead7b1801c493a3039e6b73fd1e1b313645c4de6a8d62a0",
+      "family": "breakout20_ma100_v1",
+      "symbol": "ASELS.IS",
+      "data_hash": "ed806a0b0458cd84ee54c4838c4d8731df01236dac35825e70ac6e8effbd1b2e",
+      "source": "Yahoo Finance via yfinance (unofficial)",
+      "research_cutoff": "2024-01-01",
+      "validation_from": "2022-04-25",
+      "validation_to": "2023-12-28",
+      "changes": 67,
+      "closed_trades_proxy": 33,
+      "effective_n": 232.46295170090949,
+      "hac_t": -1.9256871650173173,
+      "individual_block_p": 0.968031968031968,
+      "family_trial_upper_count": 20,
+      "screening_threshold": 3,
+      "metrics": {
+        "bars": 419,
+        "net_return": 0.3005588528317851,
+        "cagr": 0.1712279770013021,
+        "max_drawdown": -0.17764726849184753,
+        "sharpe_zero_rf": 0.7450215393006836,
+        "sortino_zero_rf": 1.2350369127816618,
+        "daily_profit_factor_proxy": 1.3743946936828408
+      },
+      "benchmark": {
+        "bars": 419,
+        "net_return": 2.0005664129220557,
+        "cagr": 0.9364455604828645,
+        "max_drawdown": -0.26530471474168804,
+        "sharpe_zero_rf": 1.9164204088795305,
+        "sortino_zero_rf": 2.8950126604712243,
+        "daily_profit_factor_proxy": 1.4207618390601744
+      },
+      "double_cost_positive_excess": false,
+      "gates": [
+        false,
+        false,
+        false,
+        "INCOMPLETE: full selection bootstrap and stress suite not implemented",
+        "LOCKED: holdout not evaluated"
+      ],
+      "status": "EXPLORATORY_ONLY / NOT APPROVED"
+    },
+    {
+      "id": "9fc3424109bb2ec9259aeadb2902aafc5d2439265bbd9b55e7f10c10e16e0772",
+      "family": "breakout20_ma100_v1",
+      "symbol": "BIMAS.IS",
+      "data_hash": "a8f51ed80c0921acca3fc6a0791395d1fed4b239e9b623d71a6e6847b56a9c43",
+      "source": "Yahoo Finance via yfinance (unofficial)",
+      "research_cutoff": "2024-01-01",
+      "validation_from": "2022-04-25",
+      "validation_to": "2023-12-28",
+      "changes": 89,
+      "closed_trades_proxy": 44,
+      "effective_n": 231.1077975192578,
+      "hac_t": -2.4429344843936667,
+      "individual_block_p": 0.994005994005994,
+      "family_trial_upper_count": 20,
+      "screening_threshold": 3,
+      "metrics": {
+        "bars": 419,
+        "net_return": -0.08517087806265278,
+        "cagr": -0.05213032701216336,
+        "max_drawdown": -0.3492932920591467,
+        "sharpe_zero_rf": -0.15508715274689322,
+        "sortino_zero_rf": -0.21275537261205496,
+        "daily_profit_factor_proxy": 0.9429198368306613
+      },
+      "benchmark": {
+        "bars": 419,
+        "net_return": 2.0005664129220557,
+        "cagr": 0.9364455604828645,
+        "max_drawdown": -0.26530471474168804,
+        "sharpe_zero_rf": 1.9164204088795305,
+        "sortino_zero_rf": 2.8950126604712243,
+        "daily_profit_factor_proxy": 1.4207618390601744
+      },
+      "double_cost_positive_excess": false,
+      "gates": [
+        false,
+        false,
+        false,
+        "INCOMPLETE: full selection bootstrap and stress suite not implemented",
+        "LOCKED: holdout not evaluated"
+      ],
+      "status": "EXPLORATORY_ONLY / NOT APPROVED"
+    },
+    {
+      "id": "a24d7e511c9a3c2f1f749fae434a98cac1ccead46a312a3240e74cbc82872370",
+      "family": "breakout20_ma100_v1",
+      "symbol": "AKBNK.IS",
+      "data_hash": "77be4577ce809b925de986e4e96224272d8ee7160b2a514286c835f23b47c827",
+      "source": "Yahoo Finance via yfinance (unofficial)",
+      "research_cutoff": "2024-01-01",
+      "validation_from": "2022-04-25",
+      "validation_to": "2023-12-28",
+      "changes": 70,
+      "closed_trades_proxy": 35,
+      "effective_n": 204.76562372178893,
+      "hac_t": -1.9187171944871904,
+      "individual_block_p": 0.968031968031968,
+      "family_trial_upper_count": 20,
+      "screening_threshold": 3,
+      "metrics": {
+        "bars": 419,
+        "net_return": 0.19013239425935669,
+        "cagr": 0.1103641128076076,
+        "max_drawdown": -0.2531430024265098,
+        "sharpe_zero_rf": 0.4991680737276567,
+        "sortino_zero_rf": 0.7668509640035287,
+        "daily_profit_factor_proxy": 1.2383917238155846
+      },
+      "benchmark": {
+        "bars": 419,
+        "net_return": 2.0005664129220557,
+        "cagr": 0.9364455604828645,
+        "max_drawdown": -0.26530471474168804,
+        "sharpe_zero_rf": 1.9164204088795305,
+        "sortino_zero_rf": 2.8950126604712243,
+        "daily_profit_factor_proxy": 1.4207618390601744
+      },
+      "double_cost_positive_excess": false,
+      "gates": [
+        false,
+        false,
+        false,
+        "INCOMPLETE: full selection bootstrap and stress suite not implemented",
+        "LOCKED: holdout not evaluated"
+      ],
+      "status": "EXPLORATORY_ONLY / NOT APPROVED"
+    },
+    {
+      "id": "0106949287946d9b4ac313a6ed540c1ab19aff059ccb4573555cbed0c4501a3b",
+      "family": "breakout20_ma100_v1",
+      "symbol": "GARAN.IS",
+      "data_hash": "040ed1300b5a9b5fa62f5ecc9954c11cebf846a17885ef70f026e0db2f6336ee",
+      "source": "Yahoo Finance via yfinance (unofficial)",
+      "research_cutoff": "2024-01-01",
+      "validation_from": "2022-04-25",
+      "validation_to": "2023-12-28",
+      "changes": 67,
+      "closed_trades_proxy": 33,
+      "effective_n": 263.99124340672455,
+      "hac_t": -1.506191470017166,
+      "individual_block_p": 0.9230769230769231,
+      "family_trial_upper_count": 20,
+      "screening_threshold": 3,
+      "metrics": {
+        "bars": 419,
+        "net_return": 0.4065766516448226,
+        "cagr": 0.22775075430805458,
+        "max_drawdown": -0.26727841067111746,
+        "sharpe_zero_rf": 0.8072390281700006,
+        "sortino_zero_rf": 1.4389362659597544,
+        "daily_profit_factor_proxy": 1.4096353865170512
+      },
+      "benchmark": {
+        "bars": 419,
+        "net_return": 2.0005664129220557,
+        "cagr": 0.9364455604828645,
+        "max_drawdown": -0.26530471474168804,
+        "sharpe_zero_rf": 1.9164204088795305,
+        "sortino_zero_rf": 2.8950126604712243,
+        "daily_profit_factor_proxy": 1.4207618390601744
+      },
+      "double_cost_positive_excess": false,
+      "gates": [
+        false,
+        false,
+        false,
+        "INCOMPLETE: full selection bootstrap and stress suite not implemented",
+        "LOCKED: holdout not evaluated"
+      ],
+      "status": "EXPLORATORY_ONLY / NOT APPROVED"
+    },
+    {
+      "id": "6a00a0056be70237889597510b5f6498e1e981695d472ab29351ba00f88f0540",
+      "family": "breakout20_ma100_v1",
+      "symbol": "ISCTR.IS",
+      "data_hash": "190ea431c856e9a7f7e966b27f54483bfeac310112b23b95ec1e80584c438653",
+      "source": "Yahoo Finance via yfinance (unofficial)",
+      "research_cutoff": "2024-01-01",
+      "validation_from": "2022-04-25",
+      "validation_to": "2023-12-28",
+      "changes": 66,
+      "closed_trades_proxy": 33,
+      "effective_n": 230.01922998874292,
+      "hac_t": -1.501787279099772,
+      "individual_block_p": 0.9250749250749251,
+      "family_trial_upper_count": 20,
+      "screening_threshold": 3,
+      "metrics": {
+        "bars": 419,
+        "net_return": 0.44645093574994776,
+        "cagr": 0.24856678063842752,
+        "max_drawdown": -0.23871808893023128,
+        "sharpe_zero_rf": 0.7653734193573876,
+        "sortino_zero_rf": 1.2512778229474184,
+        "daily_profit_factor_proxy": 1.3631521559898978
+      },
+      "benchmark": {
+        "bars": 419,
+        "net_return": 2.0005664129220557,
+        "cagr": 0.9364455604828645,
+        "max_drawdown": -0.26530471474168804,
+        "sharpe_zero_rf": 1.9164204088795305,
+        "sortino_zero_rf": 2.8950126604712243,
+        "daily_profit_factor_proxy": 1.4207618390601744
+      },
+      "double_cost_positive_excess": false,
+      "gates": [
+        false,
+        false,
+        false,
+        "INCOMPLETE: full selection bootstrap and stress suite not implemented",
+        "LOCKED: holdout not evaluated"
+      ],
+      "status": "EXPLORATORY_ONLY / NOT APPROVED"
+    },
+    {
+      "id": "d2708a7f291188debc132f69fcc73191cb956e5a4bb7307e3716eedd194051fa",
+      "family": "breakout20_ma100_v1",
+      "symbol": "YKBNK.IS",
+      "data_hash": "ac0d2a683f252313b1527ae39dfb26be94f761f419aa131bbe4a821f9ceb21df",
+      "source": "Yahoo Finance via yfinance (unofficial)",
+      "research_cutoff": "2024-01-01",
+      "validation_from": "2022-04-25",
+      "validation_to": "2023-12-28",
+      "changes": 77,
+      "closed_trades_proxy": 38,
+      "effective_n": 217.44264770452733,
+      "hac_t": -2.602863810600202,
+      "individual_block_p": 0.993006993006993,
+      "family_trial_upper_count": 20,
+      "screening_threshold": 3,
+      "metrics": {
+        "bars": 419,
+        "net_return": -0.17815170181050355,
+        "cagr": -0.11130450343692133,
+        "max_drawdown": -0.42182222065524977,
+        "sharpe_zero_rf": -0.20086739060558062,
+        "sortino_zero_rf": -0.2840632906063261,
+        "daily_profit_factor_proxy": 0.9187504257380559
+      },
+      "benchmark": {
+        "bars": 419,
+        "net_return": 2.0005664129220557,
+        "cagr": 0.9364455604828645,
+        "max_drawdown": -0.26530471474168804,
+        "sharpe_zero_rf": 1.9164204088795305,
+        "sortino_zero_rf": 2.8950126604712243,
+        "daily_profit_factor_proxy": 1.4207618390601744
+      },
+      "double_cost_positive_excess": false,
+      "gates": [
+        false,
+        false,
+        false,
+        "INCOMPLETE: full selection bootstrap and stress suite not implemented",
+        "LOCKED: holdout not evaluated"
+      ],
+      "status": "EXPLORATORY_ONLY / NOT APPROVED"
+    },
+    {
+      "id": "e592f9016de63774c7d50fcb9c11b68c1c2089e76243a65c45e1136c6855cdef",
+      "family": "breakout20_ma100_v1",
+      "symbol": "KCHOL.IS",
+      "data_hash": "85e11b70f5546a4f8d778d2b8b92ce08df27a849c1595cb1e61abe22e70a307b",
+      "source": "Yahoo Finance via yfinance (unofficial)",
+      "research_cutoff": "2024-01-01",
+      "validation_from": "2022-04-25",
+      "validation_to": "2023-12-28",
+      "changes": 82,
+      "closed_trades_proxy": 41,
+      "effective_n": 208.530967567912,
+      "hac_t": -2.8982530667629818,
+      "individual_block_p": 0.998001998001998,
+      "family_trial_upper_count": 20,
+      "screening_threshold": 3,
+      "metrics": {
+        "bars": 419,
+        "net_return": -0.1845644995540353,
+        "cagr": -0.11548158200582181,
+        "max_drawdown": -0.28706929473182896,
+        "sharpe_zero_rf": -0.39093841719450356,
+        "sortino_zero_rf": -0.5372001180298325,
+        "daily_profit_factor_proxy": 0.8491100172270039
+      },
+      "benchmark": {
+        "bars": 419,
+        "net_return": 2.0005664129220557,
+        "cagr": 0.9364455604828645,
+        "max_drawdown": -0.26530471474168804,
+        "sharpe_zero_rf": 1.9164204088795305,
+        "sortino_zero_rf": 2.8950126604712243,
+        "daily_profit_factor_proxy": 1.4207618390601744
+      },
+      "double_cost_positive_excess": false,
+      "gates": [
+        false,
+        false,
+        false,
+        "INCOMPLETE: full selection bootstrap and stress suite not implemented",
+        "LOCKED: holdout not evaluated"
+      ],
+      "status": "EXPLORATORY_ONLY / NOT APPROVED"
+    },
+    {
+      "id": "0d0d045c96734b07726295cedebe5c224784d29553377bbeb59345fee0bcdd23",
+      "family": "breakout20_ma100_v1",
+      "symbol": "SAHOL.IS",
+      "data_hash": "d96ae197aca293ea4c675a3ce082e71087ed06821a7e8ab78f7625ca83085080",
+      "source": "Yahoo Finance via yfinance (unofficial)",
+      "research_cutoff": "2024-01-01",
+      "validation_from": "2022-04-25",
+      "validation_to": "2023-12-28",
+      "changes": 82,
+      "closed_trades_proxy": 41,
+      "effective_n": 196.8880822460092,
+      "hac_t": -2.9591344794161993,
+      "individual_block_p": 0.997002997002997,
+      "family_trial_upper_count": 20,
+      "screening_threshold": 3,
+      "metrics": {
+        "bars": 419,
+        "net_return": -0.1812786778240455,
+        "cagr": -0.1133396802475245,
+        "max_drawdown": -0.35340925083047325,
+        "sharpe_zero_rf": -0.4555353608927893,
+        "sortino_zero_rf": -0.5734440614870411,
+        "daily_profit_factor_proxy": 0.8310416616515036
+      },
+      "benchmark": {
+        "bars": 419,
+        "net_return": 2.0005664129220557,
+        "cagr": 0.9364455604828645,
+        "max_drawdown": -0.26530471474168804,
+        "sharpe_zero_rf": 1.9164204088795305,
+        "sortino_zero_rf": 2.8950126604712243,
+        "daily_profit_factor_proxy": 1.4207618390601744
+      },
+      "double_cost_positive_excess": false,
+      "gates": [
+        false,
+        false,
+        false,
+        "INCOMPLETE: full selection bootstrap and stress suite not implemented",
+        "LOCKED: holdout not evaluated"
+      ],
+      "status": "EXPLORATORY_ONLY / NOT APPROVED"
+    },
+    {
+      "id": "ca865e512caf5569f29286582bf71e3fb5f7456ca59e60c5c243bf485ff7e2e2",
+      "family": "breakout20_ma100_v1",
+      "symbol": "TUPRS.IS",
+      "data_hash": "d19bd5cc1593f74f32673cfcc52dafe069eb6ef781b91c2887fa162db6842d57",
+      "source": "Yahoo Finance via yfinance (unofficial)",
+      "research_cutoff": "2024-01-01",
+      "validation_from": "2022-04-25",
+      "validation_to": "2023-12-28",
+      "changes": 76,
+      "closed_trades_proxy": 38,
+      "effective_n": 243.347925476244,
+      "hac_t": -1.408645809324152,
+      "individual_block_p": 0.916083916083916,
+      "family_trial_upper_count": 20,
+      "screening_threshold": 3,
+      "metrics": {
+        "bars": 419,
+        "net_return": 0.6968030666967766,
+        "cagr": 0.3743827387379264,
+        "max_drawdown": -0.08720337361058228,
+        "sharpe_zero_rf": 1.646313768161584,
+        "sortino_zero_rf": 3.43616708227136,
+        "daily_profit_factor_proxy": 1.9133664017080751
+      },
+      "benchmark": {
+        "bars": 419,
+        "net_return": 2.0005664129220557,
+        "cagr": 0.9364455604828645,
+        "max_drawdown": -0.26530471474168804,
+        "sharpe_zero_rf": 1.9164204088795305,
+        "sortino_zero_rf": 2.8950126604712243,
+        "daily_profit_factor_proxy": 1.4207618390601744
+      },
+      "double_cost_positive_excess": false,
+      "gates": [
+        false,
+        false,
+        false,
+        "INCOMPLETE: full selection bootstrap and stress suite not implemented",
+        "LOCKED: holdout not evaluated"
+      ],
+      "status": "EXPLORATORY_ONLY / NOT APPROVED"
+    },
+    {
+      "id": "ff69b242a07df77aff1acc006bf395309c341838317593b5f3ff88dcd6d964cc",
+      "family": "breakout20_ma100_v1",
+      "symbol": "EREGL.IS",
+      "data_hash": "39f7035397153fb2108deb604d08116d55fb8a2c5e19c1edf6af6f0884e3b0cd",
+      "source": "Yahoo Finance via yfinance (unofficial)",
+      "research_cutoff": "2024-01-01",
+      "validation_from": "2022-04-25",
+      "validation_to": "2023-12-28",
+      "changes": 45,
+      "closed_trades_proxy": 22,
+      "effective_n": 210.54181727416702,
+      "hac_t": -3.0105495753953164,
+      "individual_block_p": 0.998001998001998,
+      "family_trial_upper_count": 20,
+      "screening_threshold": 3,
+      "metrics": {
+        "bars": 419,
+        "net_return": -0.20036744785221905,
+        "cagr": -0.1258313645206237,
+        "max_drawdown": -0.20036744785221905,
+        "sharpe_zero_rf": -0.6128140235415713,
+        "sortino_zero_rf": -0.9095008188509279,
+        "daily_profit_factor_proxy": 0.6910585799169535
+      },
+      "benchmark": {
+        "bars": 419,
+        "net_return": 2.0005664129220557,
+        "cagr": 0.9364455604828645,
+        "max_drawdown": -0.26530471474168804,
+        "sharpe_zero_rf": 1.9164204088795305,
+        "sortino_zero_rf": 2.8950126604712243,
+        "daily_profit_factor_proxy": 1.4207618390601744
+      },
+      "double_cost_positive_excess": false,
+      "gates": [
+        false,
+        false,
+        false,
+        "INCOMPLETE: full selection bootstrap and stress suite not implemented",
+        "LOCKED: holdout not evaluated"
+      ],
+      "status": "EXPLORATORY_ONLY / NOT APPROVED"
+    },
+    {
+      "id": "dd2836646a03f480adc136b1b3cfec0ac048e05cfaafc596f2144a95f590dd9f",
+      "family": "breakout20_ma100_v1",
+      "symbol": "SISE.IS",
+      "data_hash": "53e85715fa3efc18615becda47964d6e4a1421d9180dcb7fb2f127412314e53a",
+      "source": "Yahoo Finance via yfinance (unofficial)",
+      "research_cutoff": "2024-01-01",
+      "validation_from": "2022-04-25",
+      "validation_to": "2023-12-28",
+      "changes": 87,
+      "closed_trades_proxy": 43,
+      "effective_n": 230.4622881644446,
+      "hac_t": -2.9146512598610737,
+      "individual_block_p": 0.997002997002997,
+      "family_trial_upper_count": 20,
+      "screening_threshold": 3,
+      "metrics": {
+        "bars": 419,
+        "net_return": -0.17696828274834409,
+        "cagr": -0.11053508632884701,
+        "max_drawdown": -0.2556459001375878,
+        "sharpe_zero_rf": -0.6108088864421513,
+        "sortino_zero_rf": -0.8255355409833179,
+        "daily_profit_factor_proxy": 0.7896578009514719
+      },
+      "benchmark": {
+        "bars": 419,
+        "net_return": 2.0005664129220557,
+        "cagr": 0.9364455604828645,
+        "max_drawdown": -0.26530471474168804,
+        "sharpe_zero_rf": 1.9164204088795305,
+        "sortino_zero_rf": 2.8950126604712243,
+        "daily_profit_factor_proxy": 1.4207618390601744
+      },
+      "double_cost_positive_excess": false,
+      "gates": [
+        false,
+        false,
+        false,
+        "INCOMPLETE: full selection bootstrap and stress suite not implemented",
+        "LOCKED: holdout not evaluated"
+      ],
+      "status": "EXPLORATORY_ONLY / NOT APPROVED"
+    },
+    {
+      "id": "a93d74fc34f6c9589e5ccc458e25ddcb0bee0178525f4e1a39fc2275a3ca57f3",
+      "family": "breakout20_ma100_v1",
+      "symbol": "FROTO.IS",
+      "data_hash": "9a7d82af49d9262deee00a38df9f4766006b25790710e8b88ab09212c5c6205b",
+      "source": "Yahoo Finance via yfinance (unofficial)",
+      "research_cutoff": "2024-01-01",
+      "validation_from": "2022-04-25",
+      "validation_to": "2023-12-28",
+      "changes": 70,
+      "closed_trades_proxy": 35,
+      "effective_n": 237.4554259877998,
+      "hac_t": -2.6821592133743315,
+      "individual_block_p": 0.996003996003996,
+      "family_trial_upper_count": 20,
+      "screening_threshold": 3,
+      "metrics": {
+        "bars": 419,
+        "net_return": -0.11091446107044467,
+        "cagr": -0.06826369939037236,
+        "max_drawdown": -0.30859645780174716,
+        "sharpe_zero_rf": -0.2859923413363281,
+        "sortino_zero_rf": -0.3631926752257965,
+        "daily_profit_factor_proxy": 0.8787023456147306
+      },
+      "benchmark": {
+        "bars": 419,
+        "net_return": 2.0005664129220557,
+        "cagr": 0.9364455604828645,
+        "max_drawdown": -0.26530471474168804,
+        "sharpe_zero_rf": 1.9164204088795305,
+        "sortino_zero_rf": 2.8950126604712243,
+        "daily_profit_factor_proxy": 1.4207618390601744
+      },
+      "double_cost_positive_excess": false,
+      "gates": [
+        false,
+        false,
+        false,
+        "INCOMPLETE: full selection bootstrap and stress suite not implemented",
+        "LOCKED: holdout not evaluated"
+      ],
+      "status": "EXPLORATORY_ONLY / NOT APPROVED"
+    },
+    {
+      "id": "b3621859bd4f63231b520762cbad5015b7d869dc7be96341af6061f41dc19352",
+      "family": "breakout20_ma100_v1",
+      "symbol": "TOASO.IS",
+      "data_hash": "91e8d77a3a4fe4f6c4faf0b0bb663a5f25d7a27a375c84f4d10422418aa415b9",
+      "source": "Yahoo Finance via yfinance (unofficial)",
+      "research_cutoff": "2024-01-01",
+      "validation_from": "2022-04-25",
+      "validation_to": "2023-12-28",
+      "changes": 66,
+      "closed_trades_proxy": 33,
+      "effective_n": 189.99263278126872,
+      "hac_t": -2.269717141399545,
+      "individual_block_p": 0.987012987012987,
+      "family_trial_upper_count": 20,
+      "screening_threshold": 3,
+      "metrics": {
+        "bars": 419,
+        "net_return": 0.09151200979355956,
+        "cagr": 0.054075131473630966,
+        "max_drawdown": -0.30134974410444093,
+        "sharpe_zero_rf": 0.3453243146791407,
+        "sortino_zero_rf": 0.5825165484733114,
+        "daily_profit_factor_proxy": 1.155609230702636
+      },
+      "benchmark": {
+        "bars": 419,
+        "net_return": 2.0005664129220557,
+        "cagr": 0.9364455604828645,
+        "max_drawdown": -0.26530471474168804,
+        "sharpe_zero_rf": 1.9164204088795305,
+        "sortino_zero_rf": 2.8950126604712243,
+        "daily_profit_factor_proxy": 1.4207618390601744
+      },
+      "double_cost_positive_excess": false,
+      "gates": [
+        false,
+        false,
+        false,
+        "INCOMPLETE: full selection bootstrap and stress suite not implemented",
+        "LOCKED: holdout not evaluated"
+      ],
+      "status": "EXPLORATORY_ONLY / NOT APPROVED"
+    },
+    {
+      "id": "fddc9bb35f821a11b3adc8e6a89e8b48d19a6ac3f69117bc46e968b67dff8749",
+      "family": "breakout20_ma100_v1",
+      "symbol": "TCELL.IS",
+      "data_hash": "5e22b5636302ffd035b9c09c43dcceff6b17752e9f83d38f25ac575b9f10b486",
+      "source": "Yahoo Finance via yfinance (unofficial)",
+      "research_cutoff": "2024-01-01",
+      "validation_from": "2022-04-25",
+      "validation_to": "2023-12-28",
+      "changes": 68,
+      "closed_trades_proxy": 34,
+      "effective_n": 259.48464370099947,
+      "hac_t": -2.7902255245369716,
+      "individual_block_p": 0.995004995004995,
+      "family_trial_upper_count": 20,
+      "screening_threshold": 3,
+      "metrics": {
+        "bars": 419,
+        "net_return": -0.12030440512375451,
+        "cagr": -0.07419454493972222,
+        "max_drawdown": -0.24573830288302967,
+        "sharpe_zero_rf": -0.2634392793185333,
+        "sortino_zero_rf": -0.3590004439646335,
+        "daily_profit_factor_proxy": 0.8982940165812466
+      },
+      "benchmark": {
+        "bars": 419,
+        "net_return": 2.0005664129220557,
+        "cagr": 0.9364455604828645,
+        "max_drawdown": -0.26530471474168804,
+        "sharpe_zero_rf": 1.9164204088795305,
+        "sortino_zero_rf": 2.8950126604712243,
+        "daily_profit_factor_proxy": 1.4207618390601744
+      },
+      "double_cost_positive_excess": false,
+      "gates": [
+        false,
+        false,
+        false,
+        "INCOMPLETE: full selection bootstrap and stress suite not implemented",
+        "LOCKED: holdout not evaluated"
+      ],
+      "status": "EXPLORATORY_ONLY / NOT APPROVED"
+    },
+    {
+      "id": "8bef7a871a1518038dff46c2b29129722ed8514a8aaab482f24c5a0bc3a9489b",
+      "family": "breakout20_ma100_v1",
+      "symbol": "TTKOM.IS",
+      "data_hash": "3db0f843ebc8f7d1db80dfee7d0eb461911298b8755f6cff5c1da689f68a7999",
+      "source": "Yahoo Finance via yfinance (unofficial)",
+      "research_cutoff": "2024-01-01",
+      "validation_from": "2022-04-25",
+      "validation_to": "2023-12-28",
+      "changes": 62,
+      "closed_trades_proxy": 31,
+      "effective_n": 218.07854955192175,
+      "hac_t": -2.3001166523475454,
+      "individual_block_p": 0.9760239760239761,
+      "family_trial_upper_count": 20,
+      "screening_threshold": 3,
+      "metrics": {
+        "bars": 419,
+        "net_return": 0.0012179562657874676,
+        "cagr": 0.0007323401543168906,
+        "max_drawdown": -0.2735850379173378,
+        "sharpe_zero_rf": 0.11155435392667137,
+        "sortino_zero_rf": 0.17306283526577632,
+        "daily_profit_factor_proxy": 1.0504544543489858
+      },
+      "benchmark": {
+        "bars": 419,
+        "net_return": 2.0005664129220557,
+        "cagr": 0.9364455604828645,
+        "max_drawdown": -0.26530471474168804,
+        "sharpe_zero_rf": 1.9164204088795305,
+        "sortino_zero_rf": 2.8950126604712243,
+        "daily_profit_factor_proxy": 1.4207618390601744
+      },
+      "double_cost_positive_excess": false,
+      "gates": [
+        false,
+        false,
+        false,
+        "INCOMPLETE: full selection bootstrap and stress suite not implemented",
+        "LOCKED: holdout not evaluated"
+      ],
+      "status": "EXPLORATORY_ONLY / NOT APPROVED"
+    },
+    {
+      "id": "8982982e518ffe2bda88cbcf0524cd0ef26163055a653079c38e59f79dc710f5",
+      "family": "breakout20_ma100_v1",
+      "symbol": "ENKAI.IS",
+      "data_hash": "9fda2f23efe1a46fdedde8442bdc56b96d40bad7e49d84f55f6340b1ef8e924e",
+      "source": "Yahoo Finance via yfinance (unofficial)",
+      "research_cutoff": "2024-01-01",
+      "validation_from": "2022-04-25",
+      "validation_to": "2023-12-28",
+      "changes": 65,
+      "closed_trades_proxy": 32,
+      "effective_n": 255.4751830986145,
+      "hac_t": -2.3063823722959165,
+      "individual_block_p": 0.99000999000999,
+      "family_trial_upper_count": 20,
+      "screening_threshold": 3,
+      "metrics": {
+        "bars": 419,
+        "net_return": 0.04874000691531277,
+        "cagr": 0.029035357504557657,
+        "max_drawdown": -0.17508148645567556,
+        "sharpe_zero_rf": 0.24318994992579462,
+        "sortino_zero_rf": 0.43774986628545487,
+        "daily_profit_factor_proxy": 1.1134690877747264
+      },
+      "benchmark": {
+        "bars": 419,
+        "net_return": 2.0005664129220557,
+        "cagr": 0.9364455604828645,
+        "max_drawdown": -0.26530471474168804,
+        "sharpe_zero_rf": 1.9164204088795305,
+        "sortino_zero_rf": 2.8950126604712243,
+        "daily_profit_factor_proxy": 1.4207618390601744
+      },
+      "double_cost_positive_excess": false,
+      "gates": [
+        false,
+        false,
+        false,
+        "INCOMPLETE: full selection bootstrap and stress suite not implemented",
+        "LOCKED: holdout not evaluated"
+      ],
+      "status": "EXPLORATORY_ONLY / NOT APPROVED"
+    },
+    {
+      "id": "7a6041c9814ca338d2b0ed53242f16f1c4c2db714656e5fb45cd60f7fd1c8a05",
+      "family": "breakout20_ma100_v1",
+      "symbol": "PGSUS.IS",
+      "data_hash": "1a06099ab54008fff350299e40ed679df9cd58582771f41674a2970265ce406b",
+      "source": "Yahoo Finance via yfinance (unofficial)",
+      "research_cutoff": "2024-01-01",
+      "validation_from": "2022-04-25",
+      "validation_to": "2023-12-28",
+      "changes": 61,
+      "closed_trades_proxy": 31,
+      "effective_n": 269.6216016599122,
+      "hac_t": -1.0885128970251485,
+      "individual_block_p": 0.8731268731268731,
+      "family_trial_upper_count": 20,
+      "screening_threshold": 3,
+      "metrics": {
+        "bars": 419,
+        "net_return": 1.0737684858409229,
+        "cagr": 0.5506356231386127,
+        "max_drawdown": -0.1186594690286823,
+        "sharpe_zero_rf": 2.0997483338621334,
+        "sortino_zero_rf": 4.655177727307632,
+        "daily_profit_factor_proxy": 2.4975991974649663
+      },
+      "benchmark": {
+        "bars": 419,
+        "net_return": 2.0005664129220557,
+        "cagr": 0.9364455604828645,
+        "max_drawdown": -0.26530471474168804,
+        "sharpe_zero_rf": 1.9164204088795305,
+        "sortino_zero_rf": 2.8950126604712243,
+        "daily_profit_factor_proxy": 1.4207618390601744
+      },
+      "double_cost_positive_excess": false,
+      "gates": [
+        false,
+        false,
+        false,
+        "INCOMPLETE: full selection bootstrap and stress suite not implemented",
+        "LOCKED: holdout not evaluated"
+      ],
+      "status": "EXPLORATORY_ONLY / NOT APPROVED"
+    },
+    {
+      "id": "ef929197eba4c8f149e73f6578acce8af559fb38543aeb8ed54fd1b1261f3b9b",
+      "family": "breakout20_ma100_v1",
+      "symbol": "MGROS.IS",
+      "data_hash": "c68c9d326ec402233d0093c57a6e3cda41cd322d855d967ab62ce934033a374b",
+      "source": "Yahoo Finance via yfinance (unofficial)",
+      "research_cutoff": "2024-01-01",
+      "validation_from": "2022-04-25",
+      "validation_to": "2023-12-28",
+      "changes": 86,
+      "closed_trades_proxy": 43,
+      "effective_n": 232.1636621176481,
+      "hac_t": -1.9083394472728035,
+      "individual_block_p": 0.975024975024975,
+      "family_trial_upper_count": 20,
+      "screening_threshold": 3,
+      "metrics": {
+        "bars": 419,
+        "net_return": 0.3146231614837127,
+        "cagr": 0.17882921077029668,
+        "max_drawdown": -0.1543929542437652,
+        "sharpe_zero_rf": 0.8734443722684553,
+        "sortino_zero_rf": 1.4072692460226304,
+        "daily_profit_factor_proxy": 1.33879405841105
+      },
+      "benchmark": {
+        "bars": 419,
+        "net_return": 2.0005664129220557,
+        "cagr": 0.9364455604828645,
+        "max_drawdown": -0.26530471474168804,
+        "sharpe_zero_rf": 1.9164204088795305,
+        "sortino_zero_rf": 2.8950126604712243,
+        "daily_profit_factor_proxy": 1.4207618390601744
+      },
+      "double_cost_positive_excess": false,
+      "gates": [
+        false,
+        false,
+        false,
+        "INCOMPLETE: full selection bootstrap and stress suite not implemented",
+        "LOCKED: holdout not evaluated"
+      ],
+      "status": "EXPLORATORY_ONLY / NOT APPROVED"
+    },
+    {
+      "id": "b42be6513ef818ae9cae6070ef793a3336621e86d4b69cd4b8441c1a574a95af",
+      "family": "breakout20_ma100_v1",
+      "symbol": "SASA.IS",
+      "data_hash": "0233e54b61f1488572fd412f691e2828a1f095cd5fd83cc0436f7ca4bdf586f2",
+      "source": "Yahoo Finance via yfinance (unofficial)",
+      "research_cutoff": "2024-01-01",
+      "validation_from": "2022-04-25",
+      "validation_to": "2023-12-28",
+      "changes": 53,
+      "closed_trades_proxy": 26,
+      "effective_n": 252.6652243734677,
+      "hac_t": -0.8168469393009239,
+      "individual_block_p": 0.8121878121878122,
+      "family_trial_upper_count": 20,
+      "screening_threshold": 3,
+      "metrics": {
+        "bars": 419,
+        "net_return": 0.988396274540871,
+        "cagr": 0.5119214028447685,
+        "max_drawdown": -0.23596214821554162,
+        "sharpe_zero_rf": 1.507528068502939,
+        "sortino_zero_rf": 2.6448032012008675,
+        "daily_profit_factor_proxy": 2.113381362824379
+      },
+      "benchmark": {
+        "bars": 419,
+        "net_return": 2.0005664129220557,
+        "cagr": 0.9364455604828645,
+        "max_drawdown": -0.26530471474168804,
+        "sharpe_zero_rf": 1.9164204088795305,
+        "sortino_zero_rf": 2.8950126604712243,
+        "daily_profit_factor_proxy": 1.4207618390601744
+      },
+      "double_cost_positive_excess": false,
+      "gates": [
+        false,
+        false,
+        false,
+        "INCOMPLETE: full selection bootstrap and stress suite not implemented",
+        "LOCKED: holdout not evaluated"
+      ],
+      "status": "EXPLORATORY_ONLY / NOT APPROVED"
+    }
+  ],
+  "paper": {
+    "initial_capital": 100000,
+    "status": "NOT_STARTED_NO_APPROVED_STRATEGY",
+    "positions": [],
+    "limits": {
+      "position_limit": 0.1,
+      "trade_risk": 0.005,
+      "weekly_loss_limit": 0.03,
+      "drawdown_limit": 0.1,
+      "max_positions": 3
+    }
+  },
+  "limitations": [
+    "Fixed current watchlist; not historical BIST membership; survivorship bias",
+    "Yahoo is unofficial, adjusted open proxy, no fill validation or official total-return benchmark",
+    "Holdout never read by research; scan is separate and not a sealed security boundary",
+    "No full selection max-stat, walk-forward or validated portfolio simulation; no candidate can be approved",
+    "AKD, financials, KAP, macro, real-time quotes unavailable in this engine; use separate TONY automation",
+    "No investment recommendation; stale prices may remain in database; inspect dates and fetch log"
+  ]
+}
