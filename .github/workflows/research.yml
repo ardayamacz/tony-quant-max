@@ -1,5 +1,5 @@
 name: TONY research
-# V2.3: macro data, exploratory ML, risk primitives and private offline terminal
+# XTONY daily full-market radar; keep all research private
 on:
   workflow_dispatch:
     inputs:
@@ -22,7 +22,7 @@ concurrency:
 jobs:
   research:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v6
         with:
@@ -34,7 +34,7 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python -m unittest discover -s tests -v
       - name: Compile modules
-        run: python -m compileall -q tony.py research_v21.py quality_v22.py macro_v23.py ml_v23.py paper_v23.py terminal_v23.py app.py
+        run: python -m compileall -q tony.py research_v21.py quality_v22.py macro_v23.py ml_v23.py paper_v23.py terminal_v23.py xtony.py app.py
       - name: BIST 100 research
         if: github.event.schedule != '37 16 * * 6'
         run: python tony.py live
@@ -47,17 +47,17 @@ jobs:
           git diff --cached --quiet || git commit -m 'Update TONY research ledger'
           git push origin HEAD:refs/heads/main
       - name: BIST TUM scan
-        if: github.event_name == 'push' || inputs.scope == 'all' || github.event.schedule == '37 16 * * 6'
+        if: github.event_name == 'push' || github.event_name == 'schedule' || inputs.scope == 'all'
         run: python tony.py live --universe all --db "$RUNNER_TEMP/tony-all.sqlite" --out output/all
       - name: Persist BIST TUM scan
-        if: github.event_name == 'push' || inputs.scope == 'all' || github.event.schedule == '37 16 * * 6'
+        if: github.event_name == 'push' || github.event_name == 'schedule' || inputs.scope == 'all'
         run: |
           git config user.name 'tony-research[bot]'
           git config user.email 'tony-research[bot]@users.noreply.github.com'
-          git add -f output/all/report.json output/all/scan.csv
+          git add -f output/all/report.json output/all/scan.csv output/xtony
           git diff --cached --quiet || git commit -m 'Update BIST TUM scan'
           git push origin HEAD:refs/heads/main
-      - name: Generate private terminal
+      - name: Generate private candidate terminal
         run: python terminal_v23.py
       - uses: actions/upload-artifact@v7
         with:
