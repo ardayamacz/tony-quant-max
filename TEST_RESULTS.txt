@@ -1,0 +1,11 @@
+test_bootstrap (test_tony.TestTony.test_bootstrap) ... ok
+test_lag (test_tony.TestTony.test_lag) ... ok
+test_metrics (test_tony.TestTony.test_metrics) ... ok
+test_no_acceptance_and_idempotence (test_tony.TestTony.test_no_acceptance_and_idempotence) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.679s
+
+OK
+{"mode": "SYNTHETIC", "last_bar": "2025-12-31", "coverage_symbols_including_benchmark": 6, "stored_bars": 12528}
+5 exploratory tests, 0 approved. /mnt/data/tony_quant_v2/output/demo
