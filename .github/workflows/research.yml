@@ -1,6 +1,6 @@
 name: TONY research
 # XTONY daily full-market radar; keep all research private
-# XTONY 103-account strategy league validation
+# XTONY exhaustive discovery engine and prospective adaptive validation
 on:
   workflow_dispatch:
     inputs:
@@ -35,7 +35,7 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python -m unittest discover -s tests -v
       - name: Compile modules
-        run: python -m compileall -q tony.py research_v21.py quality_v22.py macro_v23.py ml_v23.py paper_v23.py terminal_v23.py xtony.py intraday_xtony.py indicators_xtony.py chart_xtony.py company_xtony.py performance_xtony.py archive_xtony.py diagnostics_xtony.py model_xtony.py sector_xtony.py timeframe_xtony.py intel_view_xtony.py kap_xtony.py telegram_xtony.py lab_xtony.py paper_xtony.py lab_view_xtony.py indicator_experiments.py league_xtony.py league_view_xtony.py app.py
+        run: python -m compileall -q tony.py research_v21.py quality_v22.py macro_v23.py ml_v23.py paper_v23.py terminal_v23.py xtony.py intraday_xtony.py indicators_xtony.py chart_xtony.py company_xtony.py performance_xtony.py archive_xtony.py diagnostics_xtony.py model_xtony.py sector_xtony.py timeframe_xtony.py intel_view_xtony.py kap_xtony.py telegram_xtony.py lab_xtony.py paper_xtony.py lab_view_xtony.py indicator_experiments.py league_xtony.py league_view_xtony.py discovery_xtony.py discovery_view_xtony.py app.py
       - name: BIST 100 research
         if: github.event.schedule != '37 16 * * 6'
         run: python tony.py live
