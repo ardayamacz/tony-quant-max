@@ -1,0 +1,94 @@
+"""Experimental continuation model on historical XTONY-eligible observations.
+No historical membership, revised prices, no independent untouched holdout.
+Never changes production ranking or sends orders."""
+import numpy as np
+import pandas as pd
+import math
+
+FEATURES=["daily_excess","relative_20","down_hit","down_excess","rvol","momentum_5","vol20"]
+WEIGHTS={"daily_excess":.25,"relative_20":.25,"down_hit":.25,"down_excess":.15,"rvol":.10}
+COST=.002
+
+def feature_panel(f,b,sym):
+    # Keep benchmark calendar; gaps make affected rolling windows unavailable.
+    x=f.reindex(b.index);c=x.adj_close;bc=b.adj_close
+    r=c.pct_change(fill_method=None);br=bc.pct_change(fill_method=None)
+    down=(br<0).astype(float)
+    valid=r.notna().shift(1).rolling(60).sum()==60
+    dn=down.shift(1).rolling(60).sum()
+    hit=((r>0).astype(float)*down).shift(1).rolling(60).sum()/dn.replace(0,np.nan)
+    ex=((r-br)*down).shift(1).rolling(60).sum()/dn.replace(0,np.nan)
+    p=pd.DataFrame({"daily_excess":r-br,"relative_20":c.pct_change(20,fill_method=None)-bc.pct_change(20,fill_method=None),"down_hit":hit,"down_excess":ex,"rvol":x.volume/x.volume.shift(1).rolling(20).mean(),"momentum_5":c.pct_change(5,fill_method=None),"vol20":r.rolling(20).std(),"daily":r,"market":br})
+    turnover=(x.close*x.volume).shift(1).rolling(20).median()
+    good=valid&(dn>=10)&(r>0)&(p.daily_excess>0)&(p.relative_20>0)&(hit>=.45)&(ex>0)&(turnover>=1e7)&(x.volume>0)&(r.abs().rolling(61).max()<=.25)
+    ao=x.open*x.adj_close/x.close;bo=b.open*b.adj_close/b.close
+    for n in (1,5):
+        good_future=x.volume.shift(-1).iloc[::-1].rolling(n).min().iloc[::-1]>0
+        net=c.shift(-n)/ao.shift(-1)-1-COST
+        p[f"net{n}"]=net.where(good_future)
+        p[f"target{n}"]=p[f"net{n}"]-(bc.shift(-n)/bo.shift(-1)-1)
+    p=p.replace([np.inf,-np.inf],np.nan)
+    p=p.loc[good].dropna(subset=FEATURES)
+    p["day"]=p.index;p["symbol"]=sym
+    return p
+
+def train_predict(train,test,target,alpha=100.):
+    x=train[FEATURES].to_numpy();y=train[target].to_numpy();z=test[FEATURES].to_numpy()
+    mu=x.mean(0);sd=x.std(0);sd=np.where(sd>1e-10,sd,1)
+    x=np.clip((x-mu)/sd,-8,8);z=np.clip((z-mu)/sd,-8,8)
+    avg=y.mean();coef=np.linalg.solve(x.T@x+alpha*np.eye(x.shape[1]),x.T@(y-avg))
+    return avg+z@coef
+
+def evaluate(panel,calendar,horizon,current):
+    target=f"target{horizon}";net=f"net{horizon}"
+    days=list(calendar);rows=[];folds=[]
+    if panel.empty:return {"status":"INSUFFICIENT_DATA","folds":[]}
+    p=panel.copy()
+    p["base_score"]=sum(p.groupby("day")[k].rank(pct=True)*w for k,w in WEIGHTS.items())
+    labeled=p.dropna(subset=[target,net])
+    # Entire sessions, embargo future label exit; fixed hyperparameter; no test optimization.
+    for i in range(125,len(days)-horizon-19,20):
+        train=labeled[labeled.day.isin(days[:i-horizon])]
+        test=labeled[labeled.day.isin(days[i:i+20])].copy()
+        if len(train)<100 or test.day.nunique()<5:continue
+        test["pred"]=train_predict(train,test,target)
+        daily=[]
+        for day,g in test.groupby("day"):
+            a=g.sort_values(["pred","symbol"],ascending=[False,True]).head(5)
+            b=g.sort_values(["base_score","symbol"],ascending=[False,True]).head(5)
+            daily.append({"day":day,"model":float(a[net].mean()),"baseline":float(b[net].mean()),"model_excess":float(a[target].mean()),"baseline_excess":float(b[target].mean()),"market_down":bool(g.market.iloc[0]<0)})
+        rows.extend(daily)
+        folds.append({"train_end":days[i-horizon-1],"test_start":days[i],"test_end":days[i+19],"train_rows":len(train),"test_rows":len(test),"days":len(daily),"model_mae":float(np.abs(test.pred-test[target]).mean()),"zero_mae":float(np.abs(test[target]).mean()),"mean_model":float(np.mean([r["model"] for r in daily])),"mean_baseline":float(np.mean([r["baseline"] for r in daily]))})
+    if not rows:return {"status":"INSUFFICIENT_DATA","folds":folds}
+    model_mean=float(np.mean([x["model"] for x in rows]));base_mean=float(np.mean([x["baseline"] for x in rows]))
+    mae=float(np.average([x["model_mae"] for x in folds],weights=[x["test_rows"] for x in folds]));zero=float(np.average([x["zero_mae"] for x in folds],weights=[x["test_rows"] for x in folds]))
+    # Descriptive guard only, not a statistically validated acceptance gate.
+    passed=len(folds)>=3 and len(rows)>=60 and model_mean>base_mean and mae<zero and sum(x["mean_model"]>x["mean_baseline"] for x in folds)>len(folds)/2
+    out={"status":"EXPLORATORY_GUARD_PASSED" if passed else "NOT_BETTER_OR_INSUFFICIENT","folds":folds,"test_days":len(rows),"mean_model_net":model_mean,"mean_baseline_net":base_mean,"mean_model_excess":float(np.mean([x["model_excess"] for x in rows])),"mae":mae,"zero_mae":zero,"estimates":{}}
+    # Fit after evaluation only, never include labels whose end is after current session.
+    train=labeled[labeled.day.isin(days[:-horizon])]
+    pred_rows=p[(p.day==current)]
+    if passed and len(train)>=100 and len(pred_rows):
+        preds=train_predict(train,pred_rows,target)
+        out["estimates"]={s:float(v) for s,v in zip(pred_rows.symbol,preds) if math.isfinite(v)}
+    return out
+
+def run(db,core,rad):
+    out={"status":"NO_FRESH_DATA","horizons":{},"method":"Fixed ridge, causal features, purged expanding chronological folds; compares top five by model to top five by original XTONY score among available historical candidates. Current universe/revised data bias; missing outcomes excluded; overlapping 5-day cohorts; not validated forecasts. No production ranking change."}
+    if rad.get("status") not in ("CANDIDATES","NO_QUALIFYING_CANDIDATES"):return out
+    b=core.load(db,core.CFG["benchmark"]).loc[:rad["session"]].tail(300)
+    if len(b)<160:return out
+    parts=[]
+    for s in core.CFG["symbols"]:
+        f=core.load(db,s).loc[:rad["session"]]
+        if len(f)>=62:
+            p=feature_panel(f,b,s)
+            if not p.empty:parts.append(p)
+    if not parts:return out
+    panel=pd.concat(parts,ignore_index=True);out["status"]="EXPLORATORY";out["rows"]=len(panel)
+    for n in (1,5):
+        r=evaluate(panel,b.index,n,rad["session"])
+        eligible={x["symbol"] for x in rad["candidates"]}
+        r["estimates"]={s:v for s,v in r.get("estimates",{}).items() if s in eligible}
+        out["horizons"][str(n)]=r
+    return out
