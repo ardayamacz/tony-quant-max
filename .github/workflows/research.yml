@@ -1,6 +1,6 @@
 name: TONY research
 # XTONY daily full-market radar; keep all research private
-# XTONY exhaustive discovery engine and prospective adaptive validation
+# XTONY scoring challengers and periodic historical validation
 on:
   workflow_dispatch:
     inputs:
@@ -17,6 +17,7 @@ on:
     - cron: '37 16 * * 6'
 permissions:
   contents: write
+  actions: read
 concurrency:
   group: tony-data
   cancel-in-progress: false
@@ -33,9 +34,11 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install -r requirements.txt
+        env:
+          PIP_DISABLE_PIP_VERSION_CHECK: '1'
       - run: python -m unittest discover -s tests -v
       - name: Compile modules
-        run: python -m compileall -q tony.py research_v21.py quality_v22.py macro_v23.py ml_v23.py paper_v23.py terminal_v23.py xtony.py intraday_xtony.py indicators_xtony.py chart_xtony.py company_xtony.py performance_xtony.py archive_xtony.py diagnostics_xtony.py model_xtony.py sector_xtony.py timeframe_xtony.py intel_view_xtony.py kap_xtony.py telegram_xtony.py lab_xtony.py paper_xtony.py lab_view_xtony.py indicator_experiments.py league_xtony.py league_view_xtony.py discovery_xtony.py discovery_view_xtony.py app.py
+        run: python -m compileall -q tony.py research_v21.py quality_v22.py macro_v23.py ml_v23.py paper_v23.py terminal_v23.py xtony.py intraday_xtony.py indicators_xtony.py chart_xtony.py company_xtony.py performance_xtony.py archive_xtony.py diagnostics_xtony.py model_xtony.py sector_xtony.py timeframe_xtony.py intel_view_xtony.py kap_xtony.py telegram_xtony.py lab_xtony.py paper_xtony.py lab_view_xtony.py indicator_experiments.py league_xtony.py league_view_xtony.py discovery_xtony.py discovery_view_xtony.py score_xtony.py score_view_xtony.py combo_replay_xtony.py usage_xtony.py app.py
       - name: BIST 100 research
         if: github.event.schedule != '37 16 * * 6'
         run: python tony.py live
@@ -51,6 +54,11 @@ jobs:
       - name: BIST TUM scan
         if: github.event_name == 'push' || github.event_name == 'schedule' || inputs.scope == 'all'
         run: python tony.py live --universe all --db "$RUNNER_TEMP/tony-all.sqlite" --out output/all
+      - name: Estimate repository runtime
+        if: github.event_name == 'push' || github.event_name == 'schedule' || inputs.scope == 'all'
+        run: python usage_xtony.py
+        env:
+          GH_TOKEN: ${{ github.token }}
       - name: Persist BIST TUM scan
         if: github.event_name == 'push' || github.event_name == 'schedule' || inputs.scope == 'all'
         run: |
