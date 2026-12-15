@@ -1,0 +1,82 @@
+"""Candidate-only technical chart. Indicators are computed on completed daily bars."""
+import pandas as pd
+import numpy as np
+import streamlit as st
+import plotly.graph_objects as go
+from plotly.subplots import make_subplots
+from indicators_xtony import calculate,GROUPS,OVERLAYS,ema,rsi,wma
+
+@st.cache_data(ttl=900,show_spinner=False)
+def candidate_history(symbol,session):
+    import yfinance as yf
+    end=(pd.Timestamp(session)+pd.Timedelta(days=1)).date().isoformat()
+    start=(pd.Timestamp(session)-pd.Timedelta(days=550)).date().isoformat()
+    f=yf.Ticker(symbol).history(start=start,end=end,auto_adjust=False,actions=False,timeout=12,raise_errors=True)
+    f=f.rename(columns={"Open":"open","High":"high","Low":"low","Close":"close","Adj Close":"adj_close","Volume":"volume"})
+    cols=["open","high","low","close","adj_close","volume"]
+    f=f[cols].apply(pd.to_numeric,errors="coerce").dropna()
+    f=f[np.isfinite(f).all(axis=1)&(f[cols[:5]]>0).all(axis=1)&(f.volume>=0)]
+    f.index=pd.to_datetime(f.index).strftime("%Y-%m-%d")
+    return f[~f.index.duplicated()].sort_index().loc[:session]
+
+def chart_view(item,session,intraday=False,archive=False):
+    st.subheader("Teknik analiz")
+    rows=item.get("ohlcv")
+    cutoff=str(session)
+    if intraday:cutoff=(pd.Timestamp(session)-pd.offsets.BDay(1)).date().isoformat()
+    if rows:f=pd.DataFrame(rows).set_index("day")
+    else:
+        try:f=candidate_history(item["symbol"],cutoff)
+        except Exception as e:st.warning("Grafik verisi alınamadı: "+str(e)[:140]);return
+    if f.empty:st.info("Grafik verisi yok.");return
+    f=f.loc[f.index<=cutoff]
+    if f.empty:st.info("Seans öncesine ait veri yok.");return
+    if str(f.index[-1])!=cutoff and not intraday:st.warning("Grafiğin son seansı seçilen tarihle eşleşmiyor.")
+    st.caption(f"Son bar: {f.index[-1]} · {len(f)} günlük bar · Düzeltilmiş OHLC / ham hacim. Sonradan çekilen tarihsel veriler revize edilmiş olabilir.")
+    d=calculate(f)
+    a,b,c=st.columns(3)
+    with a:look=st.selectbox("Grafik aralığı",[30,60,90,180,280],index=2,format_func=lambda n:f"{n} seans")
+    with b:chart_type=st.selectbox("Grafik tipi",["Mum","Çizgi","OHLC"])
+    with c:scale=st.selectbox("Ölçek",["Lineer","Logaritmik"])
+    overlays=st.multiselect("Fiyat üstü indikatörler",sorted(OVERLAYS),default=["SMA 20","SMA 50","Bollinger Upper","Bollinger Lower"])
+    other=[x for group in GROUPS.values() for x in group if x not in OVERLAYS]
+    selected=st.multiselect("Alt panel indikatörleri",other,default=["Volume","RSI 14","MACD","MACD Signal","MACD Hist"])
+    with st.expander("Özel periyot"):
+        typ=st.selectbox("Özel gösterge",["SMA","EMA","RSI","ROC","WMA"])
+        n=st.slider("Periyot",2,250,20)
+        if st.checkbox("Özel göstergeyi ekle"):
+            key=f"Özel {typ} {n}"
+            d[key]={"SMA":lambda:d.Close.rolling(n).mean(),"EMA":lambda:ema(d.Close,n),"RSI":lambda:rsi(d.Close,n),"ROC":lambda:100*d.Close.pct_change(n),"WMA":lambda:wma(d.Close,n)}[typ]()
+            if typ in ("SMA","EMA","WMA"):overlays.append(key)
+            else:selected.append(key)
+    d=d.tail(look)
+    panels=[];mac=[x for x in selected if x in ("MACD","MACD Signal","MACD Hist")]
+    for k in selected:
+        if k in mac:
+            if mac not in panels:panels.append(mac)
+        else:panels.append([k])
+    fig=make_subplots(rows=1+len(panels),cols=1,shared_xaxes=True,vertical_spacing=min(.025,.5/(1+len(panels))),row_heights=[3]+[1]*len(panels),subplot_titles=[item["symbol"]]+[" / ".join(p) for p in panels])
+    x=d.index
+    if chart_type=="Mum":fig.add_trace(go.Candlestick(x=x,open=d.Open,high=d.High,low=d.Low,close=d.Close,name="Fiyat",increasing_line_color="#20c997",decreasing_line_color="#f87171"),row=1,col=1)
+    elif chart_type=="OHLC":fig.add_trace(go.Ohlc(x=x,open=d.Open,high=d.High,low=d.Low,close=d.Close,name="OHLC"),row=1,col=1)
+    else:fig.add_trace(go.Scatter(x=x,y=d.Close,name="Fiyat",line=dict(color="#2dd4bf")),row=1,col=1)
+    for k in overlays:fig.add_trace(go.Scatter(x=x,y=d[k],name=k,mode="markers" if k=="Parabolic SAR" else "lines",connectgaps=False),row=1,col=1)
+    for i,group in enumerate(panels,2):
+        for k in group:
+            if k in ("MACD Hist","Volume"):fig.add_trace(go.Bar(x=x,y=d[k],name=k),row=i,col=1)
+            else:fig.add_trace(go.Scatter(x=x,y=d[k],name=k,connectgaps=False),row=i,col=1)
+        if any(k.startswith("RSI") or k.startswith("Özel RSI") for k in group):
+            for y in (30,70):fig.add_hline(y=y,line_dash="dot",line_color="#94a3b8",row=i,col=1)
+    fig.update_layout(height=max(540,420+160*len(panels)),template="plotly_dark",margin=dict(l=15,r=15,t=60,b=20),legend=dict(orientation="h",y=1.04),hovermode="x unified",paper_bgcolor="#101722",plot_bgcolor="#101722")
+    fig.update_xaxes(type="category",nticks=10,rangeslider_visible=False)
+    fig.update_yaxes(type="log" if scale=="Logaritmik" else "linear",row=1,col=1)
+    st.plotly_chart(fig,use_container_width=True,config={"displaylogo":False,"scrollZoom":True})
+    with st.expander("Tüm indikatör değerleri"):
+        rows=[]
+        for group,names in GROUPS.items():
+            for name in names:
+                v=d[name].iloc[-1]
+                rows.append({"Grup":group,"İndikatör":name,"Son değer":round(float(v),4) if pd.notna(v) else None})
+        st.dataframe(pd.DataFrame(rows),hide_index=True,use_container_width=True)
+        st.caption("Boş değer: yeterli geçmiş yok veya hesap tanımsız. Ichimoku bulut çizgileri ileri kaydırılmamıştır; VWAP günlük tipik fiyatla 20 bar yuvarlanan yaklaşımdır.")
+        st.download_button("Grafik verisi ve indikatörler CSV",d.to_csv().encode("utf-8"),item["symbol"]+"_indicators.csv")
