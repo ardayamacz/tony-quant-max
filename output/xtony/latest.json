@@ -1,7 +1,7 @@
 {
   "name": "XTONY",
   "version": "2.0",
-  "generated_utc": "2026-12-15T17:21:38.968816+00:00",
+  "generated_utc": "2026-12-15T17:49:14.094943+00:00",
   "session": "2026-12-15",
   "market_return": 0.0007585909437801686,
   "regime": "UP",
@@ -2739,7 +2739,7 @@
           "20": {
             "observations": 20,
             "beta": -0.282350927116696,
-            "correlation": -0.09572735356253047,
+            "correlation": -0.09572735356253044,
             "down_beta": 1.6868771104124887,
             "annual_vol": 0.6500532575022234,
             "down_observations": 12
@@ -2747,7 +2747,7 @@
           "60": {
             "observations": 60,
             "beta": 0.6739245307371439,
-            "correlation": 0.2095010997255986,
+            "correlation": 0.20950109972559863,
             "down_beta": 0.6947254767765715,
             "annual_vol": 0.8445244656897148,
             "down_observations": 33
@@ -5498,7 +5498,7 @@
           "60": {
             "observations": 60,
             "beta": 0.8646386487974368,
-            "correlation": 0.5370820652113478,
+            "correlation": 0.5370820652113479,
             "down_beta": 1.2431052249042511,
             "annual_vol": 0.42265038774260766,
             "down_observations": 33
@@ -8255,7 +8255,7 @@
           "20": {
             "observations": 20,
             "beta": 0.4727485229759373,
-            "correlation": 0.23180596222936695,
+            "correlation": 0.23180596222936697,
             "down_beta": 0.2165192341842371,
             "annual_vol": 0.44947066457327334,
             "down_observations": 12
@@ -8263,7 +8263,7 @@
           "60": {
             "observations": 60,
             "beta": 0.5440860486471535,
-            "correlation": 0.2587377042933907,
+            "correlation": 0.2587377042933908,
             "down_beta": 0.8374286259493766,
             "annual_vol": 0.5520712703181418,
             "down_observations": 33
@@ -8271,7 +8271,7 @@
           "120": {
             "observations": 120,
             "beta": 0.7010041777251225,
-            "correlation": 0.2777469809475815,
+            "correlation": 0.27774698094758143,
             "down_beta": 1.1651250154859096,
             "annual_vol": 0.6123987998488003,
             "down_observations": 66
@@ -11027,7 +11027,7 @@
           "60": {
             "observations": 60,
             "beta": 0.4465857946434896,
-            "correlation": 0.3975916440618398,
+            "correlation": 0.39759164406183983,
             "down_beta": 0.022839163469917625,
             "annual_vol": 0.29488652907396523,
             "down_observations": 33
@@ -13781,7 +13781,7 @@
           "20": {
             "observations": 20,
             "beta": 0.12021987612070063,
-            "correlation": 0.04644274231301717,
+            "correlation": 0.046442742313017156,
             "down_beta": 1.1965475289233394,
             "annual_vol": 0.5704980890279007,
             "down_observations": 12
@@ -16540,7 +16540,7 @@
           "20": {
             "observations": 20,
             "beta": -0.1046738123052344,
-            "correlation": -0.027579925080065314,
+            "correlation": -0.027579925080065307,
             "down_beta": -2.1336144488610387,
             "annual_vol": 0.8364514402813942,
             "down_observations": 12
@@ -16548,7 +16548,7 @@
           "60": {
             "observations": 60,
             "beta": 0.40809557918459816,
-            "correlation": 0.13271795730088304,
+            "correlation": 0.1327179573008831,
             "down_beta": -0.24128811869486674,
             "annual_vol": 0.8072712373786814,
             "down_observations": 33
@@ -16556,7 +16556,7 @@
           "120": {
             "observations": 120,
             "beta": 0.26535532979542614,
-            "correlation": 0.07704988454295851,
+            "correlation": 0.07704988454295852,
             "down_beta": 0.06456930852029874,
             "annual_vol": 0.8356393728413447,
             "down_observations": 66
@@ -19295,7 +19295,7 @@
           "20": {
             "observations": 20,
             "beta": 0.7777693602005259,
-            "correlation": 0.547194931548891,
+            "correlation": 0.5471949315488911,
             "down_beta": 0.7585880359881847,
             "annual_vol": 0.31325970737829995,
             "down_observations": 12
@@ -19303,7 +19303,7 @@
           "60": {
             "observations": 60,
             "beta": 0.6529650091246564,
-            "correlation": 0.44376526309446407,
+            "correlation": 0.44376526309446424,
             "down_beta": 0.7685307774336236,
             "annual_vol": 0.38629926607127857,
             "down_observations": 33
@@ -19311,7 +19311,7 @@
           "120": {
             "observations": 120,
             "beta": 0.5600175709641328,
-            "correlation": 0.3296269824742583,
+            "correlation": 0.3296269824742584,
             "down_beta": 0.8779502298064537,
             "annual_vol": 0.41223225535507657,
             "down_observations": 66
@@ -22065,7 +22065,7 @@
           "60": {
             "observations": 60,
             "beta": 0.43609506627204553,
-            "correlation": 0.20406793252332983,
+            "correlation": 0.20406793252332986,
             "down_beta": 0.10754761054368393,
             "annual_vol": 0.5610398198649565,
             "down_observations": 33

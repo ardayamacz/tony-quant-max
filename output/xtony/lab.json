@@ -253,7 +253,38 @@
           "ENTRA.IS"
         ]
       },
-      "outcomes": {}
+      "outcomes": {
+        "BASE": {
+          "status": "PENDING"
+        },
+        "TREND": {
+          "status": "PENDING"
+        },
+        "RSI": {
+          "status": "PENDING"
+        },
+        "MACD": {
+          "status": "PENDING"
+        },
+        "FLOW": {
+          "status": "PENDING"
+        },
+        "BREAKOUT": {
+          "status": "PENDING"
+        },
+        "CONSENSUS": {
+          "status": "PENDING"
+        },
+        "CANDLE": {
+          "status": "PENDING"
+        },
+        "CANDLE_TREND": {
+          "status": "PENDING"
+        },
+        "LOW_BETA": {
+          "status": "PENDING"
+        }
+      }
     }
   ],
   "scoreboard": [
