@@ -1,5 +1,6 @@
 name: TONY research
 # XTONY daily full-market radar; keep all research private
+# Validate Supertrend Copy-on-Write fix and regenerate archive
 on:
   workflow_dispatch:
     inputs:
