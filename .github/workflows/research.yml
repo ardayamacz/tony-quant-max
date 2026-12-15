@@ -34,7 +34,7 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python -m unittest discover -s tests -v
       - name: Compile modules
-        run: python -m compileall -q tony.py research_v21.py quality_v22.py macro_v23.py ml_v23.py paper_v23.py terminal_v23.py xtony.py app.py
+        run: python -m compileall -q tony.py research_v21.py quality_v22.py macro_v23.py ml_v23.py paper_v23.py terminal_v23.py xtony.py intraday_xtony.py app.py
       - name: BIST 100 research
         if: github.event.schedule != '37 16 * * 6'
         run: python tony.py live
