@@ -1,0 +1,32 @@
+name: XTONY intraday
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '35 7-14 * * 1-5'
+permissions:
+  contents: write
+concurrency:
+  group: tony-data
+  cancel-in-progress: false
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install 'numpy>=1.26,<3' 'pandas>=2.1,<4' 'yfinance>=0.2.54,<2'
+      - run: python intraday_xtony.py
+      - name: Persist delayed radar
+        run: |
+          git config user.name 'tony-research[bot]'
+          git config user.email 'tony-research[bot]@users.noreply.github.com'
+          git add -f output/xtony/intraday.json
+          git diff --cached --quiet || git commit -m 'Update XTONY delayed intraday radar'
+          git pull --rebase origin main
+          git push origin HEAD:refs/heads/main
