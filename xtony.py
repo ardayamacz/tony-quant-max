@@ -70,7 +70,12 @@ def radar(db,core,report):
         score=sum(frame[k].rank(pct=True,method="average")*w for k,w in WEIGHTS.items())*100
         for i,r in enumerate(rows):r["score"]=round(float(score.iloc[i]),2)
         rows.sort(key=lambda r:(-r["score"],-r["daily_excess"],r["symbol"]))
-        out.update(status="CANDIDATES",candidates=rows[:RULES["max_candidates"]])
+        selected=rows[:RULES["max_candidates"]]
+        for item in selected:
+            f=core.load(db,item["symbol"]).tail(280)
+            item["ohlcv"]=[dict(day=str(d),**{k:float(row[k]) for k in ("open","high","low","close","adj_close","volume")}) for d,row in f.iterrows()]
+            item["reasons"]=["Pozitif günlük getiri","Günlük ve 20 seans göreli güç","Geçmiş düşüş seanslarında dayanıklılık","Medyan işlem cirosu eşiği"]
+        out.update(status="CANDIDATES",candidates=selected,version="2.0")
     return out
 
 def update_history(db,core,rad,path):
