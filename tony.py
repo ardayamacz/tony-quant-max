@@ -193,8 +193,15 @@ def main():
     report['limitations'].append('V2.3 short-history scans and ML diagnostics are exploratory; paper execution primitives not enabled; macro observations are not used as historical point-in-time model inputs')
     if a.universe=='all' and a.mode=='live':
         import xtony,intraday_xtony,performance_xtony,archive_xtony
+        import diagnostics_xtony,model_xtony,sector_xtony
         radar=xtony.radar(db,__import__('sys').modules[__name__],report)
         xtony_dir=ROOT/'output'/'xtony';xtony_dir.mkdir(parents=True,exist_ok=True)
+        diagnostics_xtony.attach(db,__import__('sys').modules[__name__],radar)
+        intelligence={'session':radar.get('session'),'generated_utc':utc(),'model':{},'sectors':{}}
+        for key,fn in [('model',model_xtony.run),('sectors',sector_xtony.collect)]:
+            try:intelligence[key]=fn(db,__import__('sys').modules[__name__],radar)
+            except Exception as e:intelligence[key]={'status':'ERROR','error':str(e)[:200]}
+        (xtony_dir/'intelligence.json').write_text(json.dumps(intelligence,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf-8')
         (xtony_dir/'latest.json').write_text(json.dumps(radar,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf-8')
         (xtony_dir/'README.md').write_text(xtony.markdown(radar),encoding='utf-8')
         base=intraday_xtony.baseline(db,__import__('sys').modules[__name__],report)
