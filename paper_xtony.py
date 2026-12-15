@@ -13,10 +13,11 @@ def iso_week(day):
     d=datetime.fromisoformat(day).isocalendar();return (d.year,d.week)
 def simulate(state,cohort,b,load,day):
     # Entire session evaluated atomically after close. Entry sizing uses frozen pre-session data and opening price.
-    qbm=quote(b,day)
+    qbm=quote(b,day,index=True)
     if qbm is None:return None,"benchmark missing"
     items={x["symbol"]:x for x in cohort["items"]}
     symbols=cohort["strategies"]["BASE"][:RULES["max_positions"]]
+    if len(set(symbols))!=len(symbols):return None,"duplicate selection"
     bar={}
     for s in symbols:
         q=quote(load(s),day)

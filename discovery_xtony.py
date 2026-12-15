@@ -57,7 +57,7 @@ def freeze(db,core,rad,report):
     ok={r["symbol"] for r in report.get("fetch_log",[]) if r["status"]=="ok"}
     bad={r["symbol"] for r in report.get("audit",{}).get("reference_check",{}).get("rows",[]) if not r["match"]}
     requested=len(core.CFG["symbols"])
-    fresh=len(ok&set(core.CFG["symbols"]))
+    fresh=q.get("fresh_fetch_equities",len(ok&set(core.CFG["symbols"])))
     if not q.get("benchmark_fresh") or not requested or fresh/requested<MIN_COVERAGE or len(b)<21 or b.index[-1]!=day:return None
     market=float(b.adj_close.iloc[-1]/b.adj_close.iloc[-2]-1)
     bm20=float(b.adj_close.iloc[-1]/b.adj_close.iloc[-21]-1)
@@ -91,7 +91,7 @@ def settle(snap,core,db,b,asof):
     later=b.index[(b.index>max(published,snap["session"]))&(b.index<=asof)]
     if not len(later):return None
     day=str(later[0]);i=b.index.get_loc(day)
-    bm=quote(b,day)
+    bm=quote(b,day,index=True)
     if i<1 or bm is None:return None
     market=float(b.adj_close.iloc[i]/b.adj_close.iloc[i-1]-1)
     returns=[]

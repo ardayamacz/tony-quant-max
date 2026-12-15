@@ -1,12 +1,13 @@
 """XTONY delayed intraday radar, using only completed 15-minute bars.
 Prior-close filter is fixed from last completed session. No live trade signal."""
 import json,math
-from datetime import datetime,timedelta
+from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 import pandas as pd
 import numpy as np
 TZ=ZoneInfo("Europe/Istanbul")
+from market_rules import prior_session,intraday_open,trading_end
 ROOT=Path(__file__).resolve().parent
 
 def baseline(db,core,report):
@@ -43,14 +44,14 @@ def completed(frame,now):
     f=frame.copy();f.index=f.index.tz_convert(TZ);f=f.sort_index()
     # 15-minute bar timestamps are starts; require full interval plus five-minute buffer.
     start=f.index
-    mask=(start.date==now.date())&(start.hour>=10)&(start.hour<18)&(start+pd.Timedelta(minutes=20)<=pd.Timestamp(now))
+    mask=(start.date==now.date())&(start.hour>=10)&(start.minute%15==0)&(start.second==0)&(start.hour*60+start.minute+15<=trading_end(now.date()))&(start+pd.Timedelta(minutes=20)<=pd.Timestamp(now))
     s=pd.to_numeric(f.loc[mask,"Close"],errors="coerce")
-    return s[np.isfinite(s)&(s>0)]
+    return s[np.isfinite(s)&(s>0)&~s.index.duplicated(keep=False)]
 
 def scan_snapshot(base,frames,now):
-    expected=(pd.Timestamp(now.date())-pd.offsets.BDay(1)).strftime("%Y-%m-%d")
+    expected=prior_session(now.date())
     out={"name":"XTONY intraday","mode":"DELAYED_15_MIN","generated_utc":now.astimezone(ZoneInfo("UTC")).isoformat(),"session":now.date().isoformat(),"prior_session":base.get("session"),"status":"NO_FRESH_DATA","requested":base.get("requested",0),"prefiltered":len(base.get("rows",[])),"fresh_equities":0,"market_return":None,"regime":"UNKNOWN","bar_end":None,"candidates":[],"limitations":["Hourly snapshots, not a real-time feed; actual provider delay is unknown","Prior close and 15-minute unadjusted quotes may be affected by corporate actions","Prefilter includes stocks up to 3 percentage points behind on prior 20-day relative return; current approximate 20-day relative strength must turn positive. Other stocks may be missed","Research candidates only, no orders or approved strategy"]}
-    if now.weekday()>=5 or not 10<=now.hour<18 or base.get("status")!="READY" or base.get("session")!=expected:return out
+    if not intraday_open(now) or base.get("status")!="READY" or base.get("session")!=expected:return out
     benchmark=completed(frames.get(base["benchmark"]),now)
     if benchmark.empty:return out
     stamp=benchmark.index[-1];end=stamp+pd.Timedelta(minutes=15)
@@ -85,8 +86,8 @@ def main():
     p=ROOT/"output"/"xtony"/"intraday_baseline.json"
     base=json.loads(p.read_text()) if p.exists() else {}
     now=datetime.now(TZ);frames={};errors=[]
-    expected=(pd.Timestamp(now.date())-pd.offsets.BDay(1)).strftime("%Y-%m-%d")
-    if now.weekday()<5 and 10<=now.hour<18 and base.get("status")=="READY" and base.get("session")==expected:
+    expected=prior_session(now.date())
+    if intraday_open(now) and base.get("status")=="READY" and base.get("session")==expected:
         tickers=[base["benchmark"]]+[x["symbol"] for x in base["rows"]]
         for i in range(0,len(tickers),25):
             batch=tickers[i:i+25]

@@ -9,7 +9,7 @@ from indicators_xtony import calculate
 
 VERSION="lab-v1"
 START="2026-12-15"
-COST=.002
+from market_rules import net_return
 RULES={
  "BASE":"Original XTONY score, top 3",
  "TREND":"Price above SMA50 and EMA20 above EMA50",
@@ -75,12 +75,14 @@ def day_after(b,day):
     later=b.index[b.index>day]
     return str(later[0]) if len(later) else None
 
-def quote(f,day):
+def quote(f,day,*,index=False):
     if day not in f.index:return None
     z=f.loc[day]
     fields={k:num(z[k]) for k in ("open","high","low","close","adj_close","volume")}
     if any(v is None for v in fields.values()):return None
-    if min(fields[k] for k in ("open","high","low","close","adj_close","volume"))<=0:return None
+    if min(fields[k] for k in ("open","high","low","close","adj_close"))<=0:return None
+    if fields["volume"]<0 or (not index and fields["volume"]==0):return None
+    if index and fields["high"]==fields["low"]:return None
     if not fields["low"]<=min(fields["open"],fields["close"])<=max(fields["open"],fields["close"])<=fields["high"]:return None
     return fields
 
@@ -112,8 +114,8 @@ def outcome(cohort,key,b,load,asof):
         if q is None:return {"status":"INCOMPLETE","reason":"entry/exit data missing"}
         if abs(q["adj_close"]/q["close"]/setup[s]["factor"]-1)>.001:return {"status":"INCOMPLETE","reason":"adjustment changed"}
         if q["high"]==q["low"]:return {"status":"INCOMPLETE","reason":"flat bar / possible locked market"}
-        rows.append({"symbol":s,"net":q["close"]/q["open"]-1-COST,"open":q["open"],"close":q["close"]})
-    bm=quote(b,entry)
+        rows.append({"symbol":s,"net":net_return(q["open"],q["close"]),"open":q["open"],"close":q["close"]})
+    bm=quote(b,entry,index=True)
     if bm is None:return {"status":"INCOMPLETE","reason":"benchmark data missing"}
     i=b.index.get_loc(entry)
     market=float(bm["adj_close"]/b.adj_close.iloc[i-1]-1)

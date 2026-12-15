@@ -1,9 +1,8 @@
 """Sector index context; official codes, unofficial price source, no assumed memberships."""
-import math
 import pandas as pd
 import numpy as np
 
-SECTORS={"XUSIN.IS":"Sınai","XUHIZ.IS":"Hizmetler","XUMAL.IS":"Mali","XUTEK.IS":"Teknoloji","XBANK.IS":"Banka","XELEKT.IS":"Elektrik","XGIDA.IS":"Gıda","XTCRT.IS":"Ticaret","XGMYO.IS":"Gayrimenkul Y.O.","XULAS.IS":"Ulaştırma"}
+SECTORS={"XUSIN.IS":"Sınai","XUHIZ.IS":"Hizmetler","XUMAL.IS":"Mali","XUTEK.IS":"Teknoloji","XBANK.IS":"Banka","XELKT.IS":"Elektrik","XGIDA.IS":"Gıda","XTCRT.IS":"Ticaret","XGMYO.IS":"Gayrimenkul Y.O.","XULAS.IS":"Ulaştırma"}
 def compare(f,b,session):
     if f.empty or b.empty or f.index[-1]!=session or b.index[-1]!=session:return None
     if len(b)<21 or not b.index[-21:].isin(f.index).all():return None

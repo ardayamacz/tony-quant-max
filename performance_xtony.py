@@ -4,8 +4,8 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 import numpy as np
 
-HORIZONS=(1,3,5,20)
-FEE=.002
+HORIZONS=(1,2,3,5,10,15,20)
+from market_rules import net_return
 def finite_positive(x):return math.isfinite(float(x)) and float(x)>0
 
 def evaluate_cohort(rec,benchmark,load,as_of):
@@ -23,13 +23,14 @@ def evaluate_cohort(rec,benchmark,load,as_of):
             if not window.isin(f.index).all():
                 missing.append(sym);continue
             a=f.loc[start];z=f.loc[end]
-            if not all(finite_positive(x) for x in (a.open,a.close,a.adj_close,z.adj_close)) or (f.loc[window,"volume"]<=0).any():
+            bars=f.loc[window]
+            if not all(finite_positive(x) for x in (a.open,a.close,a.adj_close,z.adj_close)) or not ((bars.volume>0)&(bars.high>bars.low)&bars.open.between(bars.low,bars.high)&bars.close.between(bars.low,bars.high)).all():
                 missing.append(sym);continue
             adjusted_open=float(a.open*a.adj_close/a.close)
             gross=float(z.adj_close/adjusted_open-1)
             if not math.isfinite(gross) or gross<=-1:
                 missing.append(sym);continue
-            returns.append({"symbol":sym,"net_proxy":gross-FEE})
+            returns.append({"symbol":sym,"net_proxy":net_return(adjusted_open,z.adj_close)})
         if missing or not returns:
             result[key]={"status":"INCOMPLETE","entry":str(start),"end":str(end),"missing_count":len(missing)};continue
         a=benchmark.loc[start];z=benchmark.loc[end]
@@ -60,7 +61,7 @@ def summary(history):
     for o in sorted(points,key=lambda x:x["end"]):
         idx*=1+o["net_proxy"];bmidx*=1+o["benchmark"]
         curve.append({"day":o["end"],"XTONY":idx,"BIST 100":bmidx,"net_proxy":o["net_proxy"],"benchmark":o["benchmark"]})
-    return {"base":100,"cohorts":len(cohorts),"observed_sessions":len(curve),"stats":stats,"curve":curve,"method":"Equal-weight basket from next session open to close, 20 bps round-trip; compounded only on observed common sessions, missing days excluded. 3/5/20 day cohorts overlap, not independent or compounded into index. No executable fills, no validated strategy. 60 observed sessions required before preliminary evaluation."}
+    return {"base":100,"cohorts":len(cohorts),"observed_sessions":len(curve),"stats":stats,"curve":curve,"method":"Equal-weight basket from next session open to close, 20 bps round-trip; compounded only on observed common sessions, missing days excluded. Multi-day cohorts overlap, not independent or compounded into index. No executable fills, no validated strategy. 60 observed sessions required before preliminary evaluation."}
 
 def update(db,core,rad,path):
     history=json.loads(path.read_text()) if path.exists() else {"name":"XTONY forward observation","baskets":[]}

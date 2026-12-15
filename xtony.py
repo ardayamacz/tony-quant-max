@@ -1,6 +1,6 @@
 """XTONY daily resistance radar; research only, not an approved trading strategy."""
 import json,math
-from pathlib import Path
+from market_rules import net_return
 from datetime import datetime
 from zoneinfo import ZoneInfo
 import numpy as np
@@ -96,7 +96,7 @@ def update_history(db,core,rad,path):
             if day not in f.index:ok=False;break
             row=f.loc[day];o=float(row.open);c=float(row.close)
             if not math.isfinite(o) or not math.isfinite(c) or o<=0 or c<=0 or float(row.volume)<=0:ok=False;break
-            rr.append(c/o-1-RULES["round_trip_cost_bps"]/10000)
+            rr.append(net_return(o,c))
         if ok and rr:
             br=float(b.loc[day,"close"]/b.loc[day,"open"]-1)
             rec["observation"]={"day":day,"equal_weight_open_close_net_proxy":float(np.mean(rr)),"benchmark_open_close":br,"positive_fraction":float(np.mean(np.asarray(rr)>0)),"assumption":"Unverified hypothetical next-session open-close, 20 bps total; not executable fills"}

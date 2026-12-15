@@ -67,17 +67,17 @@ def calculate(f):
     hi=h.rolling(14).max();lo=l.rolling(14).min();k=100*divide(c-lo,hi-lo);x["Stoch K"]=k.rolling(3).mean();x["Stoch D"]=x["Stoch K"].rolling(3).mean();x["Williams %R"]=-100*divide(hi-c,hi-lo)
     r=x["RSI 14"];x["Stoch RSI"]=100*divide(r-r.rolling(14).min(),r.rolling(14).max()-r.rolling(14).min())
     tp=(h+l+c)/3;ma=tp.rolling(20).mean();mad=tp.rolling(20).apply(lambda a:np.mean(np.abs(a-a.mean())),raw=True);x["CCI 20"]=divide(tp-ma,.015*mad)
-    for n in (10,20):x[f"ROC {n}"]=100*c.pct_change(n)
+    for n in (10,20):x[f"ROC {n}"]=100*c.pct_change(n,fill_method=None)
     x["Momentum 10"]=c-c.shift(10);d=c.diff();x["TSI"]=100*divide(ema(ema(d,25),13),ema(ema(d.abs(),25),13))
     money=tp*v;pos=money.where(tp.diff()>0,0).rolling(14).sum();neg=money.where(tp.diff()<0,0).rolling(14).sum();x["MFI 14"]=(100-100/(1+divide(pos,neg))).mask((neg==0)&(pos>0),100).mask((neg==0)&(pos==0),50)
     bp=c-pd.concat([l,prev],axis=1).min(axis=1);uotr=pd.concat([h,prev],axis=1).max(axis=1)-pd.concat([l,prev],axis=1).min(axis=1)
     x["Ultimate Osc"]=100*sum(w*divide(bp.rolling(n).sum(),uotr.rolling(n).sum()) for n,w in [(7,4),(14,2),(28,1)])/7
-    x["TRIX 15"]=100*ema(ema(ema(c,15),15),15).pct_change()
+    x["TRIX 15"]=100*ema(ema(ema(c,15),15),15).pct_change(fill_method=None)
     sd=c.rolling(20).std(ddof=0);mid=c.rolling(20).mean();x["Bollinger Mid"]=mid;x["Bollinger Upper"]=mid+2*sd;x["Bollinger Lower"]=mid-2*sd;x["Bollinger Width %"]=100*divide(4*sd,mid);x["Bollinger %B"]=divide(c-(mid-2*sd),4*sd)
     km=ema(c,20);ka=wild(tr,20);x["Keltner Mid"]=km;x["Keltner Upper"]=km+2*ka;x["Keltner Lower"]=km-2*ka
-    x["Donchian Upper"]=h.rolling(20).max();x["Donchian Lower"]=l.rolling(20).min();x["Historical Vol 20"]=100*c.pct_change().rolling(20).std()*np.sqrt(252)
+    x["Donchian Upper"]=h.rolling(20).max();x["Donchian Lower"]=l.rolling(20).min();x["Historical Vol 20"]=100*c.pct_change(fill_method=None).rolling(20).std()*np.sqrt(252)
     x["Volume SMA 20"]=v.rolling(20).mean();x["RVOL 20"]=divide(v,v.shift().rolling(20).mean());x["OBV"]=(np.sign(d).fillna(0)*v).cumsum()
-    mf=divide(2*c-h-l,h-l).fillna(0)*v;ad=mf.cumsum();x["AD Line"]=ad;x["CMF 20"]=divide(mf.rolling(20).sum(),v.rolling(20).sum());x["Chaikin Osc"]=ema(ad,3)-ema(ad,10);x["PVT"]=(c.pct_change().fillna(0)*v).cumsum()
+    mf=divide(2*c-h-l,h-l).fillna(0)*v;ad=mf.cumsum();x["AD Line"]=ad;x["CMF 20"]=divide(mf.rolling(20).sum(),v.rolling(20).sum());x["Chaikin Osc"]=ema(ad,3)-ema(ad,10);x["PVT"]=(c.pct_change(fill_method=None).fillna(0)*v).cumsum()
     x["Rolling VWAP 20"]=divide((tp*v).rolling(20).sum(),v.rolling(20).sum())
     p=tp.shift();x["Pivot"]=p;x["R1"]=2*p-l.shift();x["S1"]=2*p-h.shift();x["R2"]=p+(h-l).shift();x["S2"]=p-(h-l).shift()
     t=(h.rolling(9).max()+l.rolling(9).min())/2;k=(h.rolling(26).max()+l.rolling(26).min())/2

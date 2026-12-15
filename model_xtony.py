@@ -7,7 +7,7 @@ import math
 
 FEATURES=["daily_excess","relative_20","down_hit","down_excess","rvol","momentum_5","vol20"]
 WEIGHTS={"daily_excess":.25,"relative_20":.25,"down_hit":.25,"down_excess":.15,"rvol":.10}
-COST=.002
+from market_rules import tradable_path,net_return
 
 def feature_panel(f,b,sym):
     # Keep benchmark calendar; gaps make affected rolling windows unavailable.
@@ -21,10 +21,10 @@ def feature_panel(f,b,sym):
     p=pd.DataFrame({"daily_excess":r-br,"relative_20":c.pct_change(20,fill_method=None)-bc.pct_change(20,fill_method=None),"down_hit":hit,"down_excess":ex,"rvol":x.volume/x.volume.shift(1).rolling(20).mean(),"momentum_5":c.pct_change(5,fill_method=None),"vol20":r.rolling(20).std(),"daily":r,"market":br})
     turnover=(x.close*x.volume).shift(1).rolling(20).median()
     good=valid&(dn>=10)&(r>0)&(p.daily_excess>0)&(p.relative_20>0)&(hit>=.45)&(ex>0)&(turnover>=1e7)&(x.volume>0)&(r.abs().rolling(61).max()<=.25)
-    ao=x.open*x.adj_close/x.close;bo=b.open*b.adj_close/b.close
+    bo=b.open*b.adj_close/b.close
     for n in (1,5):
-        good_future=x.volume.shift(-1).iloc[::-1].rolling(n).min().iloc[::-1]>0
-        net=c.shift(-n)/ao.shift(-1)-1-COST
+        good_future=tradable_path(x,n)
+        net=net_return(x.open.shift(-1),x.close.shift(-n))
         p[f"net{n}"]=net.where(good_future)
         p[f"target{n}"]=p[f"net{n}"]-(bc.shift(-n)/bo.shift(-1)-1)
     p=p.replace([np.inf,-np.inf],np.nan)
@@ -62,7 +62,7 @@ def evaluate(panel,calendar,horizon,current,optimize=False):
     # Entire sessions, embargo future label exit; fixed hyperparameter; no test optimization.
     for i in range(125,len(days)-horizon-19,20):
         train=labeled[labeled.day.isin(days[:i-horizon])]
-        test=labeled[labeled.day.isin(days[i:i+20])].copy()
+        test=p[p.day.isin(days[i:i+20])].copy()
         if len(train)<100 or test.day.nunique()<5:continue
         alpha=select_alpha(train,days[:i-horizon],horizon,target) if optimize else 100.
         test["pred"]=train_predict(train,test,target,alpha)
@@ -70,7 +70,11 @@ def evaluate(panel,calendar,horizon,current,optimize=False):
         for day,g in test.groupby("day"):
             a=g.sort_values(["pred","symbol"],ascending=[False,True]).head(5)
             b=g.sort_values(["base_score","symbol"],ascending=[False,True]).head(5)
+            # Never let tomorrow's missing result promote the sixth-ranked name.
+            if a[[net,target]].isna().any().any() or b[[net,target]].isna().any().any():continue
             daily.append({"day":day,"model":float(a[net].mean()),"baseline":float(b[net].mean()),"model_excess":float(a[target].mean()),"baseline_excess":float(b[target].mean()),"market_down":bool(g.market.iloc[0]<0)})
+        if not daily:continue
+        test=test.dropna(subset=[target,net])
         rows.extend(daily)
         folds.append({"alpha":alpha,"train_end":days[i-horizon-1],"test_start":days[i],"test_end":days[i+19],"train_rows":len(train),"test_rows":len(test),"days":len(daily),"model_mae":float(np.abs(test.pred-test[target]).mean()),"zero_mae":float(np.abs(test[target]).mean()),"mean_model":float(np.mean([r["model"] for r in daily])),"mean_baseline":float(np.mean([r["baseline"] for r in daily]))})
     if not rows:return {"status":"INSUFFICIENT_DATA","folds":folds}
@@ -89,7 +93,7 @@ def evaluate(panel,calendar,horizon,current,optimize=False):
     return out
 
 def run(db,core,rad):
-    out={"status":"NO_FRESH_DATA","horizons":{},"method":"Fixed ridge, causal features, purged expanding chronological folds; compares top five by model to top five by original XTONY score among available historical candidates. Current universe/revised data bias; missing outcomes excluded; overlapping 5-day cohorts; not validated forecasts. No production ranking change. A separate nested optimization chooses alpha from 10/100/500 on purged inner training validation; outer folds remain untouched."}
+    out={"status":"NO_FRESH_DATA","horizons":{},"method":"Fixed ridge, causal features, purged expanding chronological folds; compares top five by model to top five by original XTONY score among available historical candidates. Current universe/revised data bias; both top-five baskets selected before checking labels, incomplete pairs excluded; overlapping 5-day cohorts; not validated forecasts. No production ranking change. A separate nested optimization chooses alpha from 10/100/500 on purged inner training validation; outer folds remain untouched."}
     if rad.get("status") not in ("CANDIDATES","NO_QUALIFYING_CANDIDATES"):return out
     b=core.load(db,core.CFG["benchmark"]).loc[:rad["session"]].tail(300)
     if len(b)<160:return out

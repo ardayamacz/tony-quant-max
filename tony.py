@@ -5,6 +5,7 @@ from datetime import datetime, timezone, date, timedelta
 import numpy as np
 import pandas as pd
 import statsmodels.api as sm
+from market_rules import completed_session,calendar_status,fresh_symbols,TZ
 from scipy.stats import norm
 ROOT=Path(__file__).resolve().parent
 CFG=json.loads((ROOT/'config.json').read_text())
@@ -25,23 +26,26 @@ def normalize(df):
     if not set(cols).issubset(f.columns): raise ValueError('OHLCV / adjusted close missing')
     f=f[cols].apply(pd.to_numeric,errors='coerce').dropna(); f.index=pd.to_datetime(f.index).strftime('%Y-%m-%d'); f=f[~f.index.duplicated(keep='last')].sort_index()
     good=(f[['open','high','low','close','adj_close']]>0).all(axis=1)&(f.volume>=0)&(f.high>=f[['open','close','low']].max(axis=1))&(f.low<=f[['open','close','high']].min(axis=1))
-    return f.loc[good]
+    return f.loc[good & np.isfinite(f).all(axis=1)]
 
 def store(db,sym,f,source):
-    db.executemany('INSERT OR REPLACE INTO bars VALUES (?,?,?,?,?,?,?,?,?,?)',[(sym,d,*map(float,r),source,utc()) for d,r in zip(f.index,f.itertuples(index=False,name=None))]);db.commit()
+    fetched=utc()
+    db.executemany('''INSERT INTO bars VALUES (?,?,?,?,?,?,?,?,?,?)
+       ON CONFLICT(symbol,day) DO UPDATE SET open=excluded.open,high=excluded.high,
+       low=excluded.low,close=excluded.close,volume=excluded.volume,adj_close=excluded.adj_close,
+       source=excluded.source,fetched=excluded.fetched
+       WHERE (bars.open,bars.high,bars.low,bars.close,bars.volume,bars.adj_close,bars.source)
+          IS NOT (excluded.open,excluded.high,excluded.low,excluded.close,excluded.volume,excluded.adj_close,excluded.source)''',[(sym,d,*map(float,r),source,fetched) for d,r in zip(f.index,f.itertuples(index=False,name=None))]);db.commit()
 
-def ingest(db):
+def ingest(db,expected):
     import yfinance as yf
-    from zoneinfo import ZoneInfo
-    # Daily data is provisional; allow today's bar only after a conservative local cutoff.
-    now=datetime.now(ZoneInfo('Europe/Istanbul')); after_close=(now.weekday()<5 and (now.hour,now.minute)>=(19,15))
-    end=(now.date()+timedelta(days=int(after_close))).isoformat()
+    end=(date.fromisoformat(expected)+timedelta(days=1)).isoformat()
     successful=0; started=time.monotonic()
     for sym in [CFG['benchmark']]+CFG['symbols']:
         if time.monotonic()-started>CFG.get('max_ingest_seconds',240):
             db.execute('INSERT INTO fetch_log VALUES (?,?,?,?)',(utc(),sym,'skipped','Time budget exceeded'));db.commit();continue
         try:
-            f=normalize(yf.Ticker(sym).history(start=CFG['start'],end=end,auto_adjust=False,actions=False,timeout=15,raise_errors=True));
+            f=normalize(yf.Ticker(sym).history(start=CFG['start'],end=end,auto_adjust=False,actions=False,timeout=15)).loc[:expected]
             if f.empty: raise ValueError('empty data')
             store(db,sym,f,'Yahoo Finance via yfinance (unofficial)'); successful+=1; status,detail='ok',f'{len(f)} bars; last {f.index[-1]}'
         except Exception as e: status,detail='error',str(e)[:500]
@@ -132,8 +136,8 @@ def main():
     if a.universe=='all':
         if a.mode!='live' or not a.db or not a.out:raise SystemExit('All-universe scan requires live mode and explicit separate db/out')
         snapshot=json.loads((ROOT/'universe_all.json').read_text());symbols=snapshot.pop('symbols')
-        if len(symbols)!=575 or len(set(symbols))!=575 or not set(CFG['symbols']).issubset(symbols):raise SystemExit('Invalid dated universe snapshot')
-        CFG.update(symbols=symbols,universe=snapshot,start=(date.today()-timedelta(days=400)).isoformat(),max_ingest_seconds=480)
+        if not symbols or len(set(symbols))!=len(symbols) or not set(CFG['symbols']).issubset(symbols):raise SystemExit('Invalid dated universe snapshot')
+        CFG.update(symbols=symbols,universe=snapshot,start=(datetime.now(TZ).date()-timedelta(days=400)).isoformat(),max_ingest_seconds=480)
     dbpath=a.db or str(ROOT/'data'/('demo.sqlite' if a.mode=='demo' else 'market.sqlite'));out=Path(a.out or ROOT/'output'/('demo' if a.mode=='demo' else 'market'));out.mkdir(parents=True,exist_ok=True);db=connect(dbpath)
     fetched=None; run_start=utc()
     if a.mode=='demo':
@@ -141,24 +145,25 @@ def main():
         demo(db)
     elif a.mode=='live':
         if db.execute("SELECT COUNT(*) FROM bars WHERE source LIKE 'SYNTHETIC%'").fetchone()[0]:raise SystemExit('Refusing to mix live and demo data')
-        fetched=ingest(db)
+        expected=completed_session(datetime.now(TZ))
+        fetched=ingest(db,expected)
     else: fetched=None
     scanrows=scan(db); trials=research(db) if a.universe!='all' else [];latest=db.execute('SELECT MAX(day),COUNT(DISTINCT symbol),COUNT(*) FROM bars').fetchone(); sources=[r[0] for r in db.execute('SELECT DISTINCT source FROM bars')];report={'generated_utc':utc(),'mode':'SYNTHETIC' if any('SYNTHETIC' in s for s in sources) else 'MARKET_DATA_UNVERIFIED','sources':sources,'fetch_success_this_run':fetched,'fetch_log':[{ 'time':t,'symbol':s,'status':st,'detail':d} for t,s,st,d in db.execute('SELECT created,symbol,status,detail FROM fetch_log ORDER BY rowid DESC LIMIT 21')],'last_bar':latest[0],'coverage_symbols_including_benchmark':latest[1],'requested_equities':len(CFG['symbols']),'stored_bars':latest[2],'scan':scanrows,'research':trials,'paper':paper_state(),'limitations':['Fixed current watchlist; not historical BIST membership; survivorship bias','Yahoo is unofficial, adjusted open proxy, no fill validation or official total-return benchmark','Holdout never read by research; scan is separate and not a sealed security boundary','No full selection max-stat, walk-forward or validated portfolio simulation; no candidate can be approved','AKD, financials, KAP, macro, real-time quotes unavailable in this engine; use separate TONY automation','No investment recommendation; stale prices may remain in database; inspect dates and fetch log']}
     report['universe']=CFG.get('universe',{'name':'watchlist'});report['universe_scope']=a.universe
     report['fetch_log']=[{'time':t,'symbol':s,'status':st,'detail':d} for t,s,st,d in db.execute('SELECT created,symbol,status,detail FROM fetch_log WHERE created>=? ORDER BY rowid DESC',(run_start,))]
     if a.mode=='live':
-        from zoneinfo import ZoneInfo
-        now=datetime.now(ZoneInfo('Europe/Istanbul'))
-        expected=(pd.Timestamp(now.date())-pd.offsets.BDay(1)).strftime('%Y-%m-%d')
-        if now.weekday()<5 and (now.hour,now.minute)>=(19,15):expected=now.date().isoformat()
-        ok={r['symbol'] for r in report['fetch_log'] if r['status']=='ok'}
+        ok=fresh_symbols(report['fetch_log'],expected)
+        for item in report['fetch_log']:
+            if item['status']=='ok':
+                item['last_day']=item['detail'].split('last ')[-1]
+                if item['symbol'] not in ok:item['status']='stale'
         benchmark=load(db,CFG['benchmark'])
         benchmark_day=None if benchmark.empty else benchmark.index[-1]
-        ready=CFG['benchmark'] in ok and benchmark_day is not None and benchmark_day>=expected
-        report['quality']={'expected_weekday_bar':expected,'benchmark_last_bar':benchmark_day,'benchmark_fresh':bool(ready),'fresh_fetch_equities':len(ok&set(CFG['symbols'])),'requested_equities':len(CFG['symbols']),'calendar':'Weekday heuristic only; exchange holidays require independent confirmation','source_verified':False}
+        ready=CFG['benchmark'] in ok and benchmark_day is not None and benchmark_day==expected
+        report['quality']={'expected_weekday_bar':expected,'benchmark_last_bar':benchmark_day,'benchmark_fresh':bool(ready),'fresh_fetch_equities':len(ok&set(CFG['symbols'])),'requested_equities':len(CFG['symbols']),'calendar':calendar_status(date.fromisoformat(expected)), 'expected_session':expected, 'index_volume_zero':bool(ready and benchmark.volume.iloc[-1]==0), 'stale':[r['symbol'] for r in report['fetch_log'] if r['status']=='stale'],'source_verified':False}
         scanrows=[r for r in scanrows if ready and r['symbol'] in ok and r['last_bar']==benchmark_day]
         report['scan']=scanrows;report['quality']['scan_eligible_equities']=len(scanrows)
-    report['limitations']=['Dated current constituent snapshot, not historical membership; survivorship bias','Yahoo is unofficial; adjusted open proxy, no verified fills or official total-return benchmark','No independent price source verification; weekday freshness heuristic, holidays not modeled','Holdout not used in research; no sealed security boundary','Joint fixed-family bootstrap and chronological blocks are exploratory; full selection/walk-forward fitting/stress suite incomplete; no approval','AKD, financials, KAP, macro, real-time quotes unavailable in engine','All-universe mode is scan only, not historical backtest; data coverage may be partial']
+    report['limitations']=['Dated current constituent snapshot, not historical membership; survivorship bias','Yahoo is unofficial; adjusted open proxy, no verified fills or official total-return benchmark','Dated reference coverage only; calendar status in quality, exceptional closures not inferred','Holdout not used in research; no sealed security boundary','Joint fixed-family bootstrap and chronological blocks are exploratory; full selection/walk-forward fitting/stress suite incomplete; no approval','AKD, financials, KAP, macro, real-time quotes unavailable in engine','Full-market short window is separate from the stored BIST 100 ledger']
     import quality_v22
     report['version']='2.3'
     report['audit']=quality_v22.quality_audit(db, __import__('sys').modules[__name__], report)
@@ -186,6 +191,9 @@ def main():
             c=x.adj_close;vol=c.pct_change().tail(20).std()*np.sqrt(252)
             report['short_history_scan'].append({'symbol':sym,'last_bar':day,'bars':len(x),'momentum_20':float(c.iloc[-1]/c.iloc[-21]-1),'relative_20':float(c.iloc[-1]/c.iloc[-21]-bench.adj_close.iloc[-1]/bench.adj_close.iloc[-21]),'volatility_20':float(vol),'above_ma100':None,'status':'SHORT_HISTORY_NOT_APPROVED'})
         report['short_history_scan'].sort(key=lambda r:r['momentum_20'],reverse=True)
+    if a.mode=='live' and (not report['quality']['benchmark_fresh'] or (len(ok-set(bad)-{CFG['benchmark']}) < .9*len(CFG['symbols']))):
+        # Fail before producing a new dated snapshot or advancing any forward ledger.
+        raise SystemExit(f"STALE_OR_PARTIAL: expected {expected}, benchmark {benchmark_day}, fresh {len(ok)}")
     if a.universe!='all' and a.mode=='live':
         import macro_v23,ml_v23
         report['macro']=macro_v23.collect(db)

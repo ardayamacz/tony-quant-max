@@ -3,6 +3,7 @@ import pandas as pd
 import numpy as np
 from datetime import datetime
 from zoneinfo import ZoneInfo
+from market_rules import trading_end
 
 TZ=ZoneInfo("Europe/Istanbul")
 COLS=["open","high","low","close","volume"]
@@ -25,7 +26,7 @@ def hourly(raw,now):
     x=x.rename(columns={"Open":"open","High":"high","Low":"low","Close":"close","Volume":"volume"})
     x=x[COLS].apply(pd.to_numeric,errors="coerce").dropna()
     i=x.index
-    x=x.loc[(i.weekday<5)&(i.hour>=10)&(i.hour<18)&(i.minute==0)&(i+pd.Timedelta(minutes=65)<=pd.Timestamp(now))]
+    x=x.loc[(i.hour>=10)&((i.hour+1)*60<=np.array([trading_end(day) for day in i.date]))&(i.minute==0)&(i+pd.Timedelta(minutes=65)<=pd.Timestamp(now))]
     x=x[np.isfinite(x).all(axis=1)&(x[COLS[:4]]>0).all(axis=1)&(x.volume>=0)]
     return x[~x.index.duplicated()].sort_index()
 

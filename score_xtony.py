@@ -8,6 +8,7 @@ from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
 from xtony import WEIGHTS as OLD_WEIGHTS
+from market_rules import tradable_path, net_return
 
 VERSION="score-v1"
 HORIZONS=(1,3,5,10)
@@ -56,10 +57,7 @@ def panel(f,b,symbol):
     for n in ATR_PERIODS:p[f"atr{n}"]=tr.ewm(alpha=1/n,adjust=False,min_periods=n).mean()/c
     # Known signal date features; labels are separate. Use raw price paths only if adjustment unchanged.
     for n in HORIZONS:
-        valid_path=pd.Series(True,index=x.index)
-        for k in range(1,n+1):
-            valid_path &= (x.volume.shift(-k)>0)&(x.high.shift(-k)>x.low.shift(-k))&(x.low.shift(-k)>0)&(x.low.shift(-k)<=x.open.shift(-k))&(x.open.shift(-k)<=x.high.shift(-k))&(x.low.shift(-k)<=x.close.shift(-k))&(x.close.shift(-k)<=x.high.shift(-k))&((factor.shift(-k)/factor-1).abs()<=.001)
-        p[f"net{n}"]=(x.close.shift(-n)*(1-COST)/(x.open.shift(-1)*(1+COST))-1).where(valid_path)
+        p[f"net{n}"]=net_return(x.open.shift(-1),x.close.shift(-n)).where(tradable_path(x,n))
     p["execution_down"]=br.shift(-1)<0
     p["execution_market"]=br.shift(-1)
     # Fixed 1-day ATR stops/targets. Both hit -> stop first; daily bars cannot verify fills.
@@ -84,8 +82,8 @@ def add_scores(p):
         p[f"MA{n}"]=p.BALANCED.where(p[f"ma{n}"]>0)
     for n in RSI_PERIODS:p[f"RSI{n}"]=p.BALANCED.where(p[f"rsi{n}"].between(50,70,inclusive="neither"))
     p["REGIME"]=p.BALANCED
-    p.loc[p.market<-.0025,"REGIME"]=p.DEFENSIVE
-    p.loc[p.market>.0025,"REGIME"]=p.MOMENTUM
+    p.loc[p.market<=-.0025,"REGIME"]=p.DEFENSIVE
+    p.loc[p.market>=.0025,"REGIME"]=p.MOMENTUM
     return p
 def specs():
     variants=["BASE",*WEIGHTS,"REGIME",*[f"MA{n}" for n in PERIODS],*[f"RSI{n}" for n in RSI_PERIODS]]
@@ -107,7 +105,7 @@ def outcomes(p,calendar):
             if v.startswith("RSI") and not g["rsi"+v[3:]].notna().any():continue
             picks=g[g[v].notna()].sort_values([v,"daily_excess","symbol"],ascending=[False,False,True]).head(3)
             if picks[label].isna().any():continue
-            result[key(spec)][day]={"net":float(picks[label].sum()*.10),"active":bool(len(picks)),"down":exec_market<0,"setup_regime":"DOWN" if market<-.0025 else "UP" if market>.0025 else "FLAT"}
+            result[key(spec)][day]={"net":float(picks[label].sum()*.10),"active":bool(len(picks)),"down":exec_market<0,"setup_regime":"DOWN" if market<=-.0025 else "UP" if market>=.0025 else "FLAT"}
     return result
 def metric(pairs):
     if not pairs:return {"common":0,"down":0,"active":0,"mean":None,"down_mean":None,"down_hit":None,"diff":None,"down_diff":None}
@@ -155,7 +153,7 @@ def forward(root,db,core,b,day):
             future=b.index[(b.index>max(pub,snap["session"]))&(b.index<=day)]
             if not len(future):continue
             execution=str(future[0]);i=b.index.get_loc(execution)
-            if i<1 or quote(b,execution) is None:continue
+            if i<1 or quote(b,execution,index=True) is None:continue
             returns={};market=float(b.adj_close.iloc[i]/b.adj_close.iloc[i-1]-1)
             if not math.isfinite(market):continue
             for name,rows in snap["rankings"].items():
