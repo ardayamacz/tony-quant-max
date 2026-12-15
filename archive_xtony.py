@@ -27,7 +27,7 @@ def update(db,core,rad,path,history_path):
             actual[day]=dict(snapshot(rad),origin="FIRST_VALID_REPORT",evidence_complete=True)
         elif actual[day].get("status")=="NO_QUALIFYING_CANDIDATES" and rad.get("status")=="CANDIDATES":
             # Keep the first valid empty report, but record the first actual later selection separately.
-            actual[day]["later_selection"]=dict(snapshot(rad),origin="LATER_ACTUAL_REPORT",evidence_complete=True)
+            actual[day].setdefault("later_selection",dict(snapshot(rad),origin="LATER_ACTUAL_REPORT",evidence_complete=True))
     b=core.load(db,core.CFG["benchmark"])
     if not day or rad.get("status") not in ("CANDIDATES","NO_QUALIFYING_CANDIDATES") or b.empty:
         path.write_text(json.dumps(archive,ensure_ascii=False,indent=2,allow_nan=False),encoding="utf-8");return archive
