@@ -191,6 +191,15 @@ def main():
         report['macro']=macro_v23.collect(db)
         report['ml_diagnostic']=ml_v23.run(db,__import__('sys').modules[__name__])
     report['limitations'].append('V2.3 short-history scans and ML diagnostics are exploratory; paper execution primitives not enabled; macro observations are not used as historical point-in-time model inputs')
+    if a.universe=='all' and a.mode=='live':
+        import xtony
+        radar=xtony.radar(db,__import__('sys').modules[__name__],report)
+        xtony_dir=ROOT/'output'/'xtony';xtony_dir.mkdir(parents=True,exist_ok=True)
+        (xtony_dir/'latest.json').write_text(json.dumps(radar,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf-8')
+        (xtony_dir/'README.md').write_text(xtony.markdown(radar),encoding='utf-8')
+        if report.get('quality',{}).get('benchmark_fresh'):
+            xtony.update_history(db,__import__('sys').modules[__name__],radar,xtony_dir/'history.json')
+        print('XTONY:',radar['status'],len(radar['candidates']))
     (out/'report.json').write_text(json.dumps(report,indent=2,ensure_ascii=False,allow_nan=False));pd.DataFrame(scanrows).to_csv(out/'scan.csv',index=False);print(json.dumps({k:report[k] for k in ['mode','last_bar','coverage_symbols_including_benchmark','stored_bars']},ensure_ascii=False));print(f'{len(trials)} exploratory tests, 0 approved. {out}')
     if a.mode=='live' and not fetched: raise SystemExit('No successful market downloads; stale data if any, no current confirmation')
 if __name__=='__main__':main()
