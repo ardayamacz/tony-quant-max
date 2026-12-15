@@ -62,4 +62,9 @@ def intelligence_view(d,session,chosen=None):
             if r.get("folds"):
                 st.write(f"{n} seans: tarih sıralı test blokları")
                 st.dataframe(pd.DataFrame(r["folds"]),hide_index=True,use_container_width=True)
+        opt=m.get("optimization",{})
+        if opt:
+            st.write("Parametre optimizasyonu — ayrı dış test")
+            st.dataframe(pd.DataFrame([{"Ufuk":n,"Durum":r.get("status"),"Test seansı":r.get("test_days",0),"Model net":pct(r.get("mean_model_net")),"Orijinal XTONY net":pct(r.get("mean_baseline_net")),"Seçilen alpha":", ".join(str(f.get("alpha")) for f in r.get("folds",[]))} for n,r in opt.items()]),hide_index=True,use_container_width=True)
+            st.caption("10/100/500 alpha adayları yalnızca iç eğitim doğrulamasında seçilir. Dış test skorları parametre seçimine girmez.")
         st.caption("Başarılı keşif testi bile üretim algoritmasını otomatik değiştirmez. Kapsam yanlılığı ve ileri gözlem eksikliği sürmektedir.")
