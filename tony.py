@@ -159,6 +159,19 @@ def main():
         scanrows=[r for r in scanrows if ready and r['symbol'] in ok and r['last_bar']==benchmark_day]
         report['scan']=scanrows;report['quality']['scan_eligible_equities']=len(scanrows)
     report['limitations']=['Dated current constituent snapshot, not historical membership; survivorship bias','Yahoo is unofficial; adjusted open proxy, no verified fills or official total-return benchmark','No independent price source verification; weekday freshness heuristic, holidays not modeled','Holdout not used in research; no sealed security boundary','Joint fixed-family bootstrap and chronological blocks are exploratory; full selection/walk-forward fitting/stress suite incomplete; no approval','AKD, financials, KAP, macro, real-time quotes unavailable in engine','All-universe mode is scan only, not historical backtest; data coverage may be partial']
+    import quality_v22
+    report['version']='2.2'
+    report['audit']=quality_v22.quality_audit(db, __import__('sys').modules[__name__], report)
+    bad={r['symbol'] for r in report['audit']['reference_check']['rows'] if not r['match']}
+    if CFG['benchmark'] in bad:scanrows=[]
+    else:scanrows=[r for r in scanrows if r['symbol'] not in bad]
+    report['scan']=scanrows
+    if 'quality' in report:report['quality']['scan_eligible_equities']=len(scanrows)
+    if a.universe!='all':
+        import research_v21
+        report['walk_forward']=research_v21.LAST_WALK_FORWARD
+        report['paper']=quality_v22.paper_ledger(db,__import__('sys').modules[__name__],report)
+    report['limitations'].append('V2.2 external comparison limited to dated reference rows, source upstream independence not established; walk-forward is exploratory on previously observed data; no orders permitted')
     (out/'report.json').write_text(json.dumps(report,indent=2,ensure_ascii=False,allow_nan=False));pd.DataFrame(scanrows).to_csv(out/'scan.csv',index=False);print(json.dumps({k:report[k] for k in ['mode','last_bar','coverage_symbols_including_benchmark','stored_bars']},ensure_ascii=False));print(f'{len(trials)} exploratory tests, 0 approved. {out}')
     if a.mode=='live' and not fetched: raise SystemExit('No successful market downloads; stale data if any, no current confirmation')
 if __name__=='__main__':main()
