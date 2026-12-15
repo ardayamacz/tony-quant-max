@@ -192,11 +192,13 @@ def main():
         report['ml_diagnostic']=ml_v23.run(db,__import__('sys').modules[__name__])
     report['limitations'].append('V2.3 short-history scans and ML diagnostics are exploratory; paper execution primitives not enabled; macro observations are not used as historical point-in-time model inputs')
     if a.universe=='all' and a.mode=='live':
-        import xtony
+        import xtony,intraday_xtony
         radar=xtony.radar(db,__import__('sys').modules[__name__],report)
         xtony_dir=ROOT/'output'/'xtony';xtony_dir.mkdir(parents=True,exist_ok=True)
         (xtony_dir/'latest.json').write_text(json.dumps(radar,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf-8')
         (xtony_dir/'README.md').write_text(xtony.markdown(radar),encoding='utf-8')
+        base=intraday_xtony.baseline(db,__import__('sys').modules[__name__],report)
+        (xtony_dir/'intraday_baseline.json').write_text(json.dumps(base,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf-8')
         if report.get('quality',{}).get('benchmark_fresh'):
             xtony.update_history(db,__import__('sys').modules[__name__],radar,xtony_dir/'history.json')
         print('XTONY:',radar['status'],len(radar['candidates']))
