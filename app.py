@@ -6,6 +6,8 @@ import pandas as pd
 import streamlit as st
 from chart_xtony import chart_view
 from indicators_xtony import GROUPS
+from intel_view_xtony import view as diagnostics_view,intelligence_view
+from timeframe_xtony import view as timeframe_view
 
 st.set_page_config(page_title="XTONY | Market Intelligence",layout="wide",page_icon="📈")
 ROOT=Path(__file__).resolve().parent/"output"/"xtony"
@@ -39,7 +41,13 @@ def company(symbol):
 
 def company_view(symbol):
     st.subheader("Şirket · bilanço · haber")
-    st.link_button("KAP resmi bildirimleri ve finansal raporlar","https://www.kap.org.tr/tr/")
+    st.link_button("KAP resmi bildirimleri ve finansal raporlar","https://kap.org.tr/tr/bildirim-sorgu")
+    with st.expander("KAP başlık sınıflandırma (elle girilen resmi bildirim)"):
+        from kap_xtony import classify
+        title=st.text_input("Bildirim başlığı",key="kap-"+symbol)
+        if title:
+            st.write("Olası bildirim konusu: "+", ".join(classify(title)))
+            st.caption("Yalnızca başlık sınıflandırması; metin ve resmi kaynak teyidi gerekir. Fiyat etkisi tahmin edilmez.")
     st.caption("KAP'tan şirket kodunu arat. Aşağıdaki ikincil veriler resmi KAP akışı değildir.")
     if not st.toggle("Şirket finansal verilerini ve haberlerini yükle",key="company-"+symbol):return
     with st.spinner("İkincil kaynak sorgulanıyor..."):d=company(symbol)
@@ -68,6 +76,7 @@ def candidate_view(r,intraday=False,archived=False):
     item=choices[chosen]
     if item.get("reasons"):st.caption("Seçim gerekçeleri: "+" · ".join(item["reasons"]))
     else:st.caption("Seçim ölçütleri: pozitif günlük getiri, göreli güç, düşüş seansı dayanıklılığı ve likidite.")
+    diagnostics_view(item,r["session"],archived=archived)
     if st.toggle(f"Teknik grafik ve {sum(len(x) for x in GROUPS.values())} gösterge",value=not archived):
         try:
             chart_view(item,r["session"],intraday=intraday,archive=archived)
@@ -75,8 +84,16 @@ def candidate_view(r,intraday=False,archived=False):
             import logging
             logging.exception("XTONY technical chart failed")
             st.warning("Teknik grafik şu anda yüklenemedi. Aday listesi ve diğer terminal bölümleri kullanılabilir.")
-    if not archived:company_view(chosen)
+    with st.expander("Ek grafik periyotları"):
+        timeframe_view(item,r["session"],archived=archived)
+    if not archived:
+        if not intraday:intelligence_view(read("intelligence.json"),r["session"],chosen)
+        company_view(chosen)
 
+st.markdown("""<style>
+.block-container {padding-top:2rem;padding-bottom:2rem;max-width:1550px;}
+@media(max-width:768px){.block-container{padding-left:1rem;padding-right:1rem;padding-top:1.5rem;} [data-testid="stMetricValue"]{font-size:1.3rem;} [data-testid="stHorizontalBlock"]{flex-wrap:wrap;}}
+</style>""",unsafe_allow_html=True)
 st.markdown("### XTONY  /  MARKET INTELLIGENCE")
 st.caption("Piyasanın düşüşünde de pozitif getiri arayan kişisel araştırma terminali")
 st.caption("Resmî olmayan fiyat verisi · Araştırma adayları · Gerçek zamanlı emir veya onaylı alım önerisi değil.")
