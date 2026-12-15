@@ -1,5 +1,5 @@
 name: TONY research
-# V2.2: external reference reconciliation, walk-forward diagnostics and cash ledger
+# V2.3: macro data, exploratory ML, risk primitives and private offline terminal
 on:
   workflow_dispatch:
     inputs:
@@ -34,7 +34,7 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python -m unittest discover -s tests -v
       - name: Compile modules
-        run: python -m compileall -q tony.py research_v21.py quality_v22.py app.py
+        run: python -m compileall -q tony.py research_v21.py quality_v22.py macro_v23.py ml_v23.py paper_v23.py terminal_v23.py app.py
       - name: BIST 100 research
         if: github.event.schedule != '37 16 * * 6'
         run: python tony.py live
@@ -57,3 +57,11 @@ jobs:
           git add -f output/all/report.json output/all/scan.csv
           git diff --cached --quiet || git commit -m 'Update BIST TUM scan'
           git push origin HEAD:refs/heads/main
+      - name: Generate private terminal
+        run: python terminal_v23.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tony-private-terminal
+          path: output/terminal.html
+          retention-days: 7
+          if-no-files-found: error
