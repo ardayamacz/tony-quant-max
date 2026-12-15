@@ -1,0 +1,4925 @@
+{
+  "version": "league-v1",
+  "as_of": "2026-12-15",
+  "generated_utc": "2026-12-15T18:25:38.991302+00:00",
+  "scoreboard": [
+    {
+      "strategy": "BASE",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "TREND",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "RSI",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "MACD",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "FLOW",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "BREAKOUT",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "CONSENSUS",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "CANDLE",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "CANDLE_TREND",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "LOW_BETA",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:SMA 5",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:SMA 10",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:SMA 20",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:SMA 50",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:SMA 100",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:SMA 200",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:EMA 5",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:EMA 9",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:EMA 12",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:EMA 20",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:EMA 26",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:EMA 50",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:EMA 100",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:EMA 200",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:WMA 20",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:HMA 20",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:DEMA 20",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:TEMA 20",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:Supertrend 10/3",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:Parabolic SAR",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:ADX 14",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:+DI 14",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:-DI 14",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:Aroon Up 25",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:Aroon Down 25",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:RSI 14",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:RSI 7",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:MACD",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:MACD Signal",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:MACD Hist",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:Stoch K",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:Stoch D",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:Stoch RSI",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:CCI 20",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:ROC 10",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:ROC 20",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:Momentum 10",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:Williams %R",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:TSI",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:MFI 14",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:Ultimate Osc",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:TRIX 15",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:ATR 14",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:ATR %",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:Bollinger Upper",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:Bollinger Mid",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:Bollinger Lower",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:Bollinger Width %",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:Bollinger %B",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:Keltner Upper",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:Keltner Mid",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:Keltner Lower",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:Donchian Upper",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:Donchian Lower",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:Historical Vol 20",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:Volume",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:Volume SMA 20",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:RVOL 20",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:OBV",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:CMF 20",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:AD Line",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:Chaikin Osc",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:PVT",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:Rolling VWAP 20",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:Pivot",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:R1",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:S1",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:R2",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:S2",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:Ichimoku Tenkan",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:Ichimoku Kijun",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:Ichimoku Span A (unshifted)",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:Ichimoku Span B (unshifted)",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:Fib 23.6",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:Fib 38.2",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:Fib 50",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:Fib 61.8",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "IND:Fib 78.6",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "PAIR_TREND_RSI",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "PAIR_EMA_MACD",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "PAIR_TREND_FLOW",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "PAIR_ADX_DI",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "PAIR_BB_VOL",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "PAIR_BREAK_VOL",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "PAIR_OBV_ROC",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "PAIR_MFI_STOCH",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "PAIR_VWAP_CMF",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "PAIR_ICHI_TSI",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "PAIR_PIVOT_MACD",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "PAIR_ATR_TREND",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "REGIME_DOWN",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "REGIME_UP",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    },
+    {
+      "strategy": "REGIME_FLAT",
+      "status": "ACTIVE_EXPERIMENTAL",
+      "equity": 100000.0,
+      "total_net": 0.0,
+      "max_drawdown": 0.0,
+      "days": 0,
+      "trades": 0,
+      "active_days": 0,
+      "down": {
+        "days": 0,
+        "trading_days": 0,
+        "mean_net": null,
+        "positive_rate": null
+      },
+      "regimes": {
+        "DOWN": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "FLAT": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        },
+        "UP": {
+          "days": 0,
+          "trading_days": 0,
+          "mean_net": null,
+          "positive_rate": null
+        }
+      },
+      "common_days": 0,
+      "common_down_days": 0,
+      "common_mean_difference": null,
+      "common_down_difference": null,
+      "blocked": null,
+      "review_windows": 0,
+      "evidence": "INSUFFICIENT_FORWARD_DATA"
+    }
+  ],
+  "policy": "Independent 100,000 TRY accounts; up to 3 stocks selected from the actual XTONY shortlist. Same rules/cost/risk as paper-v1. Cash days explicit; missing required bars block that account. Candle strategies require next close confirmation then following open. Regime thresholds +/-0.25% describe known signal-session market; evaluation also counts all negative realized sessions. Weak strategies paused prospectively after two nonoverlapping 60-common-session reviews with sufficient active/down data and negative paired results; this is an operational heuristic, not statistical proof. No winner or auto-promotion. Correlated hypotheses, multiple testing, revised OHLC and proxy fills limit interpretation.",
+  "accounts_count": 103,
+  "cohort_count": 1,
+  "stock_stats_count": 0,
+  "latest_selection": {
+    "BASE": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "TREND": [
+      "ENERY.IS",
+      "EGEGY.IS",
+      "ENTRA.IS"
+    ],
+    "RSI": [
+      "HRKET.IS",
+      "ENTRA.IS",
+      "HKTM.IS"
+    ],
+    "MACD": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "FLOW": [
+      "EGEGY.IS",
+      "KGYO.IS"
+    ],
+    "BREAKOUT": [
+      "ENERY.IS",
+      "AHGAZ.IS"
+    ],
+    "CONSENSUS": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "CANDLE": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "CANDLE_TREND": [
+      "ENERY.IS",
+      "EGEGY.IS",
+      "HKTM.IS"
+    ],
+    "LOW_BETA": [
+      "HRKET.IS",
+      "EGEGY.IS",
+      "ENTRA.IS"
+    ],
+    "IND:SMA 5": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:SMA 10": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:SMA 20": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:SMA 50": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:SMA 100": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:SMA 200": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "ENTRA.IS"
+    ],
+    "IND:EMA 5": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:EMA 9": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:EMA 12": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:EMA 20": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:EMA 26": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:EMA 50": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:EMA 100": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:EMA 200": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "ENTRA.IS"
+    ],
+    "IND:WMA 20": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:HMA 20": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:DEMA 20": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:TEMA 20": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:Supertrend 10/3": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:Parabolic SAR": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:ADX 14": [],
+    "IND:+DI 14": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:-DI 14": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:Aroon Up 25": [
+      "ENERY.IS",
+      "EGEGY.IS",
+      "HKTM.IS"
+    ],
+    "IND:Aroon Down 25": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:RSI 14": [
+      "HRKET.IS",
+      "ENTRA.IS",
+      "HKTM.IS"
+    ],
+    "IND:RSI 7": [
+      "HRKET.IS",
+      "ENTRA.IS",
+      "HKTM.IS"
+    ],
+    "IND:MACD": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:MACD Signal": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:MACD Hist": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:Stoch K": [
+      "ENTRA.IS",
+      "HKTM.IS",
+      "CELHA.IS"
+    ],
+    "IND:Stoch D": [
+      "ENTRA.IS",
+      "HKTM.IS",
+      "KGYO.IS"
+    ],
+    "IND:Stoch RSI": [
+      "ENTRA.IS",
+      "HKTM.IS",
+      "KGYO.IS"
+    ],
+    "IND:CCI 20": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:ROC 10": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:ROC 20": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:Momentum 10": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:Williams %R": [
+      "ENTRA.IS",
+      "HKTM.IS",
+      "KGYO.IS"
+    ],
+    "IND:TSI": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:MFI 14": [
+      "HRKET.IS",
+      "ENTRA.IS",
+      "HKTM.IS"
+    ],
+    "IND:Ultimate Osc": [
+      "HRKET.IS",
+      "HKTM.IS",
+      "KGYO.IS"
+    ],
+    "IND:TRIX 15": [
+      "ENERY.IS",
+      "EGEGY.IS",
+      "ENTRA.IS"
+    ],
+    "IND:ATR 14": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:ATR %": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:Bollinger Upper": [
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:Bollinger Mid": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:Bollinger Lower": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:Bollinger Width %": [
+      "HRKET.IS",
+      "EGEGY.IS",
+      "ENTRA.IS"
+    ],
+    "IND:Bollinger %B": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "ENTRA.IS"
+    ],
+    "IND:Keltner Upper": [
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:Keltner Mid": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:Keltner Lower": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:Donchian Upper": [
+      "ENERY.IS",
+      "AHGAZ.IS"
+    ],
+    "IND:Donchian Lower": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:Historical Vol 20": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:Volume": [
+      "EGEGY.IS",
+      "ENTRA.IS",
+      "KGYO.IS"
+    ],
+    "IND:Volume SMA 20": [
+      "KGYO.IS"
+    ],
+    "IND:RVOL 20": [
+      "EGEGY.IS",
+      "ENTRA.IS",
+      "KGYO.IS"
+    ],
+    "IND:OBV": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:CMF 20": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:AD Line": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:Chaikin Osc": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:PVT": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:Rolling VWAP 20": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:Pivot": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:R1": [
+      "ENERY.IS",
+      "ENTRA.IS"
+    ],
+    "IND:S1": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:R2": [],
+    "IND:S2": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:Ichimoku Tenkan": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:Ichimoku Kijun": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:Ichimoku Span A (unshifted)": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:Ichimoku Span B (unshifted)": [
+      "ENERY.IS",
+      "EGEGY.IS",
+      "HKTM.IS"
+    ],
+    "IND:Fib 23.6": [
+      "ENERY.IS",
+      "EGEGY.IS",
+      "HKTM.IS"
+    ],
+    "IND:Fib 38.2": [
+      "ENERY.IS",
+      "EGEGY.IS",
+      "HKTM.IS"
+    ],
+    "IND:Fib 50": [
+      "ENERY.IS",
+      "EGEGY.IS",
+      "ENTRA.IS"
+    ],
+    "IND:Fib 61.8": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "IND:Fib 78.6": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "PAIR_TREND_RSI": [
+      "HRKET.IS",
+      "ENTRA.IS",
+      "HKTM.IS"
+    ],
+    "PAIR_EMA_MACD": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "PAIR_TREND_FLOW": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "PAIR_ADX_DI": [],
+    "PAIR_BB_VOL": [
+      "EGEGY.IS",
+      "ENTRA.IS",
+      "KGYO.IS"
+    ],
+    "PAIR_BREAK_VOL": [],
+    "PAIR_OBV_ROC": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "PAIR_MFI_STOCH": [
+      "ENTRA.IS",
+      "HKTM.IS",
+      "CELHA.IS"
+    ],
+    "PAIR_VWAP_CMF": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "PAIR_ICHI_TSI": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "PAIR_PIVOT_MACD": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "PAIR_ATR_TREND": [
+      "HRKET.IS",
+      "ENERY.IS",
+      "EGEGY.IS"
+    ],
+    "REGIME_DOWN": [],
+    "REGIME_UP": [],
+    "REGIME_FLAT": [
+      "ENERY.IS",
+      "EGEGY.IS",
+      "KGYO.IS"
+    ]
+  }
+}
