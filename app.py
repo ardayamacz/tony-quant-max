@@ -28,7 +28,7 @@ def local_time(value):
 def table(rows):
     if not rows:st.info("Bu kayıtta aday hisse yok.");return
     f=pd.DataFrame(rows)
-    labels={"symbol":"Hisse","score":"Puan","daily_return":"Günlük %","daily_excess":"BIST farkı (yp)","relative_20":"20g göreli (yp)","down_hit_rate":"Düşüşte pozitif %","median_turnover_try":"Medyan ciro (mn TL)","volume_ratio":"Hacim x","close_try":"Kapanış TL","price":"Gecikmeli fiyat TL","new_today":"Yeni giriş"}
+    labels={"symbol":"Hisse","score":"Puan","quality_score":"Yeni kalite puanı (deneysel)","daily_return":"Günlük %","daily_excess":"BIST farkı (yp)","relative_20":"20g göreli (yp)","down_hit_rate":"Düşüşte pozitif %","median_turnover_try":"Medyan ciro (mn TL)","volume_ratio":"Hacim x","close_try":"Kapanış TL","price":"Gecikmeli fiyat TL","new_today":"Yeni giriş"}
     for k in ["daily_return","daily_excess","relative_20","down_hit_rate"]:
         if k in f:f[k]=(f[k]*100).round(2)
     if "median_turnover_try" in f:f["median_turnover_try"]=(f["median_turnover_try"]/1e6).round(1)
@@ -73,6 +73,12 @@ def company_view(symbol):
 
 def candidate_view(r,intraday=False,archived=False):
     rows=r.get("candidates",[])
+    if not archived and not intraday:
+        quality=read("score_research.json")
+        if quality.get("session")==r.get("session"):
+            scores=quality.get("quality_by_symbol",{})
+            rows=[dict(x,quality_score=scores.get(x["symbol"])) for x in rows]
+            st.caption("Yeni kalite puanı sabit 0–100 ölçeğinde deneysel ölçümdür. Orijinal XTONY sıralaması değiştirilmedi.")
     if not rows:st.info("Bu seans için kriterleri geçen kayıt yok.");return
     table(rows)
     choices={x["symbol"]:x for x in rows}
