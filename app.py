@@ -69,7 +69,12 @@ def candidate_view(r,intraday=False,archived=False):
     if item.get("reasons"):st.caption("Seçim gerekçeleri: "+" · ".join(item["reasons"]))
     else:st.caption("Seçim ölçütleri: pozitif günlük getiri, göreli güç, düşüş seansı dayanıklılığı ve likidite.")
     if st.toggle(f"Teknik grafik ve {sum(len(x) for x in GROUPS.values())} gösterge",value=not archived):
-        chart_view(item,r["session"],intraday=intraday,archive=archived)
+        try:
+            chart_view(item,r["session"],intraday=intraday,archive=archived)
+        except Exception:
+            import logging
+            logging.exception("XTONY technical chart failed")
+            st.warning("Teknik grafik şu anda yüklenemedi. Aday listesi ve diğer terminal bölümleri kullanılabilir.")
     if not archived:company_view(chosen)
 
 st.markdown("### XTONY  /  MARKET INTELLIGENCE")
