@@ -163,7 +163,10 @@ def main():
     report['version']='2.2'
     report['audit']=quality_v22.quality_audit(db, __import__('sys').modules[__name__], report)
     bad={r['symbol'] for r in report['audit']['reference_check']['rows'] if not r['match']}
-    if CFG['benchmark'] in bad:scanrows=[]
+    if CFG['benchmark'] in bad:
+        scanrows=[]
+        if 'quality' in report:report['quality']['benchmark_fresh']=False
+        report['audit']['reference_veto']='BENCHMARK_MISMATCH'
     else:scanrows=[r for r in scanrows if r['symbol'] not in bad]
     report['scan']=scanrows
     if 'quality' in report:report['quality']['scan_eligible_equities']=len(scanrows)
