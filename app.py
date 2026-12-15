@@ -8,6 +8,7 @@ from chart_xtony import chart_view
 from indicators_xtony import GROUPS
 from lab_view_xtony import lab_view,paper_view
 from league_view_xtony import view as league_view
+from discovery_view_xtony import view as discovery_view
 from intel_view_xtony import view as diagnostics_view,intelligence_view
 from timeframe_xtony import view as timeframe_view
 
@@ -99,7 +100,7 @@ st.markdown("""<style>
 st.markdown("### XTONY  /  MARKET INTELLIGENCE")
 st.caption("Piyasanın düşüşünde de pozitif getiri arayan kişisel araştırma terminali")
 st.caption("Resmî olmayan fiyat verisi · Araştırma adayları · Gerçek zamanlı emir veya onaylı alım önerisi değil.")
-page=st.radio("Terminal",["Kapanış radarı","Seans içi fırsat","Öneri arşivi","XTONY endeksi & başarı","Deney laboratuvarı","Sanal portföy","Strateji ligi"],horizontal=True,label_visibility="collapsed")
+page=st.radio("Terminal",["Kapanış radarı","Seans içi fırsat","Öneri arşivi","XTONY endeksi & başarı","Deney laboratuvarı","Sanal portföy","Strateji ligi","Kombinasyon keşfi"],horizontal=True,label_visibility="collapsed")
 history=read("history.json")
 archive=read("archive.json")
 if page in ("Kapanış radarı","Seans içi fırsat"):
@@ -169,6 +170,8 @@ elif page=="Sanal portföy":
     paper_view(read("paper_experimental.json"))
 elif page=="Strateji ligi":
     league_view(read("league.json"))
+elif page=="Kombinasyon keşfi":
+    discovery_view(read("discovery_summary.json"))
 else:
     st.subheader("XTONY ileriye dönük başarı karnesi")
     p=history.get("performance",{});curve=p.get("curve",[])
