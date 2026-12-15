@@ -1,0 +1,456 @@
+{
+  "version": "lab-v1",
+  "start": "2026-12-15",
+  "cohorts": [
+    {
+      "session": "2026-12-15",
+      "published": "2026-12-15T17:21:38.968816+00:00",
+      "version": "lab-v1",
+      "items": [
+        {
+          "symbol": "HRKET.IS",
+          "score": 79.38,
+          "flags": {
+            "BASE": true,
+            "TREND": false,
+            "RSI": true,
+            "MACD": true,
+            "FLOW": false,
+            "BREAKOUT": false,
+            "CONSENSUS": true,
+            "CANDLE": true,
+            "CANDLE_TREND": false,
+            "LOW_BETA": true
+          },
+          "patterns": [
+            "Üç yükselen mum"
+          ],
+          "setup_high": 8.029999732971191,
+          "setup_low": 7.690000057220459,
+          "setup_close": 7.96999979019165,
+          "atr_pct": 0.06819517728144432,
+          "median_volume": 29431870.5,
+          "factor": 1.0
+        },
+        {
+          "symbol": "ENERY.IS",
+          "score": 63.12,
+          "flags": {
+            "BASE": true,
+            "TREND": true,
+            "RSI": false,
+            "MACD": true,
+            "FLOW": false,
+            "BREAKOUT": true,
+            "CONSENSUS": true,
+            "CANDLE": true,
+            "CANDLE_TREND": true,
+            "LOW_BETA": false
+          },
+          "patterns": [
+            "Üç yükselen mum"
+          ],
+          "setup_high": 16.049999237060547,
+          "setup_low": 15.90999984741211,
+          "setup_close": 16.030000686645508,
+          "atr_pct": 0.020366946459994484,
+          "median_volume": 19566646.5,
+          "factor": 1.0
+        },
+        {
+          "symbol": "EGEGY.IS",
+          "score": 62.81,
+          "flags": {
+            "BASE": true,
+            "TREND": true,
+            "RSI": false,
+            "MACD": true,
+            "FLOW": true,
+            "BREAKOUT": false,
+            "CONSENSUS": true,
+            "CANDLE": true,
+            "CANDLE_TREND": true,
+            "LOW_BETA": true
+          },
+          "patterns": [
+            "Üç yükselen mum"
+          ],
+          "setup_high": 21.440000534057617,
+          "setup_low": 20.6200008392334,
+          "setup_close": 21.239999771118164,
+          "atr_pct": 0.046274235914423215,
+          "median_volume": 2337046.0,
+          "factor": 1.0
+        },
+        {
+          "symbol": "ENTRA.IS",
+          "score": 56.25,
+          "flags": {
+            "BASE": true,
+            "TREND": true,
+            "RSI": true,
+            "MACD": false,
+            "FLOW": false,
+            "BREAKOUT": false,
+            "CONSENSUS": false,
+            "CANDLE": false,
+            "CANDLE_TREND": false,
+            "LOW_BETA": true
+          },
+          "patterns": [],
+          "setup_high": 4.599999904632568,
+          "setup_low": 4.53000020980835,
+          "setup_close": 4.570000171661377,
+          "atr_pct": 0.02532008942197728,
+          "median_volume": 5839063.5,
+          "factor": 1.0
+        },
+        {
+          "symbol": "HKTM.IS",
+          "score": 55.62,
+          "flags": {
+            "BASE": true,
+            "TREND": true,
+            "RSI": true,
+            "MACD": true,
+            "FLOW": false,
+            "BREAKOUT": false,
+            "CONSENSUS": true,
+            "CANDLE": true,
+            "CANDLE_TREND": true,
+            "LOW_BETA": true
+          },
+          "patterns": [
+            "Boğa yutan",
+            "Çekiç (önceki düşüş)"
+          ],
+          "setup_high": 13.15999984741211,
+          "setup_low": 12.720000267028809,
+          "setup_close": 13.050000190734863,
+          "atr_pct": 0.05305787691351351,
+          "median_volume": 2873075.5,
+          "factor": 1.0
+        },
+        {
+          "symbol": "KGYO.IS",
+          "score": 47.81,
+          "flags": {
+            "BASE": true,
+            "TREND": false,
+            "RSI": false,
+            "MACD": true,
+            "FLOW": true,
+            "BREAKOUT": false,
+            "CONSENSUS": false,
+            "CANDLE": false,
+            "CANDLE_TREND": false,
+            "LOW_BETA": true
+          },
+          "patterns": [],
+          "setup_high": 7.25,
+          "setup_low": 6.510000228881836,
+          "setup_close": 7.130000114440918,
+          "atr_pct": 0.07994957590788312,
+          "median_volume": 14481735.5,
+          "factor": 1.0
+        },
+        {
+          "symbol": "AHGAZ.IS",
+          "score": 44.38,
+          "flags": {
+            "BASE": true,
+            "TREND": true,
+            "RSI": true,
+            "MACD": true,
+            "FLOW": false,
+            "BREAKOUT": true,
+            "CONSENSUS": true,
+            "CANDLE": false,
+            "CANDLE_TREND": false,
+            "LOW_BETA": true
+          },
+          "patterns": [],
+          "setup_high": 48.119998931884766,
+          "setup_low": 47.459999084472656,
+          "setup_close": 48.099998474121094,
+          "atr_pct": 0.026562418877427,
+          "median_volume": 3250173.5,
+          "factor": 1.0
+        },
+        {
+          "symbol": "CELHA.IS",
+          "score": 40.62,
+          "flags": {
+            "BASE": true,
+            "TREND": true,
+            "RSI": true,
+            "MACD": false,
+            "FLOW": false,
+            "BREAKOUT": false,
+            "CONSENSUS": true,
+            "CANDLE": true,
+            "CANDLE_TREND": true,
+            "LOW_BETA": true
+          },
+          "patterns": [
+            "Üç yükselen mum"
+          ],
+          "setup_high": 33.060001373291016,
+          "setup_low": 32.0,
+          "setup_close": 32.439998626708984,
+          "atr_pct": 0.03821005789226914,
+          "median_volume": 1533160.0,
+          "factor": 1.0
+        }
+      ],
+      "strategies": {
+        "BASE": [
+          "HRKET.IS",
+          "ENERY.IS",
+          "EGEGY.IS"
+        ],
+        "TREND": [
+          "ENERY.IS",
+          "EGEGY.IS",
+          "ENTRA.IS"
+        ],
+        "RSI": [
+          "HRKET.IS",
+          "ENTRA.IS",
+          "HKTM.IS"
+        ],
+        "MACD": [
+          "HRKET.IS",
+          "ENERY.IS",
+          "EGEGY.IS"
+        ],
+        "FLOW": [
+          "EGEGY.IS",
+          "KGYO.IS"
+        ],
+        "BREAKOUT": [
+          "ENERY.IS",
+          "AHGAZ.IS"
+        ],
+        "CONSENSUS": [
+          "HRKET.IS",
+          "ENERY.IS",
+          "EGEGY.IS"
+        ],
+        "CANDLE": [
+          "HRKET.IS",
+          "ENERY.IS",
+          "EGEGY.IS"
+        ],
+        "CANDLE_TREND": [
+          "ENERY.IS",
+          "EGEGY.IS",
+          "HKTM.IS"
+        ],
+        "LOW_BETA": [
+          "HRKET.IS",
+          "EGEGY.IS",
+          "ENTRA.IS"
+        ]
+      },
+      "outcomes": {}
+    }
+  ],
+  "scoreboard": [
+    {
+      "strategy": "BASE",
+      "description": "Original XTONY score, top 3",
+      "observed": 0,
+      "down_days": 0,
+      "mean_net": null,
+      "mean_excess": null,
+      "hit_rate": null,
+      "down_hit_rate": null,
+      "down_mean_net": null,
+      "counts": {
+        "PENDING": 1
+      },
+      "common_sessions_vs_base": 0,
+      "common_mean_difference": null,
+      "common_down_sessions": 0,
+      "common_down_mean_difference": null
+    },
+    {
+      "strategy": "TREND",
+      "description": "Price above SMA50 and EMA20 above EMA50",
+      "observed": 0,
+      "down_days": 0,
+      "mean_net": null,
+      "mean_excess": null,
+      "hit_rate": null,
+      "down_hit_rate": null,
+      "down_mean_net": null,
+      "counts": {
+        "PENDING": 1
+      },
+      "common_sessions_vs_base": 0,
+      "common_mean_difference": null,
+      "common_down_sessions": 0,
+      "common_down_mean_difference": null
+    },
+    {
+      "strategy": "RSI",
+      "description": "RSI14 between 50 and 70",
+      "observed": 0,
+      "down_days": 0,
+      "mean_net": null,
+      "mean_excess": null,
+      "hit_rate": null,
+      "down_hit_rate": null,
+      "down_mean_net": null,
+      "counts": {
+        "PENDING": 1
+      },
+      "common_sessions_vs_base": 0,
+      "common_mean_difference": null,
+      "common_down_sessions": 0,
+      "common_down_mean_difference": null
+    },
+    {
+      "strategy": "MACD",
+      "description": "Positive MACD histogram",
+      "observed": 0,
+      "down_days": 0,
+      "mean_net": null,
+      "mean_excess": null,
+      "hit_rate": null,
+      "down_hit_rate": null,
+      "down_mean_net": null,
+      "counts": {
+        "PENDING": 1
+      },
+      "common_sessions_vs_base": 0,
+      "common_mean_difference": null,
+      "common_down_sessions": 0,
+      "common_down_mean_difference": null
+    },
+    {
+      "strategy": "FLOW",
+      "description": "CMF20 positive and RVOL at least 1",
+      "observed": 0,
+      "down_days": 0,
+      "mean_net": null,
+      "mean_excess": null,
+      "hit_rate": null,
+      "down_hit_rate": null,
+      "down_mean_net": null,
+      "counts": {
+        "PENDING": 1
+      },
+      "common_sessions_vs_base": 0,
+      "common_mean_difference": null,
+      "common_down_sessions": 0,
+      "common_down_mean_difference": null
+    },
+    {
+      "strategy": "BREAKOUT",
+      "description": "Close above previous 20-session high",
+      "observed": 0,
+      "down_days": 0,
+      "mean_net": null,
+      "mean_excess": null,
+      "hit_rate": null,
+      "down_hit_rate": null,
+      "down_mean_net": null,
+      "counts": {
+        "PENDING": 1
+      },
+      "common_sessions_vs_base": 0,
+      "common_mean_difference": null,
+      "common_down_sessions": 0,
+      "common_down_mean_difference": null
+    },
+    {
+      "strategy": "CONSENSUS",
+      "description": "At least 3 positive indicator families, no negative family",
+      "observed": 0,
+      "down_days": 0,
+      "mean_net": null,
+      "mean_excess": null,
+      "hit_rate": null,
+      "down_hit_rate": null,
+      "down_mean_net": null,
+      "counts": {
+        "PENDING": 1
+      },
+      "common_sessions_vs_base": 0,
+      "common_mean_difference": null,
+      "common_down_sessions": 0,
+      "common_down_mean_difference": null
+    },
+    {
+      "strategy": "CANDLE",
+      "description": "Bullish candle geometry, next session close above setup high; entry following open",
+      "observed": 0,
+      "down_days": 0,
+      "mean_net": null,
+      "mean_excess": null,
+      "hit_rate": null,
+      "down_hit_rate": null,
+      "down_mean_net": null,
+      "counts": {
+        "PENDING": 1
+      },
+      "common_sessions_vs_base": 0,
+      "common_mean_difference": null,
+      "common_down_sessions": 0,
+      "common_down_mean_difference": null
+    },
+    {
+      "strategy": "CANDLE_TREND",
+      "description": "CANDLE and price above SMA50",
+      "observed": 0,
+      "down_days": 0,
+      "mean_net": null,
+      "mean_excess": null,
+      "hit_rate": null,
+      "down_hit_rate": null,
+      "down_mean_net": null,
+      "counts": {
+        "PENDING": 1
+      },
+      "common_sessions_vs_base": 0,
+      "common_mean_difference": null,
+      "common_down_sessions": 0,
+      "common_down_mean_difference": null
+    },
+    {
+      "strategy": "LOW_BETA",
+      "description": "60-session beta below 0.8, positive 20-session relative return",
+      "observed": 0,
+      "down_days": 0,
+      "mean_net": null,
+      "mean_excess": null,
+      "hit_rate": null,
+      "down_hit_rate": null,
+      "down_mean_net": null,
+      "counts": {
+        "PENDING": 1
+      },
+      "common_sessions_vs_base": 0,
+      "common_mean_difference": null,
+      "common_down_sessions": 0,
+      "common_down_mean_difference": null
+    }
+  ],
+  "pattern_stats": [],
+  "symbol_stats": [],
+  "rules": {
+    "BASE": "Original XTONY score, top 3",
+    "TREND": "Price above SMA50 and EMA20 above EMA50",
+    "RSI": "RSI14 between 50 and 70",
+    "MACD": "Positive MACD histogram",
+    "FLOW": "CMF20 positive and RVOL at least 1",
+    "BREAKOUT": "Close above previous 20-session high",
+    "CONSENSUS": "At least 3 positive indicator families, no negative family",
+    "CANDLE": "Bullish candle geometry, next session close above setup high; entry following open",
+    "CANDLE_TREND": "CANDLE and price above SMA50",
+    "LOW_BETA": "60-session beta below 0.8, positive 20-session relative return"
+  },
+  "policy": "10 fixed variants on published XTONY shortlist, top 3 each; daily forward observations, 20 bps cost; candle confirmation requires next completed close above pattern high, no low breach, then following open. No lookahead or retrospective performance. Different strategies may trade different days; comparisons descriptive, not proof. No automatic promotion. At least 60 observed sessions and 20 down sessions plus common-day validation required."
+}

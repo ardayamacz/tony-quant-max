@@ -1,0 +1,38 @@
+{
+  "version": "paper-v1",
+  "start": "2026-12-15",
+  "initial_cash": 100000.0,
+  "cash": 100000.0,
+  "equity": 100000.0,
+  "peak": 100000.0,
+  "positions": [],
+  "sessions": [],
+  "orders": [],
+  "status": "ACTIVE_EXPERIMENTAL",
+  "rules": {
+    "max_positions": 3,
+    "max_weight": 0.1,
+    "risk_per_trade": 0.005,
+    "weekly_loss_limit": 0.03,
+    "drawdown_limit": 0.1,
+    "fee_each_side": 0.001,
+    "atr_stop_multiple": 2.0,
+    "max_prior_volume_fraction": 0.01,
+    "strategy": "BASE"
+  },
+  "pending": [
+    {
+      "signal_day": "2026-12-15",
+      "published": "2026-12-15T17:21:38.968816+00:00",
+      "symbols": [
+        "HRKET.IS",
+        "ENERY.IS",
+        "EGEGY.IS"
+      ],
+      "status": "WAITING_NEXT_SESSION"
+    }
+  ],
+  "broker_connected": false,
+  "note": "Only hypothetical next-open entries, same-day stop or close exits. 10 bps each side. Daily OHLC cannot verify liquidity, auction fills, order queues or price limits. No overnight positions. No real orders. No approved strategy.",
+  "blocked": null
+}
