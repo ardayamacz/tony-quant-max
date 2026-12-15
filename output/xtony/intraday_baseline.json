@@ -1,0 +1,146 @@
+{
+  "session": "2026-12-15",
+  "generated_utc": "2026-12-15T16:44:58.265486+00:00",
+  "benchmark": "XU100.IS",
+  "requested": 575,
+  "rows": [
+    {
+      "symbol": "ENERY.IS",
+      "prior_close": 16.030000686645508,
+      "relative_20": 0.14429023636224003,
+      "down_hit_rate": 0.6060606060606061,
+      "down_excess": 0.011144706641389187,
+      "median_turnover_try": 309647138.7053404,
+      "down_sessions": 33
+    },
+    {
+      "symbol": "AHGAZ.IS",
+      "prior_close": 48.099998474121094,
+      "relative_20": 0.09641682886997183,
+      "down_hit_rate": 0.5757575757575758,
+      "down_excess": 0.010384874477034498,
+      "median_turnover_try": 147141286.7735405,
+      "down_sessions": 33
+    },
+    {
+      "symbol": "GMTAS.IS",
+      "prior_close": 48.2599983215332,
+      "relative_20": 0.11014399755880477,
+      "down_hit_rate": 0.45454545454545453,
+      "down_excess": 0.019600275278154177,
+      "median_turnover_try": 57759424.25,
+      "down_sessions": 33
+    },
+    {
+      "symbol": "DMRGD.IS",
+      "prior_close": 7.300000190734863,
+      "relative_20": 0.11440590291912844,
+      "down_hit_rate": 0.48484848484848486,
+      "down_excess": 0.005156907892209098,
+      "median_turnover_try": 214884313.46333933,
+      "down_sessions": 33
+    },
+    {
+      "symbol": "AKFIS.IS",
+      "prior_close": 13.930000305175781,
+      "relative_20": 0.06055532834895183,
+      "down_hit_rate": 0.5151515151515151,
+      "down_excess": 0.006728123654106486,
+      "median_turnover_try": 189291196.45779133,
+      "down_sessions": 33
+    },
+    {
+      "symbol": "ENTRA.IS",
+      "prior_close": 4.570000171661377,
+      "relative_20": 0.08564462623923474,
+      "down_hit_rate": 0.5454545454545454,
+      "down_excess": 0.013744583481602948,
+      "median_turnover_try": 26246677.069514275,
+      "down_sessions": 33
+    },
+    {
+      "symbol": "HRKET.IS",
+      "prior_close": 7.96999979019165,
+      "relative_20": 0.4118390375436467,
+      "down_hit_rate": 0.6363636363636364,
+      "down_excess": 0.009800376323440083,
+      "median_turnover_try": 214654058.5577457,
+      "down_sessions": 33
+    },
+    {
+      "symbol": "BAHKM.IS",
+      "prior_close": 174.8000030517578,
+      "relative_20": 0.048682415951649016,
+      "down_hit_rate": 0.5151515151515151,
+      "down_excess": 0.008976125196445191,
+      "median_turnover_try": 237959448.32821655,
+      "down_sessions": 33
+    },
+    {
+      "symbol": "CELHA.IS",
+      "prior_close": 32.439998626708984,
+      "relative_20": 0.05639211057091109,
+      "down_hit_rate": 0.5454545454545454,
+      "down_excess": 0.012651226084550765,
+      "median_turnover_try": 48480872.96017647,
+      "down_sessions": 33
+    },
+    {
+      "symbol": "KGYO.IS",
+      "prior_close": 7.130000114440918,
+      "relative_20": 0.08412675147081283,
+      "down_hit_rate": 0.45454545454545453,
+      "down_excess": 0.005539294758312527,
+      "median_turnover_try": 100427183.84384632,
+      "down_sessions": 33
+    },
+    {
+      "symbol": "MOBTL.IS",
+      "prior_close": 8.949999809265137,
+      "relative_20": 0.04156400173078889,
+      "down_hit_rate": 0.45454545454545453,
+      "down_excess": 0.0035770851964779618,
+      "median_turnover_try": 16221315.60208702,
+      "down_sessions": 33
+    },
+    {
+      "symbol": "CITAS.IS",
+      "prior_close": 105.30000305175781,
+      "relative_20": 0.01079769083643034,
+      "down_hit_rate": 0.5454545454545454,
+      "down_excess": 0.017676172230377263,
+      "median_turnover_try": 540511475.4367142,
+      "down_sessions": 33
+    },
+    {
+      "symbol": "OZYSR.IS",
+      "prior_close": 14.84000015258789,
+      "relative_20": 0.14482804492071022,
+      "down_hit_rate": 0.5151515151515151,
+      "down_excess": 0.0161794786744282,
+      "median_turnover_try": 18290976.866416454,
+      "down_sessions": 33
+    },
+    {
+      "symbol": "EGEGY.IS",
+      "prior_close": 21.239999771118164,
+      "relative_20": 0.1409983329364115,
+      "down_hit_rate": 0.45454545454545453,
+      "down_excess": 0.014771831423600888,
+      "median_turnover_try": 43695076.16236591,
+      "down_sessions": 33
+    },
+    {
+      "symbol": "HKTM.IS",
+      "prior_close": 13.050000190734863,
+      "relative_20": 0.14854285710432324,
+      "down_hit_rate": 0.5454545454545454,
+      "down_excess": 0.014337181428101614,
+      "median_turnover_try": 34912494.27364826,
+      "down_sessions": 33
+    }
+  ],
+  "status": "READY",
+  "benchmark_close": 10896.5595703125,
+  "benchmark_20": -0.06555530655068176
+}
