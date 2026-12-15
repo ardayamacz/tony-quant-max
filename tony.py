@@ -1,7 +1,7 @@
 """TONY v2: reproducible exploratory research, never a live trading system."""
-import argparse, hashlib, json, sqlite3, math
+import argparse, hashlib, json, sqlite3, math, time
 from pathlib import Path
-from datetime import datetime, timezone, date
+from datetime import datetime, timezone, date, timedelta
 import numpy as np
 import pandas as pd
 import statsmodels.api as sm
@@ -33,10 +33,13 @@ def store(db,sym,f,source):
 def ingest(db):
     import yfinance as yf
     from zoneinfo import ZoneInfo
-    # Exclude today's bar unconditionally; an unfinished session is never used.
-    end=datetime.now(ZoneInfo('Europe/Istanbul')).date().isoformat()
-    successful=0
-    for sym in CFG['symbols']+[CFG['benchmark']]:
+    # Daily data is provisional; allow today's bar only after a conservative local cutoff.
+    now=datetime.now(ZoneInfo('Europe/Istanbul')); after_close=(now.weekday()<5 and (now.hour,now.minute)>=(19,15))
+    end=(now.date()+timedelta(days=int(after_close))).isoformat()
+    successful=0; started=time.monotonic()
+    for sym in [CFG['benchmark']]+CFG['symbols']:
+        if time.monotonic()-started>CFG.get('max_ingest_seconds',240):
+            db.execute('INSERT INTO fetch_log VALUES (?,?,?,?)',(utc(),sym,'skipped','Time budget exceeded'));db.commit();continue
         try:
             f=normalize(yf.Ticker(sym).history(start=CFG['start'],end=end,auto_adjust=False,actions=False,timeout=15,raise_errors=True));
             if f.empty: raise ValueError('empty data')
@@ -94,11 +97,12 @@ def scan(db):
     for sym in CFG['symbols']:
         f=load(db,sym)
         if len(f)<101 or b.empty or b.index[-1]!=f.index[-1]:continue
-        c=f.adj_close; bench=b.adj_close.reindex(c.index); delta=c.diff(); gain=delta.clip(lower=0).ewm(alpha=1/14,adjust=False,min_periods=14).mean(); loss=(-delta.clip(upper=0)).ewm(alpha=1/14,adjust=False,min_periods=14).mean();rsi=100-100/(1+gain/loss) if loss.iloc[-1]>0 else pd.Series(np.nan,index=c.index)
+        if len(b)<21 or not f.index[-21:].equals(b.index[-21:]):continue
+        c=f.adj_close; bench=b.adj_close.reindex(c.index); delta=c.diff(); gain=delta.clip(lower=0).ewm(alpha=1/14,adjust=False,min_periods=14).mean(); loss=(-delta.clip(upper=0)).ewm(alpha=1/14,adjust=False,min_periods=14).mean();rsi=100-100/(1+gain/loss.replace(0,np.nan));rsi=rsi.mask((loss==0)&(gain>0),100).mask((loss==0)&(gain==0),50)
         rows.append({'symbol':sym,'last_bar':f.index[-1],'source':f.source.iloc[-1],'momentum_20':float(c.iloc[-1]/c.iloc[-21]-1),'relative_20':float(c.iloc[-1]/c.iloc[-21]-bench.iloc[-1]/bench.iloc[-21]) if pd.notna(bench.iloc[-21]) else None,'volume_ratio':float(f.volume.iloc[-1]/f.volume.shift(1).rolling(20).mean().iloc[-1]) if f.volume.shift(1).rolling(20).mean().iloc[-1]>0 else None,'rsi14':float(rsi.iloc[-1]) if pd.notna(rsi.iloc[-1]) else None,'volatility_20':float(c.pct_change().tail(20).std()*np.sqrt(252)),'above_ma100':bool(c.iloc[-1]>c.rolling(100).mean().iloc[-1])})
     return sorted(rows,key=lambda x:x['momentum_20'],reverse=True)
 
-def research(db):
+def legacy_research(db):
     cutoff=CFG['holdout_start']; b=load(db,CFG['benchmark'],cutoff);result=[]
     if b.empty:return result
     family='breakout20_ma100_v1'; old=db.execute('SELECT record FROM trials').fetchall(); known={json.loads(x[0])['id'] for x in old}; N=len(known)+len(CFG['symbols'])
@@ -116,12 +120,22 @@ def research(db):
         db.execute('INSERT OR IGNORE INTO trials VALUES (?,?,?)',(id,utc(),json.dumps(rec,ensure_ascii=False,allow_nan=False)));db.commit();result.append(rec)
     return result
 
+def research(db):
+    import sys,research_v21
+    return research_v21.research(db,sys.modules[__name__])
+
 def paper_state():
     return {'initial_capital':CFG['capital'],'status':'NOT_STARTED_NO_APPROVED_STRATEGY','positions':[],'limits':{k:CFG[k] for k in ['position_limit','trade_risk','weekly_loss_limit','drawdown_limit','max_positions']}}
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('mode',choices=['demo','live','report']);p.add_argument('--db');p.add_argument('--out');a=p.parse_args();dbpath=a.db or str(ROOT/'data'/('demo.sqlite' if a.mode=='demo' else 'market.sqlite'));out=Path(a.out or ROOT/'output'/('demo' if a.mode=='demo' else 'market'));out.mkdir(parents=True,exist_ok=True);db=connect(dbpath)
-    fetched=None
+    p=argparse.ArgumentParser();p.add_argument('mode',choices=['demo','live','report']);p.add_argument('--db');p.add_argument('--out');p.add_argument('--universe',choices=['bist100','all'],default='bist100');a=p.parse_args();
+    if a.universe=='all':
+        if a.mode!='live' or not a.db or not a.out:raise SystemExit('All-universe scan requires live mode and explicit separate db/out')
+        snapshot=json.loads((ROOT/'universe_all.json').read_text());symbols=snapshot.pop('symbols')
+        if len(symbols)!=575 or len(set(symbols))!=575 or not set(CFG['symbols']).issubset(symbols):raise SystemExit('Invalid dated universe snapshot')
+        CFG.update(symbols=symbols,universe=snapshot,start=(date.today()-timedelta(days=400)).isoformat(),max_ingest_seconds=480)
+    dbpath=a.db or str(ROOT/'data'/('demo.sqlite' if a.mode=='demo' else 'market.sqlite'));out=Path(a.out or ROOT/'output'/('demo' if a.mode=='demo' else 'market'));out.mkdir(parents=True,exist_ok=True);db=connect(dbpath)
+    fetched=None; run_start=utc()
     if a.mode=='demo':
         if db.execute("SELECT COUNT(*) FROM bars WHERE source NOT LIKE 'SYNTHETIC%'").fetchone()[0]:raise SystemExit('Refusing to mix demo and live data')
         demo(db)
@@ -129,7 +143,22 @@ def main():
         if db.execute("SELECT COUNT(*) FROM bars WHERE source LIKE 'SYNTHETIC%'").fetchone()[0]:raise SystemExit('Refusing to mix live and demo data')
         fetched=ingest(db)
     else: fetched=None
-    scanrows=scan(db); trials=research(db);latest=db.execute('SELECT MAX(day),COUNT(DISTINCT symbol),COUNT(*) FROM bars').fetchone(); sources=[r[0] for r in db.execute('SELECT DISTINCT source FROM bars')];report={'generated_utc':utc(),'mode':'SYNTHETIC' if any('SYNTHETIC' in s for s in sources) else 'MARKET_DATA_UNVERIFIED','sources':sources,'fetch_success_this_run':fetched,'fetch_log':[{ 'time':t,'symbol':s,'status':st,'detail':d} for t,s,st,d in db.execute('SELECT created,symbol,status,detail FROM fetch_log ORDER BY rowid DESC LIMIT 21')],'last_bar':latest[0],'coverage_symbols_including_benchmark':latest[1],'requested_equities':len(CFG['symbols']),'stored_bars':latest[2],'scan':scanrows,'research':trials,'paper':paper_state(),'limitations':['Fixed current watchlist; not historical BIST membership; survivorship bias','Yahoo is unofficial, adjusted open proxy, no fill validation or official total-return benchmark','Holdout never read by research; scan is separate and not a sealed security boundary','No full selection max-stat, walk-forward or validated portfolio simulation; no candidate can be approved','AKD, financials, KAP, macro, real-time quotes unavailable in this engine; use separate TONY automation','No investment recommendation; stale prices may remain in database; inspect dates and fetch log']}
+    scanrows=scan(db); trials=research(db) if a.universe!='all' else [];latest=db.execute('SELECT MAX(day),COUNT(DISTINCT symbol),COUNT(*) FROM bars').fetchone(); sources=[r[0] for r in db.execute('SELECT DISTINCT source FROM bars')];report={'generated_utc':utc(),'mode':'SYNTHETIC' if any('SYNTHETIC' in s for s in sources) else 'MARKET_DATA_UNVERIFIED','sources':sources,'fetch_success_this_run':fetched,'fetch_log':[{ 'time':t,'symbol':s,'status':st,'detail':d} for t,s,st,d in db.execute('SELECT created,symbol,status,detail FROM fetch_log ORDER BY rowid DESC LIMIT 21')],'last_bar':latest[0],'coverage_symbols_including_benchmark':latest[1],'requested_equities':len(CFG['symbols']),'stored_bars':latest[2],'scan':scanrows,'research':trials,'paper':paper_state(),'limitations':['Fixed current watchlist; not historical BIST membership; survivorship bias','Yahoo is unofficial, adjusted open proxy, no fill validation or official total-return benchmark','Holdout never read by research; scan is separate and not a sealed security boundary','No full selection max-stat, walk-forward or validated portfolio simulation; no candidate can be approved','AKD, financials, KAP, macro, real-time quotes unavailable in this engine; use separate TONY automation','No investment recommendation; stale prices may remain in database; inspect dates and fetch log']}
+    report['universe']=CFG.get('universe',{'name':'watchlist'});report['universe_scope']=a.universe
+    report['fetch_log']=[{'time':t,'symbol':s,'status':st,'detail':d} for t,s,st,d in db.execute('SELECT created,symbol,status,detail FROM fetch_log WHERE created>=? ORDER BY rowid DESC',(run_start,))]
+    if a.mode=='live':
+        from zoneinfo import ZoneInfo
+        now=datetime.now(ZoneInfo('Europe/Istanbul'))
+        expected=(pd.Timestamp(now.date())-pd.offsets.BDay(1)).strftime('%Y-%m-%d')
+        if now.weekday()<5 and (now.hour,now.minute)>=(19,15):expected=now.date().isoformat()
+        ok={r['symbol'] for r in report['fetch_log'] if r['status']=='ok'}
+        benchmark=load(db,CFG['benchmark'])
+        benchmark_day=None if benchmark.empty else benchmark.index[-1]
+        ready=CFG['benchmark'] in ok and benchmark_day is not None and benchmark_day>=expected
+        report['quality']={'expected_weekday_bar':expected,'benchmark_last_bar':benchmark_day,'benchmark_fresh':bool(ready),'fresh_fetch_equities':len(ok&set(CFG['symbols'])),'requested_equities':len(CFG['symbols']),'calendar':'Weekday heuristic only; exchange holidays require independent confirmation','source_verified':False}
+        scanrows=[r for r in scanrows if ready and r['symbol'] in ok and r['last_bar']==benchmark_day]
+        report['scan']=scanrows;report['quality']['scan_eligible_equities']=len(scanrows)
+    report['limitations']=['Dated current constituent snapshot, not historical membership; survivorship bias','Yahoo is unofficial; adjusted open proxy, no verified fills or official total-return benchmark','No independent price source verification; weekday freshness heuristic, holidays not modeled','Holdout not used in research; no sealed security boundary','Joint fixed-family bootstrap and chronological blocks are exploratory; full selection/walk-forward fitting/stress suite incomplete; no approval','AKD, financials, KAP, macro, real-time quotes unavailable in engine','All-universe mode is scan only, not historical backtest; data coverage may be partial']
     (out/'report.json').write_text(json.dumps(report,indent=2,ensure_ascii=False,allow_nan=False));pd.DataFrame(scanrows).to_csv(out/'scan.csv',index=False);print(json.dumps({k:report[k] for k in ['mode','last_bar','coverage_symbols_including_benchmark','stored_bars']},ensure_ascii=False));print(f'{len(trials)} exploratory tests, 0 approved. {out}')
     if a.mode=='live' and not fetched: raise SystemExit('No successful market downloads; stale data if any, no current confirmation')
 if __name__=='__main__':main()
