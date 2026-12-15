@@ -61,4 +61,28 @@ class TestTony(unittest.TestCase):
             self.assertEqual(len(state['ledger']),1)
             self.assertEqual(state['cash_baseline'],100000)
             self.assertFalse(state['orders_enabled'])
+    def test_macro_parse(self):
+        from macro_v23 import parse_fred,parse_tcmb
+        self.assertEqual(parse_fred(b'observation_date,DGS10\n2026-12-14,4.2\n2026-12-15,.\n','DGS10'),[('2026-12-14',4.2)])
+        xml='<Tarih_Date Tarih="14.12.2026">'+''.join('<Currency CurrencyCode="'+s+'"><Unit>1</Unit><ForexBuying>40</ForexBuying><ForexSelling>41</ForexSelling></Currency>' for s in ('USD','EUR','GBP'))+'</Tarih_Date>'
+        self.assertEqual(len(parse_tcmb(xml.encode())),3)
+    def test_paper_risk_and_gap(self):
+        from paper_v23 import entry,stop_exit
+        b={'open':100,'low':95,'high':105,'volume':100000,'executable':True}
+        args=('2026-12-14','2026-12-15',b,95,100000,100000,0,0,0,100000)
+        self.assertEqual(entry(*args)['status'],'REJECTED')
+        e=entry(*args,eligible=True)
+        self.assertEqual(e['status'],'SIMULATED_ENTRY')
+        self.assertLessEqual(e['planned_risk'],500)
+        self.assertLessEqual(e['cash_debit'],10000)
+        stop=stop_exit({'open':90,'low':89,'high':95,'executable':True},e)
+        self.assertLess(stop['price'],95)
+    def test_ml_temporal_split(self):
+        from ml_v23 import evaluate
+        rng=np.random.default_rng(3)
+        p=pd.DataFrame(rng.normal(size=(400,6)),columns=['mom5','mom20','trend100','vol20','volume','target'])
+        p['day']=pd.bdate_range('2020-01-01',periods=400).strftime('%Y-%m-%d')
+        result=evaluate(p,252,63)
+        self.assertEqual(result['status'],'EXPLORATORY_NOT_APPROVED')
+        self.assertTrue(all(f['train_end']<f['test_start'] for f in result['folds']))
 if __name__=='__main__':unittest.main()
