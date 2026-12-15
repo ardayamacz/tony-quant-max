@@ -1,0 +1,33 @@
+name: Private ledger integrity
+on:
+  push:
+    branches: ['audit/xtony-v7-20261215']
+    paths: ['.github/workflows/ledger-audit.yml']
+permissions:
+  contents: read
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Verify immutable ledger and export price panel for offline research
+        run: |
+          python - <<'PY'
+          import sqlite3, csv
+          source = sqlite3.connect('file:data/market.sqlite?mode=ro', uri=True)
+          if source.execute('pragma integrity_check').fetchone() != ('ok',):
+              raise RuntimeError('Ledger integrity failure')
+          print(source.execute('SELECT COUNT(*), COUNT(DISTINCT symbol), MIN(day), MAX(day) FROM bars').fetchone())
+          with open('panel.csv','w',newline='') as f:
+              csv.writer(f).writerows(source.execute('SELECT symbol,day,open,high,low,close,volume,adj_close FROM bars ORDER BY symbol,day'))
+          PY
+          sha256sum panel.csv
+      - uses: actions/upload-artifact@v7
+        with:
+          name: private-price-panel
+          path: panel.csv
+          if-no-files-found: error
+          retention-days: 1
