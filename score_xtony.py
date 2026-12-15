@@ -39,7 +39,7 @@ def panel(f,b,symbol):
     rel20=c.pct_change(20,fill_method=None)-bc.pct_change(20,fill_method=None)
     daily=r-br;factor=c/x.close;ah=x.high*factor;al=x.low*factor
     sd=r.rolling(20).std();var=br.rolling(60).var();beta=r.rolling(60).cov(br)/var.replace(0,np.nan)
-    tr=pd.concat([ah-al,(ah-c.shift()).abs(),(al-c.shift()).abs()],axis=1).max(axis=1,skipna=False)
+    tr=pd.concat([ah-al,(ah-c.shift()).abs(),(al-c.shift()).abs()],axis=1).max(axis=1)
     atr=tr.ewm(alpha=1/14,adjust=False,min_periods=14).mean()/c
     # Shrink noisy hit rates toward a neutral prior, and penalize high beta/volatility.
     adjusted_hit=(hit*dn+10)/(dn+20)

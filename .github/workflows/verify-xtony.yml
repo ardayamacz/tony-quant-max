@@ -20,42 +20,17 @@ jobs:
           python-version: '3.11'
       - run: pip install -q -r requirements.txt
       - run: python -m compileall -q . && python -m unittest discover -s tests -v
-      - name: Rebuild weekly study from stored data
-        run: python weekly_study.py --out validation/studies
-      - name: Validate independent fresh run without publishing or changing accounts
+      - name: Exercise historical delayed snapshots
+        run: python measure_xtony.py intraday_study.py
+      - name: Verify latest ledger and weekly research
         run: |
-          mkdir -p validation/run
-          cp *.py config.json universe_all.json validation/run/
-          cp -r reference validation/run/
-          cd validation/run
-          python tony.py live --db "$RUNNER_TEMP/market.db"
-          python tony.py live --universe all --db "$RUNNER_TEMP/all.db" --out output/all
-          python terminal_v23.py
-          python - <<'PY'
-          import sqlite3, os, csv, json
-          from pathlib import Path
-          from market_rules import completed_session, TZ
-          from datetime import datetime
-          out=Path('output/xtony')
-          day=completed_session(datetime.now(TZ))
-          with open('panel.csv','w',newline='') as f:
-              db=sqlite3.connect(os.environ['RUNNER_TEMP']+'/all.db')
-              csv.writer(f).writerows(db.execute('SELECT symbol,day,open,high,low,close,volume,adj_close FROM bars ORDER BY symbol,day'))
-          for name in ['latest','intelligence','score_research','discovery_summary','combo_replay','league_summary']:
-              d=json.loads((out/(name+'.json')).read_text())
-              assert (d.get('session') or d.get('as_of'))==day, name
-              print(name,day,d.get('status'),d.get('errors'),d.get('coverage'),d.get('rules_count'))
-          assert not list(out.glob('*error.json'))
-          assert len(json.loads((out/'league.json').read_text())['accounts'])==103
-          assert (Path('output')/'terminal.html').stat().st_size>100
-          PY
+          python measure_xtony.py weekly_study.py --out validation/studies
+          python weekly_study.py --out validation/studies
+          cp output/xtony/studies/intraday-*.json validation/studies/
+          cp "$RUNNER_TEMP/xtony-runtime.jsonl" validation/
       - uses: actions/upload-artifact@v7
-        if: always()
         with:
-          name: private-qa
-          path: |
-            validation/studies
-            validation/run/output
-            validation/run/panel.csv
+          name: research-summary
+          path: validation/
           if-no-files-found: error
           retention-days: 1

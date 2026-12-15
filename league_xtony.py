@@ -1,5 +1,5 @@
 """Independent forward paper accounts. Fixed strategies, no real orders, no backfill of signals."""
-import json,copy,math
+import json
 from pathlib import Path
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -129,6 +129,8 @@ def summarize(a,base):
        "common_mean_difference":float(np.mean([x["net_return"]-y["net_return"] for _,x,y in p])) if p else None,
        "common_down_difference":float(np.mean([x["net_return"]-y["net_return"] for _,x,y in p if y["market_down"]])) if any(y["market_down"] for _,_,y in p) else None,
        "blocked":a["blocked"] if "blocked" in a else None,"review_windows":len(a["review"]["windows"])}
+    from ops_xtony import account_metrics
+    d["account_metrics"]=account_metrics(a)
     d["evidence"]="PRELIMINARY_ONLY" if d["common_days"]>=60 and d["common_down_days"]>=20 and d["active_days"]>=20 and d["down"]["trading_days"]>=10 else "INSUFFICIENT_FORWARD_DATA"
     return d
 

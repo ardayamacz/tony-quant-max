@@ -110,9 +110,7 @@ def main():
         if key not in seen:
             events["events"].append({"session":r["session"],"symbol":item["symbol"],"first_seen_utc":r["generated_utc"],"bar_end":r["bar_end"],"score":item["score"],"regime":r["regime"],"daily_return":item["daily_return"],"daily_excess":item["daily_excess"]})
             seen.add(key)
-    # Bound log size, retain up to 120 most recent distinct sessions.
-    days=sorted({e["session"] for e in events["events"]})[-120:]
-    events["events"]=[e for e in events["events"] if e["session"] in days]
+    # Preserve the first confirmed event across reruns and calendar years.
     events_path.write_text(json.dumps(events,ensure_ascii=False,indent=2,allow_nan=False))
     (p.parent/"intraday.json").write_text(json.dumps(r,ensure_ascii=False,indent=2,allow_nan=False))
     print(r["status"],r["fresh_equities"],len(r["candidates"]))

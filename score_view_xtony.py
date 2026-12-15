@@ -12,37 +12,38 @@ def view(d,replay,usage):
         st.caption("Seans: "+str(d.get("session")))
         weights=d.get("weights",{})
         if weights:
-            st.dataframe(pd.DataFrame(weights).rename(index=LABELS)*100,use_container_width=True)
+            st.dataframe(pd.DataFrame(weights).rename(index=LABELS)*100,width="stretch")
         choices=d.get("current",{})
         if choices:
             k=st.selectbox("Puanlama modeli",list(choices),index=list(choices).index("BALANCED") if "BALANCED" in choices else 0)
-            st.dataframe(pd.DataFrame([{"Hisse":r["symbol"],"Puan":r["score"],**{LABELS[c]:v for c,v in r["components"].items()}} for r in choices[k]]),hide_index=True,use_container_width=True)
+            st.dataframe(pd.DataFrame([{"Hisse":r["symbol"],"Puan":r["score"],**{LABELS[c]:v for c,v in r["components"].items()}} for r in choices[k]]),hide_index=True,width="stretch")
         m=d.get("macro_context",{})
         st.caption("Makro deney modeli: "+str(m.get("variant"))+" · "+m.get("note",""))
         h=d.get("history",{})
         st.subheader("Tarihsel test · eğitim / dış dönem")
         st.caption(h.get("note",""))
-        if h.get("outer_summary"):st.dataframe(metrics([dict(v,name=k+" seans") for k,v in h["outer_summary"].items()]),hide_index=True,use_container_width=True)
+        if h.get("outer_summary"):st.dataframe(metrics([dict(v,name=k+" seans") for k,v in h["outer_summary"].items()]),hide_index=True,width="stretch")
         with st.expander("Tüm parametre ve çıkış deneyleri"):
             st.caption("Bu bölüm tarihsel keşiftir; en yüksek geçmiş sonuç otomatik seçilmez.")
-            if h.get("historical"):st.dataframe(metrics(h["historical"]),hide_index=True,use_container_width=True)
-            if h.get("outer_folds"):st.dataframe(pd.DataFrame(h["outer_folds"]),hide_index=True,use_container_width=True)
+            if h.get("historical"):st.dataframe(metrics(h["historical"]),hide_index=True,width="stretch")
+            if h.get("outer_folds"):st.dataframe(pd.DataFrame(h["outer_folds"]),hide_index=True,width="stretch")
         f=d.get("forward",{})
         st.subheader("Gerçek ileri gözlemler")
         st.caption(f.get("note",""))
-        if f.get("scores"):st.dataframe(metrics([dict(v,name=k) for k,v in f["scores"].items()]),hide_index=True,use_container_width=True)
+        if f.get("scores"):st.dataframe(metrics([dict(v,name=k) for k,v in f["scores"].items()]),hide_index=True,width="stretch")
         st.caption(f"Dondurulmuş seçim: {f.get('frozen',0)} · Tamamlanan seans: {f.get('observed',0)}")
         st.caption(f"Kapsam: {d.get('coverage',{}).get('eligible_today',0)} güncel uygun hisse")
     else:st.info("Puan araştırma çıktısı henüz hazır değil.")
     st.subheader("83.253 kombinasyonun tarihsel tekrarı")
     if replay and replay.get("finalists") is not None:
         st.caption(f"Eğitim: {replay['train_days']} seans · Sonraki test: {replay['test_days']} seans")
+        st.caption("Son tarihsel tekrar  ·  "+str(replay.get("as_of")))
         st.caption(replay["note"])
         rows=[]
         for z in replay["finalists"]:
             a,b=z["train"],z["test"]
             rows.append({"Kombinasyon":" + ".join(a["indicators"]),"Eğitim düşüş farkı":pct(a["paired_down_difference"]),"Test düşüş farkı":pct(b["paired_down_difference"]),"Test düşüşte pozitif":pct(b["down_positive_rate"]),"Test ortak":b["common"],"Test ortak düşüş":b["common_down"]})
-        if rows:st.dataframe(pd.DataFrame(rows),hide_index=True,use_container_width=True)
+        if rows:st.dataframe(pd.DataFrame(rows),hide_index=True,width="stretch")
         else:st.info("Eğitim kriterlerini geçen aday yok.")
     else:st.info("Tarihsel kombinasyon tekrarı henüz hazır değil.")
     with st.expander("Kaynak ve kullanım kontrolü"):

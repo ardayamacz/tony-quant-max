@@ -1,7 +1,6 @@
 """Exploratory candidate diagnostics; no modification of the production rank."""
 import math
 import numpy as np
-import pandas as pd
 from indicators_xtony import calculate
 
 def number(v):

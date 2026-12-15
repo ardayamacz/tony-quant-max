@@ -1,9 +1,8 @@
 import unittest,tempfile
 import pandas as pd
-import numpy as np
 from pathlib import Path
 from types import SimpleNamespace
-from lab_xtony import outcome,scoreboard,freeze
+from lab_xtony import outcome
 from paper_xtony import initial,simulate,update
 
 def frame():

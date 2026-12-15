@@ -1,6 +1,5 @@
 """V2.2 data checks, evidence gates and fail-closed paper ledger."""
-import csv,json,math
-from pathlib import Path
+import csv,math
 import numpy as np
 import pandas as pd
 
@@ -31,7 +30,7 @@ def compare_reference(db,core,path,day):
     return result
 
 def quality_audit(db,core,report):
-    cfg=core.CFG; benchmark=core.load(db,cfg["benchmark"]);day=report.get("quality",{}).get("benchmark_last_bar",report.get("last_bar"))
+    cfg=core.CFG; day=report.get("quality",{}).get("benchmark_last_bar",report.get("last_bar"))
     actual={r["symbol"] for r in report["scan"]}; ok={r["symbol"] for r in report["fetch_log"] if r["status"]=="ok"}
     gaps=[]; flagged=[]
     for sym in cfg["symbols"]:

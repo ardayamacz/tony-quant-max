@@ -1,6 +1,6 @@
 """Conservative long-only hypothetical fill primitives; disconnected from real orders.
 Production paper ledger remains cash-only until all research and data gates pass."""
-from dataclasses import dataclass,asdict
+from dataclasses import dataclass
 import math
 
 @dataclass(frozen=True)

@@ -4,6 +4,7 @@ import numpy as np
 import streamlit as st
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
+from market_rules import prior_session
 from indicators_xtony import calculate,GROUPS,OVERLAYS,ema,rsi,wma
 
 @st.cache_data(ttl=900,show_spinner=False)
@@ -11,7 +12,7 @@ def candidate_history(symbol,session):
     import yfinance as yf
     end=(pd.Timestamp(session)+pd.Timedelta(days=1)).date().isoformat()
     start=(pd.Timestamp(session)-pd.Timedelta(days=550)).date().isoformat()
-    f=yf.Ticker(symbol).history(start=start,end=end,auto_adjust=False,actions=False,timeout=12,raise_errors=True)
+    f=yf.Ticker(symbol).history(start=start,end=end,auto_adjust=False,actions=False,timeout=12)
     f=f.rename(columns={"Open":"open","High":"high","Low":"low","Close":"close","Adj Close":"adj_close","Volume":"volume"})
     cols=["open","high","low","close","adj_close","volume"]
     f=f[cols].apply(pd.to_numeric,errors="coerce").dropna()
@@ -23,7 +24,7 @@ def chart_view(item,session,intraday=False,archive=False):
     st.subheader("Teknik analiz")
     rows=item.get("ohlcv")
     cutoff=str(session)
-    if intraday:cutoff=(pd.Timestamp(session)-pd.offsets.BDay(1)).date().isoformat()
+    if intraday:cutoff=prior_session(pd.Timestamp(session).date())
     if rows:f=pd.DataFrame(rows).set_index("day")
     else:
         try:f=candidate_history(item["symbol"],cutoff)
@@ -70,13 +71,13 @@ def chart_view(item,session,intraday=False,archive=False):
     fig.update_layout(height=max(540,420+160*len(panels)),template="plotly_dark",margin=dict(l=15,r=15,t=60,b=20),legend=dict(orientation="h",y=1.04),hovermode="x unified",paper_bgcolor="#101722",plot_bgcolor="#101722")
     fig.update_xaxes(type="category",nticks=10,rangeslider_visible=False)
     fig.update_yaxes(type="log" if scale=="Logaritmik" else "linear",row=1,col=1)
-    st.plotly_chart(fig,use_container_width=True,config={"displaylogo":False,"scrollZoom":True})
+    st.plotly_chart(fig,width="stretch",config={"displaylogo":False,"scrollZoom":True})
     with st.expander("Tüm indikatör değerleri"):
         rows=[]
         for group,names in GROUPS.items():
             for name in names:
                 v=d[name].iloc[-1]
                 rows.append({"Grup":group,"İndikatör":name,"Son değer":round(float(v),4) if pd.notna(v) else None})
-        st.dataframe(pd.DataFrame(rows),hide_index=True,use_container_width=True)
+        st.dataframe(pd.DataFrame(rows),hide_index=True,width="stretch")
         st.caption("Boş değer: yeterli geçmiş yok veya hesap tanımsız. Ichimoku bulut çizgileri ileri kaydırılmamıştır; VWAP günlük tipik fiyatla 20 bar yuvarlanan yaklaşımdır.")
         st.download_button("Grafik verisi ve indikatörler CSV",d.to_csv().encode("utf-8"),item["symbol"]+"_indicators.csv")

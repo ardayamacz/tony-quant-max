@@ -63,6 +63,6 @@ def view(item,session,archived=False):
         fig.add_trace(go.Scatter(x=d.index.astype(str),y=d.close.rolling(20).mean(),name="SMA 20"))
         fig.update_layout(template="plotly_dark",height=450,xaxis_rangeslider_visible=False)
         fig.update_xaxes(type="category",nticks=8)
-        st.plotly_chart(fig,use_container_width=True)
+        st.plotly_chart(fig,width="stretch")
         st.caption(f"Son bar başlangıcı/hafta sonu: {d.index[-1]}. Gün içi fiyatlar gecikmeli ve düzeltilmemiş; 4 saatlik barlar yalnızca 4 tam saat mevcutsa oluşturulur. Arşivde sadece tarih sınırına kadar haftalık grafik.")
     except Exception as e:st.warning("Ek grafik alınamadı: "+str(e)[:140])

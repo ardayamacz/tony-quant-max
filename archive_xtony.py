@@ -1,9 +1,6 @@
 """Frozen first valid daily snapshots plus explicitly separate historical replays."""
 import json
 from datetime import date,timedelta
-from pathlib import Path
-import numpy as np
-import pandas as pd
 
 def slim(row):
     return {k:v for k,v in row.items() if k not in ("chart","ohlcv")}

@@ -1,11 +1,11 @@
-import unittest,tempfile,copy
+import unittest,tempfile
 import numpy as np
 import pandas as pd
 from pathlib import Path
 from types import SimpleNamespace
 from indicators_xtony import calculate,GROUPS
-from indicator_experiments import flags,CATALOG,PAIRS,regime
-from league_xtony import DEFINITIONS,account,freeze,advance,review,update,select
+from indicator_experiments import flags,CATALOG,regime
+from league_xtony import DEFINITIONS,account,freeze,advance,review,update
 
 def frame(n=280):
     idx=pd.bdate_range("2025-11-18",periods=n).strftime("%Y-%m-%d")

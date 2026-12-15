@@ -1,4 +1,4 @@
-import unittest,tempfile,json
+import unittest,tempfile
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch

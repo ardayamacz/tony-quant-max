@@ -1,8 +1,7 @@
 """Fixed indicator experiments for XTONY. Every displayed indicator has an explicit hypothesis.
 Not all indicators are directional: volatility compression and support holds are hypotheses.
 Missing data remains unknown, never a positive vote."""
-import math
-from indicators_xtony import GROUPS,calculate
+from indicators_xtony import GROUPS
 from lab_xtony import num
 
 CATALOG={k:g for g,keys in GROUPS.items() for k in keys}

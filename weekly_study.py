@@ -13,7 +13,7 @@ from study_models import test_models, pattern_results
 import study_scores
 import study_combos
 
-VERSION = "7.0.0"
+VERSION = "7.0.1"
 
 
 def calculate(frames, export=None):
@@ -101,7 +101,11 @@ def main():
     ):
         digest.update(repr(row).encode())
     db.close()
-    study = calculate(build(args.db), args.csv)
+    from study_accounts import run as run_accounts
+
+    frames = build(args.db)
+    study = calculate(frames, args.csv)
+    study["accounts"] = run_accounts(args.db, frames[0], frames[1])
     study.update(
         price_digest=digest.hexdigest(),
         generated_utc=datetime.now(timezone.utc).isoformat(),

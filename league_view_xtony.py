@@ -26,7 +26,7 @@ def view(d):
     for r in subset:
         q=r["down"] if market=="Negatif BIST (tüm)" else r["regimes"][labels[market]] if market in labels else {}
         result.append({"Strateji":r["strategy"],"Durum":r["status"],"Kanıt":r["evidence"],"Sermaye":r["equity"],"Toplam %":100*r["total_net"],"Maks. düşüş %":100*r["max_drawdown"],"Seans":q.get("days",r["days"]),"İşlemli seans":q.get("trading_days",r["active_days"]),"Rejim ort. net":pct(q.get("mean_net")),"Rejim pozitif oranı":pct(q.get("positive_rate")),"Ortak düşüş seansı":r["common_down_days"],"BASE farkı (düşüş)":pct(r["common_down_difference"])})
-    st.dataframe(pd.DataFrame(result),hide_index=True,use_container_width=True,column_config={"Sermaye":st.column_config.NumberColumn(format="%.2f TL"),"Toplam %":st.column_config.NumberColumn(format="%.3f"),"Maks. düşüş %":st.column_config.NumberColumn(format="%.3f")})
+    st.dataframe(pd.DataFrame(result),hide_index=True,width="stretch",column_config={"Sermaye":st.column_config.NumberColumn(format="%.2f TL"),"Toplam %":st.column_config.NumberColumn(format="%.3f"),"Maks. düşüş %":st.column_config.NumberColumn(format="%.3f")})
     st.caption("Nakit seansları sıfır getiri; eksik veri bloklanan hesaba sıfır yazılmaz. Toplam sermaye tüm dönem içindir; rejim sütunları seçilen koşulu gösterir.")
     if not subset:return
     k=st.selectbox("Strateji hesabı",[r["strategy"] for r in subset])
@@ -49,15 +49,15 @@ def view(d):
         if k.startswith("CANDLE"):st.caption("Bir sonraki kapanış teyidinden sonraki açılış beklenir.")
         if k.startswith("REGIME_"):st.caption("Sinyal seansı rejimi: "+cohort.get("setup_regime","UNKNOWN"))
     with st.expander("İşlemler ve risk denetimi"):
-        if account["orders"]:st.dataframe(pd.DataFrame(account["orders"]),hide_index=True,use_container_width=True)
-        if account["sessions"]:st.dataframe(pd.DataFrame(account["sessions"]),hide_index=True,use_container_width=True)
+        if account["orders"]:st.dataframe(pd.DataFrame(account["orders"]),hide_index=True,width="stretch")
+        if account["sessions"]:st.dataframe(pd.DataFrame(account["sessions"]),hide_index=True,width="stretch")
         st.json(account["review"]);st.json(account["rules"])
     st.subheader("Hisse × strateji performansı")
     stats=d.get("stock_stats",[])
     if stats:
         sym=st.selectbox("Hisse",[x for x in sorted({r["symbol"] for r in stats})])
         sr=[r for r in stats if r["symbol"]==sym]
-        st.dataframe(pd.DataFrame([{"Strateji":r["strategy"],"İşlem":r["trades"],"Düşüş işlemi":r["down_trades"],"Ort. net":pct(r["mean_net"]),"Pozitif":pct(r["hit_rate"]),"Düşüş ort.":pct(r["down_mean"]),"Düşüşte pozitif":pct(r["down_hit"]),"Kanıt":r["evidence"]} for r in sr]),hide_index=True,use_container_width=True)
+        st.dataframe(pd.DataFrame([{"Strateji":r["strategy"],"İşlem":r["trades"],"Düşüş işlemi":r["down_trades"],"Ort. net":pct(r["mean_net"]),"Pozitif":pct(r["hit_rate"]),"Düşüş ort.":pct(r["down_mean"]),"Düşüşte pozitif":pct(r["down_hit"]),"Kanıt":r["evidence"]} for r in sr]),hide_index=True,width="stretch")
         st.caption("Aynı hisse ve gün farklı stratejilerde tekrar edebilir; bağımsız örnek sayılmaz.")
     else:st.info("Henüz hisse bazında gerçekleşmiş sanal işlem yok.")
     with st.expander("Lig yöntemi ve eleme kriterleri"):st.write(d.get("policy",""))

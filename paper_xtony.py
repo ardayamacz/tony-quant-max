@@ -77,5 +77,6 @@ def update(db,core,rad,lab,path):
         state["sessions"].append(rec);state["orders"].extend(orders)
         state["cash"]=rec["equity"];state["equity"]=rec["equity"];state["peak"]=max(state["peak"],rec["equity"]);used.add(day)
     state["status"]="BLOCKED_MISSING_DATA" if state["blocked"] else "ACTIVE_EXPERIMENTAL"
+    state["as_of"]=rad["session"]
     path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(state,ensure_ascii=False,indent=2,allow_nan=False))
     return state

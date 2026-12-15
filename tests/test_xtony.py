@@ -1,7 +1,7 @@
 import unittest
 import numpy as np
 import pandas as pd
-from xtony import measure,markdown,RULES
+from xtony import measure
 
 class XTonyTests(unittest.TestCase):
     def fixtures(self,last=.02):

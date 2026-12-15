@@ -37,7 +37,16 @@ def store(db,sym,f,source):
        WHERE (bars.open,bars.high,bars.low,bars.close,bars.volume,bars.adj_close,bars.source)
           IS NOT (excluded.open,excluded.high,excluded.low,excluded.close,excluded.volume,excluded.adj_close,excluded.source)''',[(sym,d,*map(float,r),source,fetched) for d,r in zip(f.index,f.itertuples(index=False,name=None))]);db.commit()
 
-def ingest(db,expected):
+def reuse_prices(conn,sym,expected,since):
+    """Only use the BIST 100 rows from a verified fresh fetch in this job."""
+    if conn is None:return None
+    row=conn.execute("SELECT status,detail FROM fetch_log WHERE symbol=? AND created>=? ORDER BY rowid DESC LIMIT 1",(sym,since)).fetchone()
+    if not row or row[0]!="ok" or not row[1].endswith("last "+expected):return None
+    frame=load(conn,sym).loc[CFG["start"]:expected]
+    if frame.empty or frame.index[-1]!=expected or not frame.source.str.startswith("Yahoo Finance").all():return None
+    return frame[["open","high","low","close","volume","adj_close"]]
+
+def ingest(db,expected,cache=None,since=None):
     import yfinance as yf
     end=(date.fromisoformat(expected)+timedelta(days=1)).isoformat()
     successful=0; started=time.monotonic()
@@ -45,9 +54,12 @@ def ingest(db,expected):
         if time.monotonic()-started>CFG.get('max_ingest_seconds',240):
             db.execute('INSERT INTO fetch_log VALUES (?,?,?,?)',(utc(),sym,'skipped','Time budget exceeded'));db.commit();continue
         try:
-            f=normalize(yf.Ticker(sym).history(start=CFG['start'],end=end,auto_adjust=False,actions=False,timeout=15)).loc[:expected]
+            f=reuse_prices(cache,sym,expected,since)
+            cached=f is not None
+            if not cached:
+                f=normalize(yf.Ticker(sym).history(start=CFG['start'],end=end,auto_adjust=False,actions=False,timeout=15)).loc[:expected]
             if f.empty: raise ValueError('empty data')
-            store(db,sym,f,'Yahoo Finance via yfinance (unofficial)'); successful+=1; status,detail='ok',f'{len(f)} bars; last {f.index[-1]}'
+            store(db,sym,f,'Yahoo Finance via yfinance (unofficial)'); successful+=1; status,detail='ok',('cache ' if cached else '')+f'{len(f)} bars; last {f.index[-1]}'
         except Exception as e: status,detail='error',str(e)[:500]
         db.execute('INSERT INTO fetch_log VALUES (?,?,?,?)',(utc(),sym,status,detail));db.commit();print(sym,status,detail)
 
@@ -132,7 +144,7 @@ def paper_state():
     return {'initial_capital':CFG['capital'],'status':'NOT_STARTED_NO_APPROVED_STRATEGY','positions':[],'limits':{k:CFG[k] for k in ['position_limit','trade_risk','weekly_loss_limit','drawdown_limit','max_positions']}}
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('mode',choices=['demo','live','report']);p.add_argument('--db');p.add_argument('--out');p.add_argument('--universe',choices=['bist100','all'],default='bist100');a=p.parse_args();
+    p=argparse.ArgumentParser();p.add_argument('mode',choices=['demo','live','report']);p.add_argument('--db');p.add_argument('--out');p.add_argument('--universe',choices=['bist100','all'],default='bist100');p.add_argument('--reuse-db');p.add_argument('--since');a=p.parse_args();
     if a.universe=='all':
         if a.mode!='live' or not a.db or not a.out:raise SystemExit('All-universe scan requires live mode and explicit separate db/out')
         snapshot=json.loads((ROOT/'universe_all.json').read_text());symbols=snapshot.pop('symbols')
@@ -146,7 +158,14 @@ def main():
     elif a.mode=='live':
         if db.execute("SELECT COUNT(*) FROM bars WHERE source LIKE 'SYNTHETIC%'").fetchone()[0]:raise SystemExit('Refusing to mix live and demo data')
         expected=completed_session(datetime.now(TZ))
-        fetched=ingest(db,expected)
+        cache=None
+        if a.reuse_db:
+            if a.universe!="all" or not a.since:raise SystemExit("Reuse requires a run start and all-universe mode")
+            since=datetime.fromisoformat(a.since)
+            if not since.tzinfo or not 0<=(datetime.now(timezone.utc)-since).total_seconds()<1800:raise SystemExit("Invalid job start")
+            cache=sqlite3.connect(f"file:{a.reuse_db}?mode=ro",uri=True)
+        fetched=ingest(db,expected,cache,a.since)
+        if cache:cache.close()
     else: fetched=None
     scanrows=scan(db); trials=research(db) if a.universe!='all' else [];latest=db.execute('SELECT MAX(day),COUNT(DISTINCT symbol),COUNT(*) FROM bars').fetchone(); sources=[r[0] for r in db.execute('SELECT DISTINCT source FROM bars')];report={'generated_utc':utc(),'mode':'SYNTHETIC' if any('SYNTHETIC' in s for s in sources) else 'MARKET_DATA_UNVERIFIED','sources':sources,'fetch_success_this_run':fetched,'fetch_log':[{ 'time':t,'symbol':s,'status':st,'detail':d} for t,s,st,d in db.execute('SELECT created,symbol,status,detail FROM fetch_log ORDER BY rowid DESC LIMIT 21')],'last_bar':latest[0],'coverage_symbols_including_benchmark':latest[1],'requested_equities':len(CFG['symbols']),'stored_bars':latest[2],'scan':scanrows,'research':trials,'paper':paper_state(),'limitations':['Fixed current watchlist; not historical BIST membership; survivorship bias','Yahoo is unofficial, adjusted open proxy, no fill validation or official total-return benchmark','Holdout never read by research; scan is separate and not a sealed security boundary','No full selection max-stat, walk-forward or validated portfolio simulation; no candidate can be approved','AKD, financials, KAP, macro, real-time quotes unavailable in this engine; use separate TONY automation','No investment recommendation; stale prices may remain in database; inspect dates and fetch log']}
     report['universe']=CFG.get('universe',{'name':'watchlist'});report['universe_scope']=a.universe
@@ -226,16 +245,19 @@ def main():
             discovery_xtony.update(db,__import__('sys').modules[__name__],radar,report,xtony_dir/'discovery')
             # Isolate optional research so a failure cannot block production outputs.
             if not (xtony_dir/'score_research.json').exists() or json.loads((xtony_dir/'score_research.json').read_text()).get('session')!=radar['session']:
-                try:score_xtony.run(db,__import__('sys').modules[__name__],radar,report,xtony_dir/'score_research')
+                try:
+                    score_xtony.run(db,__import__('sys').modules[__name__],radar,report,xtony_dir/'score_research')
+                    marker=xtony_dir/'score_research_error.json'
+                    if marker.exists() and json.loads(marker.read_text())['session']==radar['session']:marker.unlink()
                 except Exception as e:
                     (xtony_dir/'score_research_error.json').write_text(json.dumps({'session':radar['session'],'error':str(e)[:200]}))
-                    print('OPTIONAL SCORE RESEARCH ERROR:',str(e)[:200])
+                    print('::warning::OPTIONAL SCORE RESEARCH ERROR:',str(e)[:200])
             replay_path=xtony_dir/'combo_replay.json'
             if radar['status'] in ('CANDIDATES','NO_QUALIFYING_CANDIDATES') and (not replay_path.exists() or __import__('datetime').datetime.now(__import__('zoneinfo').ZoneInfo('Europe/Istanbul')).weekday()==5):
                 try:combo_replay_xtony.run(db,__import__('sys').modules[__name__],radar,report,replay_path)
                 except Exception as e:
                     (xtony_dir/'combo_replay_error.json').write_text(json.dumps({'session':radar['session'],'error':str(e)[:200]}))
-                    print('OPTIONAL COMBINATION REPLAY ERROR:',str(e)[:200])
+                    print('::warning::OPTIONAL COMBINATION REPLAY ERROR:',str(e)[:200])
         print('XTONY:',radar['status'],len(radar['candidates']))
     (out/'report.json').write_text(json.dumps(report,indent=2,ensure_ascii=False,allow_nan=False));pd.DataFrame(scanrows).to_csv(out/'scan.csv',index=False);print(json.dumps({k:report[k] for k in ['mode','last_bar','coverage_symbols_including_benchmark','stored_bars']},ensure_ascii=False));print(f'{len(trials)} exploratory tests, 0 approved. {out}')
     if a.mode=='live' and not fetched: raise SystemExit('No successful market downloads; stale data if any, no current confirmation')

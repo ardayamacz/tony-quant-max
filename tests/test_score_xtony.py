@@ -1,7 +1,7 @@
 import unittest
 import numpy as np
 import pandas as pd
-from score_xtony import panel,add_scores,live_snapshot,SPECS,WEIGHTS,exit_name,outcomes,research,metric
+from score_xtony import panel,add_scores,SPECS,WEIGHTS,exit_name,outcomes,research
 
 def fixtures(n=300):
     dates=pd.bdate_range("2025-01-01",periods=n).strftime("%Y-%m-%d")

@@ -1,9 +1,8 @@
 import unittest
 import numpy as np
 import pandas as pd
-from diagnostics_xtony import analyze,risk,levels
-from indicators_xtony import calculate
-from model_xtony import feature_panel,evaluate,train_predict,FEATURES
+from diagnostics_xtony import analyze,risk
+from model_xtony import feature_panel,evaluate,FEATURES
 from timeframe_xtony import weekly,hourly,four_hour
 from sector_xtony import compare
 from kap_xtony import classify

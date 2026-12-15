@@ -12,7 +12,7 @@ def lab_view(lab):
     rows=[]
     for s in lab.get("scoreboard",[]):
         rows.append({"Strateji":s["strategy"],"Gözlem":s["observed"],"Düşüş seansı":s["down_days"],"Ort. net":pct(s["mean_net"]),"Pozitif sepet":pct(s["hit_rate"]),"Düşüşte pozitif":pct(s["down_hit_rate"]),"Düşüşte ort. net":pct(s["down_mean_net"]),"Ortak seans":s.get("common_sessions_vs_base"),"Ortak seans farkı":pct(s.get("common_mean_difference")),"Ortak düşüş farkı":pct(s.get("common_down_mean_difference"))})
-    if rows:st.dataframe(pd.DataFrame(rows),hide_index=True,use_container_width=True)
+    if rows:st.dataframe(pd.DataFrame(rows),hide_index=True,width="stretch")
     st.caption(lab.get("policy",""))
     cs=lab.get("cohorts",[])
     if cs:
@@ -23,15 +23,15 @@ def lab_view(lab):
         for k,syms in c["strategies"].items():
             o=c.get("outcomes",{}).get(k,{})
             records.append({"Strateji":k,"Adaylar":", ".join(syms),"Durum":o.get("status","PENDING"),"İşlem günü":o.get("entry"),"Net":pct(o.get("net"))})
-        st.dataframe(pd.DataFrame(records),hide_index=True,use_container_width=True)
+        st.dataframe(pd.DataFrame(records),hide_index=True,width="stretch")
         setups=[{"Hisse":x["symbol"],"Formasyon":", ".join(x["patterns"]),"Teyit için kapanış >":x["setup_high"],"İptal seviyesi":x["setup_low"]} for x in c["items"] if x["patterns"]]
         st.write("Mum formasyonu teyit izleme listesi")
-        if setups:st.dataframe(pd.DataFrame(setups),hide_index=True,use_container_width=True)
+        if setups:st.dataframe(pd.DataFrame(setups),hide_index=True,width="stretch")
         else:st.info("Bu seansta tanımlı boğa formasyonu görülmedi.")
     for key,label in [("pattern_stats","Formasyon başarısı"),("symbol_stats","Hisse × strateji başarısı")]:
         with st.expander(label):
             rows=lab.get(key,[])
-            if rows:st.dataframe(pd.DataFrame(rows),hide_index=True,use_container_width=True)
+            if rows:st.dataframe(pd.DataFrame(rows),hide_index=True,width="stretch")
             else:st.info("İleri gözlem henüz yok.")
 
 def paper_view(d):
@@ -47,12 +47,12 @@ def paper_view(d):
     pending=d.get("pending",[])
     if pending:
         st.write("Bir sonraki tamamlanmış seans için dondurulan adaylar")
-        st.dataframe(pd.DataFrame(pending),hide_index=True,use_container_width=True)
+        st.dataframe(pd.DataFrame(pending),hide_index=True,width="stretch")
     sessions=d.get("sessions",[])
     if sessions:
         frame=pd.DataFrame(sessions).set_index("day")
         st.line_chart(frame["equity"])
-        st.dataframe(frame.drop(columns=["skips"],errors="ignore"),use_container_width=True)
+        st.dataframe(frame.drop(columns=["skips"],errors="ignore"),width="stretch")
     else:st.info("İlk ileri işlem seansı henüz tamamlanmadı.")
-    if d.get("orders"):st.dataframe(pd.DataFrame(d["orders"]),hide_index=True,use_container_width=True)
+    if d.get("orders"):st.dataframe(pd.DataFrame(d["orders"]),hide_index=True,width="stretch")
     with st.expander("Risk ve simülasyon kuralları"):st.json(d.get("rules",{}))
