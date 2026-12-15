@@ -1,4 +1,5 @@
 name: TONY research
+# V2.2: external reference reconciliation, walk-forward diagnostics and cash ledger
 on:
   workflow_dispatch:
     inputs:
@@ -32,6 +33,8 @@ jobs:
           python-version: '3.11'
       - run: pip install -r requirements.txt
       - run: python -m unittest discover -s tests -v
+      - name: Compile modules
+        run: python -m compileall -q tony.py research_v21.py quality_v22.py app.py
       - name: BIST 100 research
         if: github.event.schedule != '37 16 * * 6'
         run: python tony.py live
