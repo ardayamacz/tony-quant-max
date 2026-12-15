@@ -1,0 +1,21 @@
+{
+  "name": "XTONY forward observation",
+  "baskets": [
+    {
+      "session": "2026-12-15",
+      "generated_utc": "2026-12-15T16:30:58.460930+00:00",
+      "regime": "UP",
+      "symbols": [
+        "HRKET.IS",
+        "ENERY.IS",
+        "EGEGY.IS",
+        "ENTRA.IS",
+        "HKTM.IS",
+        "KGYO.IS",
+        "AHGAZ.IS",
+        "CELHA.IS"
+      ]
+    }
+  ],
+  "limitations": "Forward observation only, no trade orders, no validated performance index. Missing observations stay unresolved."
+}
