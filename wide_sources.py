@@ -162,6 +162,8 @@ def snapshot(out, db):
         "cols": COLS,
         "yfinance": yf.__version__,
     }
+    # Probe a second Yahoo request shape; do not treat it as independent data.
+    # A period-based request may avoid stale historical range responses.
     begin = time.monotonic()
     for j, group in enumerate(np.array_split(np.array(syms), 5)):
         values = np.full((len(group), len(COLS), len(idx)), np.nan)
@@ -216,6 +218,12 @@ def snapshot(out, db):
                                 )
                             ).loc[:end]
                             f = repair_tail(f, short, idx.index)
+                            if f.index[-1] != end and time.monotonic() - begin < 480:
+                                recent = tony.normalize(yf.Ticker(symbol).history(
+                                    period="1mo", auto_adjust=False, actions=False, timeout=8
+                                )).loc[:end]
+                                f = repair_tail(f, recent, idx.index)
+                                r["period_tail_used"] = f.index[-1] == end
                             r["tail_used"] = f.index[-1] == end
                         except Exception as err:
                             r["tail_error"] = str(err)[:120]
