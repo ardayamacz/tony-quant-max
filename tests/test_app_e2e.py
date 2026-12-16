@@ -10,6 +10,7 @@ PAGES = [
     "Sistem",
 ]
 
+
 class TestAppE2E(unittest.TestCase):
     def test_all_terminal_sections_render_without_exception(self):
         at = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"), default_timeout=15)
@@ -19,6 +20,7 @@ class TestAppE2E(unittest.TestCase):
             with self.subTest(page=page):
                 at.selectbox(key="xt_navigation").set_value(page).run()
                 self.assertFalse(at.exception, f"Page '{page}' raised: {at.exception}")
+
 
 if __name__ == "__main__":
     unittest.main()
