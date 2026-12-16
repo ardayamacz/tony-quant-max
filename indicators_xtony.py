@@ -33,7 +33,7 @@ def supertrend(h,l,c,atr):
         out[i]=v[i] if trend==1 else u[i]
     return pd.Series(out,index=c.index)
 def psar(h,l):
-    hh=h.to_numpy();ll=l.to_numpy();out=np.full(len(h),np.nan)
+    hh=h.to_numpy(dtype=float,copy=True);ll=l.to_numpy(dtype=float,copy=True);out=np.full(len(h),np.nan)
     if len(h)<2:return pd.Series(out,index=h.index)
     bull=hh[1]+ll[1]>=hh[0]+ll[0];ep=hh[0] if bull else ll[0];sar=ll[0] if bull else hh[0];af=.02
     for i in range(1,len(h)):
