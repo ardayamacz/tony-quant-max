@@ -1,29 +1,27 @@
 {
-  "as_of": "2026-12-15",
-  "checked_utc": "2026-12-15T19:09:19.787176+00:00",
-  "run_id": null,
+  "as_of": "2026-12-16",
+  "checked_utc": "2026-12-16T17:02:18.471372+00:00",
+  "run_id": "49853089231",
   "status": "PARTIAL",
   "warnings": [
-    "Legacy freshness overcount",
     "7 unavailable symbols",
     "sectors partial or failed",
-    "No dated external matches",
-    "Partial macro data"
+    "No dated external matches"
   ],
   "fresh": 568,
   "unavailable": [
-    "SAMAT.IS",
-    "SOHOE.IS",
-    "AZTEK.IS",
-    "GZNMI.IS",
-    "HATSN.IS",
-    "CRDFA.IS",
-    "ISATR.IS"
+    "ENDAE.IS",
+    "IZFAS.IS",
+    "ETILR.IS",
+    "ISATR.IS",
+    "SDTTR.IS",
+    "LILAK.IS",
+    "DOHOL.IS"
   ],
   "requested": 575,
   "reference": {
     "status": "NO_USABLE_REFERENCE",
-    "day": "2026-12-15",
+    "day": "2026-12-16",
     "matched": 0,
     "mismatched": 0,
     "missing": 576,
@@ -32,23 +30,10 @@
   },
   "blocked": [],
   "accounts": 103,
-  "trades": 0,
-  "reference_trades": 0,
-  "radar_generated": "2026-12-15T18:51:33.999944+00:00",
-  "eligible": 8,
+  "trades": 277,
+  "reference_trades": 3,
+  "radar_generated": "2026-12-16T17:01:29.288831+00:00",
+  "eligible": 6,
   "coverage_ratio": 0.9878260869565217,
-  "confirmed_sources": [],
-  "recheck": {
-    "run_id": 49623291953,
-    "generated_utc": "2026-12-15T19:12:58.621766+00:00",
-    "fresh": 570,
-    "matches": 3,
-    "unavailable": [
-      "SAMAT.IS",
-      "HATSN.IS",
-      "CRDFA.IS",
-      "ISATR.IS",
-      "POLHO.IS"
-    ]
-  }
+  "confirmed_sources": []
 }

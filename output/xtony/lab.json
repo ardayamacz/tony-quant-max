@@ -255,164 +255,581 @@
       },
       "outcomes": {
         "BASE": {
-          "status": "PENDING"
+          "status": "OBSERVED",
+          "entry": "2026-12-16",
+          "net": -0.013806516812204425,
+          "benchmark": -0.01930738170227375,
+          "excess": 0.005500864890069327,
+          "market_down": true,
+          "market_return": -0.017327384420921188,
+          "members": [
+            {
+              "symbol": "HRKET.IS",
+              "net": -0.023285322497835104,
+              "open": 7.96999979019165,
+              "close": 7.800000190734863
+            },
+            {
+              "symbol": "ENERY.IS",
+              "net": 0.0035982806420495894,
+              "open": 16.049999237060547,
+              "close": 16.139999389648438
+            },
+            {
+              "symbol": "EGEGY.IS",
+              "net": -0.02173250858082776,
+              "open": 21.239999771118164,
+              "close": 20.81999969482422
+            }
+          ],
+          "confirmation_day": null
         },
         "TREND": {
-          "status": "PENDING"
+          "status": "OBSERVED",
+          "entry": "2026-12-16",
+          "net": -0.010366442078711846,
+          "benchmark": -0.01930738170227375,
+          "excess": 0.008940939623561905,
+          "market_down": true,
+          "market_return": -0.017327384420921188,
+          "members": [
+            {
+              "symbol": "ENERY.IS",
+              "net": 0.0035982806420495894,
+              "open": 16.049999237060547,
+              "close": 16.139999389648438
+            },
+            {
+              "symbol": "EGEGY.IS",
+              "net": -0.02173250858082776,
+              "open": 21.239999771118164,
+              "close": 20.81999969482422
+            },
+            {
+              "symbol": "ENTRA.IS",
+              "net": -0.01296509829735737,
+              "open": 4.550000190734863,
+              "close": 4.5
+            }
+          ],
+          "confirmation_day": null
         },
         "RSI": {
-          "status": "PENDING"
+          "status": "OBSERVED",
+          "entry": "2026-12-16",
+          "net": -0.012749474264398172,
+          "benchmark": -0.01930738170227375,
+          "excess": 0.0065579074378755795,
+          "market_down": true,
+          "market_return": -0.017327384420921188,
+          "members": [
+            {
+              "symbol": "HRKET.IS",
+              "net": -0.023285322497835104,
+              "open": 7.96999979019165,
+              "close": 7.800000190734863
+            },
+            {
+              "symbol": "ENTRA.IS",
+              "net": -0.01296509829735737,
+              "open": 4.550000190734863,
+              "close": 4.5
+            },
+            {
+              "symbol": "HKTM.IS",
+              "net": -0.0019980019980020414,
+              "open": 13.0600004196167,
+              "close": 13.0600004196167
+            }
+          ],
+          "confirmation_day": null
         },
         "MACD": {
-          "status": "PENDING"
+          "status": "OBSERVED",
+          "entry": "2026-12-16",
+          "net": -0.013806516812204425,
+          "benchmark": -0.01930738170227375,
+          "excess": 0.005500864890069327,
+          "market_down": true,
+          "market_return": -0.017327384420921188,
+          "members": [
+            {
+              "symbol": "HRKET.IS",
+              "net": -0.023285322497835104,
+              "open": 7.96999979019165,
+              "close": 7.800000190734863
+            },
+            {
+              "symbol": "ENERY.IS",
+              "net": 0.0035982806420495894,
+              "open": 16.049999237060547,
+              "close": 16.139999389648438
+            },
+            {
+              "symbol": "EGEGY.IS",
+              "net": -0.02173250858082776,
+              "open": 21.239999771118164,
+              "close": 20.81999969482422
+            }
+          ],
+          "confirmation_day": null
         },
         "FLOW": {
-          "status": "PENDING"
+          "status": "OBSERVED",
+          "entry": "2026-12-16",
+          "net": -0.03766293661200831,
+          "benchmark": -0.01930738170227375,
+          "excess": -0.01835555490973456,
+          "market_down": true,
+          "market_return": -0.017327384420921188,
+          "members": [
+            {
+              "symbol": "EGEGY.IS",
+              "net": -0.02173250858082776,
+              "open": 21.239999771118164,
+              "close": 20.81999969482422
+            },
+            {
+              "symbol": "KGYO.IS",
+              "net": -0.05359336464318887,
+              "open": 6.769999980926514,
+              "close": 6.420000076293945
+            }
+          ],
+          "confirmation_day": null
         },
         "BREAKOUT": {
-          "status": "PENDING"
+          "status": "OBSERVED",
+          "entry": "2026-12-16",
+          "net": 0.004533320290308618,
+          "benchmark": -0.01930738170227375,
+          "excess": 0.02384070199258237,
+          "market_down": true,
+          "market_return": -0.017327384420921188,
+          "members": [
+            {
+              "symbol": "ENERY.IS",
+              "net": 0.0035982806420495894,
+              "open": 16.049999237060547,
+              "close": 16.139999389648438
+            },
+            {
+              "symbol": "AHGAZ.IS",
+              "net": 0.005468359938567646,
+              "open": 48.119998931884766,
+              "close": 48.47999954223633
+            }
+          ],
+          "confirmation_day": null
         },
         "CONSENSUS": {
-          "status": "PENDING"
+          "status": "OBSERVED",
+          "entry": "2026-12-16",
+          "net": -0.013806516812204425,
+          "benchmark": -0.01930738170227375,
+          "excess": 0.005500864890069327,
+          "market_down": true,
+          "market_return": -0.017327384420921188,
+          "members": [
+            {
+              "symbol": "HRKET.IS",
+              "net": -0.023285322497835104,
+              "open": 7.96999979019165,
+              "close": 7.800000190734863
+            },
+            {
+              "symbol": "ENERY.IS",
+              "net": 0.0035982806420495894,
+              "open": 16.049999237060547,
+              "close": 16.139999389648438
+            },
+            {
+              "symbol": "EGEGY.IS",
+              "net": -0.02173250858082776,
+              "open": 21.239999771118164,
+              "close": 20.81999969482422
+            }
+          ],
+          "confirmation_day": null
         },
         "CANDLE": {
-          "status": "PENDING"
+          "status": "PENDING",
+          "confirmation_day": "2026-12-16"
         },
         "CANDLE_TREND": {
-          "status": "PENDING"
+          "status": "PENDING",
+          "confirmation_day": "2026-12-16"
         },
         "LOW_BETA": {
-          "status": "PENDING"
+          "status": "OBSERVED",
+          "entry": "2026-12-16",
+          "net": -0.019327643125340077,
+          "benchmark": -0.01930738170227375,
+          "excess": -2.0261423066325612e-05,
+          "market_down": true,
+          "market_return": -0.017327384420921188,
+          "members": [
+            {
+              "symbol": "HRKET.IS",
+              "net": -0.023285322497835104,
+              "open": 7.96999979019165,
+              "close": 7.800000190734863
+            },
+            {
+              "symbol": "EGEGY.IS",
+              "net": -0.02173250858082776,
+              "open": 21.239999771118164,
+              "close": 20.81999969482422
+            },
+            {
+              "symbol": "ENTRA.IS",
+              "net": -0.01296509829735737,
+              "open": 4.550000190734863,
+              "close": 4.5
+            }
+          ],
+          "confirmation_day": null
         }
       }
+    },
+    {
+      "session": "2026-12-16",
+      "published": "2026-12-16T17:01:29.288831+00:00",
+      "version": "lab-v1",
+      "items": [
+        {
+          "symbol": "ENERY.IS",
+          "score": 73.33,
+          "flags": {
+            "BASE": true,
+            "TREND": true,
+            "RSI": false,
+            "MACD": true,
+            "FLOW": false,
+            "BREAKOUT": true,
+            "CONSENSUS": true,
+            "CANDLE": true,
+            "CANDLE_TREND": true,
+            "LOW_BETA": false
+          },
+          "patterns": [
+            "Üç yükselen mum",
+            "Boğa marubozu (yaklaşık)"
+          ],
+          "setup_high": 16.15999984741211,
+          "setup_low": 16.049999237060547,
+          "setup_close": 16.139999389648438,
+          "atr_pct": 0.019358592150446167,
+          "median_volume": 19566646.5,
+          "factor": 1.0
+        },
+        {
+          "symbol": "OZYSR.IS",
+          "score": 70.83,
+          "flags": {
+            "BASE": true,
+            "TREND": true,
+            "RSI": false,
+            "MACD": false,
+            "FLOW": true,
+            "BREAKOUT": false,
+            "CONSENSUS": true,
+            "CANDLE": true,
+            "CANDLE_TREND": true,
+            "LOW_BETA": true
+          },
+          "patterns": [
+            "Boğa yutan"
+          ],
+          "setup_high": 15.149999618530273,
+          "setup_low": 14.789999961853027,
+          "setup_close": 15.0,
+          "atr_pct": 0.03362208838452545,
+          "median_volume": 1398330.5,
+          "factor": 1.0
+        },
+        {
+          "symbol": "HKTM.IS",
+          "score": 61.67,
+          "flags": {
+            "BASE": true,
+            "TREND": true,
+            "RSI": true,
+            "MACD": true,
+            "FLOW": false,
+            "BREAKOUT": false,
+            "CONSENSUS": true,
+            "CANDLE": false,
+            "CANDLE_TREND": false,
+            "LOW_BETA": true
+          },
+          "patterns": [],
+          "setup_high": 13.40999984741211,
+          "setup_low": 12.890000343322754,
+          "setup_close": 13.0600004196167,
+          "atr_pct": 0.05207431715779056,
+          "median_volume": 2747043.0,
+          "factor": 1.0
+        },
+        {
+          "symbol": "AHGAZ.IS",
+          "score": 59.17,
+          "flags": {
+            "BASE": true,
+            "TREND": true,
+            "RSI": true,
+            "MACD": true,
+            "FLOW": false,
+            "BREAKOUT": true,
+            "CONSENSUS": true,
+            "CANDLE": true,
+            "CANDLE_TREND": true,
+            "LOW_BETA": true
+          },
+          "patterns": [
+            "Üç yükselen mum",
+            "Boğa marubozu (yaklaşık)"
+          ],
+          "setup_high": 48.47999954223633,
+          "setup_low": 48.099998474121094,
+          "setup_close": 48.47999954223633,
+          "atr_pct": 0.025031649658078404,
+          "median_volume": 3105232.5,
+          "factor": 1.0
+        },
+        {
+          "symbol": "BAHKM.IS",
+          "score": 50.83,
+          "flags": {
+            "BASE": true,
+            "TREND": true,
+            "RSI": false,
+            "MACD": false,
+            "FLOW": false,
+            "BREAKOUT": false,
+            "CONSENSUS": false,
+            "CANDLE": true,
+            "CANDLE_TREND": true,
+            "LOW_BETA": true
+          },
+          "patterns": [
+            "Boğa yutan"
+          ],
+          "setup_high": 184.6999969482422,
+          "setup_low": 174.0,
+          "setup_close": 181.0,
+          "atr_pct": 0.09091642195813303,
+          "median_volume": 1369581.0,
+          "factor": 1.0
+        },
+        {
+          "symbol": "AKFIS.IS",
+          "score": 34.17,
+          "flags": {
+            "BASE": true,
+            "TREND": false,
+            "RSI": false,
+            "MACD": false,
+            "FLOW": false,
+            "BREAKOUT": false,
+            "CONSENSUS": false,
+            "CANDLE": false,
+            "CANDLE_TREND": false,
+            "LOW_BETA": true
+          },
+          "patterns": [],
+          "setup_high": 14.600000381469727,
+          "setup_low": 13.399999618530273,
+          "setup_close": 13.970000267028809,
+          "atr_pct": 0.07025427352490897,
+          "median_volume": 12005328.0,
+          "factor": 1.0
+        }
+      ],
+      "strategies": {
+        "BASE": [
+          "ENERY.IS",
+          "OZYSR.IS",
+          "HKTM.IS"
+        ],
+        "TREND": [
+          "ENERY.IS",
+          "OZYSR.IS",
+          "HKTM.IS"
+        ],
+        "RSI": [
+          "HKTM.IS",
+          "AHGAZ.IS"
+        ],
+        "MACD": [
+          "ENERY.IS",
+          "HKTM.IS",
+          "AHGAZ.IS"
+        ],
+        "FLOW": [
+          "OZYSR.IS"
+        ],
+        "BREAKOUT": [
+          "ENERY.IS",
+          "AHGAZ.IS"
+        ],
+        "CONSENSUS": [
+          "ENERY.IS",
+          "OZYSR.IS",
+          "HKTM.IS"
+        ],
+        "CANDLE": [
+          "ENERY.IS",
+          "OZYSR.IS",
+          "AHGAZ.IS"
+        ],
+        "CANDLE_TREND": [
+          "ENERY.IS",
+          "OZYSR.IS",
+          "AHGAZ.IS"
+        ],
+        "LOW_BETA": [
+          "OZYSR.IS",
+          "HKTM.IS",
+          "AHGAZ.IS"
+        ]
+      },
+      "outcomes": {}
     }
   ],
   "scoreboard": [
     {
       "strategy": "BASE",
       "description": "Original XTONY score, top 3",
-      "observed": 0,
-      "down_days": 0,
-      "mean_net": null,
-      "mean_excess": null,
-      "hit_rate": null,
-      "down_hit_rate": null,
-      "down_mean_net": null,
+      "observed": 1,
+      "down_days": 1,
+      "mean_net": -0.013806516812204425,
+      "mean_excess": 0.005500864890069327,
+      "hit_rate": 0.0,
+      "down_hit_rate": 0.0,
+      "down_mean_net": -0.013806516812204425,
       "counts": {
+        "OBSERVED": 1,
         "PENDING": 1
       },
-      "common_sessions_vs_base": 0,
-      "common_mean_difference": null,
-      "common_down_sessions": 0,
-      "common_down_mean_difference": null
+      "common_sessions_vs_base": 1,
+      "common_mean_difference": 0.0,
+      "common_down_sessions": 1,
+      "common_down_mean_difference": 0.0
     },
     {
       "strategy": "TREND",
       "description": "Price above SMA50 and EMA20 above EMA50",
-      "observed": 0,
-      "down_days": 0,
-      "mean_net": null,
-      "mean_excess": null,
-      "hit_rate": null,
-      "down_hit_rate": null,
-      "down_mean_net": null,
+      "observed": 1,
+      "down_days": 1,
+      "mean_net": -0.010366442078711846,
+      "mean_excess": 0.008940939623561905,
+      "hit_rate": 0.0,
+      "down_hit_rate": 0.0,
+      "down_mean_net": -0.010366442078711846,
       "counts": {
+        "OBSERVED": 1,
         "PENDING": 1
       },
-      "common_sessions_vs_base": 0,
-      "common_mean_difference": null,
-      "common_down_sessions": 0,
-      "common_down_mean_difference": null
+      "common_sessions_vs_base": 1,
+      "common_mean_difference": 0.0034400747334925787,
+      "common_down_sessions": 1,
+      "common_down_mean_difference": 0.0034400747334925787
     },
     {
       "strategy": "RSI",
       "description": "RSI14 between 50 and 70",
-      "observed": 0,
-      "down_days": 0,
-      "mean_net": null,
-      "mean_excess": null,
-      "hit_rate": null,
-      "down_hit_rate": null,
-      "down_mean_net": null,
+      "observed": 1,
+      "down_days": 1,
+      "mean_net": -0.012749474264398172,
+      "mean_excess": 0.0065579074378755795,
+      "hit_rate": 0.0,
+      "down_hit_rate": 0.0,
+      "down_mean_net": -0.012749474264398172,
       "counts": {
+        "OBSERVED": 1,
         "PENDING": 1
       },
-      "common_sessions_vs_base": 0,
-      "common_mean_difference": null,
-      "common_down_sessions": 0,
-      "common_down_mean_difference": null
+      "common_sessions_vs_base": 1,
+      "common_mean_difference": 0.0010570425478062528,
+      "common_down_sessions": 1,
+      "common_down_mean_difference": 0.0010570425478062528
     },
     {
       "strategy": "MACD",
       "description": "Positive MACD histogram",
-      "observed": 0,
-      "down_days": 0,
-      "mean_net": null,
-      "mean_excess": null,
-      "hit_rate": null,
-      "down_hit_rate": null,
-      "down_mean_net": null,
+      "observed": 1,
+      "down_days": 1,
+      "mean_net": -0.013806516812204425,
+      "mean_excess": 0.005500864890069327,
+      "hit_rate": 0.0,
+      "down_hit_rate": 0.0,
+      "down_mean_net": -0.013806516812204425,
       "counts": {
+        "OBSERVED": 1,
         "PENDING": 1
       },
-      "common_sessions_vs_base": 0,
-      "common_mean_difference": null,
-      "common_down_sessions": 0,
-      "common_down_mean_difference": null
+      "common_sessions_vs_base": 1,
+      "common_mean_difference": 0.0,
+      "common_down_sessions": 1,
+      "common_down_mean_difference": 0.0
     },
     {
       "strategy": "FLOW",
       "description": "CMF20 positive and RVOL at least 1",
-      "observed": 0,
-      "down_days": 0,
-      "mean_net": null,
-      "mean_excess": null,
-      "hit_rate": null,
-      "down_hit_rate": null,
-      "down_mean_net": null,
+      "observed": 1,
+      "down_days": 1,
+      "mean_net": -0.03766293661200831,
+      "mean_excess": -0.01835555490973456,
+      "hit_rate": 0.0,
+      "down_hit_rate": 0.0,
+      "down_mean_net": -0.03766293661200831,
       "counts": {
+        "OBSERVED": 1,
         "PENDING": 1
       },
-      "common_sessions_vs_base": 0,
-      "common_mean_difference": null,
-      "common_down_sessions": 0,
-      "common_down_mean_difference": null
+      "common_sessions_vs_base": 1,
+      "common_mean_difference": -0.023856419799803887,
+      "common_down_sessions": 1,
+      "common_down_mean_difference": -0.023856419799803887
     },
     {
       "strategy": "BREAKOUT",
       "description": "Close above previous 20-session high",
-      "observed": 0,
-      "down_days": 0,
-      "mean_net": null,
-      "mean_excess": null,
-      "hit_rate": null,
-      "down_hit_rate": null,
-      "down_mean_net": null,
+      "observed": 1,
+      "down_days": 1,
+      "mean_net": 0.004533320290308618,
+      "mean_excess": 0.02384070199258237,
+      "hit_rate": 1.0,
+      "down_hit_rate": 1.0,
+      "down_mean_net": 0.004533320290308618,
       "counts": {
+        "OBSERVED": 1,
         "PENDING": 1
       },
-      "common_sessions_vs_base": 0,
-      "common_mean_difference": null,
-      "common_down_sessions": 0,
-      "common_down_mean_difference": null
+      "common_sessions_vs_base": 1,
+      "common_mean_difference": 0.018339837102513044,
+      "common_down_sessions": 1,
+      "common_down_mean_difference": 0.018339837102513044
     },
     {
       "strategy": "CONSENSUS",
       "description": "At least 3 positive indicator families, no negative family",
-      "observed": 0,
-      "down_days": 0,
-      "mean_net": null,
-      "mean_excess": null,
-      "hit_rate": null,
-      "down_hit_rate": null,
-      "down_mean_net": null,
+      "observed": 1,
+      "down_days": 1,
+      "mean_net": -0.013806516812204425,
+      "mean_excess": 0.005500864890069327,
+      "hit_rate": 0.0,
+      "down_hit_rate": 0.0,
+      "down_mean_net": -0.013806516812204425,
       "counts": {
+        "OBSERVED": 1,
         "PENDING": 1
       },
-      "common_sessions_vs_base": 0,
-      "common_mean_difference": null,
-      "common_down_sessions": 0,
-      "common_down_mean_difference": null
+      "common_sessions_vs_base": 1,
+      "common_mean_difference": 0.0,
+      "common_down_sessions": 1,
+      "common_down_mean_difference": 0.0
     },
     {
       "strategy": "CANDLE",
@@ -425,7 +842,7 @@
       "down_hit_rate": null,
       "down_mean_net": null,
       "counts": {
-        "PENDING": 1
+        "PENDING": 2
       },
       "common_sessions_vs_base": 0,
       "common_mean_difference": null,
@@ -443,7 +860,7 @@
       "down_hit_rate": null,
       "down_mean_net": null,
       "counts": {
-        "PENDING": 1
+        "PENDING": 2
       },
       "common_sessions_vs_base": 0,
       "common_mean_difference": null,
@@ -453,24 +870,180 @@
     {
       "strategy": "LOW_BETA",
       "description": "60-session beta below 0.8, positive 20-session relative return",
-      "observed": 0,
-      "down_days": 0,
-      "mean_net": null,
-      "mean_excess": null,
-      "hit_rate": null,
-      "down_hit_rate": null,
-      "down_mean_net": null,
+      "observed": 1,
+      "down_days": 1,
+      "mean_net": -0.019327643125340077,
+      "mean_excess": -2.0261423066325612e-05,
+      "hit_rate": 0.0,
+      "down_hit_rate": 0.0,
+      "down_mean_net": -0.019327643125340077,
       "counts": {
+        "OBSERVED": 1,
         "PENDING": 1
       },
-      "common_sessions_vs_base": 0,
-      "common_mean_difference": null,
-      "common_down_sessions": 0,
-      "common_down_mean_difference": null
+      "common_sessions_vs_base": 1,
+      "common_mean_difference": -0.005521126313135652,
+      "common_down_sessions": 1,
+      "common_down_mean_difference": -0.005521126313135652
     }
   ],
   "pattern_stats": [],
-  "symbol_stats": [],
+  "symbol_stats": [
+    {
+      "key": "EGEGY.IS",
+      "observations": 1,
+      "mean_net": -0.02173250858082776,
+      "hit_rate": 0.0,
+      "strategy": "BASE"
+    },
+    {
+      "key": "ENERY.IS",
+      "observations": 1,
+      "mean_net": 0.0035982806420495894,
+      "hit_rate": 1.0,
+      "strategy": "BASE"
+    },
+    {
+      "key": "HRKET.IS",
+      "observations": 1,
+      "mean_net": -0.023285322497835104,
+      "hit_rate": 0.0,
+      "strategy": "BASE"
+    },
+    {
+      "key": "AHGAZ.IS",
+      "observations": 1,
+      "mean_net": 0.005468359938567646,
+      "hit_rate": 1.0,
+      "strategy": "BREAKOUT"
+    },
+    {
+      "key": "ENERY.IS",
+      "observations": 1,
+      "mean_net": 0.0035982806420495894,
+      "hit_rate": 1.0,
+      "strategy": "BREAKOUT"
+    },
+    {
+      "key": "EGEGY.IS",
+      "observations": 1,
+      "mean_net": -0.02173250858082776,
+      "hit_rate": 0.0,
+      "strategy": "CONSENSUS"
+    },
+    {
+      "key": "ENERY.IS",
+      "observations": 1,
+      "mean_net": 0.0035982806420495894,
+      "hit_rate": 1.0,
+      "strategy": "CONSENSUS"
+    },
+    {
+      "key": "HRKET.IS",
+      "observations": 1,
+      "mean_net": -0.023285322497835104,
+      "hit_rate": 0.0,
+      "strategy": "CONSENSUS"
+    },
+    {
+      "key": "EGEGY.IS",
+      "observations": 1,
+      "mean_net": -0.02173250858082776,
+      "hit_rate": 0.0,
+      "strategy": "FLOW"
+    },
+    {
+      "key": "KGYO.IS",
+      "observations": 1,
+      "mean_net": -0.05359336464318887,
+      "hit_rate": 0.0,
+      "strategy": "FLOW"
+    },
+    {
+      "key": "EGEGY.IS",
+      "observations": 1,
+      "mean_net": -0.02173250858082776,
+      "hit_rate": 0.0,
+      "strategy": "LOW_BETA"
+    },
+    {
+      "key": "ENTRA.IS",
+      "observations": 1,
+      "mean_net": -0.01296509829735737,
+      "hit_rate": 0.0,
+      "strategy": "LOW_BETA"
+    },
+    {
+      "key": "HRKET.IS",
+      "observations": 1,
+      "mean_net": -0.023285322497835104,
+      "hit_rate": 0.0,
+      "strategy": "LOW_BETA"
+    },
+    {
+      "key": "EGEGY.IS",
+      "observations": 1,
+      "mean_net": -0.02173250858082776,
+      "hit_rate": 0.0,
+      "strategy": "MACD"
+    },
+    {
+      "key": "ENERY.IS",
+      "observations": 1,
+      "mean_net": 0.0035982806420495894,
+      "hit_rate": 1.0,
+      "strategy": "MACD"
+    },
+    {
+      "key": "HRKET.IS",
+      "observations": 1,
+      "mean_net": -0.023285322497835104,
+      "hit_rate": 0.0,
+      "strategy": "MACD"
+    },
+    {
+      "key": "ENTRA.IS",
+      "observations": 1,
+      "mean_net": -0.01296509829735737,
+      "hit_rate": 0.0,
+      "strategy": "RSI"
+    },
+    {
+      "key": "HKTM.IS",
+      "observations": 1,
+      "mean_net": -0.0019980019980020414,
+      "hit_rate": 0.0,
+      "strategy": "RSI"
+    },
+    {
+      "key": "HRKET.IS",
+      "observations": 1,
+      "mean_net": -0.023285322497835104,
+      "hit_rate": 0.0,
+      "strategy": "RSI"
+    },
+    {
+      "key": "EGEGY.IS",
+      "observations": 1,
+      "mean_net": -0.02173250858082776,
+      "hit_rate": 0.0,
+      "strategy": "TREND"
+    },
+    {
+      "key": "ENERY.IS",
+      "observations": 1,
+      "mean_net": 0.0035982806420495894,
+      "hit_rate": 1.0,
+      "strategy": "TREND"
+    },
+    {
+      "key": "ENTRA.IS",
+      "observations": 1,
+      "mean_net": -0.01296509829735737,
+      "hit_rate": 0.0,
+      "strategy": "TREND"
+    }
+  ],
   "rules": {
     "BASE": "Original XTONY score, top 3",
     "TREND": "Price above SMA50 and EMA20 above EMA50",

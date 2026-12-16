@@ -2,12 +2,70 @@
   "version": "paper-v1",
   "start": "2026-12-15",
   "initial_cash": 100000.0,
-  "cash": 100000.0,
-  "equity": 100000.0,
+  "cash": 99836.75132835437,
+  "equity": 99836.75132835437,
   "peak": 100000.0,
   "positions": [],
-  "sessions": [],
-  "orders": [],
+  "sessions": [
+    {
+      "day": "2026-12-16",
+      "signal_day": "2026-12-15",
+      "starting_cash": 100000.0,
+      "equity": 99836.75132835437,
+      "net_return": -0.0016324867164563273,
+      "benchmark_open_close": -0.01930738170227375,
+      "orders": 3,
+      "risk_pause": false,
+      "skips": []
+    }
+  ],
+  "orders": [
+    {
+      "signal_day": "2026-12-15",
+      "day": "2026-12-16",
+      "symbol": "HRKET.IS",
+      "quantity": 453,
+      "entry": 7.96999979019165,
+      "exit": 7.800000190734863,
+      "stop": 6.8829686929412635,
+      "debit": 3614.0203148617743,
+      "credit": 3529.8666863164904,
+      "pnl": -84.15362854528394,
+      "exit_reason": "CLOSE_PROXY",
+      "planned_risk": 499.1534817772842,
+      "status": "HYPOTHETICAL_CLOSED"
+    },
+    {
+      "signal_day": "2026-12-15",
+      "day": "2026-12-16",
+      "symbol": "ENERY.IS",
+      "quantity": 622,
+      "entry": 16.049999237060547,
+      "exit": 16.139999389648438,
+      "stop": 15.396220286772218,
+      "debit": 9993.08262497711,
+      "credit": 10029.040540740967,
+      "pnl": 35.95791576385636,
+      "exit_reason": "CLOSE_PROXY",
+      "planned_risk": 426.21005562316344,
+      "status": "HYPOTHETICAL_CLOSED"
+    },
+    {
+      "signal_day": "2026-12-15",
+      "day": "2026-12-16",
+      "symbol": "EGEGY.IS",
+      "quantity": 249,
+      "entry": 21.239999771118164,
+      "exit": 20.81999969482422,
+      "stop": 19.27427025065613,
+      "debit": 5294.048702951431,
+      "credit": 5178.9957440872195,
+      "pnl": -115.05295886421118,
+      "exit_reason": "CLOSE_PROXY",
+      "planned_risk": 499.55470383046725,
+      "status": "HYPOTHETICAL_CLOSED"
+    }
+  ],
   "status": "ACTIVE_EXPERIMENTAL",
   "rules": {
     "max_positions": 3,
@@ -22,17 +80,18 @@
   },
   "pending": [
     {
-      "signal_day": "2026-12-15",
-      "published": "2026-12-15T17:21:38.968816+00:00",
+      "signal_day": "2026-12-16",
+      "published": "2026-12-16T17:01:29.288831+00:00",
       "symbols": [
-        "HRKET.IS",
         "ENERY.IS",
-        "EGEGY.IS"
+        "OZYSR.IS",
+        "HKTM.IS"
       ],
       "status": "WAITING_NEXT_SESSION"
     }
   ],
   "broker_connected": false,
   "note": "Only hypothetical next-open entries, same-day stop or close exits. 10 bps each side. Daily OHLC cannot verify liquidity, auction fills, order queues or price limits. No overnight positions. No real orders. No approved strategy.",
-  "blocked": null
+  "blocked": null,
+  "as_of": "2026-12-16"
 }
