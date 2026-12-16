@@ -20,7 +20,11 @@
   color:var(--xt-ink);
 }
 [data-testid="stMain"] h3 {font-size:1.35rem; letter-spacing:-.028em; padding:.4rem 0 .1rem; line-height:1.3}
-[data-testid="stMain"] [data-testid="stCaptionContainer"] p {font-size:.91rem; line-height:1.55; color:var(--xt-muted)}
+[data-testid="stMain"] [data-testid="stCaptionContainer"],
+[data-testid="stMain"] [data-testid="stCaptionContainer"] p {
+  font:400 .9rem/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  color:var(--xt-muted); opacity:1;
+}
 [data-testid="stMetricValue"] {font-size:1.6rem!important; letter-spacing:-.025em}
 [data-testid="stExpander"] details {border-color:var(--xt-line);border-radius:.65rem}
 [data-testid="stExpander"] summary {min-height:2.9rem}
@@ -34,10 +38,10 @@
 .st-key-xt_index [data-testid="stExpander"] details {border:0; border-top:1px solid var(--xt-line);border-radius:0}
 .st-key-xt_index [data-testid="stExpander"] summary {padding:.45rem 0 0; color:var(--xt-muted)}
 .st-key-xt_index [data-testid="stExpanderDetails"] {padding:.5rem 0}
-.st-key-xt_open_radar button {
+:is(.st-key-xt_open_radar, .st-key-xt_open_archive) button {
   border:1px solid #29534f; background:#14312f; color:var(--xt-green); border-radius:.65rem; font-weight:600;
 }
-.st-key-xt_open_radar button:hover {border-color:var(--xt-green); background:#19413f}
+:is(.st-key-xt_open_radar, .st-key-xt_open_archive) button:hover {border-color:var(--xt-green); background:#19413f}
 .xt {font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; line-height:1.35; font-variant-numeric:tabular-nums}
 .xt.flex, .xt .flex {display:flex; align-items:center; justify-content:space-between; gap:.5rem;flex-wrap:wrap}
 .xt .brand {display:flex; align-items:center; gap:.65rem; letter-spacing:-.04em; font-size:1.42rem; font-weight:750}
