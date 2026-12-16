@@ -22,6 +22,14 @@ jobs:
         run: |
           python wide_sources.py
           sha256sum data/wide/*
+          python - <<'PY'
+          from pathlib import Path
+          from wide_panel import read_panel
+          from wide_reconcile import reconcile
+          b,f,_ = read_panel(Path('data/wide'))
+          b,f,gaps,_ = reconcile(b,f,'data/market.sqlite')
+          print(len(f),sum(v.close.count() for v in f.values()),gaps)
+          PY
       - uses: actions/upload-artifact@v7
         if: always()
         with:

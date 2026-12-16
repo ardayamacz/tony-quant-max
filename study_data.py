@@ -128,6 +128,12 @@ def build(path, tail=None):
         b = b.tail(tail)
     if not b.index.is_unique or len(b) < 300:
         raise ValueError("Benchmark history insufficient")
+    from wide_reconcile import market_gaps
+
+    gaps = market_gaps(db, b.index)
+    if gaps:
+        b = b.reindex(b.index.union(pd.Index(gaps, name=b.index.name)).sort_values())
+        b["available"] = b.adj_close.rolling(62).count().eq(62)
     inputs = {s: tony.load(db, s).reindex(b.index) for s in sorted(tony.CFG["symbols"])}
     db.close()
     closes = pd.DataFrame({k: f.adj_close for k, f in inputs.items()})
@@ -152,6 +158,8 @@ def build(path, tail=None):
         p = panel(x, b, sym)
         valid = (x.close * x.volume).shift().rolling(20).median() >= 1e7
         valid &= (x.volume > 0) & (r.abs().rolling(60).max() <= 0.25)
+        if "available" in b:
+            valid &= b.available
         mask = valid & (r > 0) & (r > br)
         y = exits(x, d, rg)
         flags = indicator_votes(d)
@@ -170,6 +178,8 @@ def build(path, tail=None):
             z[f"net{horizon}"] = y[f"net{horizon}"]
         z["day"] = z.index
         pool.append(z)
+        if "available" in b:
+            p = p[b.available.loc[p.index]]
         if p.empty:
             continue
         p = p.drop(columns=[k for k in p if k.startswith("net") or "_stop" in k])

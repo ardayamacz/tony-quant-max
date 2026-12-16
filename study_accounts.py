@@ -24,6 +24,13 @@ def simulate_period(b, data, load, start):
         for i in range(start, len(b) - 1):
             dt = b.index[i]
             day = b.index[i + 1]
+            if "available" in b and (
+                not b.available.iloc[i] or not np.isfinite(b.adj_close.iloc[i + 1])
+            ):
+                blocked.append(
+                    {"day": day, "reason": "benchmark gap or insufficient history"}
+                )
+                break
             items = []
             if dt in groups:
                 group = groups[dt]

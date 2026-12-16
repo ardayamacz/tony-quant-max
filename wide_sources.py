@@ -105,6 +105,33 @@ def macro(end):
     return pd.DataFrame(frames).sort_index(), log
 
 
+def repair_tail(f, short, calendar):
+    day = calendar[-1]
+    common = f.index.intersection(short.index).intersection(calendar).sort_values()
+    if (
+        f.empty
+        or day in f.index
+        or day not in short.index
+        or len(common) < 5
+        or common[-1] != calendar[-2]
+    ):
+        return f
+    if not np.allclose(
+        f.loc[common, "close"], short.loc[common, "close"], atol=1e-6, rtol=1e-7
+    ):
+        return f
+    if not np.allclose(
+        f.loc[common[-5:], "adj_close"],
+        short.loc[common[-5:], "adj_close"],
+        atol=1e-7,
+        rtol=1e-4,
+    ):
+        return f
+    if short.at[day, "volume"] <= 0:
+        return f
+    return pd.concat([f, short.loc[[day], COLS]]).sort_index()
+
+
 def snapshot(out, db):
     import yfinance as yf
 
@@ -114,6 +141,10 @@ def snapshot(out, db):
         raise ValueError("Duplicate universe")
     end = spec["as_of"]
     db = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+    if db.execute(
+        "SELECT 1 FROM bars WHERE source LIKE 'SYNTHETIC%' LIMIT 1"
+    ).fetchone():
+        raise ValueError("Synthetic ledger")
     idx = tony.load(db, tony.CFG["benchmark"]).loc[:end]
     if idx.index[-1] != end or not idx.index.is_unique:
         raise ValueError("Unaligned index")
@@ -144,7 +175,7 @@ def snapshot(out, db):
                         raise TimeoutError("Snapshot time budget exceeded")
                     raw = yf.Ticker(symbol).history(
                         start=tony.CFG["start"],
-                        end=(date.fromisoformat(end) + timedelta(days=1)).isoformat(),
+                        end=(date.fromisoformat(end) + timedelta(days=2)).isoformat(),
                         auto_adjust=False,
                         actions=False,
                         timeout=12,
@@ -152,7 +183,31 @@ def snapshot(out, db):
                     if not raw.index.is_unique:
                         raise ValueError("duplicate date")
                     f = tony.normalize(raw).loc[:end]
-                    r["rejected"] = len(raw) - len(f)
+                    r["rejected_or_outside_cutoff"] = len(raw) - len(f)
+                    if (
+                        not f.empty
+                        and f.index[-1] != end
+                        and time.monotonic() - begin < 510
+                    ):
+                        r["short_check"] = True
+                        try:
+                            short = tony.normalize(
+                                yf.Ticker(symbol).history(
+                                    start=(
+                                        date.fromisoformat(end) - timedelta(days=399)
+                                    ).isoformat(),
+                                    end=(
+                                        date.fromisoformat(end) + timedelta(days=1)
+                                    ).isoformat(),
+                                    auto_adjust=False,
+                                    actions=False,
+                                    timeout=10,
+                                )
+                            ).loc[:end]
+                            f = repair_tail(f, short, idx.index)
+                            r["tail_used"] = f.index[-1] == end
+                        except Exception as err:
+                            r["tail_error"] = str(err)[:120]
                 if f.empty:
                     raise ValueError("No history")
                 r.update(

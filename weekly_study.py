@@ -13,7 +13,7 @@ from study_models import test_models, pattern_results
 import study_scores
 import study_combos
 
-VERSION = "7.0.2"
+VERSION = "7.1.0"
 
 
 def calculate(frames, export=None):
@@ -28,7 +28,8 @@ def calculate(frames, export=None):
         "version": VERSION,
         "as_of": b.index[-1],
         "from": b.index[0],
-        "benchmark_sessions": len(b),
+        "benchmark_sessions": int(b.close.count()),
+        "benchmark_gaps": b.index[b.close.isna()].tolist(),
         "production_changed": False,
         "point_in_time_membership": False,
         "price_source": "Yahoo Finance / yfinance",

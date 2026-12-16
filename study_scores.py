@@ -199,6 +199,16 @@ def run(b, data, export=None):
         market = (
             b.adj_close.shift(-h) / (b.open * b.adj_close / b.close).shift(-1) - 1
         ).to_numpy()
+        # A missing exchange index session cannot become a zero-return cash date.
+        unavailable = ~np.isfinite(br.to_numpy())
+        if "available" in b:
+            unavailable |= ~b["available"].to_numpy(dtype=bool)
+        if b.adj_close.isna().any():
+            unavailable |= (
+                ~b.adj_close.notna().rolling(h).sum().shift(-h).eq(h).to_numpy()
+            )
+        v[unavailable] = np.nan
+        market[unavailable] = np.nan
         i = 200 + int((n - 200) * 0.55)
         j = 200 + int((n - 200) * 0.75)
         train = np.arange(200, i - h - 1)
@@ -240,6 +250,7 @@ def run(b, data, export=None):
             )
         oos = {}
         stress = baskets(p, ids, missing, "stress" + str(h))
+        stress[unavailable] = np.nan
         for k in reported:
             name = nm[k]
             item = dict(
