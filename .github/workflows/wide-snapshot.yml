@@ -2,7 +2,7 @@ name: XTONY private long panel
 on:
   push:
     branches: ['research/xtony-v71-20261216']
-    paths: ['.github/workflows/wide-snapshot.yml']
+    paths: ['.github/workflows/wide-snapshot.yml', 'wide_sources.py']
   workflow_dispatch:
 permissions:
   contents: read
