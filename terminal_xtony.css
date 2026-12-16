@@ -1,0 +1,153 @@
+/* XTONY · the app toolbar stays available above the wordmark. */
+:root {
+  --xt-bg:#090e14;
+  --xt-panel:#101821;
+  --xt-line:#24303d;
+  --xt-ink:#f0f5fa;
+  --xt-muted:#a0b0c2;
+  --xt-green:#65e2c3;
+  --xt-red:#ff938d;
+  --xt-gold:#f3c37e;
+}
+.stApp, [data-testid="stHeader"] {background:var(--xt-bg); color:var(--xt-ink)}
+.stMainBlockContainer.block-container {
+  max-width:76rem;
+  padding: max(4.4rem, 66px) clamp(1rem,4vw,3.25rem) 5rem;
+}
+.stMainBlockContainer {
+  font-variant-numeric:tabular-nums;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  color:var(--xt-ink);
+}
+[data-testid="stMain"] h3 {font-size:1.35rem; letter-spacing:-.028em; padding:.4rem 0 .1rem; line-height:1.3}
+[data-testid="stMain"] [data-testid="stCaptionContainer"] p {font-size:.91rem; line-height:1.55; color:var(--xt-muted)}
+[data-testid="stMetricValue"] {font-size:1.6rem!important; letter-spacing:-.025em}
+[data-testid="stExpander"] details {border-color:var(--xt-line);border-radius:.65rem}
+[data-testid="stExpander"] summary {min-height:2.9rem}
+[data-testid="stExpander"] summary p {font-size:.96rem; font-weight:500}
+[data-testid="stButton"] button, [data-testid="stDownloadButton"] button {min-height:2.8rem}
+.st-key-xt_index, .st-key-xt_preview, .st-key-xt_track {
+  background:var(--xt-panel); border:1px solid var(--xt-line); border-radius:1rem;
+  padding:1.35rem; min-width:0;
+}
+.st-key-xt_index {background:linear-gradient(125deg,#12242a 0,#101922 48%,#101821 100%)}
+.st-key-xt_index [data-testid="stExpander"] details {border:0; border-top:1px solid var(--xt-line);border-radius:0}
+.st-key-xt_index [data-testid="stExpander"] summary {padding:.45rem 0 0; color:var(--xt-muted)}
+.st-key-xt_index [data-testid="stExpanderDetails"] {padding:.5rem 0}
+.st-key-xt_open_radar button {
+  border:1px solid #29534f; background:#14312f; color:var(--xt-green); border-radius:.65rem; font-weight:600;
+}
+.st-key-xt_open_radar button:hover {border-color:var(--xt-green); background:#19413f}
+.xt {font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; line-height:1.35; font-variant-numeric:tabular-nums}
+.xt.flex, .xt .flex {display:flex; align-items:center; justify-content:space-between; gap:.5rem;flex-wrap:wrap}
+.xt .brand {display:flex; align-items:center; gap:.65rem; letter-spacing:-.04em; font-size:1.42rem; font-weight:750}
+.xt .brand img {height:1.6rem; width:auto}
+.xt .edition {font-size:.69rem; font-weight:600; letter-spacing:.16em; color:var(--xt-muted); padding-left:.2rem}
+.xt .stamp {font-weight:500;font-size:.88rem;color:var(--xt-muted);display:flex;align-items:center;gap:.5rem}
+.xt .stamp i {height:.45rem;width:.45rem;border-radius:50%;background:currentColor}
+.xt .title {font-size:1.18rem; font-weight:620; letter-spacing:-.025em}
+.xt .muted, .xt.muted {color:var(--xt-muted);font-size:.88rem; font-weight:400}
+.xt .plus {color:var(--xt-green)}
+.xt .minus {color:var(--xt-red)}
+.xt .amber {color:var(--xt-gold)}
+.xt .next {margin-top:.4rem}
+.xt .quote {font-size:clamp(2rem,3.1vw,2.65rem); font-weight:550; letter-spacing:-.045em;line-height:1.12}
+.xt .move {font-size:1.05rem; font-weight:550; margin-left:.6rem;white-space:nowrap}
+.xt .index-label {font-size:1rem; font-weight:600; letter-spacing:.035em}
+.xt .trend {font-size:.9rem; color:#bacada}
+.xt .facts {display:grid;grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem .75rem}
+.xt .facts.three {grid-template-columns:repeat(3,minmax(0,1fr))}
+.xt .facts b {display:block;font-size:1.17rem;letter-spacing:-.02em; margin-top:.2rem;font-weight:550; overflow-wrap:anywhere}
+.xt .facts small {display:block; color:var(--xt-muted); font-size:.86rem}
+.xt .facts em {display:block;color:var(--xt-muted);font-size:.8rem;font-style:normal;margin-top:.16rem}
+.xt .facts>div {padding-left:.85rem; border-left:1px solid var(--xt-line)}
+.xt .facts>div:first-child {padding-left:0;border:0}
+.xt.data {container-type:inline-size}
+@container (max-width:32rem) {
+  .xt .facts, .xt .facts.three {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .xt .facts>div:nth-child(odd) {padding-left:0; border:0}
+}
+.xt .progress {height:.34rem; border-radius:1rem; background:#263542; margin:.9rem 0}
+.xt .progress i {display:block; background:var(--xt-green); height:100%; border-radius:inherit}
+.xt .grid {width:100%;border:0;border-collapse:collapse; font-size:.97rem;line-height:1.3}
+.xt .grid th, .xt .grid td {text-align:right;border:0;white-space:nowrap; padding:.92rem .25rem; vertical-align:middle}
+.xt .grid th {padding:.24rem .25rem .7rem; font-size:.83rem; font-weight:450; color:var(--xt-muted)}
+.xt .grid td {border-top:1px solid var(--xt-line)}
+.xt .grid :is(th,td):first-child {padding-left:0; text-align:left}
+.xt .grid :is(th,td):last-child {padding-right:0}
+.xt .grid td:first-child {font-weight:600}
+.xt .grid .spark {text-align:center; width:22%}
+.xt .spark img {display:block; width:100%; max-width:7rem; height:1.7rem; margin:auto}
+.xt .grid td:last-child {font-weight:550}
+.xt .grid .quality {color:var(--xt-muted)}
+@container (max-width:26rem) {
+  .xt .grid .spark {width:17%;font-size:.74rem}
+  .xt .grid td {font-size:.93rem}
+  .xt .grid .quality {display:none}
+}
+@container (max-width:20.9rem) {
+  .xt .grid .spark {display:none}
+}
+@media(min-width:961px) and (hover:hover) {
+  .st-key-xt_preview .grid td {padding-block:1.20rem}
+}
+@container (max-width:17rem) {
+  .xt .grid .price {display:none}
+}
+.xt.footer {display:flex;align-items:baseline;justify-content:space-between;gap:.75rem;flex-wrap:wrap;
+  padding-top:1.1rem;border-top:1px solid var(--xt-line);margin-top:.75rem;color:var(--xt-muted);font-size:.82rem}
+.xt.footer strong {font-weight:550; letter-spacing:.04em}
+/* Streamlit radio groups retain their native labels, checked state and keyboard controls. */
+:is(.st-key-xt_navigation,.st-key-xt_radar,.st-key-xt_research,.st-key-xt_accounts,.st-key-xt_detail,.st-key-xt_period) [role="radiogroup"] {
+  display:flex;align-items:stretch;flex-wrap:nowrap;gap:.2rem; width:100%;max-width:100%;
+  padding:.24rem; background:#141e29; border-radius:.68rem;
+}
+:is(.st-key-xt_navigation,.st-key-xt_radar,.st-key-xt_research,.st-key-xt_accounts,.st-key-xt_detail,.st-key-xt_period) [role="radiogroup"] > * {flex:1 1 auto;min-width:0}
+:is(.st-key-xt_navigation,.st-key-xt_radar,.st-key-xt_research,.st-key-xt_accounts,.st-key-xt_detail,.st-key-xt_period) label:has(input[type="radio"]) {
+  display:flex;align-items:center;justify-content:center;padding:0 .35rem;margin:0;min-height:2.7rem;
+  cursor:pointer;border-radius:.48rem; color:var(--xt-muted); transition:background .16s,color .16s;
+}
+:is(.st-key-xt_navigation,.st-key-xt_radar,.st-key-xt_research,.st-key-xt_accounts,.st-key-xt_detail,.st-key-xt_period) label:has(input[type="radio"]) :is(div:has(> [data-testid="stMarkdownContainer"]) > div:first-child:not([data-testid]), [data-baseweb="radio"]>div:first-child:not(:has(input))) {
+  position:absolute;opacity:0;width:1px;height:1px;overflow:hidden;
+}
+:is(.st-key-xt_navigation,.st-key-xt_radar,.st-key-xt_research,.st-key-xt_accounts,.st-key-xt_detail,.st-key-xt_period) label:has(input[type="radio"]) div:has(> [data-testid="stMarkdownContainer"]) {gap:0; padding:0;align-items:center}
+:is(.st-key-xt_navigation,.st-key-xt_radar,.st-key-xt_research,.st-key-xt_accounts,.st-key-xt_detail,.st-key-xt_period) label:has(input[type="radio"]) p {font:500 .94rem/1.25 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; color:inherit;white-space:nowrap}
+:is(.st-key-xt_navigation,.st-key-xt_radar,.st-key-xt_research,.st-key-xt_accounts,.st-key-xt_detail,.st-key-xt_period) label:has(input:checked) {background:#263543;color:var(--xt-ink)}
+label:has(input:focus-visible) {outline:2px solid var(--xt-green);outline-offset:1px}
+.st-key-xt_navigation [role="radiogroup"] {
+  justify-content:flex-start!important;gap:2.2rem!important;background:transparent!important;border-bottom:1px solid var(--xt-line);
+  padding:0!important; border-radius:0!important; margin-bottom:.55rem;
+}
+.st-key-xt_navigation [role="radiogroup"] > * {flex:0 1 auto!important}
+.st-key-xt_navigation [role="radiogroup"] label:has(input) {border-radius:0; border-bottom:2px solid transparent;padding:0 .12rem .18rem;min-height:3rem}
+.st-key-xt_navigation [role="radiogroup"] label:has(input:checked) {color:var(--xt-green);background:transparent;border-color:var(--xt-green)}
+.st-key-xt_navigation [role="radiogroup"] label:has(input) p {font-size:1.02rem}
+.st-key-xt_period [role="radiogroup"] {background:transparent!important; padding:0!important}
+.st-key-xt_period label:has(input[type="radio"]) {min-height:2.5rem}
+.st-key-xt_period label:has(input[type="radio"]) p {font-size:.875rem}
+@media(hover:hover) { [role="radiogroup"] label:hover p {color:var(--xt-ink)!important} }
+@media(max-width:960px), (pointer:coarse) and (orientation:portrait) {
+  .st-key-xt_overview [data-testid="stHorizontalBlock"] {flex-direction:column;gap:1rem}
+  .st-key-xt_overview [data-testid="stColumn"] {width:100%!important;flex:1 1 auto!important; min-width:0!important}
+}
+@media(max-width:640px), (pointer:coarse) and (max-aspect-ratio:2/3) {
+  .stMainBlockContainer.block-container {padding-left:.87rem;padding-right:.87rem}
+  .xt .edition {display:none}
+  .xt .brand {font-size:1.25rem; gap:.4rem}
+  .xt .stamp {font-size:.82rem;gap:.32rem}
+  .xt .brand img {height:1.3rem}
+  .st-key-xt_navigation [role="radiogroup"] {justify-content:space-between!important;gap:0!important}
+  .st-key-xt_navigation [role="radiogroup"] label:has(input) p {font-size:.9rem}
+  .st-key-xt_navigation [role="radiogroup"] label:has(input) {padding:0 .08rem}
+  .st-key-xt_index, .st-key-xt_preview, .st-key-xt_track {padding:1rem; border-radius:.85rem}
+  [class*="st-key-xt_"] [role="radiogroup"] label:has(input) {padding-left:.1rem;padding-right:.1rem}
+  [class*="st-key-xt_"] [role="radiogroup"] label:has(input) p {font-size:.88rem}
+  .xt .trend {font-size:.82rem}
+}
+@media(max-width:350px) {
+  .st-key-xt_navigation [role="radiogroup"] label:has(input) p {font-size:.8rem}
+  .xt .stamp {font-size:.74rem}
+}
+@media(pointer:coarse) and (min-width:540px) and (max-width:1100px) and (max-aspect-ratio:2/3) {
+  html:root {font-size:3.75vw}
+}

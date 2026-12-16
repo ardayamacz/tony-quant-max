@@ -1,220 +1,119 @@
-"""XTONY Institutional Terminal UI Kit.
-Obsidian (#0B0D10) / Graphite (#15181D) / Emerald (#6EE7B7) design system.
-Mobile-first responsive layout (375px - 1440px), tabular numerals, zero emoji clutter.
-"""
+"""Shared terminal components. All text originating from reports is escaped."""
 from __future__ import annotations
 
+import math
+from base64 import b64encode
+from datetime import date
 from html import escape
+from pathlib import Path
+
 import streamlit as st
 
-
-THEME_CSS = """
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
-
-:root {
-  --xt-bg: #0B0D10;
-  --xt-surface: #15181D;
-  --xt-surface-2: #1B1F26;
-  --xt-border: rgba(255, 255, 255, 0.08);
-  --xt-text: #F5F5F4;
-  --xt-muted: #9CA3AF;
-  --xt-emerald: #6EE7B7;
-  --xt-emerald-dim: rgba(110, 231, 183, 0.14);
-  --xt-amber: #FBBF24;
-  --xt-amber-dim: rgba(251, 191, 36, 0.14);
-  --xt-red: #F87171;
-  --xt-red-dim: rgba(248, 113, 113, 0.14);
-}
-
-html, body, [class*="css"] {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-variant-numeric: tabular-nums;
-}
-
-.block-container {
-  max-width: 1380px;
-  padding-top: 1.15rem;
-  padding-bottom: 2.5rem;
-}
-
-.xt-topbar {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.9rem 1.15rem;
-  background: var(--xt-surface);
-  border: 1px solid var(--xt-border);
-  border-radius: 12px;
-  margin-bottom: 1rem;
-}
-
-.xt-brand {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-}
-
-.xt-brand-title {
-  font-size: 1.05rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  color: var(--xt-text);
-}
-
-.xt-brand-sub {
-  font-size: 0.78rem;
-  color: var(--xt-muted);
-}
-
-.xt-kpi-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-  gap: 0.7rem;
-  margin-bottom: 1rem;
-}
-
-.xt-kpi-card {
-  background: var(--xt-surface);
-  border: 1px solid var(--xt-border);
-  border-radius: 10px;
-  padding: 0.85rem 1rem;
-}
-
-.xt-kpi-label {
-  font-size: 0.74rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--xt-muted);
-  margin-bottom: 0.3rem;
-}
-
-.xt-kpi-value {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: var(--xt-text);
-}
-
-.xt-kpi-sub {
-  font-size: 0.74rem;
-  color: var(--xt-muted);
-  margin-top: 0.2rem;
-}
-
-.xt-badge {
-  display: inline-block;
-  padding: 0.22rem 0.58rem;
-  border-radius: 999px;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-}
-
-.xt-badge-ok { background: var(--xt-emerald-dim); color: var(--xt-emerald); }
-.xt-badge-warn { background: var(--xt-amber-dim); color: var(--xt-amber); }
-.xt-badge-err { background: var(--xt-red-dim); color: var(--xt-red); }
-.xt-badge-neutral { background: rgba(255,255,255,0.08); color: var(--xt-text); }
-
-.xt-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 0.65rem;
-  margin: 0.65rem 0 0.9rem 0;
-}
-
-.xt-stock {
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr 0.8fr 0.9fr;
-  align-items: center;
-  gap: 0.4rem;
-  background: var(--xt-surface);
-  border: 1px solid var(--xt-border);
-  border-radius: 10px;
-  padding: 0.75rem 0.9rem;
-}
-
-.xt-stock small {
-  display: block;
-  font-size: 0.68rem;
-  color: var(--xt-muted);
-  text-transform: uppercase;
-}
-
-.xt-stock strong {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.92rem;
-}
-
-.xt-up strong { color: var(--xt-emerald); }
-.xt-down strong { color: var(--xt-red); }
-
-@media (max-width: 768px) {
-  .block-container {
-    padding-left: 0.75rem;
-    padding-right: 0.75rem;
-    padding-top: 0.7rem;
-  }
-  .xt-kpi-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.5rem;
-  }
-  .xt-list {
-    grid-template-columns: 1fr;
-  }
-  .xt-stock {
-    padding: 0.65rem 0.75rem;
-  }
-}
-
-@media (max-width: 400px) {
-  .xt-kpi-value { font-size: 1.08rem; }
-}
-</style>
-"""
+MONTHS = "Oca Şub Mar Nis May Haz Tem Ağu Eyl Eki Kas Ara".split()
+PAGES = ("Özet", "Radar", "Araştırma", "Portföy", "Sistem")
 
 
-def inject_theme() -> None:
-    st.markdown(THEME_CSS, unsafe_allow_html=True)
+def inject_theme():
+    st.html("<style>" + Path(__file__).with_name("terminal_xtony.css").read_text(encoding="utf-8") + "</style>")
 
 
-def badge_html(text: str, tone: str = "neutral") -> str:
-    cls = {
-        "ok": "xt-badge-ok",
-        "warn": "xt-badge-warn",
-        "err": "xt-badge-err",
-        "neutral": "xt-badge-neutral",
-    }.get(tone, "xt-badge-neutral")
-    return f'<span class="xt-badge {cls}">{escape(text)}</span>'
+def number(v, decimals=2):
+    if not isinstance(v, (float, int)) or not math.isfinite(v):
+        return "—"
+    return f"{v:,.{decimals}f}".translate(str.maketrans(".,", ",."))
 
 
-def render_topbar(title: str, subtitle: str, status_text: str = "", status_tone: str = "neutral") -> None:
-    badge = badge_html(status_text, status_tone) if status_text else ""
-    st.markdown(
-        f"""
-        <div class="xt-topbar">
-          <div class="xt-brand">
-            <div class="xt-brand-title">{escape(title)}</div>
-            <div class="xt-brand-sub">{escape(subtitle)}</div>
-          </div>
-          <div>{badge}</div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
+def pct(v, decimals=2):
+    if not isinstance(v, (float, int)) or not math.isfinite(v):
+        return "—"
+    sign = "+" if v > 0 else "−" if v < 0 else ""
+    return f"{sign}%{number(abs(v)*100, decimals)}"
 
 
-def render_kpi_strip(items: list[dict[str, str]]) -> None:
-    cards = []
+def short_date(value, year=True):
+    try:
+        day = date.fromisoformat(str(value))
+    except ValueError:
+        return "—"
+    return f"{day.day} {MONTHS[day.month-1]}" + (f" {day.year}" if year else "")
+
+
+def tone(value):
+    if not isinstance(value, (int, float)) or not math.isfinite(value):
+        return ""
+    return "plus" if value > 0 else "minus" if value < 0 else ""
+
+
+def _icon(view_box, shapes, alt=""):
+    svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{view_box}">{shapes}</svg>'
+    src = b64encode(svg.encode("utf-8")).decode("ascii")
+    return f'<img alt="{alt}" src="data:image/svg+xml;base64,{src}">'
+
+
+def render_topbar(session, current):
+    stamp = f"Kapanış · {short_date(session)}" if current else "Rapor bekleniyor"
+    mark = _icon("0 0 36 30", '<path fill="#65e2c3" d="M0 0h10l9 12-5 7zM21 10 29 0h7L25 15zM0 30l11-14 4 5-7 9z"/>'
+                             '<path fill="#f0f5fa" d="M16 20l5-7 13 17H24z"/>')
+    st.html(f"""<div class="xt flex">
+      <div class="brand">{mark}XTONY<span class="edition">QUANT MAX</span></div>
+      <div class="stamp"><i class="{'plus' if current else 'amber'}"></i>{stamp}</div>
+    </div>""")
+
+
+def menu(label, options, key, index=0):
+    return st.radio(label, options, key=key, horizontal=True, label_visibility="collapsed",
+                    index=index, width="stretch")
+
+
+def render_kpi_strip(items):
+    parts = []
     for item in items:
-        label = escape(str(item.get("label", "")))
-        val = escape(str(item.get("value", "—")))
-        sub = escape(str(item.get("sub", "")))
-        sub_html = f'<div class="xt-kpi-sub">{sub}</div>' if sub else ""
-        cards.append(
-            f'<div class="xt-kpi-card"><div class="xt-kpi-label">{label}</div>'
-            f'<div class="xt-kpi-value">{val}</div>{sub_html}</div>'
-        )
-    st.markdown('<div class="xt-kpi-grid">' + "".join(cards) + "</div>", unsafe_allow_html=True)
+        sub = f'<em>{escape(str(item["sub"]))}</em>' if item.get("sub") else ""
+        parts.append(f'<div><small>{escape(str(item["label"]))}</small>'
+                     f'<b>{escape(str(item["value"]))}</b>{sub}</div>')
+    cls = " three" if len(items) == 3 else ""
+    st.html(f'<div class="xt data"><div class="facts{cls}">{"".join(parts)}</div></div>')
+
+
+def _spark(chart):
+    values = [v.get("close") for v in chart[-20:]]
+    if len(values) != 20 or any(not isinstance(v, (int, float)) or not math.isfinite(v) or v <= 0 for v in values):
+        return "—"
+    low, high = min(values), max(values)
+    ys = [13 if low == high else 24 - 22 * (v-low)/(high-low) for v in values]
+    points = " ".join(f"{i*5+1},{y:.2f}" for i, y in enumerate(ys))
+    color = "#65e2c3" if values[-1] >= values[0] else "#ff938d"
+    return _icon("0 0 97 26", f'<polyline points="{points}" fill="none" stroke="{color}" '
+                 'stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"/>', "Son 20 kapanış")
+
+
+def stock_table(rows, *, intraday=False, compact=False):
+    spark = any(r.get("chart") for r in rows)
+    quality = not compact and any(r.get("quality_score") is not None for r in rows)
+    headers = ['<th>Hisse</th>']
+    if spark:
+        headers.append('<th class="spark">20 seans</th>')
+    headers += [f'<th class="price">{"Fiyat" if intraday else "Kapanış"} ₺</th>', '<th>Günlük</th>']
+    if quality:
+        headers.append('<th class="quality">Kalite</th>')
+    headers.append('<th>Puan</th>')
+    body = []
+    for row in rows:
+        symbol = escape(str(row.get("symbol", "")).removesuffix(".IS"))
+        change = row.get("daily_return")
+        price = row.get("price" if intraday else "close_try")
+        cells = [f'<td>{symbol}</td>']
+        if spark:
+            cells.append(f'<td class="spark">{_spark(row.get("chart") or [])}</td>')
+        cells += [f'<td class="price">{number(price)}</td>', f'<td class="{tone(change)}">{pct(change)}</td>']
+        if quality:
+            cells.append(f'<td class="quality">{number(row.get("quality_score"), 1)}</td>')
+        cells.append(f'<td>{number(row.get("score"), 1)}</td>')
+        body.append("<tr>" + "".join(cells) + "</tr>")
+    st.html('<div class="xt data"><table class="grid" aria-label="Radar sıralaması"><thead><tr>'
+            + "".join(headers) + '</tr></thead><tbody>' + "".join(body) + '</tbody></table></div>')
+
+
+def footer():
+    st.html('<div class="xt footer"><span>Gecikmeli, resmî olmayan veriler · Araştırma amaçlıdır. '
+            'Yatırım tavsiyesi içermez. Gerçek emir gönderilmez.</span><strong>XTONY &nbsp; 8.2</strong></div>')

@@ -1,7 +1,6 @@
 import json
 import logging
 from datetime import datetime, timedelta
-from html import escape
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -9,7 +8,8 @@ import pandas as pd
 import streamlit as st
 
 from market_rules import completed_session, intraday_open
-from ui_kit_xtony import inject_theme, render_kpi_strip, render_topbar
+from ui_kit_xtony import PAGES, footer, inject_theme, menu, number, pct, render_kpi_strip, render_topbar, short_date, stock_table
+from overview_xtony import current_close, render_overview
 
 st.set_page_config(page_title="XTONY QUANT MAX | Terminal", layout="wide")
 inject_theme()
@@ -17,14 +17,6 @@ inject_theme()
 ROOT = Path(__file__).resolve().parent / "output" / "xtony"
 TZ = ZoneInfo("Europe/Istanbul")
 now = datetime.now(TZ)
-
-NAV_SECTIONS = [
-    "Genel Bakış",
-    "Hisse Radar",
-    "Araştırma",
-    "Portföyler",
-    "Sistem",
-]
 
 XTONY_WEIGHTS = {
     "daily_excess": ("Günlük BIST farkı", 0.25),
@@ -52,30 +44,11 @@ def read(name):
         return {}
 
 
-def pct(v):
-    return f"{v * 100:+.2f}%" if isinstance(v, (float, int)) else "—"
-
-
 def local_time(value):
     try:
         return datetime.fromisoformat(value).astimezone(TZ).strftime("%d.%m.%Y %H:%M")
     except (ValueError, TypeError):
         return "—"
-
-
-def live_track_record_strip(history_data):
-    perf = history_data.get("performance", {})
-    observed = int(perf.get("observed_sessions", 0) or 0)
-    cohorts = int(perf.get("cohorts", len(history_data.get("baskets", []))) or 0)
-    stats = perf.get("stats", {})
-    h1, h5 = stats.get("1", {}), stats.get("5", {})
-    if observed <= 0:
-        st.caption(f"Canlı karne: {cohorts} sepet donduruldu · İleriye dönük 1–20g gözlemler birikmeye devam ediyor.")
-        return
-    st.caption(
-        f"Canlı karne ({observed} gözlemlenen seans): 1g ort. BIST farkı {pct(h1.get('mean_excess'))} · "
-        f"5g ort. BIST farkı {pct(h5.get('mean_excess'))} · Düşüşte pozitif oranı {pct(h1.get('positive_in_down_market_fraction'))}"
-    )
 
 
 def delta_summary(rows, current_session, history_data, archive_data):
@@ -120,12 +93,12 @@ def score_breakdown_view(item):
         else:
             formatted = f"{val * 100:+.2f}%"
         rows.append({"Bileşen": label, "Ağırlık": f"%{int(weight * 100)}", "Gözlenen değer": formatted})
-    with st.expander("Neden bu puanı aldı? (5 bileşenli XTONY kırılımı)", expanded=False):
+    with st.expander("XTONY puanı nasıl hesaplanıyor?", expanded=False):
         st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
         st.caption("XTONY puanı, o gün kriterleri geçen hisseler arasında bu 5 metriğin yüzdelik sıralama ağırlıklarıyla hesaplanır.")
 
 
-def table(rows):
+def table(rows, intraday=False):
     if not rows:
         st.info("Bu kayıtta aday hisse yok.")
         return
@@ -154,24 +127,10 @@ def table(rows):
     labels = {k: v for k, v in labels.items() if k in f.columns}
     view_df = f[list(labels)].rename(columns=labels)
 
-    def fmt(v, pattern):
-        return format(v, pattern) if isinstance(v, (int, float)) and pd.notna(v) else "—"
-
-    items = []
-    for row in rows:
-        symbol = escape(str(row.get("symbol", "")).removesuffix(".IS"))
-        score = fmt(row.get("score"), ".1f")
-        quality = fmt(row.get("quality_score"), ".1f")
-        change = row.get("daily_return")
-        color = "xt-up" if isinstance(change, (int, float)) and change >= 0 else "xt-down"
-        items.append(
-            f'<div class="xt-stock"><div><strong>{symbol}</strong><small>BIST</small></div>'
-            f'<div><small>XTONY</small><strong>{score}</strong></div>'
-            f'<div><small>Kalite</small><strong>{quality}</strong></div>'
-            f'<div class="{color}"><small>Günlük</small><strong>{pct(change)}</strong></div></div>'
-        )
-    st.markdown('<div class="xt-list">' + "".join(items) + "</div>", unsafe_allow_html=True)
-    with st.expander("Tüm ölçümler ve CSV"):
+    stock_table(rows, intraday=intraday)
+    with st.expander("Tüm ölçümler ve CSV dosyası"):
+        if "quality_score" in f:
+            st.caption("Kalite puanı deneysel bir ölçümdür. Sıralamayı XTONY puanı belirler.")
         st.dataframe(
             view_df,
             hide_index=True,
@@ -224,26 +183,43 @@ def candidate_view(r, intraday=False, archived=False, history_data=None, archive
         if quality.get("session") == r.get("session"):
             scores = quality.get("quality_by_symbol", {})
             rows = [dict(x, quality_score=scores.get(x["symbol"])) for x in rows]
-            st.caption("Yeni kalite puanı sabit 0–100 ölçeğinde deneysel ölçümdür. Orijinal XTONY sıralaması değiştirilmedi.")
+
     if not rows:
         st.info("Bu seans için kriterleri geçen kayıt yok.")
         return
     if not archived and not intraday:
         delta_summary(rows, r.get("session", ""), history_data or {}, archive_data or {})
-    table(rows)
+    table(rows, intraday)
     choices = {x["symbol"]: x for x in rows}
-    chosen = st.selectbox("Aday incele", list(choices))
+    chosen = st.selectbox("İncelenecek hisse", list(choices), format_func=lambda sym: sym.removesuffix(".IS"))
     item = choices[chosen]
-    if item.get("reasons"):
-        st.caption("Seçim gerekçeleri: " + " · ".join(item["reasons"]))
-    score_breakdown_view(item)
-    if not archived and not intraday:
-        import study_view
-        study_view.detail(item, r, quality, read("league_summary.json"))
-    from intel_view_xtony import intelligence_view, view as diagnostics_view
-    diagnostics_view(item, r["session"], archived=archived)
-    from indicators_xtony import GROUPS
-    if st.toggle(f"Teknik grafik ve {sum(len(x) for x in GROUPS.values())} gösterge", value=False, key=f"xt_chart_{chosen}_{r['session']}_{archived}"):
+    options = ["Analiz", "Puan", "Grafik"]
+    if not archived:
+        options.append("Şirket")
+    detail = menu("Hisse ayrıntıları", options, "xt_detail")
+    if detail == "Puan":
+        if item.get("reasons"):
+            st.caption("Seçim gerekçeleri · " + " · ".join(item["reasons"]))
+        if not intraday:
+            score_breakdown_view(item)
+        else:
+            st.caption("Seans içi puan, gecikmeli fiyatlarla taranan hisselerin göreli sırasını gösterir.")
+        if not archived and not intraday:
+            import study_view
+            study_view.detail(item, r, quality, read("league_summary.json"))
+    elif detail == "Analiz":
+        from intel_view_xtony import intelligence_view, view as diagnostics_view
+        if intraday:
+            st.caption("Seans içi ölçümler son tamamlanan 15 dakikalık bara aittir.")
+            render_kpi_strip([{"label":"Fiyat (TL)", "value":number(item.get("price"))},
+                              {"label":"BIST farkı","value":pct(item.get("daily_excess"))},
+                              {"label":"20 günlük fark","value":pct(item.get("relative_20"))},
+                              {"label":"Düşüşte pozitif","value":pct(item.get("down_hit_rate"))}])
+        else:
+            diagnostics_view(item, r["session"], archived=archived)
+        if not archived and not intraday:
+            intelligence_view(read("intelligence.json"), r["session"], chosen)
+    elif detail == "Grafik":
         from chart_xtony import chart_view
         try:
             with st.spinner("Teknik grafik yükleniyor..."):
@@ -251,138 +227,43 @@ def candidate_view(r, intraday=False, archived=False, history_data=None, archive
         except Exception:
             logging.exception("XTONY technical chart failed")
             st.warning("Teknik grafik şu anda yüklenemedi.")
-    with st.expander("Ek grafik periyotları"):
-        from timeframe_xtony import view as timeframe_view
-        timeframe_view(item, r["session"], archived=archived)
-    if not archived:
-        if not intraday:
-            intelligence_view(read("intelligence.json"), r["session"], chosen)
+        with st.expander("Diğer grafik dönemleri"):
+            from timeframe_xtony import view as timeframe_view
+            timeframe_view(item, r["session"], archived=archived)
+    elif detail == "Şirket":
         company_view(chosen)
 
 
-def render_overview(expected, health, history, latest):
-    p = history.get("performance", {})
-    n_obs = int(p.get("observed_sessions", 0) or 0)
-    cohorts = int(p.get("cohorts", len(history.get("baskets", []))) or 0)
-    fresh = health.get("fresh", latest.get("fresh_equities", 0))
-    req = health.get("requested", latest.get("requested", 0))
-
-    render_kpi_strip([
-        {"label": "BIST 100", "value": pct(latest.get("market_return")), "sub": f"Seans: {latest.get('session', '—')}"},
-        {"label": "Veri Kapsamı", "value": f"{fresh}/{req}", "sub": "Güncel hisse"},
-        {"label": "Radar Adayı", "value": str(len(latest.get("candidates", []))), "sub": f"Uygun: {latest.get('eligible_count', 0)}"},
-        {"label": "İleri Gözlem", "value": f"{min(n_obs, 60)}/60", "sub": f"Dondurulan sepet: {cohorts}"},
-    ])
-
-    st.subheader("BIST 100 · Teknik & Rejim Zekâsı")
-    if st.toggle("Endeks grafiğini, destek ve dirençleri göster", value=False, key="xt_bist_intel_toggle"):
-        try:
-            from chart_xtony import candidate_history
-            from index_intel_xtony import analyze_index_intelligence
-            import plotly.graph_objects as go
-
-            with st.spinner("BIST 100 endeks zekâsı hesaplanıyor..."):
-                market = candidate_history("XU100.IS", latest.get("session", expected))
-            if not market.empty and len(market) >= 60:
-                intel = analyze_index_intelligence(market)
-                if intel.get("status") == "OK":
-                    reg = intel["regime"]
-                    st.markdown(f"**Piyasa Rejimi:** `{reg['regime']}` · Yıllık Volatilite: `%{reg['annual_vol_pct']}` · Ufuklar: Kısa `{reg['outlook']['short_5d']}` / Orta `{reg['outlook']['medium_20d']}` / Uzun `{reg['outlook']['long_200d']}`")
-                    for line in intel["summary_tr"]:
-                        st.caption(line)
-                    lv = intel["levels"]
-                    c1, c2 = st.columns(2)
-                    with c1:
-                        st.write("Otomatik Destek Kümeleri")
-                        st.dataframe(pd.DataFrame(lv.get("support", [])), hide_index=True, width="stretch")
-                    with c2:
-                        st.write("Otomatik Direnç Kümeleri")
-                        st.dataframe(pd.DataFrame(lv.get("resistance", [])), hide_index=True, width="stretch")
-
-                close = market["close"] if "close" in market.columns else market["Close"]
-                fig = go.Figure(
-                    go.Scatter(
-                        x=close.tail(60).index,
-                        y=close.tail(60),
-                        mode="lines",
-                        line=dict(color="#6EE7B7", width=2),
-                        fill="tozeroy",
-                        fillcolor="rgba(110,231,183,.06)",
-                    )
-                )
-                fig.update_layout(height=210, margin=dict(l=0, r=0, t=8, b=8), paper_bgcolor="#0B0D10", plot_bgcolor="#0B0D10", font=dict(color="#A1A1AA"), showlegend=False)
-                fig.update_xaxes(type="category", nticks=5, showgrid=False)
-                fig.update_yaxes(gridcolor="#252A30", side="right")
-                st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
-            else:
-                st.info("BIST 100 teknik analizi için yeterli bar alınamadı (INSUFFICIENT_DATA).")
-        except Exception:
-            logging.exception("Index intelligence failed")
-            st.warning("Endeks zekâsı şu anda hesaplanamadı.")
-
-    st.subheader("XTONY İleriye Dönük Başarı Karnesi")
-    st.progress(min(n_obs / 60, 1.0))
-    curve = p.get("curve", [])
-    if curve:
-        st.line_chart(pd.DataFrame(curve).set_index("day")[["XTONY", "BIST 100"]])
-    else:
-        st.info("İlk ileri seans henüz tamamlanmadı; sahte endeks grafiği çizilmiyor.")
-    stats = p.get("stats", {})
-    rows = []
-    for horizon in ("1", "2", "3", "5", "10", "15", "20"):
-        s = stats.get(horizon, {})
-        rows.append({
-            "Seans": horizon,
-            "Ölçülen": s.get("observed", 0),
-            "Bekleyen/eksik": s.get("pending_or_incomplete", len(history.get("baskets", []))),
-            "Ort. net": pct(s.get("mean_net_proxy")),
-            "Ort. BIST farkı": pct(s.get("mean_excess")),
-            "Pozitif sepet": pct(s.get("positive_basket_fraction")),
-        })
-    st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
-    down = stats.get("1", {})
-    st.metric(
-        "BIST düşerken pozitif sepet oranı",
-        pct(down.get("positive_in_down_market_fraction")),
-        help=f"Düşüş gözlemi: {down.get('down_market_observations') or 0}",
-    )
-    st.caption(p.get("method", "Gerçek kayıtlar üzerinden ileri gözlemler henüz oluşturulmadı."))
-    st.caption("Endeks yalnızca ölçülebilen ortak seanslarda bileşiklenen varsayımsal seri, resmi BIST endeksi veya yatırım fonu değildir.")
-
-
 def render_radar_section(expected, health, history, archive):
-    radar = st.radio("Radar türü", ["Kapanış", "Seans içi", "Arşiv"], horizontal=True, key="xt_radar")
+    radar = menu("Radar türü", ["Kapanış", "Seans içi", "Arşiv"], "xt_radar")
     if radar == "Kapanış":
-        live_track_record_strip(history)
         r = read("latest.json")
         if not r:
             st.info("Kapanış radarı raporu henüz yok.")
         else:
             if health and health.get("radar_generated") == r.get("generated_utc"):
                 r = dict(r, fresh_equities=health["fresh"])
-                with st.expander("Veri kapsamı ve kaynak kontrolleri", expanded=False):
-                    import study_view
-                    ref = health.get("reference", {})
-                    st.caption(f"{health['as_of']} · {health['fresh']}/{health['requested']} güncel hisse · {ref.get('matched', 0)} eşleşen kapanış · {ref.get('mismatched', 0)} uyuşmazlık")
-                    if health.get("unavailable"):
-                        st.caption("Güncel barı bulunmayanlar · " + ", ".join(health["unavailable"]))
-                    if health.get("warnings"):
-                        st.caption("Kısmi veri · " + " · ".join(study_view.warning_label(x) for x in health["warnings"]))
-                    audit = health.get("recheck")
-                    if audit:
-                        st.caption(f"Ayrı kontrol taraması · {audit['fresh']}/{health['requested']} güncel hisse, {audit['matches']} harici fiyat eşleşmesi.")
             if r.get("session") != expected or r.get("status") not in ("CANDIDATES", "NO_QUALIFYING_CANDIDATES"):
-                st.warning(f"Bu rapor eski ({r.get('session')}). Beklenen seans: {expected}. Tarihli sonuçlara Öneri Arşivinden ulaşabilirsin.")
+                st.warning(f"Bu rapor eski ({r.get('session')}). Beklenen seans: {expected}. Önceki seanslar Arşiv’de.")
             else:
-                a, b, c, d_col = st.columns(4)
-                a.metric("BIST 100", pct(r.get("market_return")))
-                b.metric("Güncel hisse", f"{r.get('fresh_equities', 0)}/{r.get('requested', 0)}")
-                c.metric("Kriteri geçen", r.get("eligible_count", 0))
-                d_col.metric("Radar adayları", len(r.get("candidates", [])))
-                st.caption(f"Seans: {r.get('session')} · Rapor: {local_time(r.get('generated_utc'))} TSİ")
-                st.caption("Negatif piyasa · Pozitif ve göreli güçlü hisseler" if r.get("regime") == "DOWN" else "Piyasa yatay/pozitif · Önceki düşüş seanslarında dayanıklı hisseler")
+                st.subheader("Kapanış radarı")
+                st.caption(f"{short_date(expected)} · {r.get('fresh_equities', 0)}/{r.get('requested', 0)} güncel hisse · "
+                           f"{r.get('eligible_count', 0)} hisse kriterleri geçti · BIST 100 {pct(r.get('market_return'))}")
                 candidate_view(r, intraday=False, history_data=history, archive_data=archive)
+                if health and health.get("radar_generated") == r.get("generated_utc"):
+                    with st.expander("Veri kapsamı ve kaynak kontrolleri", expanded=False):
+                        import study_view
+                        ref = health.get("reference", {})
+                        st.caption(f"{health['as_of']} · {health['fresh']}/{health['requested']} güncel hisse · {ref.get('matched', 0)} eşleşen kapanış · {ref.get('mismatched', 0)} uyuşmazlık")
+                        if health.get("unavailable"):
+                            st.caption("Güncel barı bulunmayanlar · " + ", ".join(health["unavailable"]))
+                        if health.get("warnings"):
+                            st.caption("Kısmi veri · " + " · ".join(study_view.warning_label(x) for x in health["warnings"]))
+                        audit = health.get("recheck")
+                        if audit:
+                            st.caption(f"Ayrı kontrol taraması · {audit['fresh']}/{health['requested']} güncel hisse, {audit['matches']} harici fiyat eşleşmesi.")
                 with st.expander("Seçim kuralları ve veri sınırları"):
+                    st.caption(f"Rapor {local_time(r.get('generated_utc'))} TSİ")
                     st.json(r.get("rules", {}))
                     st.write(r.get("limitations", []))
     elif radar == "Seans içi":
@@ -410,7 +291,7 @@ def render_radar_section(expected, health, history, archive):
                 st.json(r.get("rules", {}))
                 st.write(r.get("limitations", []))
     else:
-        st.subheader("Geçmiş öneriler")
+        st.subheader("Radar arşivi")
         actual = archive.get("actual", {})
         replay = archive.get("replay", {})
         for rec in history.get("baskets", []):
@@ -424,7 +305,8 @@ def render_radar_section(expected, health, history, archive):
                 return dt_val + " · Geçmiş simülasyon"
             return dt_val + " · Kayıt yok"
         dt = st.selectbox("Tarih seç", dates, format_func=arch_label)
-        st.dataframe(pd.DataFrame([{"Tarih": d_i, "Durum": ("Gerçek kayıt" if d_i in actual else "Geçmiş simülasyon" if d_i in replay else "Kayıt yok"), "Aday": len((actual.get(d_i) or replay.get(d_i) or {}).get("candidates", [])) if d_i in actual or d_i in replay else None} for d_i in dates]), hide_index=True, width="stretch")
+        with st.expander("Tarihlere göre kayıt sayıları"):
+            st.dataframe(pd.DataFrame([{"Tarih": d_i, "Durum": ("Gerçek kayıt" if d_i in actual else "Geçmiş simülasyon" if d_i in replay else "Kayıt yok"), "Aday": len((actual.get(d_i) or replay.get(d_i) or {}).get("candidates", [])) if d_i in actual or d_i in replay else None} for d_i in dates]), hide_index=True, width="stretch")
         record = actual.get(dt) or replay.get(dt)
         if not record:
             st.info("Bu tarihe ait kayıt yok. İşlem yapılmayan gün veya veri eksikliği olabilir.")
@@ -449,54 +331,59 @@ def render_radar_section(expected, health, history, archive):
 
 
 def render_research_section(expected):
-    t1, t2, t3, t4 = st.tabs(["Puan & IC Optimizasyonu", "83.253 Kombinasyon & Discovery", "Deney Laboratuvarı", "İstatistiksel Güvenilirlik & Parametreler"])
-    with t1:
+    mode = menu("Araştırma alanı", ["Puanlar", "Keşif", "Deneyler", "Denetim"], "xt_research")
+    if mode == "Puanlar":
         import study_view
         from score_view_xtony import view as score_view
         studies = sorted((ROOT / "studies").glob("v*-????-??-??.json"), key=lambda p: (p.name[-15:], p.name))
         if studies:
-            study_view.weekly(read(str(studies[-1].relative_to(ROOT))))
-            st.divider()
+            with st.expander("Haftalık araştırma raporu"):
+                study_view.weekly(read(str(studies[-1].relative_to(ROOT))))
         score = read("score_research.json")
         if score and score.get("session") != expected:
             st.warning("Günlük puan araştırması henüz güncellenmedi.")
         score_view(score, read("combo_replay.json"), read("usage.json"))
-    with t2:
+    elif mode == "Keşif":
         from discovery_view_xtony import view as discovery_view
         discovery_view(read("discovery_summary.json"))
-    with t3:
+    elif mode == "Deneyler":
         from lab_view_xtony import lab_view
         lab_view(read("lab.json"))
-    with t4:
-        st.subheader("İstatistiksel Güvenilirlik & Aşırı Uyum Denetimi")
-        st.caption("Bootstrap CI, Deflated Sharpe Ratio (DSR), PBO, Benjamini-Hochberg FDR ve Sızıntı Denetimi.")
-        from stats_reliability_xtony import audit_leakage_and_survivorship
+    else:
+        st.subheader("Araştırma verisi")
         health = read("health.json")
-        cov = (health.get("fresh", 0) / max(health.get("requested", 1), 1) * 100.0) if health else None
-        audit = audit_leakage_and_survivorship(has_delisted=False, universe_coverage_pct=cov)
-        st.write(f"Denetim Durumu: `{audit['status']}` · Bayraklar: `{', '.join(audit['flags']) or 'Yok'}`")
-        st.info("Parametre taraması ve 9 çıkış kuralı simülasyonu `param_opt_xtony.py` üzerinden araştırma iş akışlarında çalıştırılır; canlı radar sıralamasını değiştirmez.")
+        if health.get("requested") and health.get("as_of") == expected:
+            ratio = health["fresh"] / health["requested"]
+            st.write(f"{short_date(expected)} · {health['fresh']} / {health['requested']} hisse güncel")
+            st.progress(min(1.0, max(0.0, ratio)))
+            if ratio < .90:
+                st.warning("Hisselerin %90’ından azı güncel. Sonuçlar piyasanın tamamını yansıtmayabilir.")
+        else:
+            st.caption("Beklenen seansa ait kapsam raporu henüz hazır değil.")
+        st.caption("Geçmiş testler bugünkü hisse listesine dayanır. Kot dışına çıkan şirketlerin eksikliği sonuçları etkileyebilir.")
+        st.write("Stratejiler nasıl izleniyor?")
+        st.caption("Portföy bölümünde, sanal hesapların performansını ve yeterli gözlem biriktiğinde risk ölçümlerini inceleyebilirsin. Deneysel puanlar radar sıralamasını değiştirmez.")
 
 
 def render_portfolios_section():
-    t1, t2 = st.tabs(["103 Strateji Ligi & Risk Analitiği", "Deneysel Sanal Portföy"])
-    with t1:
+    mode = menu("Portföy görünümü", ["Strateji ligi", "Sanal hesap"], "xt_accounts")
+    if mode == "Strateji ligi":
         from league_view_xtony import view as league_view
         league_view(read("league.json"))
-    with t2:
+    else:
         from lab_view_xtony import paper_view
         paper_view(read("paper_experimental.json"))
 
 
 def render_system_section(health, expected):
-    st.subheader("Sistem Sağlığı & Veri Kapsamı")
+    st.subheader("Veri durumu")
     if not health:
         st.info("health.json henüz oluşturulmadı.")
     else:
         cov_pct = (health.get("fresh", 0) / max(health.get("requested", 1), 1)) * 100.0
         render_kpi_strip([
-            {"label": "Denetlenen Seans", "value": str(health.get("as_of", "—")), "sub": f"Beklenen: {expected}"},
-            {"label": "Veri Kapsamı", "value": f"%{cov_pct:.1f}", "sub": f"{health.get('fresh', 0)}/{health.get('requested', 0)} hisse"},
+            {"label": "Denetlenen Seans", "value": short_date(health.get("as_of")), "sub": f"Beklenen {short_date(expected, False)}"},
+            {"label": "Veri Kapsamı", "value": f"%{number(cov_pct, 1)}", "sub": f"{health.get('fresh', 0)}/{health.get('requested', 0)} hisse"},
             {"label": "Eksik Sembol", "value": str(len(health.get("unavailable", []))), "sub": "Güncel bar yok"},
         ])
         if cov_pct < 90.0:
@@ -504,30 +391,31 @@ def render_system_section(health, expected):
         if health.get("unavailable"):
             st.caption("Güncel barı bulunmayanlar: " + ", ".join(health["unavailable"][:25]))
         if health.get("warnings"):
-            st.write("Uyarılar:", health["warnings"])
+            from study_view import warning_label
+            st.write("Veri kontrolleri")
+            for msg in health["warnings"]:
+                st.caption("• " + warning_label(msg))
     usage = read("usage.json")
     if usage:
-        with st.expander("GitHub Actions & Kullanım Bütçesi"):
+        with st.expander("GitHub Actions kullanımı"):
             st.json(usage)
 
 
 health = read("health.json")
 expected = completed_session(now)
-status_txt = f"Seans: {health.get('as_of', expected)}" if health else f"Beklenen: {expected}"
-status_tone = "ok" if (health and health.get("as_of") == expected) else "warn"
+latest = read("latest.json")
+render_topbar(expected, current_close(latest, expected))
+page = menu("Terminal bölümü", PAGES, "xt_navigation")
 
-render_topbar("XTONY QUANT MAX", "Kurumsal Nicel Araştırma Terminali · BIST", status_txt, status_tone)
-
-page = st.selectbox("Terminal Bölümü", NAV_SECTIONS, label_visibility="collapsed", key="xt_navigation")
-st.caption("Resmî olmayan fiyat verisi · Araştırma amaçlıdır · Gerçek emir veya yatırım tavsiyesi değildir.")
-
-if page == "Genel Bakış":
-    render_overview(expected, health, read("history.json"), read("latest.json"))
-elif page == "Hisse Radar":
+if page == "Özet":
+    render_overview(expected, health, read("history.json"), latest)
+elif page == "Radar":
     render_radar_section(expected, health, read("history.json"), read("archive.json"))
 elif page == "Araştırma":
     render_research_section(expected)
-elif page == "Portföyler":
+elif page == "Portföy":
     render_portfolios_section()
 else:
     render_system_section(health, expected)
+
+footer()

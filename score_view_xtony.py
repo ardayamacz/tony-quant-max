@@ -2,8 +2,7 @@
 import pandas as pd
 import streamlit as st
 
-def pct(v):
-    return f"{100 * v:+.3f}%" if isinstance(v, (int, float)) else "—"
+from ui_kit_xtony import pct, short_date
 
 LABELS = {
     "resilience": "Düşüş dayanıklılığı",
@@ -21,30 +20,31 @@ def metrics(rows):
             "Ortak seans": r.get("common"),
             "Düşüş": r.get("down"),
             "Aktif": r.get("active"),
-            "Ort. net": pct(r.get("mean")),
-            "Düşüşte net": pct(r.get("down_mean")),
-            "Düşüşte pozitif": pct(r.get("down_hit")),
-            "BASE farkı": pct(r.get("diff")),
-            "Düşüşte BASE farkı": pct(r.get("down_diff")),
+            "Ort. net": pct(r.get("mean"), 3),
+            "Düşüşte net": pct(r.get("down_mean"), 3),
+            "Düşüşte pozitif": pct(r.get("down_hit"), 3),
+            "BASE farkı": pct(r.get("diff"), 3),
+            "Düşüşte BASE farkı": pct(r.get("down_diff"), 3),
         }
         for r in rows
     ])
 
 def view(d, replay, usage):
-    st.subheader("Puanlama ve optimizasyon laboratuvarı")
-    st.caption("Puan, başarı olasılığı değildir. Eski sıralama korunuyor; yeni mutlak puanlar ve IC ağırlıkları deneyseldir.")
+    st.subheader("Puan karşılaştırması")
+    st.caption("Deneysel puanlar hisseleri karşılaştırmak içindir. Başarı olasılığı göstermez ve radardaki sırayı değiştirmez.")
 
     if d and d.get("status") != "ERROR":
-        st.caption("Seans: " + str(d.get("session")))
+        st.caption(short_date(d.get("session")))
         weights = d.get("weights", {})
         if weights:
-            st.dataframe(pd.DataFrame(weights).rename(index=LABELS) * 100, width="stretch")
+            with st.expander("Modellerin puan ağırlıkları (%)"):
+                st.dataframe(pd.DataFrame(weights).rename(index=LABELS) * 100, width="stretch")
 
         # Experimental Spearman IC Suggested Weights
         exp_w = d.get("experimental_suggested_weights", {})
         if exp_w:
-            with st.expander("Deneysel Spearman IC Ağırlık Önerisi (%50 Regularizasyon)", expanded=True):
-                st.caption("Her bileşen için en az 30 geçerli seans aranır. Öneriler deneysel olarak gösterilir.")
+            with st.expander("Deneysel ağırlıklar nasıl hesaplanıyor?", expanded=False):
+                st.caption("Her bileşenin sıralaması ile sonraki getiri arasındaki ilişki en az 30 geçerli seansta ölçülür. Deneysel ağırlıklarda mevcut modelin payı %50’dir.")
                 suggested = exp_w.get("suggested_weights") or exp_w.get("weights", {})
                 if suggested:
                     w_rows = [
@@ -70,14 +70,14 @@ def view(d, replay, usage):
 
         m = d.get("macro_context", {})
         if m:
-            st.caption("Makro deney modeli: " + str(m.get("variant")) + " · " + m.get("note", ""))
+            st.caption("Makro göstergeye göre izlenen model · " + str(m.get("variant") or "—"))
         h = d.get("history", {})
-        st.subheader("Tarihsel test · eğitim / dış dönem")
-        st.caption(h.get("note", ""))
+        st.subheader("Geçmiş dönem testi")
+        st.caption("Model geçmiş verilerle seçilir ve sonraki dönemde sınanır. Bugünkü hisse listesi kullanılır. Çok günlük test dönemleri örtüşebilir.")
         if h.get("outer_summary"):
             st.dataframe(metrics([dict(v, name=k + " seans") for k, v in h["outer_summary"].items()]), hide_index=True, width="stretch")
 
-        with st.expander("Tüm parametre ve çıkış deneyleri"):
+        with st.expander("Geçmiş sonuçlar ve test dönemleri"):
             st.caption("Bu bölüm tarihsel keşiftir; en yüksek geçmiş sonuç otomatik seçilmez.")
             if h.get("historical"):
                 st.dataframe(metrics(h["historical"]), hide_index=True, width="stretch")
@@ -85,20 +85,20 @@ def view(d, replay, usage):
                 st.dataframe(pd.DataFrame(h["outer_folds"]), hide_index=True, width="stretch")
 
         f = d.get("forward", {})
-        st.subheader("Gerçek ileri gözlemler")
-        st.caption(f.get("note", ""))
-        if f.get("scores"):
+        st.subheader("Kayıtlı seçimlerin takibi")
+        st.caption("Yayımlandığı gün kaydedilen seçimler, sonraki seansın açılışı ile kapanışı arasında sanal olarak izlenir.")
+        if f.get("scores") and f.get("observed"):
             st.dataframe(metrics([dict(v, name=k) for k, v in f["scores"].items()]), hide_index=True, width="stretch")
         st.caption(f"Dondurulmuş seçim: {f.get('frozen', 0)} · Tamamlanan seans: {f.get('observed', 0)} · Kapsam: {d.get('coverage', {}).get('eligible_today', 0)} güncel uygun hisse")
     else:
         st.info("Puan araştırma çıktısı henüz hazır değil.")
 
-    st.subheader("83.253 kombinasyonun tarihsel tekrarı & Walk-Forward")
+    st.subheader("Gösterge kombinasyonları")
     if replay and (replay.get("finalists") is not None or replay.get("walk_forward_survivors") is not None):
         st.caption(f"Eğitim: {replay.get('train_days')} seans · Sonraki test: {replay.get('test_days')} seans · Son kayıt: {replay.get('as_of')}")
         wf_surv = replay.get("walk_forward_survivors", [])
         if wf_surv:
-            st.write("Walk-Forward Elemesini Geçen Kombinasyonlar")
+            st.write("Dönemsel testleri geçen kombinasyonlar")
             st.dataframe(pd.DataFrame(wf_surv), hide_index=True, width="stretch")
         rows = []
         for z in replay.get("finalists", []):
