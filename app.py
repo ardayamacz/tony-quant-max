@@ -1,4 +1,5 @@
 import json
+from html import escape
 from datetime import datetime,timedelta
 from zoneinfo import ZoneInfo
 from pathlib import Path
@@ -46,8 +47,19 @@ def table(rows):
     if "volume_ratio" in f:f["volume_ratio"]=f["volume_ratio"].round(2)
     labels={k:v for k,v in labels.items() if k in f.columns}
     view=f[list(labels)].rename(columns=labels)
-    st.dataframe(view,hide_index=True,width="stretch",column_config={"Puan":st.column_config.ProgressColumn("XTONY puanı",min_value=0,max_value=100,format="%.1f")})
-    with st.expander("Veriyi dışa aktar"):
+    def fmt(v, pattern):
+        return format(v,pattern) if isinstance(v,(int,float)) and pd.notna(v) else "—"
+    items=[]
+    for row in rows:
+        symbol=escape(str(row.get("symbol","")).removesuffix(".IS"))
+        score=fmt(row.get("score"),".1f")
+        quality=fmt(row.get("quality_score"),".1f")
+        change=row.get("daily_return")
+        color="xt-up" if isinstance(change,(int,float)) and change>=0 else "xt-down"
+        items.append(f'<div class="xt-stock"><div><strong>{symbol}</strong><small>BIST</small></div><div><small>XTONY</small><strong>{score}</strong></div><div><small>Kalite</small><strong>{quality}</strong></div><div class="{color}"><small>Günlük</small><strong>{pct(change)}</strong></div></div>')
+    st.markdown('<div class="xt-list">'+''.join(items)+'</div>',unsafe_allow_html=True)
+    with st.expander("Tüm ölçümler ve CSV"):
+        st.dataframe(view,hide_index=True,width="stretch",column_config={"Puan":st.column_config.ProgressColumn("XTONY puanı",min_value=0,max_value=100,format="%.1f")})
         st.download_button("CSV indir",view.to_csv(index=False).encode("utf-8"),"xtony_candidates.csv",key="download-candidates")
 
 @st.cache_data(ttl=1800,show_spinner=False)
@@ -116,7 +128,7 @@ def candidate_view(r,intraday=False,archived=False):
 st.markdown("""<style>
 .stApp {background:#0b0d10;}
 .block-container {padding-top:2.8rem;padding-bottom:3rem;max-width:1320px;}
-.xt-brand {font-size:1.8rem;font-weight:750;letter-spacing:-.065em;color:#f5f5f4;line-height:1.1;}
+.xt-brand {font-size:2.5rem;font-weight:750;letter-spacing:-.065em;color:#f5f5f4;line-height:1.1;}
 .xt-kicker {font-size:.68rem;letter-spacing:.19em;text-transform:uppercase;color:#9ca3af;margin-bottom:.55rem;}
 .xt-sub {font-size:.82rem;color:#9ca3af;margin:.6rem 0 1.3rem;}
 [data-testid="stMetric"] {background:#121519;border:1px solid #252a30;border-radius:14px;padding:1rem 1.1rem;}
@@ -127,7 +139,15 @@ st.markdown("""<style>
 [data-testid="stSegmentedControl"] button {border-radius:8px;font-weight:550;}
 [data-testid="stSelectbox"] [data-baseweb="select"] > div {border-radius:9px;}
 .stButton button,.stDownloadButton button {border-radius:9px;}
-@media(max-width:768px){
+.xt-list {border:1px solid #252a30;border-radius:16px;overflow:hidden;background:#101215;}
+.xt-stock {display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:8px;padding:13px 15px;border-bottom:1px solid #252a30;align-items:center;font-variant-numeric:tabular-nums;}
+.xt-stock:last-child {border-bottom:0;}
+.xt-stock strong {display:block;font-size:1rem;font-weight:600;}
+.xt-stock small {display:block;font-size:.68rem;color:#a1a1aa;margin:2px 0;}
+.xt-stock > div:not(:first-child){text-align:right;}
+.xt-up strong{color:#6ee7b7;} .xt-down strong{color:#fda4af;}
+[data-testid="stAlert"] {background:#15181d;border:1px solid #272b31;border-radius:12px;}
+@media(max-width:900px){
 .block-container{padding-left:1rem;padding-right:1rem;padding-top:2.6rem;}
 [data-testid="stHorizontalBlock"]:has([data-testid="stMetric"]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;}
 [data-testid="stHorizontalBlock"]:has([data-testid="stMetric"]) > div{width:100%!important;min-width:0!important;}
@@ -142,8 +162,8 @@ sections={
     "Stratejiler":["Sanal portföy","Strateji ligi"],
     "Araştırma":["Deney laboratuvarı","Kombinasyon keşfi","Puan optimizasyonu"],
 }
-section=st.segmented_control("Ana bölüm",list(sections),default="Piyasa",selection_mode="single",label_visibility="collapsed",key="xt_section") or "Piyasa"
-page=st.segmented_control("Görünüm",sections[section],default=sections[section][0],selection_mode="single",label_visibility="collapsed",key="xt_view_"+section) or sections[section][0]
+pages=[p for group in sections.values() for p in group]
+page=st.selectbox("Terminal görünümü",pages,label_visibility="collapsed",key="xt_navigation")
 st.caption("Resmî olmayan fiyat verisi · Araştırma amaçlı · Gerçek zamanlı emir veya onaylı alım önerisi değil.")
 expected=completed_session(now)
 health=read("health.json")
@@ -172,6 +192,32 @@ if page in ("Kapanış radarı","Seans içi fırsat"):
     b.metric("Güncel hisse",f"{r.get('fresh_equities',0)}/{r.get('prefiltered' if intra else 'requested',0)}")
     c.metric("Kriteri geçen",r.get("eligible_count",0));d.metric("Radar adayları",len(r.get("candidates",[])))
     st.caption(f"Seans: {r.get('session')} · Rapor: {local_time(r.get('generated_utc'))} TSİ")
+    if not intra:
+        st.markdown("#### BIST 100 · Teknik görünüm")
+        try:
+            from chart_xtony import candidate_history
+            from indicators_xtony import rsi
+            import plotly.graph_objects as go
+            market=candidate_history("XU100.IS",r["session"])
+            if len(market)>=50 and str(market.index[-1])==r["session"]:
+                close=market.close
+                last=float(close.iloc[-1])
+                support=float(market.low.tail(20).min())
+                resistance=float(market.high.tail(20).max())
+                strength=float(rsi(close,14).iloc[-1])
+                trend="SMA 50 üzerinde" if last>close.tail(50).mean() else "SMA 50 altında"
+                st.caption(f"{last:,.2f} puan · {trend} · RSI 14: {strength:.1f}")
+                fig=go.Figure(go.Scatter(x=close.tail(60).index,y=close.tail(60),mode="lines",line=dict(color="#6ee7b7",width=2),fill="tozeroy",fillcolor="rgba(110,231,183,.06)"))
+                fig.update_layout(height=205,margin=dict(l=0,r=0,t=8,b=8),paper_bgcolor="#0b0d10",plot_bgcolor="#0b0d10",font=dict(color="#a1a1aa"),showlegend=False)
+                fig.update_xaxes(type="category",nticks=4,showgrid=False)
+                fig.update_yaxes(range=[float(close.tail(60).min())*.99,float(close.tail(60).max())*1.01],gridcolor="#252a30",side="right")
+                st.plotly_chart(fig,width="stretch",config={"displayModeBar":False})
+                st.caption(f"20 seans dip / destek: {support:,.2f} · Tepe / direnç: {resistance:,.2f}")
+                st.caption("Kaynak: Yahoo Finance, tamamlanmış günlük barlar. Seviyeler mekanik 20 seans uçlarıdır; tahmin değildir.")
+            else:st.caption("Endeks teknik verisi eksik veya seansla uyumsuz.")
+        except Exception:
+            st.caption("Endeks teknik verisi şu anda alınamadı.")
+
     valid=r.get("status") in ("CANDIDATES","NO_QUALIFYING_CANDIDATES")
     if intra:
         end=r.get("bar_end")
@@ -182,8 +228,8 @@ if page in ("Kapanış radarı","Seans içi fırsat"):
     else:valid=valid and r.get("session")==expected
     if not valid:st.warning("Güncel veri yok veya rapor eski. Tarihli kayıtlar için Öneri arşivini aç.")
     else:
-        if r.get("regime")=="DOWN":st.success("Negatif piyasada pozitif ve göreli güçlü hisseler.")
-        else:st.info("Piyasa negatif değil; önceki düşüş seanslarında dayanıklılık gösteren hisseler.")
+        if r.get("regime")=="DOWN":st.caption("Negatif piyasa · Pozitif ve göreli güçlü hisseler")
+        else:st.caption("Piyasa yatay/pozitif · Önceki düşüş seanslarında dayanıklı hisseler")
         candidate_view(r,intraday=intra)
     if intra:
         events=read("intraday_events.json").get("events",[])
