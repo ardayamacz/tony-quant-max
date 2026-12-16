@@ -182,7 +182,18 @@ def snapshot(out, db):
                     )
                     if not raw.index.is_unique:
                         raise ValueError("duplicate date")
-                    f = tony.normalize(raw).loc[:end]
+                    downloaded = tony.normalize(raw).loc[:end]
+                    # Preserve validated ledger history when the remote feed is empty
+                    # or older; never manufacture a missing closing session.
+                    if not downloaded.empty and (
+                        f.empty or downloaded.index[-1] >= f.index[-1]
+                    ):
+                        f = downloaded
+                    else:
+                        r["source"] = "ledger_fallback"
+                    r["remote_last"] = (
+                        downloaded.index[-1] if not downloaded.empty else None
+                    )
                     r["rejected_or_outside_cutoff"] = len(raw) - len(f)
                     if (
                         not f.empty
@@ -235,7 +246,11 @@ def snapshot(out, db):
             info["hashes"][p.name] = hashlib.sha256(p.read_bytes()).hexdigest()
     (out / "snapshot.json").write_text(json.dumps(info, indent=2))
     usable = sum(row.get("last") == end for row in info["symbols"].values())
-    print("Fresh", usable, "of", len(syms))
+    print("Fresh", usable, "of", len(syms), flush=True)
+    from collections import Counter
+    print("Last session distribution:", dict(Counter(str(row.get("last", "missing")) for row in info["symbols"].values())), flush=True)
+    print("Source distribution:", dict(Counter(row.get("source", "unknown") for row in info["symbols"].values())), flush=True)
+    print("Errors:", dict(Counter(row["error"] for row in info["symbols"].values() if "error" in row)), flush=True)
     if usable < len(syms) * 0.9:
         raise RuntimeError("Insufficient coverage")
 
