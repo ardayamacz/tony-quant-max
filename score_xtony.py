@@ -187,6 +187,23 @@ def forward(root,db,core,b,day):
 
 def save(path,value):
     tmp=path.with_suffix(".tmp");tmp.write_text(json.dumps(value,ensure_ascii=False,allow_nan=False,separators=(",",":")),encoding="utf-8");tmp.replace(path)
+def experimental_weight_diagnostics(p, day):
+    from walk_forward_xtony import suggest_regularized_weights
+    valid=p.loc[(p.day<day)&p.net1.notna()].copy()
+    feature_ic={}; counts={}
+    for feat in WEIGHTS["BALANCED"]:
+        daily=[]
+        for _,g in valid.groupby("day"):
+            sub=g[[feat,"net1"]].replace([np.inf,-np.inf],np.nan).dropna()
+            if len(sub)>=5 and sub[feat].nunique()>1 and sub.net1.nunique()>1:
+                v=sub[feat].corr(sub.net1,method="spearman")
+                if np.isfinite(v):daily.append(float(v))
+        counts[feat]=len(daily)
+        feature_ic[feat]=round(float(np.mean(daily)),4) if len(daily)>=30 else 0.0
+    return {"weights":suggest_regularized_weights(WEIGHTS["BALANCED"],feature_ic,shrinkage=0.5),
+            "feature_ic":feature_ic,"observations":int(len(valid)),"ic_sessions":counts,
+            "diagnostics_only":True,"method":"Mean daily cross-sectional Spearman IC; minimum 30 sessions, five symbols per session; no production promotion."}
+
 def run(db,core,rad,report,root):
     root=Path(root);root.mkdir(parents=True,exist_ok=True)
     if rad.get("status") not in ("CANDIDATES","NO_QUALIFYING_CANDIDATES"):return None
@@ -242,7 +259,7 @@ def run(db,core,rad,report,root):
     today=p[(p.day==day)&p.symbol.isin(ok-bad)]
     quality_by_symbol={r["symbol"]:round(float(r["BALANCED"]),2) for _,r in today.iterrows() if pd.notna(r["BALANCED"])}
     fw=forward(root,db,core,core.load(db,core.CFG["benchmark"]).loc[:day],day)
-    result={"version":VERSION,"session":day,"generated_utc":datetime.now(ZoneInfo("UTC")).isoformat(),"weights":WEIGHTS,"current":live,"quality_by_symbol":quality_by_symbol,"history":hist,"forward":fw,"coverage":{"symbols_with_historical_candidates":len(parts),"eligible_today":int((p.day==day).sum()),"errors":errors},"production_changed":False,"macro_context":read_macro(core,day)}
+    result={"version":VERSION,"session":day,"generated_utc":datetime.now(ZoneInfo("UTC")).isoformat(),"weights":WEIGHTS,"experimental_suggested_weights":experimental_weight_diagnostics(p,day),"current":live,"quality_by_symbol":quality_by_symbol,"history":hist,"forward":fw,"coverage":{"symbols_with_historical_candidates":len(parts),"eligible_today":int((p.day==day).sum()),"errors":errors},"production_changed":False,"macro_context":read_macro(core,day)}
     result.update(challengers=list(CHALLENGERS),breadth_regime=regime,patterns=signals,
                   frozen_this_session=snapshot.exists(),diagnostics_only=True)
     save(root.parent/"score_research.json",result)
