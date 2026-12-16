@@ -1,0 +1,64 @@
+{
+  "events": [
+    {
+      "session": "2026-12-16",
+      "symbol": "ENERY.IS",
+      "first_seen_utc": "2026-12-16T08:29:07.666937+00:00",
+      "bar_end": "2026-12-16T11:15:00+03:00",
+      "score": 77.5,
+      "regime": "DOWN",
+      "daily_return": 0.004990637572005907,
+      "daily_excess": 0.005829402172752074
+    },
+    {
+      "session": "2026-12-16",
+      "symbol": "OZYSR.IS",
+      "first_seen_utc": "2026-12-16T08:29:07.666937+00:00",
+      "bar_end": "2026-12-16T11:15:00+03:00",
+      "score": 67.5,
+      "regime": "DOWN",
+      "daily_return": 0.007412375710660779,
+      "daily_excess": 0.008251140311406946
+    },
+    {
+      "session": "2026-12-16",
+      "symbol": "BAHKM.IS",
+      "first_seen_utc": "2026-12-16T08:29:07.666937+00:00",
+      "bar_end": "2026-12-16T11:15:00+03:00",
+      "score": 52.5,
+      "regime": "DOWN",
+      "daily_return": 0.049771148720553215,
+      "daily_excess": 0.05060991332129938
+    },
+    {
+      "session": "2026-12-16",
+      "symbol": "AKFIS.IS",
+      "first_seen_utc": "2026-12-16T08:29:07.666937+00:00",
+      "bar_end": "2026-12-16T11:15:00+03:00",
+      "score": 52.5,
+      "regime": "DOWN",
+      "daily_return": 0.025843478017978594,
+      "daily_excess": 0.02668224261872476
+    },
+    {
+      "session": "2026-12-16",
+      "symbol": "AHGAZ.IS",
+      "first_seen_utc": "2026-12-16T08:29:07.666937+00:00",
+      "bar_end": "2026-12-16T11:15:00+03:00",
+      "score": 50.83,
+      "regime": "DOWN",
+      "daily_return": 0.0037422102055288953,
+      "daily_excess": 0.004580974806275062
+    },
+    {
+      "session": "2026-12-16",
+      "symbol": "CELHA.IS",
+      "first_seen_utc": "2026-12-16T08:29:07.666937+00:00",
+      "bar_end": "2026-12-16T11:15:00+03:00",
+      "score": 49.17,
+      "regime": "DOWN",
+      "daily_return": 0.00493217799585155,
+      "daily_excess": 0.005770942596597717
+    }
+  ]
+}
