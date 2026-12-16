@@ -59,6 +59,16 @@
       "regime": "DOWN",
       "daily_return": 0.00493217799585155,
       "daily_excess": 0.005770942596597717
+    },
+    {
+      "session": "2026-12-16",
+      "symbol": "GMTAS.IS",
+      "first_seen_utc": "2026-12-16T09:29:27.079264+00:00",
+      "bar_end": "2026-12-16T12:15:00+03:00",
+      "score": 41.43,
+      "regime": "DOWN",
+      "daily_return": 0.0008288627625063771,
+      "daily_excess": 0.005566058965759013
     }
   ]
 }
