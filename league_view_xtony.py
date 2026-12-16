@@ -9,6 +9,14 @@ def view(d):
     st.caption("Bağımsız sanal hesaplar, aynı risk ve işlem maliyeti kuralları. Tüm sonuçlar ileriye dönük varsayımsal günlük işlemlerdir; yatırım tavsiyesi veya gerçek gerçekleşme değildir.")
     if not d or not d.get("accounts"):st.info("İlk lig kaydı henüz üretilmedi.");return
     accounts=d["accounts"];rows=d["scoreboard"]
+    from walk_forward_xtony import filter_surviving_portfolios
+    with st.expander("Deneysel portföy dayanıklılık filtresi"):
+        shortlist=filter_surviving_portfolios([dict(strategy=r['strategy'], sessions=r['days'], net_return=r['total_net'], max_drawdown=r['max_drawdown']) for r in rows if r.get('evidence')=='PRELIMINARY_ONLY'])
+        if shortlist:
+            st.dataframe(pd.DataFrame(shortlist),hide_index=True,width='stretch')
+        else:
+            st.info('Yeterli pozitif ileri gözlem yok.')
+        st.caption('Bu kısa liste bağımsız OOS doğrulaması veya otomatik strateji seçimi değildir.')
     ready=[r for r in rows if r["evidence"]=="PRELIMINARY_ONLY"]
     a,b,c=st.columns(3)
     a.metric("Bağımsız hesap",len(accounts))
