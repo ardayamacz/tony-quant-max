@@ -37,6 +37,17 @@ class TestBistAndWalkforward(unittest.TestCase):
             with self.assertRaises(ValueError):
                 load_bist_csv(p)
 
+    def test_combo_pair_evidence_and_decay(self):
+        from walk_forward_xtony import evaluate_combo_pair
+        train = {"mean_net": 0.01}
+        test = {"observed": 20, "mean_net": 0.008, "down_mean": 0.004,
+                "paired_down_difference": 0.002, "common_down": 8, "down_active": 5}
+        self.assertEqual(evaluate_combo_pair(train, test)["status"], "PASS")
+        self.assertTrue(evaluate_combo_pair(train, dict(test, mean_net=0.001))["overfit_risk"])
+        self.assertTrue(evaluate_combo_pair(train, dict(test, down_mean=-0.001))["overfit_risk"])
+        self.assertEqual(evaluate_combo_pair(train, dict(test, common_down=0))["status"], "INSUFFICIENT_OOS")
+        self.assertEqual(evaluate_combo_pair(train, dict(test, down_mean=None))["status"], "INSUFFICIENT_OOS")
+
     def test_walk_forward_overfit_and_portfolio_filter(self):
         good = walk_forward_score([0.01]*30,[0.008]*20,min_oos_sessions=15,cost_bps=20)
         self.assertEqual(good["status"],"PASS")
