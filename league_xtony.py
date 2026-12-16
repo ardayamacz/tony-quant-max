@@ -161,12 +161,19 @@ def update(db,core,rad,path):
     base=d["accounts"]["BASE"]
     for a in d["accounts"].values():review(a,base)
     d["scoreboard"]=[summarize(a,base) for a in d["accounts"].values()]
+    from walk_forward_xtony import filter_surviving_portfolios
+    eligible=[s for s in d["scoreboard"] if s["evidence"]=="PRELIMINARY_ONLY" and s["status"]=="ACTIVE_EXPERIMENTAL" and s["down"]["mean_net"] is not None and s["down"]["mean_net"]>0]
+    d["stability_shortlist"]=filter_surviving_portfolios(
+        [{"strategy":s["strategy"],"sessions":s["common_days"],"net_return":s["total_net"],"max_drawdown":s["max_drawdown"],"down_mean":s["down"]["mean_net"]} for s in eligible],min_sessions=60,top_n=10)
+    d["regime_leaders"]={
+        k:sorted([{"strategy":s["strategy"],"mean_net":s["regimes"][k]["mean_net"],"days":s["regimes"][k]["trading_days"]} for s in eligible if s["regimes"][k]["trading_days"]>=10 and s["regimes"][k]["mean_net"] is not None],key=lambda r:(-r["mean_net"],r["strategy"]))[:5]
+        for k in ("DOWN","FLAT","UP")}
     d["stock_stats"]=stock_stats(d["accounts"]);d["definitions"]=DEFINITIONS
     d["as_of"]=rad["session"];d["generated_utc"]=rad["generated_utc"]
     d["policy"]="Independent 100,000 TRY accounts; up to 3 stocks selected from the actual XTONY shortlist. Same rules/cost/risk as paper-v1. Cash days explicit; missing required bars block that account. Candle strategies require next close confirmation then following open. Unavailable setups and paused days excluded from paired comparisons. Regime thresholds +/-0.25% describe known signal-session market. All negative realized sessions count as down days. Weak strategies paused prospectively after two nonoverlapping 60-common-session reviews with sufficient active/down data and negative paired results; this is an operational heuristic, not statistical proof. No winner or auto-promotion. Correlated hypotheses, multiple testing, revised OHLC and proxy fills limit interpretation."
     path.parent.mkdir(parents=True,exist_ok=True)
     temp=path.with_suffix(".tmp");temp.write_text(json.dumps(d,ensure_ascii=False,indent=2,allow_nan=False));temp.replace(path)
-    compact={k:d[k] for k in ("version","as_of","generated_utc","scoreboard","policy")}
+    compact={k:d[k] for k in ("version","as_of","generated_utc","scoreboard","stability_shortlist","regime_leaders","policy")}
     compact["accounts_count"]=len(d["accounts"])
     compact["cohort_count"]=len(d["cohorts"])
     compact["stock_stats_count"]=len(d["stock_stats"])
