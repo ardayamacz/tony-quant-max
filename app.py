@@ -227,8 +227,8 @@ st.caption("Resmî olmayan fiyat verisi · Araştırma amaçlı · Gerçek zaman
 expected=completed_session(now)
 health=read("health.json")
 if health and health.get("as_of")!=expected:st.warning(f"Son denetlenen seans {health.get('as_of')}. Beklenen kapanış {expected}.")
-history=read("history.json") if page in ("Öneri arşivi","XTONY endeksi & başarı") else {}
-archive=read("archive.json") if page=="Öneri arşivi" else {}
+history=read("history.json") if page in ("Kapanış radarı","Öneri arşivi","XTONY endeksi & başarı") else {}
+archive=read("archive.json") if page in ("Kapanış radarı","Öneri arşivi") else {}
 if page in ("Kapanış radarı","Seans içi fırsat"):
     intra=page.startswith("Seans")
     if not intra and history:
