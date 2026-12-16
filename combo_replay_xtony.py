@@ -8,6 +8,7 @@ from indicators_xtony import calculate
 from research_features import indicator_votes
 from discovery_xtony import RULES, stats, row, ranked, fingerprint
 from lab_xtony import quote
+from walk_forward_xtony import evaluate_combo_pair
 
 
 def run(db, core, rad, report, path):
@@ -15,7 +16,7 @@ def run(db, core, rad, report, path):
     path = Path(path)
     if path.exists():
         old = json.loads(path.read_text())
-        if old.get("as_of") == day:
+        if old.get("as_of") == day and old.get("version") == "combo-replay-v1.2":
             return old
     b = core.load(db, core.CFG["benchmark"]).loc[:day]
     days = list(b.index[-81:-1])
@@ -122,12 +123,17 @@ def run(db, core, rad, report, path):
     ids = ranked(s, mask, 30)
     rules = [RULES[i] for i in ids]
     t = stats(test, rules)
-    results = [
-        {"train": row(i, s), "test": dict(row(j, t, rules), id=int(i))}
-        for j, i in enumerate(ids)
-    ]
+    results = []
+    for j, i in enumerate(ids):
+        train_row = row(i, s)
+        test_row = dict(row(j, t, rules), id=int(i))
+        results.append({"train": train_row, "test": test_row,
+                        "walk_forward": evaluate_combo_pair(train_row, test_row)})
+    survivors = [r for r in results if r["walk_forward"]["status"] == "PASS"]
+    survivors.sort(key=lambda r: (-r["test"]["paired_down_difference"], -r["test"]["mean_net"]))
+
     out = {
-        "version": "combo-replay-v1.1",
+        "version": "combo-replay-v1.2",
         "as_of": day,
         "manifest": fingerprint(),
         "rules_count": len(RULES),
@@ -140,8 +146,9 @@ def run(db, core, rad, report, path):
         "calculated_symbols_with_pool_entries": calculated,
         "errors": errors,
         "finalists": results,
+        "walk_forward_survivors": survivors[:10],
         "status": "EXPLORATORY",
-        "note": "Historical replay of fixed 83,253 indicator hypotheses with 39 training signal dates, one purged signal date, and up to 40 later test dates; finalists selected on training only. Repeated rolling windows and prior exposure mean not an untouched final holdout. Present universe, revised OHLC, and incomplete bars limit inference. Missing selected outcome invalidates rule-date, no-selection is cash. Next open-close proxy, 10 bps per side, 30% maximum exposure. Not the forward leaderboard.",
+        "note": "Historical replay of fixed 83,253 indicator hypotheses with 39 training signal dates, one purged signal date, and up to 40 later test dates; finalists selected on training only and evaluated with OOS decay and downside evidence gates. OOS-ranked survivors are exploratory, not independently validated. Repeated rolling windows and prior exposure mean not an untouched final holdout. Present universe, revised OHLC, and incomplete bars limit inference. Missing selected outcome invalidates rule-date, no-selection is cash. Next open-close proxy, 10 bps per side, 30% maximum exposure. Not the forward leaderboard.",
     }
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".tmp")
