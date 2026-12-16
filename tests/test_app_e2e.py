@@ -23,6 +23,36 @@ class TestAppE2E(unittest.TestCase):
 
 
 class TestTerminalOverview(unittest.TestCase):
+    def test_pending_close_uses_only_the_last_actual_trading_day(self):
+        from overview_xtony import previous_close
+
+        friday, monday = "2026-12-11", "2026-12-14"
+        valid = dict(status="CANDIDATES", session=friday)
+        self.assertEqual(previous_close({"actual": {friday: valid}}, monday), valid)
+        self.assertIsNone(previous_close({"replay": {friday: valid}}, monday))
+        self.assertIsNone(previous_close({"actual": {friday: valid}}, "2026-12-15"))
+        for record in (dict(valid, status="ERROR"), dict(valid, session=monday)):
+            self.assertIsNone(previous_close({"actual": {friday: record}}, monday))
+
+    def test_pending_close_never_exposes_archive_as_current_selection(self):
+        from unittest.mock import patch
+        import overview_xtony as overview
+
+        record = dict(session="2026-12-15", status="CANDIDATES", candidates=[{"symbol":"OLD.IS"}])
+        archive = {"actual": {record["session"]: record}}
+        with patch.object(overview, "st") as ui, patch.object(overview, "render_index") as chart, \
+                patch.object(overview, "radar_summary") as radar:
+            ui.columns.return_value = [ui.container(), ui.container()]
+            overview.render_overview("2026-12-16", {}, {}, record, archive)
+            chart.assert_called_once_with(record, historical=True)
+            radar.assert_not_called()
+            self.assertEqual(ui.button.call_args.kwargs["args"], ("2026-12-15",))
+            self.assertNotIn("OLD.IS", str(ui.html.call_args_list))
+            today = dict(record, session="2026-12-16", candidates=[])
+            overview.render_overview("2026-12-16", {}, {}, today, archive)
+            chart.assert_called_with(today, historical=False)
+            radar.assert_called_once_with(today, {})
+
     def test_close_requires_session_and_valid_status(self):
         from overview_xtony import current_close
 

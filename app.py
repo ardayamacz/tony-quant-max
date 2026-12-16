@@ -9,7 +9,7 @@ import streamlit as st
 
 from market_rules import completed_session, intraday_open
 from ui_kit_xtony import PAGES, footer, inject_theme, menu, number, pct, render_kpi_strip, render_topbar, short_date, stock_table
-from overview_xtony import current_close, render_overview
+from overview_xtony import current_close, pending_radar, previous_close, render_overview
 
 st.set_page_config(page_title="XTONY QUANT MAX | Terminal", layout="wide")
 inject_theme()
@@ -238,34 +238,34 @@ def render_radar_section(expected, health, history, archive):
     radar = menu("Radar türü", ["Kapanış", "Seans içi", "Arşiv"], "xt_radar")
     if radar == "Kapanış":
         r = read("latest.json")
-        if not r:
-            st.info("Kapanış radarı raporu henüz yok.")
+        if not current_close(r, expected):
+            with st.container(key="xt_preview"):
+                pending_radar(expected, previous_close(archive, expected))
+            if r.get("session") == expected and r.get("status") not in (None, "PENDING"):
+                st.warning("Bu seansın radar sonucu doğrulanamadı. Veri durumunu Sistem bölümünde inceleyebilirsin.")
         else:
             if health and health.get("radar_generated") == r.get("generated_utc"):
                 r = dict(r, fresh_equities=health["fresh"])
-            if r.get("session") != expected or r.get("status") not in ("CANDIDATES", "NO_QUALIFYING_CANDIDATES"):
-                st.warning(f"Bu rapor eski ({r.get('session')}). Beklenen seans: {expected}. Önceki seanslar Arşiv’de.")
-            else:
-                st.subheader("Kapanış radarı")
-                st.caption(f"{short_date(expected)} · {r.get('fresh_equities', 0)}/{r.get('requested', 0)} güncel hisse · "
-                           f"{r.get('eligible_count', 0)} hisse kriterleri geçti · BIST 100 {pct(r.get('market_return'))}")
-                candidate_view(r, intraday=False, history_data=history, archive_data=archive)
-                if health and health.get("radar_generated") == r.get("generated_utc"):
-                    with st.expander("Veri kapsamı ve kaynak kontrolleri", expanded=False):
-                        import study_view
-                        ref = health.get("reference", {})
-                        st.caption(f"{health['as_of']} · {health['fresh']}/{health['requested']} güncel hisse · {ref.get('matched', 0)} eşleşen kapanış · {ref.get('mismatched', 0)} uyuşmazlık")
-                        if health.get("unavailable"):
-                            st.caption("Güncel barı bulunmayanlar · " + ", ".join(health["unavailable"]))
-                        if health.get("warnings"):
-                            st.caption("Kısmi veri · " + " · ".join(study_view.warning_label(x) for x in health["warnings"]))
-                        audit = health.get("recheck")
-                        if audit:
-                            st.caption(f"Ayrı kontrol taraması · {audit['fresh']}/{health['requested']} güncel hisse, {audit['matches']} harici fiyat eşleşmesi.")
-                with st.expander("Seçim kuralları ve veri sınırları"):
-                    st.caption(f"Rapor {local_time(r.get('generated_utc'))} TSİ")
-                    st.json(r.get("rules", {}))
-                    st.write(r.get("limitations", []))
+            st.subheader("Kapanış radarı")
+            st.caption(f"{short_date(expected)} · {r.get('fresh_equities', 0)}/{r.get('requested', 0)} güncel hisse · "
+                       f"{r.get('eligible_count', 0)} hisse kriterleri geçti · BIST 100 {pct(r.get('market_return'))}")
+            candidate_view(r, intraday=False, history_data=history, archive_data=archive)
+            if health and health.get("radar_generated") == r.get("generated_utc"):
+                with st.expander("Veri kapsamı ve kaynak kontrolleri", expanded=False):
+                    import study_view
+                    ref = health.get("reference", {})
+                    st.caption(f"{health['as_of']} · {health['fresh']}/{health['requested']} güncel hisse · {ref.get('matched', 0)} eşleşen kapanış · {ref.get('mismatched', 0)} uyuşmazlık")
+                    if health.get("unavailable"):
+                        st.caption("Güncel barı bulunmayanlar · " + ", ".join(health["unavailable"]))
+                    if health.get("warnings"):
+                        st.caption("Kısmi veri · " + " · ".join(study_view.warning_label(x) for x in health["warnings"]))
+                    audit = health.get("recheck")
+                    if audit:
+                        st.caption(f"Ayrı kontrol taraması · {audit['fresh']}/{health['requested']} güncel hisse, {audit['matches']} harici fiyat eşleşmesi.")
+            with st.expander("Seçim kuralları ve veri sınırları"):
+                st.caption(f"Rapor {local_time(r.get('generated_utc'))} TSİ")
+                st.json(r.get("rules", {}))
+                st.write(r.get("limitations", []))
     elif radar == "Seans içi":
         r = read("intraday.json")
         if not r:
@@ -296,15 +296,25 @@ def render_radar_section(expected, health, history, archive):
         replay = archive.get("replay", {})
         for rec in history.get("baskets", []):
             actual.setdefault(rec["session"], {"session": rec["session"], "generated_utc": rec.get("generated_utc"), "regime": rec.get("regime"), "candidates": rec.get("evidence") or [{"symbol": s} for s in rec["symbols"]], "origin": "FROZEN_COHORT", "status": "CANDIDATES"})
-        days = st.selectbox("Arşiv aralığı", [7, 14, 30, 90], index=0, format_func=lambda n: f"Bugün ve önceki {n} gün")
+        target = st.session_state.pop("xt_archive_target", None)
+        intervals = [7, 14, 30, 90]
+        default_range = 7
+        if target in actual:
+            age = (now.date() - datetime.fromisoformat(target).date()).days
+            default_range = next((n for n in intervals if n >= age), 90)
+        days = st.selectbox("Arşiv aralığı", intervals, index=intervals.index(default_range), key="xt_archive_range",
+                            format_func=lambda n: f"Bugün ve önceki {n} gün")
         dates = [(now.date() - timedelta(days=i)).isoformat() for i in range(days + 1)]
         def arch_label(dt_val):
             if dt_val in actual:
-                return dt_val + " · Gerçek radar kaydı"
+                return short_date(dt_val) + " · Radar kaydı"
             if dt_val in replay:
-                return dt_val + " · Geçmiş simülasyon"
-            return dt_val + " · Kayıt yok"
-        dt = st.selectbox("Tarih seç", dates, format_func=arch_label)
+                return short_date(dt_val) + " · Geçmiş simülasyon"
+            return short_date(dt_val) + " · Kayıt yok"
+        most_recent = next((i for i, day in enumerate(dates) if day in actual), 0)
+        if target in actual and target in dates:
+            most_recent = dates.index(target)
+        dt = st.selectbox("Tarih seç", dates, index=most_recent, format_func=arch_label, key="xt_archive_date")
         with st.expander("Tarihlere göre kayıt sayıları"):
             st.dataframe(pd.DataFrame([{"Tarih": d_i, "Durum": ("Gerçek kayıt" if d_i in actual else "Geçmiş simülasyon" if d_i in replay else "Kayıt yok"), "Aday": len((actual.get(d_i) or replay.get(d_i) or {}).get("candidates", [])) if d_i in actual or d_i in replay else None} for d_i in dates]), hide_index=True, width="stretch")
         record = actual.get(dt) or replay.get(dt)
@@ -312,22 +322,26 @@ def render_radar_section(expected, health, history, archive):
             st.info("Bu tarihe ait kayıt yok. İşlem yapılmayan gün veya veri eksikliği olabilir.")
         else:
             if dt in actual:
-                st.success("Gerçek, tarihli XTONY radar kaydı. Liste sonradan geçmişe dönük değiştirilmez.")
+                st.caption("Seansında kaydedilen orijinal radar listesi.")
             else:
                 st.warning("GEÇMİŞ SİMÜLASYON — bugünkü hisse evreni ve sonradan revize edilmiş tarihsel verilerle hesaplandı. Başarı karnesine girmez.")
-            st.caption(f"Seans: {dt} · Kayıt/hesaplama: {local_time(record.get('generated_utc'))} TSİ · BIST 100: {pct(record.get('market_return'))}")
+            st.caption(f"{local_time(record.get('generated_utc'))} TSİ · BIST 100 {pct(record.get('market_return'))}")
             if record.get("later_selection"):
                 record = record["later_selection"]
                 st.caption("İlk boş rapordan sonra aynı seanstaki ilk gerçek seçim.")
             candidate_view(record, archived=True)
             rec = next((x for x in history.get("baskets", []) if x["session"] == dt), None)
             if rec:
-                st.subheader("Bu seçimin sonraki performansı")
                 h_rows = []
                 for n in ("1", "2", "3", "5", "10", "15", "20"):
                     v = rec.get("horizons", {}).get(n, {})
-                    h_rows.append({"İşlem günü": n, "Durum": v.get("status", "PENDING"), "Sepet": pct(v.get("net_proxy")), "BIST": pct(v.get("benchmark")), "Fark": pct(v.get("excess"))})
-                st.dataframe(pd.DataFrame(h_rows), hide_index=True, width="stretch")
+                    if v and v.get("status") != "PENDING":
+                        h_rows.append({"İşlem günü": n, "Durum": v.get("status"), "Sepet": pct(v.get("net_proxy")), "BIST": pct(v.get("benchmark")), "Fark": pct(v.get("excess"))})
+                if h_rows:
+                    st.subheader("Seçim sonrası performans")
+                    st.dataframe(pd.DataFrame(h_rows), hide_index=True, width="stretch")
+                else:
+                    st.caption("Sepet performansı için ilk seans verisi bekleniyor.")
 
 
 def render_research_section(expected):
@@ -408,7 +422,8 @@ render_topbar(expected, current_close(latest, expected))
 page = menu("Terminal bölümü", PAGES, "xt_navigation")
 
 if page == "Özet":
-    render_overview(expected, health, read("history.json"), latest)
+    archive = None if current_close(latest, expected) else read("archive.json")
+    render_overview(expected, health, read("history.json"), latest, archive)
 elif page == "Radar":
     render_radar_section(expected, health, read("history.json"), read("archive.json"))
 elif page == "Araştırma":

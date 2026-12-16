@@ -4,6 +4,7 @@ from __future__ import annotations
 import logging
 import sqlite3
 from contextlib import closing
+from datetime import date
 from pathlib import Path
 
 import numpy as np
@@ -12,6 +13,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from index_intel_xtony import analyze_index_intelligence
+from market_rules import prior_session
 from ui_kit_xtony import menu, number, pct, render_kpi_strip, short_date, stock_table, tone
 
 DB = Path(__file__).resolve().parent / "data" / "market.sqlite"
@@ -20,6 +22,15 @@ VALID = {"CANDIDATES", "NO_QUALIFYING_CANDIDATES"}
 
 def current_close(report, expected):
     return report.get("status") in VALID and report.get("session") == expected
+
+
+def previous_close(archive, expected):
+    """Use only an actual record from the immediately preceding trading session."""
+    day = prior_session(date.fromisoformat(expected))
+    record = archive.get("actual", {}).get(day)
+    if isinstance(record, dict) and current_close(record, day):
+        return record
+    return None
 
 
 def ledger_history(db_path, session):
@@ -109,8 +120,11 @@ def technical_details(intel):
         st.caption("Seviyeler geçmiş tepe ve diplerden hesaplanır. Uzaklık son kapanışa göredir.")
 
 
-def render_index(latest):
+def render_index(latest, *, historical=False):
     session = latest["session"]
+    title = "BIST 100"
+    if historical:
+        title += f" · {short_date(session, False)}"
     try:
         snapshot = index_snapshot(session, DB.stat().st_mtime_ns if DB.exists() else 0)
     except Exception:
@@ -118,7 +132,7 @@ def render_index(latest):
         snapshot = None
     change = latest.get("market_return")
     if not snapshot:
-        st.html(f'<div class="xt"><div class="title">BIST 100 <span class="{tone(change)}">{pct(change)}</span></div></div>')
+        st.html(f'<div class="xt"><div class="title">{title} <span class="{tone(change)}">{pct(change)}</span></div></div>')
         st.caption("Bu kapanışa ait fiyat serisi alınamadı. Grafik ve seviyeler için veri bekleniyor.")
         return
     closes, intel = snapshot
@@ -126,7 +140,7 @@ def render_index(latest):
     trend = {"BULL":"Yükseliş","BEAR":"Düşüş","SIDEWAYS":"Yatay"}.get(reg.get("trend"),"Belirsiz")
     vol = {"HIGH_VOL":"Yüksek","LOW_VOL":"Düşük","NORMAL_VOL":"Normal"}.get(reg.get("volatility_state"),"Belirsiz")
     trend = "Yatay seyir" if trend == "Yatay" else f"{trend} eğilimi"
-    st.html(f"""<div class="xt"><div class="flex"><span class="index-label">BIST 100</span>
+    st.html(f"""<div class="xt"><div class="flex"><span class="index-label">{title}</span>
         <span class="trend">{trend} · {vol.lower()} oynaklık</span></div>
         <div class="next"><span class="quote">{number(float(closes.iloc[-1]))}</span>
         <span class="move {tone(change)}">{pct(change)}</span> <span class="muted">günlük</span></div></div>""")
@@ -153,6 +167,23 @@ def render_index(latest):
 def open_radar():
     st.session_state["xt_navigation"] = "Radar"
     st.session_state["xt_radar"] = "Kapanış"
+
+
+def open_archive(day):
+    st.session_state["xt_navigation"] = "Radar"
+    st.session_state["xt_radar"] = "Arşiv"
+    st.session_state["xt_archive_target"] = day
+
+
+def pending_radar(expected, previous, *, overview=False):
+    st.html(f"""<div class="xt"><div class="title">Kapanış radarı</div>
+      <div class="muted next">{short_date(expected)} kapanış raporu bekleniyor.</div></div>""")
+    if previous:
+        day = previous["session"]
+        if overview:
+            st.caption(f"Endeksin son kaydı {short_date(day)} kapanışına ait.")
+        st.button(f"{short_date(day, False)} arşivini aç", key="xt_open_archive",
+                  on_click=open_archive, args=(day,), width="stretch", icon=":material/history:")
 
 
 def radar_summary(latest, health):
@@ -213,14 +244,23 @@ def track(history):
                  "Grafik yalnızca ortak ve ölçülebilir seansları içerir. Çok günlük sonuçlar örtüşebilir.")
 
 
-def render_overview(expected, health, history, latest):
-    if current_close(latest, expected):
+def render_overview(expected, health, history, latest, archive=None):
+    current = current_close(latest, expected)
+    record = latest if current else previous_close(archive or {}, expected)
+    if record:
         with st.container(key="xt_overview"):
             left,right = st.columns([1.36,1])
             with left, st.container(key="xt_index"):
-                render_index(latest)
+                render_index(record, historical=not current)
             with right, st.container(key="xt_preview"):
-                radar_summary(latest,health)
+                if current:
+                    radar_summary(latest, health)
+                else:
+                    pending_radar(expected, record, overview=True)
+            if not current and not history.get("performance", {}).get("observed_sessions"):
+                with right, st.container(key="xt_track"):
+                    track(history)
+                return
     else:
         st.info(f"{short_date(expected)} kapanış raporu henüz hazır değil. Geçmiş kayıtlar Radar bölümündeki Arşiv’de.")
     with st.container(key="xt_track"):
