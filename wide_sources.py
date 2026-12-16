@@ -132,7 +132,17 @@ def repair_tail(f, short, calendar):
         return f
     if short.at[day, "volume"] <= 0:
         return f
-    return pd.concat([f, short.loc[[day], COLS]]).sort_index()
+    tail_days = [
+        d
+        for d in calendar
+        if f.index[-1] < d <= day
+        and d in short.index
+        and d not in f.index
+        and short.at[d, "volume"] > 0
+    ]
+    if day not in tail_days:
+        return f
+    return pd.concat([f, short.loc[tail_days, COLS]]).sort_index()
 
 
 def _batch_recent(yf, symbols, end, chunk_size=50):
