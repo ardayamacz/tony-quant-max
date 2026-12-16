@@ -1,20 +1,12 @@
 import json
+import logging
 from html import escape
 from datetime import datetime,timedelta
 from zoneinfo import ZoneInfo
 from pathlib import Path
 import pandas as pd
 import streamlit as st
-from chart_xtony import chart_view
 from market_rules import completed_session,intraday_open
-import study_view
-from indicators_xtony import GROUPS
-from lab_view_xtony import lab_view,paper_view
-from league_view_xtony import view as league_view
-from discovery_view_xtony import view as discovery_view
-from score_view_xtony import view as score_view
-from intel_view_xtony import view as diagnostics_view,intelligence_view
-from timeframe_xtony import view as timeframe_view
 
 st.set_page_config(page_title="XTONY | Market Intelligence",layout="wide",page_icon="📈")
 ROOT=Path(__file__).resolve().parent/"output"/"xtony"
@@ -97,6 +89,7 @@ def company_view(symbol):
 
 def candidate_view(r,intraday=False,archived=False):
     rows=r.get("candidates",[])
+    quality={}
     if not archived and not intraday:
         quality=read("score_research.json")
         if quality.get("session")==r.get("session"):
@@ -110,16 +103,22 @@ def candidate_view(r,intraday=False,archived=False):
     item=choices[chosen]
     if item.get("reasons"):st.caption("Seçim gerekçeleri: "+" · ".join(item["reasons"]))
     else:st.caption("Seçim ölçütleri: pozitif günlük getiri, göreli güç, düşüş seansı dayanıklılığı ve likidite.")
-    if not archived and not intraday:study_view.detail(item,r,quality,read("league_summary.json"))
+    if not archived and not intraday:
+        import study_view
+        study_view.detail(item,r,quality,read("league_summary.json"))
+    from intel_view_xtony import view as diagnostics_view,intelligence_view
     diagnostics_view(item,r["session"],archived=archived)
-    if st.toggle(f"Teknik grafik ve {sum(len(x) for x in GROUPS.values())} gösterge",value=not archived):
+    from indicators_xtony import GROUPS
+    if st.toggle(f"Teknik grafik ve {sum(len(x) for x in GROUPS.values())} gösterge",value=False,key=f"xt_chart_{chosen}_{r['session']}_{archived}"):
+        from chart_xtony import chart_view
         try:
-            chart_view(item,r["session"],intraday=intraday,archive=archived)
+            with st.spinner("Teknik grafik yükleniyor..."):
+                chart_view(item,r["session"],intraday=intraday,archive=archived)
         except Exception:
-            import logging
             logging.exception("XTONY technical chart failed")
             st.warning("Teknik grafik şu anda yüklenemedi. Aday listesi ve diğer terminal bölümleri kullanılabilir.")
     with st.expander("Ek grafik periyotları"):
+        from timeframe_xtony import view as timeframe_view
         timeframe_view(item,r["session"],archived=archived)
     if not archived:
         if not intraday:intelligence_view(read("intelligence.json"),r["session"],chosen)
@@ -177,6 +176,7 @@ if page in ("Kapanış radarı","Seans içi fırsat"):
     if not intra and health.get("radar_generated")==r.get("generated_utc") and health:
         r=dict(r,fresh_equities=health["fresh"])
         with st.expander("Veri kapsamı ve kaynak kontrolleri",expanded=False):
+            import study_view
             ref=health["reference"]
             st.caption(f"{health['as_of']} · {health['fresh']}/{health['requested']} güncel hisse · {ref['matched']} eşleşen kapanış (endeks dahil) · {ref['mismatched']} uyuşmazlık")
             if health["unavailable"]:st.caption("Güncel barı bulunmayanlar  ·  "+", ".join(health["unavailable"]))
@@ -194,29 +194,31 @@ if page in ("Kapanış radarı","Seans içi fırsat"):
     st.caption(f"Seans: {r.get('session')} · Rapor: {local_time(r.get('generated_utc'))} TSİ")
     if not intra:
         st.markdown("#### BIST 100 · Teknik görünüm")
-        try:
-            from chart_xtony import candidate_history
-            from indicators_xtony import rsi
-            import plotly.graph_objects as go
-            market=candidate_history("XU100.IS",r["session"])
-            if len(market)>=50 and str(market.index[-1])==r["session"]:
-                close=market.close
-                last=float(close.iloc[-1])
-                support=float(market.low.tail(20).min())
-                resistance=float(market.high.tail(20).max())
-                strength=float(rsi(close,14).iloc[-1])
-                trend="SMA 50 üzerinde" if last>close.tail(50).mean() else "SMA 50 altında"
-                st.caption(f"{last:,.2f} puan · {trend} · RSI 14: {strength:.1f}")
-                fig=go.Figure(go.Scatter(x=close.tail(60).index,y=close.tail(60),mode="lines",line=dict(color="#6ee7b7",width=2),fill="tozeroy",fillcolor="rgba(110,231,183,.06)"))
-                fig.update_layout(height=205,margin=dict(l=0,r=0,t=8,b=8),paper_bgcolor="#0b0d10",plot_bgcolor="#0b0d10",font=dict(color="#a1a1aa"),showlegend=False)
-                fig.update_xaxes(type="category",nticks=4,showgrid=False)
-                fig.update_yaxes(range=[float(close.tail(60).min())*.99,float(close.tail(60).max())*1.01],gridcolor="#252a30",side="right")
-                st.plotly_chart(fig,width="stretch",config={"displayModeBar":False})
-                st.caption(f"20 seans dip / destek: {support:,.2f} · Tepe / direnç: {resistance:,.2f}")
-                st.caption("Kaynak: Yahoo Finance, tamamlanmış günlük barlar. Seviyeler mekanik 20 seans uçlarıdır; tahmin değildir.")
-            else:st.caption("Endeks teknik verisi eksik veya seansla uyumsuz.")
-        except Exception:
-            st.caption("Endeks teknik verisi şu anda alınamadı.")
+        if st.toggle("BIST 100 teknik grafiğini yükle",value=False,key="xt_bist_chart"):
+            try:
+                from chart_xtony import candidate_history
+                from indicators_xtony import rsi
+                import plotly.graph_objects as go
+                with st.spinner("BIST 100 teknik verisi yükleniyor..."):
+                    market=candidate_history("XU100.IS",r["session"])
+                if len(market)>=50 and str(market.index[-1])==r["session"]:
+                    close=market.close
+                    last=float(close.iloc[-1])
+                    support=float(market.low.tail(20).min())
+                    resistance=float(market.high.tail(20).max())
+                    strength=float(rsi(close,14).iloc[-1])
+                    trend="SMA 50 üzerinde" if last>close.tail(50).mean() else "SMA 50 altında"
+                    st.caption(f"{last:,.2f} puan · {trend} · RSI 14: {strength:.1f}")
+                    fig=go.Figure(go.Scatter(x=close.tail(60).index,y=close.tail(60),mode="lines",line=dict(color="#6ee7b7",width=2),fill="tozeroy",fillcolor="rgba(110,231,183,.06)"))
+                    fig.update_layout(height=205,margin=dict(l=0,r=0,t=8,b=8),paper_bgcolor="#0b0d10",plot_bgcolor="#0b0d10",font=dict(color="#a1a1aa"),showlegend=False)
+                    fig.update_xaxes(type="category",nticks=4,showgrid=False)
+                    fig.update_yaxes(range=[float(close.tail(60).min())*.99,float(close.tail(60).max())*1.01],gridcolor="#252a30",side="right")
+                    st.plotly_chart(fig,width="stretch",config={"displayModeBar":False})
+                    st.caption(f"20 seans dip / destek: {support:,.2f} · Tepe / direnç: {resistance:,.2f}")
+                    st.caption("Kaynak: Yahoo Finance, tamamlanmış günlük barlar. Seviyeler mekanik 20 seans uçlarıdır; tahmin değildir.")
+                else:st.caption("Endeks teknik verisi eksik veya seansla uyumsuz.")
+            except Exception:
+                st.caption("Endeks teknik verisi şu anda alınamadı.")
 
     valid=r.get("status") in ("CANDIDATES","NO_QUALIFYING_CANDIDATES")
     if intra:
@@ -269,14 +271,20 @@ elif page=="Öneri arşivi":
                 rows.append({"İşlem günü":n,"Durum":v.get("status","PENDING"),"Sepet":pct(v.get("net_proxy")),"BIST":pct(v.get("benchmark")),"Fark":pct(v.get("excess"))})
             st.dataframe(pd.DataFrame(rows),hide_index=True,width="stretch")
 elif page=="Deney laboratuvarı":
+    from lab_view_xtony import lab_view
     lab_view(read("lab.json"))
 elif page=="Sanal portföy":
+    from lab_view_xtony import paper_view
     paper_view(read("paper_experimental.json"))
 elif page=="Strateji ligi":
+    from league_view_xtony import view as league_view
     league_view(read("league.json"))
 elif page=="Kombinasyon keşfi":
+    from discovery_view_xtony import view as discovery_view
     discovery_view(read("discovery_summary.json"))
 elif page=="Puan optimizasyonu":
+    import study_view
+    from score_view_xtony import view as score_view
     studies=sorted((ROOT/"studies").glob("v*-????-??-??.json"),key=lambda p:(p.name[-15:],p.name))
     if studies:study_view.weekly(read(str(studies[-1].relative_to(ROOT))))
     st.divider()
