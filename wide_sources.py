@@ -6,6 +6,7 @@ from datetime import date, timedelta
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import re
 import sqlite3
@@ -15,6 +16,7 @@ import numpy as np
 import pandas as pd
 import tony
 from macro_v23 import fetch, parse_fred
+from bist_secondary_xtony import load_bist_directory, cross_validate, merge_missing_tail
 
 ECB = "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip"
 VIX = "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv"
@@ -217,12 +219,18 @@ def snapshot(out, db):
         "cols": COLS,
         "yfinance": yf.__version__,
     }
+    secondary_dir = Path(os.environ.get('XTONY_BIST_DIR', 'data/bist_secondary'))
+    secondary = load_bist_directory(secondary_dir, as_of=end)
+    info['bist_secondary'] = {'directory': str(secondary_dir), 'symbols': len(secondary)}
+    print('BIST secondary symbols:', len(secondary), flush=True)
     begin = time.monotonic()
     ledger_frames = {}
     need_remote = []
     for symbol in syms:
         f = tony.load(db, symbol).loc[:end]
         ledger_frames[symbol] = f
+        if symbol in secondary:
+            f, _ = merge_missing_tail(f, secondary[symbol], idx.index)
         if f.empty or f.index[-1] != end:
             need_remote.append(symbol)
 
@@ -238,6 +246,11 @@ def snapshot(out, db):
             r = {"source": "ledger"}
             try:
                 f = ledger_frames[symbol]
+                if symbol in secondary:
+                    r['bist_validation'] = cross_validate(f, secondary[symbol])
+                    f, used = merge_missing_tail(f, secondary[symbol], idx.index)
+                    if used:
+                        r['source'] = 'ledger_bist_tail'
                 if not f.empty and f.index[-1] != end and symbol in batch_frames:
                     repaired = repair_tail(f, batch_frames[symbol], idx.index)
                     if not repaired.empty and repaired.index[-1] == end:
@@ -297,6 +310,11 @@ def snapshot(out, db):
                             r["tail_used"] = f.index[-1] == end
                         except Exception as err:
                             r["tail_error"] = str(err)[:120]
+                if symbol in secondary:
+                    r['bist_validation_final'] = cross_validate(f, secondary[symbol])
+                    f, used = merge_missing_tail(f, secondary[symbol], idx.index)
+                    if used:
+                        r['source'] = 'bist_tail'
                 if f.empty:
                     raise ValueError("No history")
                 r.update(
