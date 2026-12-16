@@ -69,6 +69,16 @@
       "regime": "DOWN",
       "daily_return": 0.0008288627625063771,
       "daily_excess": 0.005566058965759013
+    },
+    {
+      "session": "2026-12-16",
+      "symbol": "HKTM.IS",
+      "first_seen_utc": "2026-12-16T12:20:41.148579+00:00",
+      "bar_end": "2026-12-16T15:15:00+03:00",
+      "score": 83.33,
+      "regime": "DOWN",
+      "daily_return": 0.016091956710932998,
+      "daily_excess": 0.026788871600478936
     }
   ]
 }
