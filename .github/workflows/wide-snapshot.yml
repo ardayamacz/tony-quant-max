@@ -1,0 +1,71 @@
+name: XTONY private long panel
+on:
+  push:
+    branches: ['research/xtony-v71-20261216']
+    paths: ['.github/workflows/wide-snapshot.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install -q -r requirements.txt
+      - name: Validate and align to the dated universe without modifying accounts
+        run: |
+          python wide_sources.py
+          sha256sum data/wide/*
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: private-sample-0
+          path: |
+            data/wide/prices0.npz
+            data/wide/*.csv
+            data/wide/snapshot.json
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: private-sample-1
+          path: |
+            data/wide/prices1.npz
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: private-sample-2
+          path: |
+            data/wide/prices2.npz
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: private-sample-3
+          path: |
+            data/wide/prices3.npz
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: private-sample-4
+          path: |
+            data/wide/prices4.npz
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
