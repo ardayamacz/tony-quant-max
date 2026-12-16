@@ -47,7 +47,8 @@ def table(rows):
     labels={k:v for k,v in labels.items() if k in f.columns}
     view=f[list(labels)].rename(columns=labels)
     st.dataframe(view,hide_index=True,width="stretch",column_config={"Puan":st.column_config.ProgressColumn("XTONY puanı",min_value=0,max_value=100,format="%.1f")})
-    st.download_button("Aday listesi CSV",view.to_csv(index=False).encode("utf-8"),"xtony_candidates.csv",key="download-candidates")
+    with st.expander("Veriyi dışa aktar"):
+        st.download_button("CSV indir",view.to_csv(index=False).encode("utf-8"),"xtony_candidates.csv",key="download-candidates")
 
 @st.cache_data(ttl=1800,show_spinner=False)
 def company(symbol):
@@ -113,13 +114,37 @@ def candidate_view(r,intraday=False,archived=False):
         company_view(chosen)
 
 st.markdown("""<style>
-.block-container {padding-top:2rem;padding-bottom:2rem;max-width:1550px;}
-@media(max-width:768px){.block-container{padding-left:1rem;padding-right:1rem;padding-top:3.5rem;} [data-testid="stMetricValue"]{font-size:1.3rem;} [data-testid="stHorizontalBlock"]{flex-wrap:wrap;} div[role="radiogroup"]{gap:.35rem .6rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));} div[role="radiogroup"] label{min-height:36px;} div[role="radiogroup"] label p{font-size:.86rem;line-height:1.25;}}
+.stApp {background:#0b0d10;}
+.block-container {padding-top:2.8rem;padding-bottom:3rem;max-width:1320px;}
+.xt-brand {font-size:1.8rem;font-weight:750;letter-spacing:-.065em;color:#f5f5f4;line-height:1.1;}
+.xt-kicker {font-size:.68rem;letter-spacing:.19em;text-transform:uppercase;color:#9ca3af;margin-bottom:.55rem;}
+.xt-sub {font-size:.82rem;color:#9ca3af;margin:.6rem 0 1.3rem;}
+[data-testid="stMetric"] {background:#121519;border:1px solid #252a30;border-radius:14px;padding:1rem 1.1rem;}
+[data-testid="stMetricValue"] {font-size:clamp(1.3rem,3vw,2.15rem);font-weight:550;letter-spacing:-.045em;font-variant-numeric:tabular-nums;}
+[data-testid="stMetricLabel"] {color:#a1a1aa;}
+[data-testid="stExpander"] details {border:1px solid #272b31;border-radius:12px;}
+[data-testid="stDataFrame"] {border-radius:12px;overflow:hidden;}
+[data-testid="stSegmentedControl"] button {border-radius:8px;font-weight:550;}
+[data-testid="stSelectbox"] [data-baseweb="select"] > div {border-radius:9px;}
+.stButton button,.stDownloadButton button {border-radius:9px;}
+@media(max-width:768px){
+.block-container{padding-left:1rem;padding-right:1rem;padding-top:2.6rem;}
+[data-testid="stHorizontalBlock"]:has([data-testid="stMetric"]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;}
+[data-testid="stHorizontalBlock"]:has([data-testid="stMetric"]) > div{width:100%!important;min-width:0!important;}
+[data-testid="stMetric"]{padding:.8rem;}
+[data-testid="stSegmentedControl"] button{font-size:.8rem;padding:.35rem .5rem;}
+}
 </style>""",unsafe_allow_html=True)
-st.markdown("### XTONY  ·  BIST araştırma terminali")
-st.caption("V7  ·  BIST 100 düşerken pozitif kalan hisselerin takibi")
-st.caption("Resmî olmayan fiyat verisi · Araştırma adayları · Gerçek zamanlı emir veya onaylı alım önerisi değil.")
-page=st.radio("Terminal",["Kapanış radarı","Seans içi fırsat","Öneri arşivi","XTONY endeksi & başarı","Deney laboratuvarı","Sanal portföy","Strateji ligi","Kombinasyon keşfi","Puan optimizasyonu"],horizontal=True,label_visibility="collapsed")
+st.markdown('<div class="xt-kicker">Market intelligence / BIST</div><div class="xt-brand">XTONY<span style="color:#6ee7b7">.</span></div><div class="xt-sub">Nicel araştırma terminali · V7</div>',unsafe_allow_html=True)
+sections={
+    "Piyasa":["Kapanış radarı","Seans içi fırsat"],
+    "Performans":["XTONY endeksi & başarı","Öneri arşivi"],
+    "Stratejiler":["Sanal portföy","Strateji ligi"],
+    "Araştırma":["Deney laboratuvarı","Kombinasyon keşfi","Puan optimizasyonu"],
+}
+section=st.segmented_control("Ana bölüm",list(sections),default="Piyasa",selection_mode="single",label_visibility="collapsed",key="xt_section") or "Piyasa"
+page=st.segmented_control("Görünüm",sections[section],default=sections[section][0],selection_mode="single",label_visibility="collapsed",key="xt_view_"+section) or sections[section][0]
+st.caption("Resmî olmayan fiyat verisi · Araştırma amaçlı · Gerçek zamanlı emir veya onaylı alım önerisi değil.")
 expected=completed_session(now)
 health=read("health.json")
 if health and health.get("as_of")!=expected:st.warning(f"Son denetlenen seans {health.get('as_of')}. Beklenen kapanış {expected}.")
