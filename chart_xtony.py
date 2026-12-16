@@ -12,9 +12,13 @@ def candidate_history(symbol,session):
     import yfinance as yf
     end=(pd.Timestamp(session)+pd.Timedelta(days=1)).date().isoformat()
     start=(pd.Timestamp(session)-pd.Timedelta(days=550)).date().isoformat()
-    f=yf.Ticker(symbol).history(start=start,end=end,auto_adjust=False,actions=False,timeout=12)
+    f=yf.Ticker(symbol).history(start=start,end=end,auto_adjust=False,actions=False,timeout=10)
+    if f is None or f.empty:
+        return pd.DataFrame(columns=["open","high","low","close","adj_close","volume"])
     f=f.rename(columns={"Open":"open","High":"high","Low":"low","Close":"close","Adj Close":"adj_close","Volume":"volume"})
     cols=["open","high","low","close","adj_close","volume"]
+    if any(col not in f.columns for col in cols):
+        return pd.DataFrame(columns=cols)
     f=f[cols].apply(pd.to_numeric,errors="coerce").dropna()
     f=f[np.isfinite(f).all(axis=1)&(f[cols[:5]]>0).all(axis=1)&(f.volume>=0)]
     f.index=pd.to_datetime(f.index).strftime("%Y-%m-%d")
