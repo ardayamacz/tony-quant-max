@@ -29,6 +29,63 @@ def pct(v):return f"{v*100:+.2f}%" if isinstance(v,(float,int)) else "—"
 def local_time(value):
     try:return datetime.fromisoformat(value).astimezone(TZ).strftime("%d.%m.%Y %H:%M")
     except (ValueError,TypeError):return "—"
+XTONY_WEIGHTS = {
+    "daily_excess": ("Günlük BIST farkı", 0.25),
+    "relative_20": ("20g göreli güç", 0.25),
+    "down_hit_rate": ("Düşüşte pozitif %", 0.25),
+    "down_excess": ("Düşüş günü farkı", 0.15),
+    "volume_ratio": ("Hacim oranı", 0.10),
+}
+
+def live_track_record_strip(history_data):
+    perf = history_data.get("performance", {})
+    observed = int(perf.get("observed_sessions", 0) or 0)
+    cohorts = int(perf.get("cohorts", len(history_data.get("baskets", []))) or 0)
+    stats = perf.get("stats", {})
+    h1, h5 = stats.get("1", {}), stats.get("5", {})
+    if observed <= 0:
+        st.caption(f"Canlı karne: {cohorts} sepet donduruldu · İleriye dönük 1–20g gözlemler birikmeye devam ediyor.")
+        return
+    st.caption(f"Canlı karne ({observed} gözlemlenen seans): 1g ort. BIST farkı {pct(h1.get('mean_excess'))} · 5g ort. BIST farkı {pct(h5.get('mean_excess'))} · Düşüşte pozitif oranı {pct(h1.get('positive_in_down_market_fraction'))}")
+
+def delta_summary(rows, current_session, history_data, archive_data):
+    current_syms = [str(r.get("symbol", "")).removesuffix(".IS") for r in rows if r.get("symbol")]
+    if not current_syms:
+        return
+    prior_syms = []
+    actual = archive_data.get("actual", {}) if isinstance(archive_data, dict) else {}
+    prior_dates = sorted(d for d in actual if d < str(current_session))
+    if prior_dates:
+        prior_syms = [str(c.get("symbol", "")).removesuffix(".IS") for c in actual[prior_dates[-1]].get("candidates", [])]
+    elif isinstance(history_data, dict):
+        baskets = sorted((b for b in history_data.get("baskets", []) if b.get("session", "") < str(current_session)), key=lambda b: b.get("session", ""))
+        if baskets:
+            prior_syms = [str(s).removesuffix(".IS") for s in baskets[-1].get("symbols", [])]
+    if not prior_syms:
+        return
+    cur_set, prev_set = set(current_syms), set(prior_syms)
+    entered = [s for s in current_syms if s not in prev_set]
+    retained = [s for s in current_syms if s in prev_set]
+    exited = [s for s in prior_syms if s not in cur_set]
+    st.caption(f"Önceki seansa göre değişim — Yeni giren ({len(entered)}): {', '.join(entered) if entered else 'Yok'} · Korunan ({len(retained)}): {', '.join(retained) if retained else 'Yok'} · Çıkan ({len(exited)}): {', '.join(exited[:8]) if exited else 'Yok'}")
+
+def score_breakdown_view(item):
+    rows = []
+    for key, (label, weight) in XTONY_WEIGHTS.items():
+        val = item.get(key)
+        if not isinstance(val, (int, float)) or pd.isna(val):
+            formatted = "—"
+        elif key == "volume_ratio":
+            formatted = f"{val:.2f}x"
+        elif key == "down_hit_rate":
+            formatted = f"%{val * 100:.1f}"
+        else:
+            formatted = f"{val * 100:+.2f}%"
+        rows.append({"Bileşen": label, "Ağırlık": f"%{int(weight * 100)}", "Gözlenen değer": formatted})
+    with st.expander("Neden bu puanı aldı? (5 bileşenli XTONY kırılımı)", expanded=False):
+        st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+        st.caption("XTONY puanı, o gün kriterleri geçen hisseler arasında bu 5 metriğin yüzdelik sıralama ağırlıklarıyla hesaplanır.")
+
 def table(rows):
     if not rows:st.info("Bu kayıtta aday hisse yok.");return
     f=pd.DataFrame(rows)
@@ -87,7 +144,7 @@ def company_view(symbol):
         with st.expander("Eksik veri / kaynak hatası"):st.write(d["errors"])
     st.caption(" ".join(d["limitations"]))
 
-def candidate_view(r,intraday=False,archived=False):
+def candidate_view(r,intraday=False,archived=False,history_data=None,archive_data=None):
     rows=r.get("candidates",[])
     quality={}
     if not archived and not intraday:
@@ -97,12 +154,15 @@ def candidate_view(r,intraday=False,archived=False):
             rows=[dict(x,quality_score=scores.get(x["symbol"])) for x in rows]
             st.caption("Yeni kalite puanı sabit 0–100 ölçeğinde deneysel ölçümdür. Orijinal XTONY sıralaması değiştirilmedi.")
     if not rows:st.info("Bu seans için kriterleri geçen kayıt yok.");return
+    if not archived and not intraday:
+        delta_summary(rows, r.get('session', ''), history_data or {}, archive_data or {})
     table(rows)
     choices={x["symbol"]:x for x in rows}
     chosen=st.selectbox("Aday incele",list(choices))
     item=choices[chosen]
     if item.get("reasons"):st.caption("Seçim gerekçeleri: "+" · ".join(item["reasons"]))
     else:st.caption("Seçim ölçütleri: pozitif günlük getiri, göreli güç, düşüş seansı dayanıklılığı ve likidite.")
+    score_breakdown_view(item)
     if not archived and not intraday:
         import study_view
         study_view.detail(item,r,quality,read("league_summary.json"))
@@ -171,6 +231,8 @@ history=read("history.json") if page in ("Öneri arşivi","XTONY endeksi & başa
 archive=read("archive.json") if page=="Öneri arşivi" else {}
 if page in ("Kapanış radarı","Seans içi fırsat"):
     intra=page.startswith("Seans")
+    if not intra and history:
+        live_track_record_strip(history)
     r=read("intraday.json" if intra else "latest.json")
     if not r:st.info("Bu radar için henüz rapor yok.");st.stop()
     if not intra and health.get("radar_generated")==r.get("generated_utc") and health:
@@ -232,7 +294,7 @@ if page in ("Kapanış radarı","Seans içi fırsat"):
     else:
         if r.get("regime")=="DOWN":st.caption("Negatif piyasa · Pozitif ve göreli güçlü hisseler")
         else:st.caption("Piyasa yatay/pozitif · Önceki düşüş seanslarında dayanıklı hisseler")
-        candidate_view(r,intraday=intra)
+        candidate_view(r,intraday=intra,history_data=history,archive_data=archive)
     if intra:
         events=read("intraday_events.json").get("events",[])
         current=[e for e in events if e.get("session")==now.date().isoformat()]
