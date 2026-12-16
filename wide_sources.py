@@ -1,6 +1,7 @@
 """Read-only XTONY broad-universe snapshot for private offline research."""
 
 import argparse
+from collections import Counter
 from datetime import date, timedelta
 import hashlib
 import io
@@ -108,12 +109,14 @@ def macro(end):
 def repair_tail(f, short, calendar):
     day = calendar[-1]
     common = f.index.intersection(short.index).intersection(calendar).sort_values()
+    recent_floor = calendar[-min(10, len(calendar))]
     if (
         f.empty
+        or short.empty
         or day in f.index
         or day not in short.index
         or len(common) < 5
-        or common[-1] != calendar[-2]
+        or common[-1] < recent_floor
     ):
         return f
     if not np.allclose(
@@ -130,6 +133,48 @@ def repair_tail(f, short, calendar):
     if short.at[day, "volume"] <= 0:
         return f
     return pd.concat([f, short.loc[[day], COLS]]).sort_index()
+
+
+def _batch_recent(yf, symbols, end, chunk_size=50):
+    """Fetch 1mo daily OHLCV in small batches to avoid per-symbol rate limits."""
+    out = {}
+    for i in range(0, len(symbols), chunk_size):
+        chunk = symbols[i : i + chunk_size]
+        if not chunk:
+            continue
+        try:
+            raw = yf.download(
+                chunk,
+                period="1mo",
+                group_by="ticker",
+                auto_adjust=False,
+                actions=False,
+                threads=False,
+                progress=False,
+                timeout=15,
+            )
+            if raw is None or raw.empty:
+                continue
+            if isinstance(raw.columns, pd.MultiIndex):
+                level0 = set(raw.columns.get_level_values(0))
+                for sym in chunk:
+                    if sym not in level0:
+                        continue
+                    sub = raw[sym].dropna(how="all")
+                    if sub.empty or not sub.index.is_unique:
+                        continue
+                    norm = tony.normalize(sub).loc[:end]
+                    if not norm.empty:
+                        out[sym] = norm
+            elif len(chunk) == 1:
+                sub = raw.dropna(how="all")
+                if not sub.empty and sub.index.is_unique:
+                    norm = tony.normalize(sub).loc[:end]
+                    if not norm.empty:
+                        out[chunk[0]] = norm
+        except Exception as exc:
+            print("Batch chunk warning:", str(exc)[:120], flush=True)
+    return out
 
 
 def snapshot(out, db):
@@ -162,15 +207,34 @@ def snapshot(out, db):
         "cols": COLS,
         "yfinance": yf.__version__,
     }
-    # Probe a second Yahoo request shape; do not treat it as independent data.
-    # A period-based request may avoid stale historical range responses.
     begin = time.monotonic()
+    ledger_frames = {}
+    need_remote = []
+    for symbol in syms:
+        f = tony.load(db, symbol).loc[:end]
+        ledger_frames[symbol] = f
+        if f.empty or f.index[-1] != end:
+            need_remote.append(symbol)
+
+    batch_frames = _batch_recent(yf, need_remote, end) if need_remote else {}
+    print(
+        f"Batch recent fetched {len(batch_frames)}/{len(need_remote)} missing symbols in {round(time.monotonic() - begin, 1)}s",
+        flush=True,
+    )
+
     for j, group in enumerate(np.array_split(np.array(syms), 5)):
         values = np.full((len(group), len(COLS), len(idx)), np.nan)
         for n, symbol in enumerate(group.tolist()):
             r = {"source": "ledger"}
             try:
-                f = tony.load(db, symbol).loc[:end]
+                f = ledger_frames[symbol]
+                if not f.empty and f.index[-1] != end and symbol in batch_frames:
+                    repaired = repair_tail(f, batch_frames[symbol], idx.index)
+                    if not repaired.empty and repaired.index[-1] == end:
+                        f = repaired
+                        r["source"] = "ledger_batch_tail"
+                        r["period_tail_used"] = True
+
                 if f.empty or f.index[-1] != end:
                     r["source"] = "yfinance"
                     if time.monotonic() - begin > 530:
@@ -185,8 +249,6 @@ def snapshot(out, db):
                     if not raw.index.is_unique:
                         raise ValueError("duplicate date")
                     downloaded = tony.normalize(raw).loc[:end]
-                    # Preserve validated ledger history when the remote feed is empty
-                    # or older; never manufacture a missing closing session.
                     if not downloaded.empty and (
                         f.empty or downloaded.index[-1] >= f.index[-1]
                     ):
@@ -197,6 +259,10 @@ def snapshot(out, db):
                         downloaded.index[-1] if not downloaded.empty else None
                     )
                     r["rejected_or_outside_cutoff"] = len(raw) - len(f)
+
+                    if not f.empty and f.index[-1] != end and symbol in batch_frames:
+                        f = repair_tail(f, batch_frames[symbol], idx.index)
+                        r["batch_tail_used"] = f.index[-1] == end
                     if (
                         not f.empty
                         and f.index[-1] != end
@@ -218,12 +284,6 @@ def snapshot(out, db):
                                 )
                             ).loc[:end]
                             f = repair_tail(f, short, idx.index)
-                            if f.index[-1] != end and time.monotonic() - begin < 480:
-                                recent = tony.normalize(yf.Ticker(symbol).history(
-                                    period="1mo", auto_adjust=False, actions=False, timeout=8
-                                )).loc[:end]
-                                f = repair_tail(f, recent, idx.index)
-                                r["period_tail_used"] = f.index[-1] == end
                             r["tail_used"] = f.index[-1] == end
                         except Exception as err:
                             r["tail_error"] = str(err)[:120]
@@ -255,10 +315,21 @@ def snapshot(out, db):
     (out / "snapshot.json").write_text(json.dumps(info, indent=2))
     usable = sum(row.get("last") == end for row in info["symbols"].values())
     print("Fresh", usable, "of", len(syms), flush=True)
-    from collections import Counter
-    print("Last session distribution:", dict(Counter(str(row.get("last", "missing")) for row in info["symbols"].values())), flush=True)
-    print("Source distribution:", dict(Counter(row.get("source", "unknown") for row in info["symbols"].values())), flush=True)
-    print("Errors:", dict(Counter(row["error"] for row in info["symbols"].values() if "error" in row)), flush=True)
+    print(
+        "Last session distribution:",
+        dict(Counter(str(row.get("last", "missing")) for row in info["symbols"].values())),
+        flush=True,
+    )
+    print(
+        "Source distribution:",
+        dict(Counter(row.get("source", "unknown") for row in info["symbols"].values())),
+        flush=True,
+    )
+    print(
+        "Errors:",
+        dict(Counter(row["error"] for row in info["symbols"].values() if "error" in row)),
+        flush=True,
+    )
     if usable < len(syms) * 0.9:
         raise RuntimeError("Insufficient coverage")
 
