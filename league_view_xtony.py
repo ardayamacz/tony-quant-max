@@ -11,20 +11,36 @@ from portfolio_analytics_xtony import (
 from stats_reliability_xtony import build_strategy_reliability_card
 
 
-def pct(v):
-    return f"{v * 100:+.2f}%" if isinstance(v, (float, int)) else "—"
+from ui_kit_xtony import number, pct, render_kpi_strip, short_date
 
 
 def tr(v):
-    return f"{v:,.2f} TL" if isinstance(v, (float, int)) else "—"
+    return f"{number(v)} TL" if isinstance(v, (float, int)) else "—"
 
+
+def selection_details(d, k, account):
+    cs = d.get("cohorts", [])
+    if cs:
+        day = st.selectbox("Kayıtlı seçim tarihi", [c["session"] for c in cs[::-1]])
+        cohort = next(c for c in cs if c["session"] == day)
+        syms = cohort["strategies"].get(k, [])
+        st.write("Seçilen hisseler · " + (", ".join(x.removesuffix(".IS") for x in syms) if syms else "Aday yok"))
+        if k.startswith("CANDLE"):
+            st.caption("Bir sonraki kapanış teyidinden sonraki açılış beklenir.")
+        if k.startswith("REGIME_"):
+            st.caption("Sinyal seansı rejimi: " + cohort.get("setup_regime", "UNKNOWN"))
+
+    with st.expander("İşlemler ve risk denetimi"):
+        if account["orders"]:
+            st.dataframe(pd.DataFrame(account["orders"]), hide_index=True, width="stretch")
+        if account["sessions"]:
+            st.dataframe(pd.DataFrame(account["sessions"]), hide_index=True, width="stretch")
+        st.json(account["review"])
+        st.json(account["rules"])
 
 def view(d):
-    st.subheader("XTONY · Strateji ligi (103 Sanal Portföy)")
-    st.caption(
-        "Bağımsız sanal hesaplar, aynı risk ve işlem maliyeti kuralları. "
-        "Tüm sonuçlar ileriye dönük varsayımsal günlük işlemlerdir; yatırım tavsiyesi veya gerçek gerçekleşme değildir."
-    )
+    st.subheader("Strateji ligi")
+    st.caption("Her strateji ayrı bir sanal hesapta aynı risk ve maliyet kurallarıyla izlenir.")
     if not d or not d.get("accounts"):
         st.info("İlk lig kaydı henüz üretilmedi.")
         return
@@ -33,16 +49,28 @@ def view(d):
     rows = d["scoreboard"]
     ready = [r for r in rows if r.get("evidence") == "PRELIMINARY_ONLY"]
 
-    a, b, c = st.columns(3)
-    a.metric("Bağımsız hesap", len(accounts))
-    b.metric("Her hesap başlangıcı", "100.000 TL")
-    c.metric("Ön incelemeye yeterli", len(ready))
-    st.caption(
-        f"Son kayıt: {d.get('as_of')} · Sürüm: {d.get('version')} · Dondurulan seçim günü: {len(d.get('cohorts', []))}"
-    )
+    render_kpi_strip([
+        dict(label="Sanal hesap", value=len(accounts)),
+        dict(label="İlk bakiye", value=number(accounts["BASE"]["initial_cash"], 0) + " ₺"),
+        dict(label="Seçim günü", value=len(d.get("cohorts", []))),
+        dict(label="Ön incelemeye hazır", value=len(ready)),
+    ])
+    st.caption(f"Son kayıt · {short_date(d.get('as_of'))}")
+    if not any(a.get("sessions") or a.get("blocked") or a.get("orders") for a in accounts.values()):
+        st.write("İlk seans bekleniyor")
+        st.caption("Hesapların getirileri ilk seans tamamlanınca görünecek. Şimdilik her stratejinin seçtiği hisseleri inceleyebilirsin.")
+        k = st.selectbox("Strateji hesabı", list(accounts))
+        if k == "BASE":
+            st.caption("BASE hesabı kapanış radarının ilk üç adayını izler.")
+        else:
+            st.caption(d.get("definitions", {}).get(k, ""))
+        selection_details(d, k, accounts[k])
+        with st.expander("Lig yöntemi ve eleme kriterleri"):
+            st.write(d.get("policy", ""))
+        return
 
     # 1. Stability shortlist & Pareto frontier
-    with st.expander("İstikrar Kısa Listesi & Pareto Sınırı", expanded=False):
+    with st.expander("İstikrarlı stratejiler ve risk karşılaştırması", expanded=False):
         shortlist = d.get("stability_shortlist") or []
         if not shortlist:
             from walk_forward_xtony import filter_surviving_portfolios
@@ -62,7 +90,7 @@ def view(d):
         if shortlist:
             st.dataframe(pd.DataFrame(shortlist), hide_index=True, width="stretch")
         else:
-            st.info("60 ortak seans ve istikrar eşiğini geçen strateji henüz yok (INSUFFICIENT_DATA).")
+            st.info("60 ortak seans ve istikrar eşiğini geçen strateji henüz yok.")
 
         pareto = pareto_frontier(rows, return_key="total_net", dd_key="max_drawdown")
         if pareto:
@@ -86,7 +114,7 @@ def view(d):
     # 2. Regime Leaders (DOWN / FLAT / UP)
     reg_leaders = d.get("regime_leaders", {})
     if reg_leaders:
-        with st.expander("Piyasa Rejimi Liderleri (DOWN / FLAT / UP)", expanded=False):
+        with st.expander("Piyasa yönüne göre sıralama", expanded=False):
             cols = st.columns(3)
             for idx, reg_key in enumerate(("DOWN", "FLAT", "UP")):
                 with cols[idx]:
@@ -208,27 +236,10 @@ def view(d):
                 else:
                     st.info("0.85 eşiği üzerinde neredeyse özdeş portföy çifti bulunmadı.")
         else:
-            st.info("Korelasyon analizi için yeterli ortak seans henüz oluşmadı (INSUFFICIENT_DATA).")
+            st.info("Korelasyon analizi için yeterli ortak seans henüz oluşmadı.")
 
 
-    cs = d.get("cohorts", [])
-    if cs:
-        day = st.selectbox("Dondurulmuş sinyal tarihi", [c["session"] for c in cs[::-1]])
-        cohort = next(c for c in cs if c["session"] == day)
-        syms = cohort["strategies"].get(k, [])
-        st.write("Seçim: " + (", ".join(syms) if syms else "Aday yok"))
-        if k.startswith("CANDLE"):
-            st.caption("Bir sonraki kapanış teyidinden sonraki açılış beklenir.")
-        if k.startswith("REGIME_"):
-            st.caption("Sinyal seansı rejimi: " + cohort.get("setup_regime", "UNKNOWN"))
-
-    with st.expander("İşlemler ve risk denetimi"):
-        if account["orders"]:
-            st.dataframe(pd.DataFrame(account["orders"]), hide_index=True, width="stretch")
-        if account["sessions"]:
-            st.dataframe(pd.DataFrame(account["sessions"]), hide_index=True, width="stretch")
-        st.json(account["review"])
-        st.json(account["rules"])
+    selection_details(d, k, account)
 
     st.subheader("Hisse × strateji performansı")
     stats = d.get("stock_stats", [])
