@@ -1,4 +1,5 @@
 import unittest
+from pathlib import Path
 from streamlit.testing.v1 import AppTest
 
 PAGES = [
@@ -9,7 +10,7 @@ PAGES = [
 
 class TestAppE2E(unittest.TestCase):
     def test_all_nine_terminal_screens_render_without_exception(self):
-        at = AppTest.from_file("app.py", default_timeout=15)
+        at = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"), default_timeout=15)
         at.run()
         self.assertFalse(at.exception, f"Default page raised: {at.exception}")
         for page in PAGES:
