@@ -109,6 +109,16 @@
       "regime": "UP",
       "daily_return": 0.02352938866532872,
       "daily_excess": 0.014971166277404135
+    },
+    {
+      "session": "2026-12-17",
+      "symbol": "BAHKM.IS",
+      "first_seen_utc": "2026-12-17T10:20:49.308843+00:00",
+      "bar_end": "2026-12-17T13:15:00+03:00",
+      "score": 82.5,
+      "regime": "UP",
+      "daily_return": 0.023756922937888447,
+      "daily_excess": 0.002980485806517663
     }
   ]
 }
