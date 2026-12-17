@@ -1,39 +1,23 @@
 {
   "name": "XTONY intraday",
   "mode": "DELAYED_15_MIN",
-  "generated_utc": "2026-12-17T11:15:31.978264+00:00",
+  "generated_utc": "2026-12-17T12:11:32.941713+00:00",
   "session": "2026-12-17",
   "prior_session": "2026-12-16",
-  "status": "CANDIDATES",
+  "status": "NO_QUALIFYING_CANDIDATES",
   "requested": 575,
   "prefiltered": 14,
   "fresh_equities": 14,
-  "market_return": 0.019249547893222196,
+  "market_return": 0.018296952140476774,
   "regime": "UP",
-  "bar_end": "2026-12-17T14:00:00+03:00",
-  "candidates": [
-    {
-      "symbol": "KRGYO.IS",
-      "prior_close": 3.4000000953674316,
-      "prior19_factor": 0.9444444959546326,
-      "relative_20": 0.009314522572937967,
-      "down_hit_rate": 0.45454545454545453,
-      "down_excess": 0.0005314416882117648,
-      "median_turnover_try": 43142759.0466274,
-      "down_sessions": 33,
-      "daily_return": 0.02352938866532872,
-      "daily_excess": 0.004279840772106525,
-      "price": 3.4800000190734863,
-      "score": 100.0,
-      "new_today": false
-    }
-  ],
+  "bar_end": "2026-12-17T15:00:00+03:00",
+  "candidates": [],
   "limitations": [
     "Hourly snapshots, not a real-time feed; actual provider delay is unknown",
     "Prior close and 15-minute unadjusted quotes may be affected by corporate actions",
     "Prefilter includes stocks up to 3 percentage points behind on prior 20-day relative return; current approximate 20-day relative strength must turn positive. Other stocks may be missed",
     "Research candidates only, no orders or approved strategy"
   ],
-  "eligible_count": 1,
+  "eligible_count": 0,
   "errors": []
 }
