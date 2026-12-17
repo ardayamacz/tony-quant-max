@@ -1,0 +1,25 @@
+name: XTONY source validation
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'sources_xtony.py'
+      - 'sector_xtony.py'
+      - 'check_sources_xtony.py'
+      - '.github/workflows/xtony-sources.yml'
+permissions:
+  contents: read
+jobs:
+  sources:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install -q -r requirements.txt
+      - run: python check_sources_xtony.py
