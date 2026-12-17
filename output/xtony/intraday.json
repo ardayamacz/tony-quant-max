@@ -1,61 +1,46 @@
 {
   "name": "XTONY intraday",
   "mode": "DELAYED_15_MIN",
-  "generated_utc": "2026-12-17T08:26:08.903114+00:00",
+  "generated_utc": "2026-12-17T09:24:13.661077+00:00",
   "session": "2026-12-17",
   "prior_session": "2026-12-16",
   "status": "CANDIDATES",
   "requested": 575,
   "prefiltered": 14,
   "fresh_equities": 14,
-  "market_return": 0.008558222387924586,
+  "market_return": 0.014097231526003728,
   "regime": "UP",
-  "bar_end": "2026-12-17T11:15:00+03:00",
+  "bar_end": "2026-12-17T12:15:00+03:00",
   "candidates": [
-    {
-      "symbol": "OZYSR.IS",
-      "prior_close": 15.0,
-      "prior19_factor": 1.1244377682477071,
-      "relative_20": 0.18762243012528879,
-      "down_hit_rate": 0.5151515151515151,
-      "down_excess": 0.015795725574941726,
-      "median_turnover_try": 20325065.84147215,
-      "down_sessions": 33,
-      "daily_return": 0.009333356221516986,
-      "daily_excess": 0.0007751338335924007,
-      "price": 15.140000343322754,
-      "score": 72.5,
-      "new_today": true
-    },
     {
       "symbol": "ENTRA.IS",
       "prior_close": 4.5,
       "prior19_factor": 1.0044642814378044,
-      "relative_20": 0.0705470093888162,
+      "relative_20": 0.06757656923458377,
       "down_hit_rate": 0.5151515151515151,
       "down_excess": 0.01272853312409996,
       "median_turnover_try": 26017238.236814976,
       "down_sessions": 33,
-      "daily_return": 0.013333320617675781,
-      "daily_excess": 0.004775098229751196,
-      "price": 4.559999942779541,
-      "score": 70.83,
-      "new_today": true
+      "daily_return": 0.015555593702528236,
+      "daily_excess": 0.001458362176524508,
+      "price": 4.570000171661377,
+      "score": 82.5,
+      "new_today": false
     },
     {
       "symbol": "KRGYO.IS",
       "prior_close": 3.4000000953674316,
       "prior19_factor": 0.9444444959546326,
-      "relative_20": 0.019356581210377977,
+      "relative_20": 0.02248727272561557,
       "down_hit_rate": 0.45454545454545453,
       "down_excess": 0.0005314416882117648,
       "median_turnover_try": 43142759.0466274,
       "down_sessions": 33,
-      "daily_return": 0.02352938866532872,
-      "daily_excess": 0.014971166277404135,
-      "price": 3.4800000190734863,
-      "score": 56.67,
-      "new_today": true
+      "daily_return": 0.032352909414826936,
+      "daily_excess": 0.018255677888823207,
+      "price": 3.509999990463257,
+      "score": 67.5,
+      "new_today": false
     }
   ],
   "limitations": [
@@ -64,6 +49,6 @@
     "Prefilter includes stocks up to 3 percentage points behind on prior 20-day relative return; current approximate 20-day relative strength must turn positive. Other stocks may be missed",
     "Research candidates only, no orders or approved strategy"
   ],
-  "eligible_count": 3,
+  "eligible_count": 2,
   "errors": []
 }
