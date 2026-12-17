@@ -1,45 +1,30 @@
 {
   "name": "XTONY intraday",
   "mode": "DELAYED_15_MIN",
-  "generated_utc": "2026-12-17T10:20:49.308843+00:00",
+  "generated_utc": "2026-12-17T11:15:31.978264+00:00",
   "session": "2026-12-17",
   "prior_session": "2026-12-16",
   "status": "CANDIDATES",
   "requested": 575,
   "prefiltered": 14,
   "fresh_equities": 14,
-  "market_return": 0.020776437131370784,
+  "market_return": 0.019249547893222196,
   "regime": "UP",
-  "bar_end": "2026-12-17T13:15:00+03:00",
+  "bar_end": "2026-12-17T14:00:00+03:00",
   "candidates": [
-    {
-      "symbol": "BAHKM.IS",
-      "prior_close": 181.0,
-      "prior19_factor": 0.9789075498906302,
-      "relative_20": 0.043377042387134135,
-      "down_hit_rate": 0.5151515151515151,
-      "down_excess": 0.00972481985204953,
-      "median_turnover_try": 255900981.82821655,
-      "down_sessions": 33,
-      "daily_return": 0.023756922937888447,
-      "daily_excess": 0.002980485806517663,
-      "price": 185.3000030517578,
-      "score": 82.5,
-      "new_today": true
-    },
     {
       "symbol": "KRGYO.IS",
       "prior_close": 3.4000000953674316,
       "prior19_factor": 0.9444444959546326,
-      "relative_20": 0.016213684450019694,
+      "relative_20": 0.009314522572937967,
       "down_hit_rate": 0.45454545454545453,
       "down_excess": 0.0005314416882117648,
       "median_turnover_try": 43142759.0466274,
       "down_sessions": 33,
-      "daily_return": 0.032352909414826936,
-      "daily_excess": 0.011576472283456152,
-      "price": 3.509999990463257,
-      "score": 67.5,
+      "daily_return": 0.02352938866532872,
+      "daily_excess": 0.004279840772106525,
+      "price": 3.4800000190734863,
+      "score": 100.0,
       "new_today": false
     }
   ],
@@ -49,6 +34,6 @@
     "Prefilter includes stocks up to 3 percentage points behind on prior 20-day relative return; current approximate 20-day relative strength must turn positive. Other stocks may be missed",
     "Research candidates only, no orders or approved strategy"
   ],
-  "eligible_count": 2,
+  "eligible_count": 1,
   "errors": []
 }
