@@ -2,8 +2,8 @@
   "version": "paper-v1",
   "start": "2026-12-15",
   "initial_cash": 100000.0,
-  "cash": 99836.75132835437,
-  "equity": 99836.75132835437,
+  "cash": 99799.34471341563,
+  "equity": 99799.34471341563,
   "peak": 100000.0,
   "positions": [],
   "sessions": [
@@ -14,6 +14,17 @@
       "equity": 99836.75132835437,
       "net_return": -0.0016324867164563273,
       "benchmark_open_close": -0.01930738170227375,
+      "orders": 3,
+      "risk_pause": false,
+      "skips": []
+    },
+    {
+      "day": "2026-12-17",
+      "signal_day": "2026-12-16",
+      "starting_cash": 99836.75132835437,
+      "equity": 99799.34471341563,
+      "net_return": -0.00037467780592848055,
+      "benchmark_open_close": 0.01074550723082579,
       "orders": 3,
       "risk_pause": false,
       "skips": []
@@ -64,6 +75,51 @@
       "exit_reason": "CLOSE_PROXY",
       "planned_risk": 499.55470383046725,
       "status": "HYPOTHETICAL_CLOSED"
+    },
+    {
+      "signal_day": "2026-12-16",
+      "day": "2026-12-17",
+      "symbol": "ENERY.IS",
+      "quantity": 617,
+      "entry": 16.15999984741211,
+      "exit": 16.260000228881836,
+      "stop": 15.534330155017463,
+      "debit": 9980.690625759124,
+      "credit": 10022.387721078872,
+      "pnl": 41.69709531974877,
+      "exit_reason": "CLOSE_PROXY",
+      "planned_risk": 405.59360181899456,
+      "status": "HYPOTHETICAL_CLOSED"
+    },
+    {
+      "signal_day": "2026-12-16",
+      "day": "2026-12-17",
+      "symbol": "OZYSR.IS",
+      "quantity": 477,
+      "entry": 15.100000381469727,
+      "exit": 15.149999618530273,
+      "stop": 14.08461328660544,
+      "debit": 7209.902882143019,
+      "credit": 7219.323268220902,
+      "pnl": 9.42038607788254,
+      "exit_reason": "CLOSE_PROXY",
+      "planned_risk": 498.26070496993543,
+      "status": "HYPOTHETICAL_CLOSED"
+    },
+    {
+      "signal_day": "2026-12-16",
+      "day": "2026-12-17",
+      "symbol": "HKTM.IS",
+      "quantity": 360,
+      "entry": 13.0600004196167,
+      "exit": 12.84000015258789,
+      "stop": 11.699819211752704,
+      "debit": 4706.301751213074,
+      "credit": 4617.777654876709,
+      "pnl": -88.52409633636489,
+      "exit_reason": "CLOSE_PROXY",
+      "planned_risk": 498.57876989833096,
+      "status": "HYPOTHETICAL_CLOSED"
     }
   ],
   "status": "ACTIVE_EXPERIMENTAL",
@@ -80,12 +136,12 @@
   },
   "pending": [
     {
-      "signal_day": "2026-12-16",
-      "published": "2026-12-16T17:01:29.288831+00:00",
+      "signal_day": "2026-12-17",
+      "published": "2026-12-17T17:01:26.814756+00:00",
       "symbols": [
-        "ENERY.IS",
-        "OZYSR.IS",
-        "HKTM.IS"
+        "ENTRA.IS",
+        "BAHKM.IS",
+        "DMRGD.IS"
       ],
       "status": "WAITING_NEXT_SESSION"
     }
@@ -93,5 +149,5 @@
   "broker_connected": false,
   "note": "Only hypothetical next-open entries, same-day stop or close exits. 10 bps each side. Daily OHLC cannot verify liquidity, auction fills, order queues or price limits. No overnight positions. No real orders. No approved strategy.",
   "blocked": null,
-  "as_of": "2026-12-16"
+  "as_of": "2026-12-17"
 }
