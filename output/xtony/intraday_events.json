@@ -79,6 +79,36 @@
       "regime": "DOWN",
       "daily_return": 0.016091956710932998,
       "daily_excess": 0.026788871600478936
+    },
+    {
+      "session": "2026-12-17",
+      "symbol": "OZYSR.IS",
+      "first_seen_utc": "2026-12-17T08:26:08.903114+00:00",
+      "bar_end": "2026-12-17T11:15:00+03:00",
+      "score": 72.5,
+      "regime": "UP",
+      "daily_return": 0.009333356221516986,
+      "daily_excess": 0.0007751338335924007
+    },
+    {
+      "session": "2026-12-17",
+      "symbol": "ENTRA.IS",
+      "first_seen_utc": "2026-12-17T08:26:08.903114+00:00",
+      "bar_end": "2026-12-17T11:15:00+03:00",
+      "score": 70.83,
+      "regime": "UP",
+      "daily_return": 0.013333320617675781,
+      "daily_excess": 0.004775098229751196
+    },
+    {
+      "session": "2026-12-17",
+      "symbol": "KRGYO.IS",
+      "first_seen_utc": "2026-12-17T08:26:08.903114+00:00",
+      "bar_end": "2026-12-17T11:15:00+03:00",
+      "score": 56.67,
+      "regime": "UP",
+      "daily_return": 0.02352938866532872,
+      "daily_excess": 0.014971166277404135
     }
   ]
 }
