@@ -119,6 +119,16 @@
       "regime": "UP",
       "daily_return": 0.023756922937888447,
       "daily_excess": 0.002980485806517663
+    },
+    {
+      "session": "2026-12-17",
+      "symbol": "DMRGD.IS",
+      "first_seen_utc": "2026-12-17T13:37:14.354207+00:00",
+      "bar_end": "2026-12-17T16:30:00+03:00",
+      "score": 100.0,
+      "regime": "UP",
+      "daily_return": 0.0723981916724239,
+      "daily_excess": 0.04985573595262216
     }
   ]
 }

@@ -1,23 +1,39 @@
 {
   "name": "XTONY intraday",
   "mode": "DELAYED_15_MIN",
-  "generated_utc": "2026-12-17T12:11:32.941713+00:00",
+  "generated_utc": "2026-12-17T13:37:14.354207+00:00",
   "session": "2026-12-17",
   "prior_session": "2026-12-16",
-  "status": "NO_QUALIFYING_CANDIDATES",
+  "status": "CANDIDATES",
   "requested": 575,
   "prefiltered": 14,
   "fresh_equities": 14,
-  "market_return": 0.018296952140476774,
+  "market_return": 0.022542455719801735,
   "regime": "UP",
-  "bar_end": "2026-12-17T15:00:00+03:00",
-  "candidates": [],
+  "bar_end": "2026-12-17T16:30:00+03:00",
+  "candidates": [
+    {
+      "symbol": "DMRGD.IS",
+      "prior_close": 6.630000114440918,
+      "prior19_factor": 0.9008152165990639,
+      "relative_20": 0.005587499440094734,
+      "down_hit_rate": 0.48484848484848486,
+      "down_excess": 0.005606402919234795,
+      "median_turnover_try": 178210474.4166155,
+      "down_sessions": 33,
+      "daily_return": 0.0723981916724239,
+      "daily_excess": 0.04985573595262216,
+      "price": 7.110000133514404,
+      "score": 100.0,
+      "new_today": true
+    }
+  ],
   "limitations": [
     "Hourly snapshots, not a real-time feed; actual provider delay is unknown",
     "Prior close and 15-minute unadjusted quotes may be affected by corporate actions",
     "Prefilter includes stocks up to 3 percentage points behind on prior 20-day relative return; current approximate 20-day relative strength must turn positive. Other stocks may be missed",
     "Research candidates only, no orders or approved strategy"
   ],
-  "eligible_count": 0,
+  "eligible_count": 1,
   "errors": []
 }
