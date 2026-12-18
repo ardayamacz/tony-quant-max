@@ -129,6 +129,96 @@
       "regime": "UP",
       "daily_return": 0.0723981916724239,
       "daily_excess": 0.04985573595262216
+    },
+    {
+      "session": "2026-12-18",
+      "symbol": "BAHKM.IS",
+      "first_seen_utc": "2026-12-18T08:25:41.058811+00:00",
+      "bar_end": "2026-12-18T11:15:00+03:00",
+      "score": 67.22,
+      "regime": "UP",
+      "daily_return": 0.06435916467328617,
+      "daily_excess": 0.06375779399286396
+    },
+    {
+      "session": "2026-12-18",
+      "symbol": "ENERY.IS",
+      "first_seen_utc": "2026-12-18T08:25:41.058811+00:00",
+      "bar_end": "2026-12-18T11:15:00+03:00",
+      "score": 61.94,
+      "regime": "UP",
+      "daily_return": 0.0018450606533337854,
+      "daily_excess": 0.001243689972911577
+    },
+    {
+      "session": "2026-12-18",
+      "symbol": "AHGAZ.IS",
+      "first_seen_utc": "2026-12-18T08:25:41.058811+00:00",
+      "bar_end": "2026-12-18T11:15:00+03:00",
+      "score": 61.11,
+      "regime": "UP",
+      "daily_return": 0.0036991431512582995,
+      "daily_excess": 0.003097772470836091
+    },
+    {
+      "session": "2026-12-18",
+      "symbol": "HRKET.IS",
+      "first_seen_utc": "2026-12-18T08:25:41.058811+00:00",
+      "bar_end": "2026-12-18T11:15:00+03:00",
+      "score": 57.5,
+      "regime": "UP",
+      "daily_return": 0.0013262903093407274,
+      "daily_excess": 0.0007249196289185189
+    },
+    {
+      "session": "2026-12-18",
+      "symbol": "HKTM.IS",
+      "first_seen_utc": "2026-12-18T08:25:41.058811+00:00",
+      "bar_end": "2026-12-18T11:15:00+03:00",
+      "score": 55.0,
+      "regime": "UP",
+      "daily_return": 0.010124619384425548,
+      "daily_excess": 0.00952324870400334
+    },
+    {
+      "session": "2026-12-18",
+      "symbol": "ENTRA.IS",
+      "first_seen_utc": "2026-12-18T08:25:41.058811+00:00",
+      "bar_end": "2026-12-18T11:15:00+03:00",
+      "score": 54.44,
+      "regime": "UP",
+      "daily_return": 0.010822552375196137,
+      "daily_excess": 0.010221181694773929
+    },
+    {
+      "session": "2026-12-18",
+      "symbol": "OZYSR.IS",
+      "first_seen_utc": "2026-12-18T08:25:41.058811+00:00",
+      "bar_end": "2026-12-18T11:15:00+03:00",
+      "score": 54.44,
+      "regime": "UP",
+      "daily_return": 0.0019802433927993413,
+      "daily_excess": 0.0013788727123771327
+    },
+    {
+      "session": "2026-12-18",
+      "symbol": "USHOL.IS",
+      "first_seen_utc": "2026-12-18T08:25:41.058811+00:00",
+      "bar_end": "2026-12-18T11:15:00+03:00",
+      "score": 49.44,
+      "regime": "UP",
+      "daily_return": 0.019531249708961695,
+      "daily_excess": 0.018929879028539487
+    },
+    {
+      "session": "2026-12-18",
+      "symbol": "DMRGD.IS",
+      "first_seen_utc": "2026-12-18T08:25:41.058811+00:00",
+      "bar_end": "2026-12-18T11:15:00+03:00",
+      "score": 38.89,
+      "regime": "UP",
+      "daily_return": 0.016806773759129756,
+      "daily_excess": 0.016205403078707548
     }
   ]
 }
