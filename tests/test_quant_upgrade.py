@@ -141,7 +141,18 @@ class TestPortfolioAnalytics(unittest.TestCase):
 
         stress = stress_test_portfolio(r1)
         self.assertEqual(stress["mode"], "HYPOTHETICAL_STRESS")
-        self.assertEqual(len(stress["scenarios"]), 9)
+        self.assertEqual(len(stress["scenarios"]), 14)
+        self.assertEqual([x["scenario"] for x in stress["scenarios"]], [
+            "1_MARKET_CRASH", "2_PROLONGED_BEAR", "3_LOW_VOL_SIDEWAYS",
+            "4_VOLATILITY_SPIKE", "5_HIGH_COST", "6_ILLIQUIDITY_SLIPPAGE",
+            "7_OVERNIGHT_GAP", "8_MISSING_BARS_CASH", "9_CONCENTRATION_SHOCK",
+            "10_RATE_SHOCK", "11_FX_SHOCK", "12_CIRCUIT_BREAKER",
+            "13_CONSECUTIVE_FLOOR", "14_DATA_PROVIDER_OUTAGE",
+        ])
+        for scenario in stress["scenarios"]:
+            self.assertEqual(scenario["mode"], "HYPOTHETICAL_STRESS")
+            self.assertTrue(-1 <= scenario["max_drawdown"] <= 0)
+            self.assertTrue(np.isfinite(scenario["total_net"]))
 
 
 class TestParamOpt(unittest.TestCase):
@@ -227,6 +238,66 @@ class TestParamOpt(unittest.TestCase):
         # On bar 31, prior_peak=100 -> trail=95 -> Low=96 does NOT trigger trailing stop;
         # therefore the 6th trade at bar 30 is excluded as incomplete for 10-day trailing stop too
         self.assertGreaterEqual(ex["exits"]["TRAILING_STOP"]["excluded_incomplete"], 1)
+
+
+
+class TestComboSearchV83(unittest.TestCase):
+    def test_non_overlapping_folds_exact_oos_fdr_and_diversity(self):
+        from combo_search_v2 import (
+            build_combo_leaderboard_v83,
+            build_purged_folds,
+            evaluate_combo_walk_forward_v83,
+            jaccard_similarity,
+        )
+        # Non-overlapping OOS folds: step == test_size
+        folds = build_purged_folds(80, train_size=25, test_size=15, purge=1)
+        self.assertGreaterEqual(len(folds), 2)
+        for i in range(len(folds) - 1):
+            self.assertLessEqual(folds[i]["test_end"], folds[i + 1]["test_start"])
+        for f in folds:
+            self.assertEqual(f["test_start"] - f["train_end"], 1)
+
+        # Reject overlapping step < test_size
+        with self.assertRaises(ValueError):
+            build_purged_folds(80, train_size=25, test_size=15, step=5)
+
+        rng = np.random.default_rng(2026)
+        mkt = rng.normal(0.0, 0.015, 90)
+        r_good = mkt * 0.5 + rng.normal(0.004, 0.008, 90)
+        r_clone = r_good + rng.normal(0.0, 0.0005, 90)
+        r_other = rng.normal(0.002, 0.010, 90)
+
+        c1 = evaluate_combo_walk_forward_v83(["RSI 14", "SMA 50", "CMF 20"], r_good, mkt, total_trials=83253)
+        c2 = evaluate_combo_walk_forward_v83(["RSI 14", "SMA 50", "EMA 50"], r_clone, mkt, total_trials=83253)
+        c3 = evaluate_combo_walk_forward_v83(["ADX 14", "OBV", "ATR 14"], r_other, mkt, total_trials=83253)
+        self.assertEqual(c1["status"], "OK")
+        self.assertEqual(c1["evaluation_scope"], "STRICT_NON_OVERLAPPING_OOS_ONLY")
+        self.assertEqual(c1["p_value_method"], "HAC_NEWEY_WEST_OOS_ONLY")
+        self.assertEqual(len(c1["daily_oos_returns"]), c1["oos_sessions"])
+        self.assertLessEqual(jaccard_similarity(["RSI 14", "SMA 50"], ["ADX 14", "OBV"]), 0.01)
+
+        # Insufficient folds guard
+        short_c = evaluate_combo_walk_forward_v83(["RSI 14"], [0.01] * 40, [0.0] * 40, min_folds=2)
+        self.assertEqual(short_c["status"], "INSUFFICIENT_DATA")
+
+        # Full-universe FDR adjustment (m=83253 >> 3 finalists)
+        lb = build_combo_leaderboard_v83([c1, c2, c3], total_trials=83253, top_n=2, max_jaccard=0.55)
+        self.assertEqual(lb["version"], "combo-leaderboard-v8.5")
+        self.assertFalse(lb["production_changed"])
+        self.assertEqual(lb["total_trials"], 83253)
+        self.assertGreater(lb["diverse_leaders"][0]["bh_adjusted_p"], lb["diverse_leaders"][0]["p_value"])
+        # V8.4 adaptive engine replaces proposal-only stub (covered in test_v84_integrity.py)
+
+    def test_no_zero_fill_correlation(self):
+        # Disjoint non-overlapping dates must NOT produce spurious zero-filled correlation
+        idx1 = pd.date_range("2025-01-01", periods=20).strftime("%Y-%m-%d")
+        idx2 = pd.date_range("2025-03-01", periods=20).strftime("%Y-%m-%d")
+        s1 = pd.Series(np.linspace(-0.01, 0.01, 20), index=idx1)
+        s2 = pd.Series(np.linspace(-0.01, 0.01, 20), index=idx2)
+        df = pd.DataFrame({"A": s1, "B": s2})
+        res = analyze_portfolio_correlations(df, corr_threshold=0.5)
+        self.assertEqual(res["status"], "INSUFFICIENT_DATA")
+
 
 if __name__ == "__main__":
     unittest.main()
