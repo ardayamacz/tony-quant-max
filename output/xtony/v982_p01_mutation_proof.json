@@ -1,0 +1,54 @@
+{
+  "timestamp_utc": "2026-12-19T22:31:27.474417+00:00",
+  "api": "v982_prediction_api.predict_universe",
+  "accepts_labels_or_outcomes": false,
+  "total_oo_eligible_rows": 260784,
+  "v981_dropped_rows_by_outcome_mask": 1040,
+  "mutation_proof": {
+    "cutoff": "2025-12-25",
+    "checked_rows": 128149,
+    "prediction_count_diff": 0,
+    "universe_t_diff": 0,
+    "universe_s_diff": 0,
+    "max_prob_diff": 1.1102230246251565e-16,
+    "max_rank_diff": 0.0,
+    "topk_diff_days": 0,
+    "passed": true
+  },
+  "downstream_evaluations": {
+    "EXTRA_TREES_TOP1": {
+      "n_predicted": 260784,
+      "n_evaluated": 259744,
+      "n_unsettled_or_nan": 1040,
+      "oos_auc": 0.77173,
+      "oos_pr_auc": 0.0486,
+      "oos_base_rate": 0.01125,
+      "oos_lift": 4.319
+    },
+    "EXTRA_TREES_TOP5": {
+      "n_predicted": 260784,
+      "n_evaluated": 259744,
+      "n_unsettled_or_nan": 1040,
+      "oos_auc": 0.72134,
+      "oos_pr_auc": 0.12837,
+      "oos_base_rate": 0.05092,
+      "oos_lift": 2.521
+    },
+    "LOGREG_ABS_POS": {
+      "n_predicted": 260784,
+      "n_evaluated": 259744,
+      "n_unsettled_or_nan": 1040,
+      "oos_auc": 0.51885,
+      "oos_pr_auc": 0.4091,
+      "oos_base_rate": 0.39193,
+      "oos_lift": 1.044
+    },
+    "ELASTICNET_NO_CLIP": {
+      "n_predicted": 260784,
+      "n_evaluated": 259744,
+      "n_unsettled_or_nan": 1040,
+      "oos_ic": 0.04621,
+      "oos_top5_daily_net_pct": 0.078
+    }
+  }
+}

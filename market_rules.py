@@ -8,17 +8,29 @@ FEE = 0.001
 # https://borsaistanbul.com/files/pay-piyasasi-2026-yili-tatil-tablosu.pdf
 # 2027 is a provisional public-holiday calendar pending the exchange notice.
 CLOSED = {
+    2025: {"03-30", "03-31", "04-01", "06-06", "06-07", "06-08", "06-09"},
     2026: {"03-20", "05-27", "05-28", "05-29", "05-30", "03-21", "03-22"},
     2027: {"03-09", "03-10", "03-11", "05-16", "05-17", "05-18", "05-19"},
 }
-HALF = {2026: {"03-19", "05-26"}, 2027: {"03-08", "05-15"}}
+HALF = {
+    2025: {"03-29", "06-05"},
+    2026: {"03-19", "05-26"},
+    2027: {"03-08", "05-15"},
+}
 FIXED = {"01-01", "04-23", "05-01", "05-19", "07-15", "08-30", "10-29"}
+
+
+VERIFIED_CALENDAR_YEARS = {2026}
 
 
 def calendar_status(day):
     return {2026: "BIST_2026", 2027: "PROVISIONAL_2027"}.get(
         day.year, "FIXED_HOLIDAYS_ONLY"
     )
+
+
+def is_calendar_verified(day):
+    return day.year in VERIFIED_CALENDAR_YEARS
 
 
 def trading_end(day):
@@ -37,6 +49,18 @@ def prior_session(day):
         day -= timedelta(days=1)
     return day.isoformat()
 
+
+
+def is_half_day(day):
+    md = day.isoformat()[5:]
+    return bool(trading_end(day) == 750 and (md == "10-28" or md in HALF.get(day.year, ())))
+
+
+def next_session(day):
+    day += timedelta(days=1)
+    while not trading_end(day):
+        day += timedelta(days=1)
+    return day.isoformat()
 
 def completed_session(now):
     now = now.astimezone(TZ)

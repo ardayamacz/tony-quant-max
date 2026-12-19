@@ -1,0 +1,373 @@
+{
+  "original_53_count": 53,
+  "tasks": [
+    {
+      "desc": "Gelecek label sızıntısı",
+      "group": "P0",
+      "id": "A01"
+    },
+    {
+      "desc": "Prediction/outcome universe ayrımı",
+      "group": "P0",
+      "id": "A02"
+    },
+    {
+      "desc": "Gelecek fiyat mutasyon testi",
+      "group": "P0",
+      "id": "A03"
+    },
+    {
+      "desc": "İndikatör tam günlük coverage",
+      "group": "P0",
+      "id": "A04"
+    },
+    {
+      "desc": "Kombinasyon tam günlük coverage",
+      "group": "P0",
+      "id": "A05"
+    },
+    {
+      "desc": "Validation/OOS ayrımı",
+      "group": "P0",
+      "id": "A06"
+    },
+    {
+      "desc": "İstatistiksel anlamlılık",
+      "group": "P0",
+      "id": "A07"
+    },
+    {
+      "desc": "Önceki kombinasyonların yeniden doğrulanması",
+      "group": "P0",
+      "id": "A08"
+    },
+    {
+      "desc": "Gerçek ForwardArchive workflow",
+      "group": "P0",
+      "id": "A09"
+    },
+    {
+      "desc": "Gerçek tahmin ve settlement",
+      "group": "P0",
+      "id": "A10"
+    },
+    {
+      "desc": "Gerçek EMA",
+      "group": "P1",
+      "id": "B01"
+    },
+    {
+      "desc": "Geniş indikatör aileleri",
+      "group": "P1",
+      "id": "B02"
+    },
+    {
+      "desc": "Periyot optimizasyonu",
+      "group": "P1",
+      "id": "B03"
+    },
+    {
+      "desc": "Faktör yönleri",
+      "group": "P1",
+      "id": "B04"
+    },
+    {
+      "desc": "Korelasyon ve ablation",
+      "group": "P1",
+      "id": "B05"
+    },
+    {
+      "desc": "Keyfî ilk 10 faktör seçiminin kaldırılması",
+      "group": "P1",
+      "id": "B06"
+    },
+    {
+      "desc": "Bilimsel faktör seçimi",
+      "group": "P1",
+      "id": "B07"
+    },
+    {
+      "desc": "İkili kombinasyonlar",
+      "group": "P1",
+      "id": "B08"
+    },
+    {
+      "desc": "Üçlü kombinasyonlar",
+      "group": "P1",
+      "id": "B09"
+    },
+    {
+      "desc": "Dörtlü kombinasyonlar",
+      "group": "P1",
+      "id": "B10"
+    },
+    {
+      "desc": "Beşli ve daha yüksek kombinasyonlar",
+      "group": "P1",
+      "id": "B11"
+    },
+    {
+      "desc": "XTONY Score optimizasyonu",
+      "group": "P1",
+      "id": "B12"
+    },
+    {
+      "desc": "Model parametre optimizasyonu",
+      "group": "P1",
+      "id": "B13"
+    },
+    {
+      "desc": "Confidence Engine",
+      "group": "P1",
+      "id": "B14"
+    },
+    {
+      "desc": "Adaptif Top-K",
+      "group": "P1",
+      "id": "B15"
+    },
+    {
+      "desc": "Düşüş günü özel modelleri",
+      "group": "P1",
+      "id": "B16"
+    },
+    {
+      "desc": "Net ekonomik değer",
+      "group": "P1",
+      "id": "B17"
+    },
+    {
+      "desc": "Yanlış öneri analizi",
+      "group": "P1",
+      "id": "B18"
+    },
+    {
+      "desc": "Kaçırılan fırsat analizi",
+      "group": "P1",
+      "id": "B19"
+    },
+    {
+      "desc": "Hipotez-deney entegrasyonu",
+      "group": "P1",
+      "id": "B20"
+    },
+    {
+      "desc": "Önceki finansal düzeltmeler",
+      "group": "P2",
+      "id": "C01"
+    },
+    {
+      "desc": "Corporate action araştırması",
+      "group": "P2",
+      "id": "C02"
+    },
+    {
+      "desc": "103 portföy envanteri",
+      "group": "P2",
+      "id": "C03"
+    },
+    {
+      "desc": "ForwardArchive geçmiş kayıtları",
+      "group": "P2",
+      "id": "C04"
+    },
+    {
+      "desc": "Streamlit AppTest",
+      "group": "P2",
+      "id": "C05"
+    },
+    {
+      "desc": "Deployment-ready patch",
+      "group": "P2",
+      "id": "C06"
+    },
+    {
+      "desc": "Migration ve rollback",
+      "group": "P2",
+      "id": "C07"
+    },
+    {
+      "desc": "Champion promotion yapılmaması",
+      "group": "P2",
+      "id": "C08"
+    },
+    {
+      "desc": "110 günlük coverage probleminin kök nedeni bulundu",
+      "group": "V9.6.9",
+      "id": "D01"
+    },
+    {
+      "desc": "Dışlanan 375 gün analiz edildi",
+      "group": "V9.6.9",
+      "id": "D02"
+    },
+    {
+      "desc": "Missing feature yönetimi doğrulandı",
+      "group": "V9.6.9",
+      "id": "D03"
+    },
+    {
+      "desc": "Tam günlük kombinasyon sonuçları üretildi",
+      "group": "V9.6.9",
+      "id": "D04"
+    },
+    {
+      "desc": "XTONY Score tam günlük yeniden değerlendirildi",
+      "group": "V9.6.9",
+      "id": "D05"
+    },
+    {
+      "desc": "40/40 FDR sonucu yeniden doğrulandı",
+      "group": "V9.6.9",
+      "id": "D06"
+    },
+    {
+      "desc": "Yeni Top-1, Top-3 ve Top-5 sonuçları üretildi",
+      "group": "V9.6.9",
+      "id": "D07"
+    },
+    {
+      "desc": "Düşüş günü mutlak pozitif getiri ölçüldü",
+      "group": "V9.6.9",
+      "id": "D08"
+    },
+    {
+      "desc": "Net ekonomik katkı hesaplandı",
+      "group": "V9.6.9",
+      "id": "D09"
+    },
+    {
+      "desc": "Gerçek tahmin oluşturulma zamanı doğrulandı",
+      "group": "V9.6.9",
+      "id": "D10"
+    },
+    {
+      "desc": "Historical replay ve true forward ayrıldı",
+      "group": "V9.6.9",
+      "id": "D11"
+    },
+    {
+      "desc": "Olgunlaşmış tahminlerin settlement işlemi çalıştı",
+      "group": "V9.6.9",
+      "id": "D12"
+    },
+    {
+      "desc": "ForwardArchive veritabanları uzlaştırıldı",
+      "group": "V9.6.9",
+      "id": "D13"
+    },
+    {
+      "desc": "Sürekli öğrenme gerçek deneylere bağlandı",
+      "group": "V9.6.9",
+      "id": "D14"
+    },
+    {
+      "desc": "V9.6.7, V9.6.8 ve V9.6.9 aynı koşullarda karşılaştırıldı",
+      "group": "V9.6.9",
+      "id": "D15"
+    },
+    {
+      "desc": "Orijinal görev manifesti oluşturuldu ve değişmezliği doğrulandı",
+      "group": "V9.7.0",
+      "id": "E01"
+    },
+    {
+      "desc": "V9.6.9 sonuçları gerçek fonksiyonlarla yeniden üretildi",
+      "group": "V9.7.0",
+      "id": "E02"
+    },
+    {
+      "desc": "Top-K başarı tanımları ayrıştırıldı",
+      "group": "V9.7.0",
+      "id": "E03"
+    },
+    {
+      "desc": "Bir günlük pozitif ayrışma araştırması tamamlandı",
+      "group": "V9.7.0",
+      "id": "E04"
+    },
+    {
+      "desc": "1–3 günlük uzman modeller değerlendirildi",
+      "group": "V9.7.0",
+      "id": "E05"
+    },
+    {
+      "desc": "Gerçek portföy simülasyonu çalıştırıldı",
+      "group": "V9.7.0",
+      "id": "E06"
+    },
+    {
+      "desc": "Günlük equity curve ve işlem defteri üretildi",
+      "group": "V9.7.0",
+      "id": "E07"
+    },
+    {
+      "desc": "Gerçek işlem maliyeti hassasiyeti çalıştırıldı",
+      "group": "V9.7.0",
+      "id": "E08"
+    },
+    {
+      "desc": "Sermaye koruma yöntemleri değerlendirildi",
+      "group": "V9.7.0",
+      "id": "E09"
+    },
+    {
+      "desc": "Minimum faktör hassasiyeti tamamlandı",
+      "group": "V9.7.0",
+      "id": "E10"
+    },
+    {
+      "desc": "Dinamik skor karşılaştırılabilirliği doğrulandı",
+      "group": "V9.7.0",
+      "id": "E11"
+    },
+    {
+      "desc": "Geniş indikatör araştırması tamamlandı",
+      "group": "V9.7.0",
+      "id": "E12"
+    },
+    {
+      "desc": "Faktör evreni bilimsel biçimde genişletildi",
+      "group": "V9.7.0",
+      "id": "E13"
+    },
+    {
+      "desc": "Faktör ablation gerçekleştirildi",
+      "group": "V9.7.0",
+      "id": "E14"
+    },
+    {
+      "desc": "Nihai adaylar yeterli bootstrap tekrarıyla doğrulandı",
+      "group": "V9.7.0",
+      "id": "E15"
+    },
+    {
+      "desc": "Confidence kalibrasyonu tamamlandı",
+      "group": "V9.7.0",
+      "id": "E16"
+    },
+    {
+      "desc": "Adaptif Top-K coverage-precision frontier üretildi",
+      "group": "V9.7.0",
+      "id": "E17"
+    },
+    {
+      "desc": "ForwardArchive settlement motoru doğrulandı",
+      "group": "V9.7.0",
+      "id": "E18"
+    },
+    {
+      "desc": "Gerçek ve sentetik forward sonuçları ayrıldı",
+      "group": "V9.7.0",
+      "id": "E19"
+    },
+    {
+      "desc": "Günlük üretim operasyonu uçtan uca test edildi",
+      "group": "V9.7.0",
+      "id": "E20"
+    }
+  ],
+  "total_count": 73,
+  "v970_added_count": 20,
+  "version": "V9.7.0"
+}

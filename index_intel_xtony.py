@@ -4,7 +4,7 @@ Strictly causal (no lookahead). Returns INSUFFICIENT_DATA when bar counts are be
 from __future__ import annotations
 
 import math
-from typing import Any
+from typing import Any, Sequence
 
 import numpy as np
 import pandas as pd
@@ -22,7 +22,7 @@ def _num(v: Any) -> float | None:
 
 def _ensure_ohlcv(df: pd.DataFrame) -> pd.DataFrame:
     if df is None or df.empty:
-        return pd.DataFrame(columns=["Open","High","Low","Close","Volume","adj_close"])
+        return pd.DataFrame()
     out = df.copy()
     rename_map = {}
     for col in out.columns:
@@ -197,8 +197,8 @@ def compute_index_technicals(df: pd.DataFrame) -> dict[str, Any]:
 
     tenkan = _num(last.get("Ichimoku Tenkan"))
     kijun = _num(last.get("Ichimoku Kijun"))
-    span_a = _num(calc["Ichimoku Span A (unshifted)"].shift(26).iloc[-1])
-    span_b = _num(calc["Ichimoku Span B (unshifted)"].shift(26).iloc[-1])
+    span_a = _num(last.get("Ichimoku Span A"))
+    span_b = _num(last.get("Ichimoku Span B"))
     cloud_top = max(span_a, span_b) if span_a is not None and span_b is not None else None
     cloud_bot = min(span_a, span_b) if span_a is not None and span_b is not None else None
     ichi_state = "ABOVE_CLOUD" if (cloud_top and c > cloud_top) else ("BELOW_CLOUD" if (cloud_bot and c < cloud_bot) else ("IN_CLOUD" if cloud_top else "UNKNOWN"))
@@ -258,8 +258,8 @@ def compute_index_technicals(df: pd.DataFrame) -> dict[str, Any]:
             "bb_width_pct": round(bb_width, 2) if bb_width is not None else None,
             "bb_width_pctile": bb_width_pctile,
             "atr_14": _num(last.get("ATR 14")),
-            "atr_pct": round(_num(last.get("ATR %")), 2) if _num(last.get("ATR %")) is not None else None,
-            "hist_vol_20": round(_num(last.get("Historical Vol 20")), 2) if _num(last.get("Historical Vol 20")) is not None else None,
+            "atr_pct": round(_num(last.get("ATR %")) * 100.0, 2) if _num(last.get("ATR %")) is not None else None,
+            "hist_vol_20": round(_num(last.get("Historical Vol 20")) * 100.0, 2) if _num(last.get("Historical Vol 20")) is not None else None,
         },
         "trend_systems": {
             "ichimoku_state": ichi_state,
@@ -478,3 +478,53 @@ def analyze_index_intelligence(
         "regime": regime,
         "summary_tr": summary_tr,
     }
+
+
+FREE_MACRO_SOURCES = {
+    "TCMB_EVDS": {"free": True, "revision_aware_required": True, "series": ["TP.PF.FF.GUN", "TP.FG.J0"]},
+    "FX_BENCHMARKS": {"free": True, "revision_aware_required": False, "symbols": ["USDTRY=X", "EURTRY=X"]},
+    "GLOBAL_RISK": {"free": True, "revision_aware_required": False, "symbols": ["^VIX", "GC=F", "BZ=F", "^GSPC"]},
+    "BIST_BENCH": {"free": True, "revision_aware_required": False, "symbols": ["XU100.IS", "XU030.IS"]},
+}
+
+
+def analyze_down_day_regimes(
+    strategy_returns: Sequence[float] | np.ndarray,
+    market_returns: Sequence[float] | np.ndarray,
+    min_obs_per_regime: int = 8,
+) -> dict[str, Any]:
+    """Separates signal-day market regime metrics with strict minimum sample guard.
+    Never crowns a regime leader from 3 observations."""
+    r = np.asarray(list(strategy_returns), dtype=float)
+    m = np.asarray(list(market_returns), dtype=float)
+    ok = np.isfinite(r) & np.isfinite(m)
+    r, m = r[ok], m[ok]
+    if len(r) == 0:
+        return {"status": "INSUFFICIENT_DATA", "regimes": {}}
+
+    buckets = {
+        "PANIC_SELLOFF": m <= -0.03,
+        "STRONG_DOWN": (m > -0.03) & (m <= -0.015),
+        "MILD_DOWN": (m > -0.015) & (m <= -0.0025),
+        "FLAT": (m > -0.0025) & (m < 0.0025),
+        "MILD_UP": (m >= 0.0025) & (m < 0.015),
+        "STRONG_UP": m >= 0.015,
+    }
+    out: dict[str, Any] = {}
+    for name, mask in buckets.items():
+        n = int(np.sum(mask))
+        if n < int(min_obs_per_regime):
+            out[name] = {"status": "INSUFFICIENT_DATA", "n_obs": n, "min_required": int(min_obs_per_regime)}
+            continue
+        rr, mm = r[mask], m[mask]
+        exc = rr - mm
+        out[name] = {
+            "status": "OK",
+            "n_obs": n,
+            "positive_return_rate": round(float(np.mean(rr > 0.0)), 4),
+            "outperform_rate": round(float(np.mean(exc > 0.0)), 4),
+            "mean_net": round(float(np.mean(rr)), 6),
+            "median_net": round(float(np.median(rr)), 6),
+            "mean_excess": round(float(np.mean(exc)), 6),
+        }
+    return {"status": "OK", "min_obs_per_regime": int(min_obs_per_regime), "regimes": out}

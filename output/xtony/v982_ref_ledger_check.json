@@ -1,0 +1,8 @@
+{
+  "strategy": "MOM20_EQUITY_ONLY_NO_PPF",
+  "engine_final_nav_tl": 264940.79,
+  "independent_replay_nav_tl": 264940.79,
+  "abs_diff_tl": 0.0,
+  "n_orders": 3733,
+  "passed": true
+}

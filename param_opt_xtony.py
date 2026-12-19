@@ -185,7 +185,7 @@ def _summarize_family(scores: dict[str, float | None]) -> dict[str, Any]:
 def evaluate_holding_and_exits(
     df: pd.DataFrame,
     signals: pd.Series,
-    horizons: Sequence[int] = (1, 3, 5, 10, 20),
+    horizons: Sequence[int] = (1, 2, 3, 5, 7, 10, 15, 20),
     fee_bps: float = 15.0,
 ) -> dict[str, Any]:
     """Evaluates holding horizons and 9 exit rules with conservative OHLC fill ordering (SL before TP).
@@ -208,10 +208,10 @@ def evaluate_holding_and_exits(
     atr14 = wild(tr, 14).to_numpy(dtype=float)
     ema20 = ema(df["Close"], 20).to_numpy(dtype=float)
     rsi14 = rsi(df["Close"], 14).to_numpy(dtype=float)
-    low10 = df["Low"].shift(1).rolling(10).min().to_numpy(dtype=float)
+    low10 = df["Low"].rolling(10).min().to_numpy(dtype=float)
 
     n = len(df)
-    entry_indices = [i for i in range(n - 1) if sig[i]]
+    entry_indices = [i for i in range(n - 2) if sig[i]]
     if len(entry_indices) < 5:
         return {"status": "INSUFFICIENT_DATA", "n_signals": len(entry_indices)}
 

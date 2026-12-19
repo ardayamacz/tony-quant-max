@@ -1,0 +1,16 @@
+{
+  "artifact_id": "V982_RISK_ADJ_MOM20_BM100_PPF",
+  "champion_promoted": 0,
+  "frozen_at_utc": "2026-12-19T17:28:15.962248+00:00",
+  "params": {
+    "lookback": 20,
+    "n_tranches": 10,
+    "overlay": "BM100_SMA",
+    "ppf_sleeve": true,
+    "rebal_step": 10,
+    "risk_off_w": 0.2,
+    "signal": "mom_over_vol",
+    "top_k": 10,
+    "vol_win": 20
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "generated_at_utc": "2026-12-19T17:28:22.766010+00:00",
+  "source_db": "data/v981_experiment_registry.sqlite",
+  "source_table": "experiment_items",
+  "source_columns": [
+    "item_id",
+    "batch_id",
+    "item_hash",
+    "summary_json"
+  ],
+  "total_legacy_rows": 3355,
+  "legacy_hash_lengths": [
+    64
+  ],
+  "canonical_unique_experiments": 3355,
+  "canonical_duplicates_detected": 0,
+  "canonical_hash_len": 64,
+  "excluded_non_input_keys": [
+    "batch_id",
+    "calmar",
+    "created_at",
+    "elapsed_s",
+    "final_nav_tl",
+    "item_hash",
+    "mdd_pct",
+    "oos_auc",
+    "oos_ic",
+    "oos_lift",
+    "oos_pr_auc",
+    "ret_pct",
+    "row_idx",
+    "runtime",
+    "sharpe",
+    "sharpe_ppf",
+    "sharpe_rf0",
+    "timestamp",
+    "top5_daily_net_pct",
+    "total_costs_tl",
+    "total_tax_tl",
+    "turnover_ann_pct",
+    "val_auc",
+    "val_ic",
+    "win_rate"
+  ]
+}

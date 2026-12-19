@@ -144,13 +144,14 @@ def paper_state():
     return {'initial_capital':CFG['capital'],'status':'NOT_STARTED_NO_APPROVED_STRATEGY','positions':[],'limits':{k:CFG[k] for k in ['position_limit','trade_risk','weekly_loss_limit','drawdown_limit','max_positions']}}
 
 def main():
+    import contextlib
     p=argparse.ArgumentParser();p.add_argument('mode',choices=['demo','live','report']);p.add_argument('--db');p.add_argument('--out');p.add_argument('--universe',choices=['bist100','all'],default='bist100');p.add_argument('--reuse-db');p.add_argument('--since');a=p.parse_args();
     if a.universe=='all':
         if a.mode!='live' or not a.db or not a.out:raise SystemExit('All-universe scan requires live mode and explicit separate db/out')
         snapshot=json.loads((ROOT/'universe_all.json').read_text());symbols=snapshot.pop('symbols')
         if not symbols or len(set(symbols))!=len(symbols) or not set(CFG['symbols']).issubset(symbols):raise SystemExit('Invalid dated universe snapshot')
         CFG.update(symbols=symbols,universe=snapshot,start=(datetime.now(TZ).date()-timedelta(days=400)).isoformat(),max_ingest_seconds=480)
-    dbpath=a.db or str(ROOT/'data'/('demo.sqlite' if a.mode=='demo' else 'market.sqlite'));out=Path(a.out or ROOT/'output'/('demo' if a.mode=='demo' else 'market'));out.mkdir(parents=True,exist_ok=True);db=connect(dbpath)
+    dbpath=a.db or str(ROOT/'data'/('demo.sqlite' if a.mode=='demo' else 'market.sqlite'));out=Path(a.out or ROOT/'output'/('demo' if a.mode=='demo' else 'market'));out.mkdir(parents=True,exist_ok=True);db=connect(dbpath);__import__('atexit').register(lambda _d=db: _d.close())
     fetched=None; run_start=utc()
     if a.mode=='demo':
         if db.execute("SELECT COUNT(*) FROM bars WHERE source NOT LIKE 'SYNTHETIC%'").fetchone()[0]:raise SystemExit('Refusing to mix demo and live data')
@@ -164,8 +165,10 @@ def main():
             since=datetime.fromisoformat(a.since)
             if not since.tzinfo or not 0<=(datetime.now(timezone.utc)-since).total_seconds()<1800:raise SystemExit("Invalid job start")
             cache=sqlite3.connect(f"file:{a.reuse_db}?mode=ro",uri=True)
-        fetched=ingest(db,expected,cache,a.since)
-        if cache:cache.close()
+        try:
+            fetched=ingest(db,expected,cache,a.since)
+        finally:
+            if cache:cache.close()
     else: fetched=None
     scanrows=scan(db); trials=research(db) if a.universe!='all' else [];latest=db.execute('SELECT MAX(day),COUNT(DISTINCT symbol),COUNT(*) FROM bars').fetchone(); sources=[r[0] for r in db.execute('SELECT DISTINCT source FROM bars')];report={'generated_utc':utc(),'mode':'SYNTHETIC' if any('SYNTHETIC' in s for s in sources) else 'MARKET_DATA_UNVERIFIED','sources':sources,'fetch_success_this_run':fetched,'fetch_log':[{ 'time':t,'symbol':s,'status':st,'detail':d} for t,s,st,d in db.execute('SELECT created,symbol,status,detail FROM fetch_log ORDER BY rowid DESC LIMIT 21')],'last_bar':latest[0],'coverage_symbols_including_benchmark':latest[1],'requested_equities':len(CFG['symbols']),'stored_bars':latest[2],'scan':scanrows,'research':trials,'paper':paper_state(),'limitations':['Fixed current watchlist; not historical BIST membership; survivorship bias','Yahoo is unofficial, adjusted open proxy, no fill validation or official total-return benchmark','Holdout never read by research; scan is separate and not a sealed security boundary','No full selection max-stat, walk-forward or validated portfolio simulation; no candidate can be approved','AKD, financials, KAP, macro, real-time quotes unavailable in this engine; use separate TONY automation','No investment recommendation; stale prices may remain in database; inspect dates and fetch log']}
     report['universe']=CFG.get('universe',{'name':'watchlist'});report['universe_scope']=a.universe
@@ -263,5 +266,6 @@ def main():
                     print('::warning::OPTIONAL COMBINATION REPLAY ERROR:',str(e)[:200])
         print('XTONY:',radar['status'],len(radar['candidates']))
     (out/'report.json').write_text(json.dumps(report,indent=2,ensure_ascii=False,allow_nan=False));pd.DataFrame(scanrows).to_csv(out/'scan.csv',index=False);print(json.dumps({k:report[k] for k in ['mode','last_bar','coverage_symbols_including_benchmark','stored_bars']},ensure_ascii=False));print(f'{len(trials)} exploratory tests, 0 approved. {out}')
+    db.close()
     if a.mode=='live' and not fetched: raise SystemExit('No successful market downloads; stale data if any, no current confirmation')
 if __name__=='__main__':main()
