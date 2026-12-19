@@ -1512,7 +1512,38 @@
           "DMRGD.IS"
         ]
       },
-      "outcomes": {}
+      "outcomes": {
+        "BASE": {
+          "status": "PENDING"
+        },
+        "TREND": {
+          "status": "PENDING"
+        },
+        "RSI": {
+          "status": "PENDING"
+        },
+        "MACD": {
+          "status": "PENDING"
+        },
+        "FLOW": {
+          "status": "PENDING"
+        },
+        "BREAKOUT": {
+          "status": "NO_SELECTION"
+        },
+        "CONSENSUS": {
+          "status": "PENDING"
+        },
+        "CANDLE": {
+          "status": "PENDING"
+        },
+        "CANDLE_TREND": {
+          "status": "PENDING"
+        },
+        "LOW_BETA": {
+          "status": "PENDING"
+        }
+      }
     }
   ],
   "scoreboard": [
@@ -1623,8 +1654,7 @@
       "down_mean_net": 0.004533320290308618,
       "counts": {
         "OBSERVED": 2,
-        "NO_SELECTION": 1,
-        "PENDING": 1
+        "NO_SELECTION": 2
       },
       "common_sessions_vs_base": 2,
       "common_mean_difference": 0.012758843784599998,

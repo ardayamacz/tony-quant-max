@@ -1,22 +1,14 @@
 {
   "as_of": "2026-12-18",
-  "checked_utc": "2026-12-18T16:57:31.130722+00:00",
-  "run_id": "50343208647",
+  "checked_utc": "2026-12-19T17:08:40.227420+00:00",
+  "run_id": "50515038718",
   "status": "PARTIAL",
   "warnings": [
-    "6 unavailable symbols",
     "sectors partial or failed",
     "No dated external matches"
   ],
-  "fresh": 569,
-  "unavailable": [
-    "BEYAZ.IS",
-    "OYLUM.IS",
-    "DGNMO.IS",
-    "AKSUE.IS",
-    "ISATR.IS",
-    "BALSU.IS"
-  ],
+  "fresh": 575,
+  "unavailable": [],
   "requested": 575,
   "reference": {
     "status": "NO_USABLE_REFERENCE",
@@ -31,8 +23,8 @@
   "accounts": 103,
   "trades": 709,
   "reference_trades": 9,
-  "radar_generated": "2026-12-18T16:56:51.824560+00:00",
+  "radar_generated": "2026-12-19T17:08:11.162962+00:00",
   "eligible": 7,
-  "coverage_ratio": 0.9895652173913043,
+  "coverage_ratio": 1.0,
   "confirmed_sources": []
 }

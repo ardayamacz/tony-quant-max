@@ -40427,7 +40427,7 @@
     "REGIME_FLAT": "Previous market return within +/-0.25%; FLOW or BREAKOUT"
   },
   "as_of": "2026-12-18",
-  "generated_utc": "2026-12-18T16:56:51.824560+00:00",
+  "generated_utc": "2026-12-19T17:08:11.162962+00:00",
   "policy": "Independent 100,000 TRY accounts; up to 3 stocks selected from the actual XTONY shortlist. Same rules/cost/risk as paper-v1. Cash days explicit; missing required bars block that account. Candle strategies require next close confirmation then following open. Unavailable setups and paused days excluded from paired comparisons. Regime thresholds +/-0.25% describe known signal-session market. All negative realized sessions count as down days. Weak strategies paused prospectively after two nonoverlapping 60-common-session reviews with sufficient active/down data and negative paired results; this is an operational heuristic, not statistical proof. No winner or auto-promotion. Correlated hypotheses, multiple testing, revised OHLC and proxy fills limit interpretation.",
   "stability_shortlist": [],
   "regime_leaders": {

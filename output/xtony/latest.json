@@ -1,19 +1,19 @@
 {
   "name": "XTONY",
   "version": "2.0",
-  "generated_utc": "2026-12-18T16:56:51.824560+00:00",
+  "generated_utc": "2026-12-19T17:08:11.162962+00:00",
   "session": "2026-12-18",
-  "market_return": 0.010876367895836125,
+  "market_return": 0.010880044071064576,
   "regime": "UP",
   "status": "CANDIDATES",
   "requested": 575,
-  "fresh_equities": 569,
+  "fresh_equities": 575,
   "eligible_count": 7,
   "candidates": [
     {
       "daily_return": 0.0557029281722603,
-      "daily_excess": 0.04482656027642418,
-      "relative_20": 0.246925619074578,
+      "daily_excess": 0.044822884101195726,
+      "relative_20": 0.24692202209460234,
       "momentum_20": 0.236024839661656,
       "down_hit_rate": 0.6060606060606061,
       "down_sessions": 33,
@@ -148,15 +148,6 @@
       ],
       "score": 77.86,
       "ohlcv": [
-        {
-          "day": "2025-11-13",
-          "open": 4.7464280128479,
-          "high": 4.849999904632568,
-          "low": 4.6785712242126465,
-          "close": 4.6785712242126465,
-          "adj_close": 4.6785712242126465,
-          "volume": 9797144.0
-        },
         {
           "day": "2025-11-14",
           "open": 4.653571128845215,
@@ -2734,7 +2725,7 @@
               "distance_pct": 31.030153959695284
             }
           ],
-          "atr": 0.5558541480543281,
+          "atr": 0.5558541480215967,
           "note": "Confirmed pivot clusters within 0.5 ATR, adjusted price; not stop/target recommendations."
         },
         "patterns": [
@@ -2744,24 +2735,24 @@
         "risk": {
           "20": {
             "observations": 20,
-            "beta": -0.16676773785008897,
-            "correlation": -0.054198872890608915,
+            "beta": -0.1667206130792179,
+            "correlation": -0.054184161298312494,
             "down_beta": 1.9246544307726257,
             "annual_vol": 0.6851649874488591,
             "down_observations": 10
           },
           "60": {
             "observations": 60,
-            "beta": 0.6950282256223159,
-            "correlation": 0.22118186936886586,
+            "beta": 0.6950363836824555,
+            "correlation": 0.2211851352267952,
             "down_beta": 0.775286695987429,
             "annual_vol": 0.827268941221894,
             "down_observations": 32
           },
           "120": {
             "observations": 120,
-            "beta": 0.467900753523335,
-            "correlation": 0.1563571077584244,
+            "beta": 0.4679062842328281,
+            "correlation": 0.15635922008756092,
             "down_beta": 0.34282760012789726,
             "annual_vol": 0.7314785514867314,
             "down_observations": 65
@@ -2779,8 +2770,8 @@
     },
     {
       "daily_return": 0.06706332917574653,
-      "daily_excess": 0.05618696127991041,
-      "relative_20": 0.06824266900700071,
+      "daily_excess": 0.05618328510468196,
+      "relative_20": 0.06823907202702506,
       "momentum_20": 0.05734188959407871,
       "down_hit_rate": 0.5151515151515151,
       "down_sessions": 33,
@@ -2915,15 +2906,6 @@
       ],
       "score": 72.14,
       "ohlcv": [
-        {
-          "day": "2025-11-13",
-          "open": 49.58000183105469,
-          "high": 50.099998474121094,
-          "low": 49.15999984741211,
-          "close": 49.15999984741211,
-          "adj_close": 49.15999984741211,
-          "volume": 475508.0
-        },
         {
           "day": "2025-11-14",
           "open": 49.5,
@@ -5496,31 +5478,31 @@
               "distance_pct": 17.20729671724135
             }
           ],
-          "atr": 16.117563422173234,
+          "atr": 16.11756342358724,
           "note": "Confirmed pivot clusters within 0.5 ATR, adjusted price; not stop/target recommendations."
         },
         "patterns": [],
         "risk": {
           "20": {
             "observations": 20,
-            "beta": 0.3656687194707065,
-            "correlation": 0.08829191277288427,
+            "beta": 0.36572219903473313,
+            "correlation": 0.08830580958528542,
             "down_beta": 0.3028707791185396,
             "annual_vol": 0.9222321641282407,
             "down_observations": 10
           },
           "60": {
             "observations": 60,
-            "beta": 0.7206093127776785,
-            "correlation": 0.20800182949497134,
+            "beta": 0.7206192706485542,
+            "correlation": 0.20800533358437287,
             "down_beta": 2.664488155767416,
             "annual_vol": 0.9120665272663226,
             "down_observations": 32
           },
           "120": {
             "observations": 120,
-            "beta": 0.915265309554758,
-            "correlation": 0.2676404161980624,
+            "beta": 0.9152701964815522,
+            "correlation": 0.26764229736981215,
             "down_beta": 2.106748673373348,
             "annual_vol": 0.8359124343017157,
             "down_observations": 65
@@ -5537,8 +5519,8 @@
     },
     {
       "daily_return": 0.060224133503721466,
-      "daily_excess": 0.04934776560788534,
-      "relative_20": 0.04364296910642185,
+      "daily_excess": 0.04934408943265689,
+      "relative_20": 0.043639372126446196,
       "momentum_20": 0.032742189693499846,
       "down_hit_rate": 0.48484848484848486,
       "down_sessions": 33,
@@ -5673,15 +5655,6 @@
       ],
       "score": 61.43,
       "ohlcv": [
-        {
-          "day": "2025-11-13",
-          "open": 3.375,
-          "high": 3.4100000858306885,
-          "low": 3.075000047683716,
-          "close": 3.0899999141693115,
-          "adj_close": 3.0899999141693115,
-          "volume": 63736408.0
-        },
         {
           "day": "2025-11-14",
           "open": 3.1050000190734863,
@@ -8259,31 +8232,31 @@
               "distance_pct": 32.100393305609586
             }
           ],
-          "atr": 0.5322281914867286,
+          "atr": 0.5322281915030944,
           "note": "Confirmed pivot clusters within 0.5 ATR, adjusted price; not stop/target recommendations."
         },
         "patterns": [],
         "risk": {
           "20": {
             "observations": 20,
-            "beta": 1.5853818343809052,
-            "correlation": 0.41592378952774106,
+            "beta": 1.5854027836849343,
+            "correlation": 0.41593392033535087,
             "down_beta": 0.6222888073271673,
             "annual_vol": 0.8487767910649334,
             "down_observations": 10
           },
           "60": {
             "observations": 60,
-            "beta": 0.7722066369825284,
-            "correlation": 0.22279819755430322,
+            "beta": 0.7722160590470565,
+            "correlation": 0.22280159059920224,
             "down_beta": 0.9633851630768314,
             "annual_vol": 0.9124638315929217,
             "down_observations": 32
           },
           "120": {
             "observations": 120,
-            "beta": 0.6945361049096859,
-            "correlation": 0.22700121631868436,
+            "beta": 0.6945419397098265,
+            "correlation": 0.22700350684751874,
             "down_beta": 0.3506625272865006,
             "annual_vol": 0.7478803504824608,
             "down_observations": 65
@@ -8300,8 +8273,8 @@
     },
     {
       "daily_return": 0.020249238768851097,
-      "daily_excess": 0.009372870873014971,
-      "relative_20": 0.04320974825798174,
+      "daily_excess": 0.00936919469778652,
+      "relative_20": 0.04320615127800609,
       "momentum_20": 0.03230896884505974,
       "down_hit_rate": 0.5454545454545454,
       "down_sessions": 33,
@@ -8436,15 +8409,6 @@
       ],
       "score": 54.29,
       "ohlcv": [
-        {
-          "day": "2025-11-13",
-          "open": 13.34000015258789,
-          "high": 13.34000015258789,
-          "low": 12.25,
-          "close": 12.430000305175781,
-          "adj_close": 12.430000305175781,
-          "volume": 3862091.0
-        },
         {
           "day": "2025-11-14",
           "open": 12.449999809265137,
@@ -11017,7 +10981,7 @@
               "distance_pct": 22.67174982342466
             }
           ],
-          "atr": 0.6514557131955266,
+          "atr": 0.6514557121219302,
           "note": "Confirmed pivot clusters within 0.5 ATR, adjusted price; not stop/target recommendations."
         },
         "patterns": [
@@ -11026,24 +10990,24 @@
         "risk": {
           "20": {
             "observations": 20,
-            "beta": 0.10516195184141873,
-            "correlation": 0.06826329265975063,
+            "beta": 0.10517773501813125,
+            "correlation": 0.06827429870439876,
             "down_beta": 0.9157910803481448,
             "annual_vol": 0.34304001688957697,
             "down_observations": 10
           },
           "60": {
             "observations": 60,
-            "beta": 0.7402464265822059,
-            "correlation": 0.3069876195958311,
+            "beta": 0.7402454283267041,
+            "correlation": 0.30698813507802486,
             "down_beta": 1.4047729886308649,
             "annual_vol": 0.6348180404446726,
             "down_observations": 32
           },
           "120": {
             "observations": 120,
-            "beta": 0.8581835464171823,
-            "correlation": 0.34663739165647484,
+            "beta": 0.8581829318304712,
+            "correlation": 0.34663772900892514,
             "down_beta": 1.2996643821742093,
             "annual_vol": 0.6051600577419692,
             "down_observations": 65
@@ -11061,14 +11025,14 @@
     },
     {
       "daily_return": 0.07473841490634281,
-      "daily_excess": 0.06386204701050668,
-      "relative_20": 0.04172517447063295,
+      "daily_excess": 0.06385837083527823,
+      "relative_20": 0.0417215774906573,
       "momentum_20": 0.03082439505771095,
       "down_hit_rate": 0.45454545454545453,
       "down_sessions": 33,
       "down_excess": 0.001848157395334639,
       "median_turnover_try": 11004607.035457611,
-      "volume_ratio": 1.5152706143057113,
+      "volume_ratio": 1.5224431552528992,
       "close_try": 14.380000114440918,
       "bars_available": 62,
       "symbol": "KLSYN.IS",
@@ -11197,15 +11161,6 @@
       ],
       "score": 50.71,
       "ohlcv": [
-        {
-          "day": "2025-11-13",
-          "open": 5.550000190734863,
-          "high": 5.670000076293945,
-          "low": 5.5,
-          "close": 5.670000076293945,
-          "adj_close": 5.617108345031738,
-          "volume": 2321439.0
-        },
         {
           "day": "2025-11-14",
           "open": 5.75,
@@ -13684,11 +13639,11 @@
         {
           "day": "2026-12-18",
           "open": 13.680000305175781,
-          "high": 14.510000228881836,
+          "high": 14.520000457763672,
           "low": 13.380000114440918,
           "close": 14.380000114440918,
           "adj_close": 14.380000114440918,
-          "volume": 2118726.0
+          "volume": 2128755.0
         }
       ],
       "reasons": [
@@ -13783,31 +13738,31 @@
               "distance_pct": 10.883168066262193
             }
           ],
-          "atr": 0.5474082945353099,
+          "atr": 0.5481225967539443,
           "note": "Confirmed pivot clusters within 0.5 ATR, adjusted price; not stop/target recommendations."
         },
         "patterns": [],
         "risk": {
           "20": {
             "observations": 20,
-            "beta": 0.5760294044472305,
-            "correlation": 0.37665690335905616,
+            "beta": 0.5760883537262088,
+            "correlation": 0.37669964698297,
             "down_beta": -0.2334644975458155,
             "annual_vol": 0.34054311255756725,
             "down_observations": 10
           },
           "60": {
             "observations": 60,
-            "beta": 0.9080987572074046,
-            "correlation": 0.46608918026319823,
+            "beta": 0.9081099713264773,
+            "correlation": 0.4660963472034532,
             "down_beta": -0.19003443593503455,
             "annual_vol": 0.512929717968817,
             "down_observations": 32
           },
           "120": {
             "observations": 120,
-            "beta": 0.8454181430150464,
-            "correlation": 0.4002269735029396,
+            "beta": 0.8454249318114043,
+            "correlation": 0.40023086350189996,
             "down_beta": 0.8594374041510169,
             "annual_vol": 0.5163339585923707,
             "down_observations": 65
@@ -13824,8 +13779,8 @@
     },
     {
       "daily_return": 0.029069739235228154,
-      "daily_excess": 0.018193371339392028,
-      "relative_20": 0.10349335701577778,
+      "daily_excess": 0.018189695164163577,
+      "relative_20": 0.10348976003580213,
       "momentum_20": 0.09259257760285577,
       "down_hit_rate": 0.45454545454545453,
       "down_sessions": 33,
@@ -13960,15 +13915,6 @@
       ],
       "score": 42.14,
       "ohlcv": [
-        {
-          "day": "2025-11-13",
-          "open": 3.299999952316284,
-          "high": 3.309999942779541,
-          "low": 3.2300000190734863,
-          "close": 3.25,
-          "adj_close": 3.2060747146606445,
-          "volume": 7221534.0
-        },
         {
           "day": "2025-11-14",
           "open": 3.240000009536743,
@@ -16546,7 +16492,7 @@
               "distance_pct": 12.994351500110856
             }
           ],
-          "atr": 0.18253609610948804,
+          "atr": 0.18253609607074106,
           "note": "Confirmed pivot clusters within 0.5 ATR, adjusted price; not stop/target recommendations."
         },
         "patterns": [
@@ -16555,24 +16501,24 @@
         "risk": {
           "20": {
             "observations": 20,
-            "beta": 0.776348699074076,
-            "correlation": 0.45867466594008904,
+            "beta": 0.7763553585499195,
+            "correlation": 0.458683711561569,
             "down_beta": -0.32477641055578915,
             "annual_vol": 0.37689940832758034,
             "down_observations": 10
           },
           "60": {
             "observations": 60,
-            "beta": 1.2369787496247562,
-            "correlation": 0.47164252614798136,
+            "beta": 1.2369770199658567,
+            "correlation": 0.4716432946490871,
             "down_beta": 0.8891715706497499,
             "annual_vol": 0.6904672497137243,
             "down_observations": 32
           },
           "120": {
             "observations": 120,
-            "beta": 0.8508989679719339,
-            "correlation": 0.3120912391624437,
+            "beta": 0.8508995349090475,
+            "correlation": 0.3120919743386391,
             "down_beta": 0.9512181566321182,
             "annual_vol": 0.6664412945821969,
             "down_observations": 65
@@ -16590,8 +16536,8 @@
     },
     {
       "daily_return": 0.029296874563442543,
-      "daily_excess": 0.018420506667606418,
-      "relative_20": 0.07856690808568867,
+      "daily_excess": 0.018416830492377967,
+      "relative_20": 0.07856331110571302,
       "momentum_20": 0.06766612867276667,
       "down_hit_rate": 0.45454545454545453,
       "down_sessions": 33,
@@ -16726,15 +16672,6 @@
       ],
       "score": 41.43,
       "ohlcv": [
-        {
-          "day": "2025-11-13",
-          "open": 43.599998474121094,
-          "high": 43.939998626708984,
-          "low": 42.86000061035156,
-          "close": 43.2400016784668,
-          "adj_close": 43.2400016784668,
-          "volume": 325441.0
-        },
         {
           "day": "2025-11-14",
           "open": 42.619998931884766,
@@ -19307,7 +19244,7 @@
               "distance_pct": 17.836807542879683
             }
           ],
-          "atr": 3.415093851253283,
+          "atr": 3.4150938529553305,
           "note": "Confirmed pivot clusters within 0.5 ATR, adjusted price; not stop/target recommendations."
         },
         "patterns": [
@@ -19317,24 +19254,24 @@
         "risk": {
           "20": {
             "observations": 20,
-            "beta": 1.1295135462959687,
-            "correlation": 0.3328511907082916,
+            "beta": 1.1295128754058195,
+            "correlation": 0.33285470202350037,
             "down_beta": -0.05688325935704866,
             "annual_vol": 0.7556395980191735,
             "down_observations": 10
           },
           "60": {
             "observations": 60,
-            "beta": 0.38853963517516205,
-            "correlation": 0.12152227075283564,
+            "beta": 0.38854414388436265,
+            "correlation": 0.12152404886573889,
             "down_beta": 0.6485491891609431,
             "annual_vol": 0.8417308677954725,
             "down_observations": 32
           },
           "120": {
             "observations": 120,
-            "beta": 0.4598055102727579,
-            "correlation": 0.15378168125829872,
+            "beta": 0.4598081953815918,
+            "correlation": 0.1537828390860828,
             "down_beta": 1.1355198684318302,
             "annual_vol": 0.7308614360199036,
             "down_observations": 65

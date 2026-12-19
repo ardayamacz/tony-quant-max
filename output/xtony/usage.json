@@ -2,10 +2,10 @@
   "month": "2026-12",
   "status": "ESTIMATE",
   "note": "Completed-run wall-clock estimate only, excludes other repositories, retries, runner billing multipliers and actual account allowance. Not a guarantee of free use.",
-  "estimated_rounded_wall_minutes": 152,
-  "completed_runs": 73,
+  "estimated_rounded_wall_minutes": 156,
+  "completed_runs": 74,
   "daily_utc": {
-    "2026-12-18": 8,
+    "2026-12-18": 12,
     "2026-12-17": 13,
     "2026-12-16": 56,
     "2026-12-15": 75
@@ -15,27 +15,27 @@
   "processes": [
     {
       "module": "tony.py",
-      "seconds": 42.84,
-      "cpu_seconds": 14.83,
-      "max_rss_mib": 366.7,
+      "seconds": 110.64,
+      "cpu_seconds": 37.62,
+      "max_rss_mib": 362.1,
       "returncode": 0
     },
     {
-      "module": "tony.py",
-      "seconds": 121.66,
-      "cpu_seconds": 47.41,
-      "max_rss_mib": 359.8,
+      "module": "weekly_study.py",
+      "seconds": 61.18,
+      "cpu_seconds": 61.18,
+      "max_rss_mib": 459.9,
       "returncode": 0
     }
   ],
-  "tracked_data_bytes": 46633941,
-  "files": 38,
+  "tracked_data_bytes": 46782408,
+  "files": 39,
   "largest": {
     "data/market.sqlite": 42864640,
     "output/xtony/league.json": 1234080,
     "output/market/report.json": 649388,
-    "output/xtony/latest.json": 567565,
-    "output/all/report.json": 320861,
+    "output/xtony/latest.json": 565705,
+    "output/all/report.json": 321375,
     "output/xtony/league_summary.json": 189651
   },
   "requests_by_report": {
@@ -47,14 +47,14 @@
     },
     "all": {
       "session": "2026-12-18",
-      "reports_generated": "2026-12-18T16:56:51.824560+00:00",
-      "ticker_attempts": 475,
-      "reused": 101
+      "reports_generated": "2026-12-19T17:08:11.162962+00:00",
+      "ticker_attempts": 576,
+      "reused": 0
     }
   },
   "http_request_count": null,
   "billing_verified": false,
-  "run_id": "50343208647",
-  "generated_utc": "2026-12-18T16:57:33.972040+00:00",
-  "size_delta_bytes": 1086417
+  "run_id": "50515038718",
+  "generated_utc": "2026-12-19T17:09:44.434206+00:00",
+  "size_delta_bytes": 148467
 }
