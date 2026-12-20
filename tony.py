@@ -255,6 +255,17 @@ def main():
                 except Exception as e:
                     (xtony_dir/'score_research_error.json').write_text(json.dumps({'session':radar['session'],'error':str(e)[:200]}))
                     print('::warning::OPTIONAL SCORE RESEARCH ERROR:',str(e)[:200])
+            marker=xtony_dir/'shadow_error.json'
+            try:
+                import selection_watch
+                shadow=selection_watch.daily(xtony_dir,radar)
+                print('Shadow selection:',shadow['status'],shadow['forward']['observed'],'observed')
+                if shadow['forward']['incomplete']:
+                    print('::warning::Shadow observations incomplete:',shadow['forward']['incomplete'][-5:])
+                marker.unlink(missing_ok=True)
+            except Exception as e:
+                marker.write_text(json.dumps({'session':radar['session'],'error':str(e)[:180]}))
+                print('::warning::SHADOW RESEARCH ERROR:',str(e)[:180])
             replay_path=xtony_dir/'combo_replay.json'
             if radar['status'] in ('CANDIDATES','NO_QUALIFYING_CANDIDATES') and (not replay_path.exists() or __import__('datetime').datetime.now(__import__('zoneinfo').ZoneInfo('Europe/Istanbul')).weekday()==5):
                 try:

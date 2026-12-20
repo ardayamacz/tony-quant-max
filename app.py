@@ -380,6 +380,7 @@ def show_selection_study():
     history = read("history.json")
     observed = [(b["symbols"], ret, h["benchmark"]) for b,h,ret in measured_baskets(history)]
     st.subheader("Seçimler işe yarıyor mu?")
+    st.caption("Yeni yöntemleri ve tekil oyları incelemek için yukarıdan Seçim deneyleri’ni aç.")
     st.caption("Bir hisse hem maliyet sonrası pozitifse hem de aynı saatlerde BIST 100’ü geçtiyse başarılı sayılır. "
                "Aynı hisselerin farklı günlerdeki seçimleri ayrı sayılır.")
     if observed:
@@ -426,12 +427,15 @@ def show_selection_study():
 
 def render_research_section(expected):
     topics = ["Hisse seçimi", "İşlem simülasyonu", "Puan ve faktörler", "Gösterge kombinasyonları",
-              "Deney laboratuvarı", "Veri ve istatistik", "Haftalık çalışma", "Sürüm arşivi"]
+              "Deney laboratuvarı", "Veri ve istatistik", "Haftalık çalışma", "Seçim deneyleri", "Sürüm arşivi"]
     topic = st.selectbox("Araştırma konusu", topics, key="qh_research")
     if topic == topics[0]:
         show_selection_study()
     elif topic == topics[1]:
         render_execution_research()
+    elif topic == "Seçim deneyleri":
+        import selection_watch_view
+        selection_watch_view.show(read,expected)
     elif topic == topics[6]:
         import study_view
         studies = sorted((ROOT / "studies").glob("v*-????-??-??.json"), key=lambda p: (p.name[-15:], p.name))
@@ -590,6 +594,8 @@ def render_v88_research_panel():
 
 def render_system_section(health, expected):
     st.subheader("Veri kontrolleri")
+    from selection_watch_view import checks
+    checks((read("shadow_monitor.json") or read("selection_preview.json")).get("signal"))
     if not health:
         st.info("health.json henüz oluşturulmadı.")
     else:

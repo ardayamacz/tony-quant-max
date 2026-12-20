@@ -297,6 +297,14 @@ def run(db,core,rad,report,root):
     result.update(challengers=list(CHALLENGERS),breadth_regime=regime,patterns=signals,
                   frozen_this_session=snapshot.exists(),diagnostics_only=True)
     save(root.parent/"score_research.json",result)
+    # Only full, scheduled research can create a new monthly artifact.
+    if not errors and (root.parent/"selection_study.json").is_file():
+        from selection_watch import month_model, close_window
+        if close_window(datetime.now(ZoneInfo("UTC")),day):
+            try:
+                month_model(root.parent,day,p)
+            except Exception as e:
+                print("::warning::Selection model unavailable:",str(e)[:160])
     return result
 def read_macro(core,day):
     path=Path(core.ROOT)/"output"/"market"/"report.json"

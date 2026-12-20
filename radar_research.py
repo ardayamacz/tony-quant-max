@@ -144,7 +144,7 @@ def rank_check(panel, days):
                             positive_down=avg(measured.loc[down,k] > 0)) for k in (1,2,3)])
 
 
-def run(path, through, with_references=False):
+def build_panel(path, through, with_references=False):
     symbols = json.loads(Path("universe_all.json").read_text())["symbols"]
     with closing(sqlite3.connect(path.resolve().as_uri()+"?mode=ro", uri=True)) as db:
         prices = pd.read_sql_query(
@@ -183,6 +183,11 @@ def run(path, through, with_references=False):
     panel = score_xtony.add_scores(pd.concat(frames, ignore_index=True))
     panel["benchmark"] = panel.day.map(market)
     panel = panel[(panel.day >= "2024-01-01") & (panel.day < through)]
+    return symbols, grouped, b, holes, used, panel
+
+
+def run(path, through, with_references=False):
+    symbols, grouped, b, holes, used, panel = build_panel(path, through, with_references)
     # Exclude the last signal across year boundaries to avoid reusing its outcome in validation.
     results = {k: basket(panel, v) for k, v in POLICIES.items()}
     report = dict(through=through, calendar_holes=holes, references_used=used, universe=len(symbols), champion_promoted=0,

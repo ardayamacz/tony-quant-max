@@ -7,12 +7,16 @@ TZ = ZoneInfo("Europe/Istanbul")
 FEE = 0.001
 # https://borsaistanbul.com/files/pay-piyasasi-2026-yili-tatil-tablosu.pdf
 # 2027 is a provisional public-holiday calendar pending the exchange notice.
+# https://borsaistanbul.com/files/pay-piyasasi-2025-yili-tatil-tablosu.pdf
+# https://www.borsaistanbul.com/files/pay-piyasasi-2024-yili-tatil-tablosu.pdf
 CLOSED = {
+    2024: {"04-10", "04-11", "04-12", "06-16", "06-17", "06-18", "06-19"},
     2025: {"03-30", "03-31", "04-01", "06-06", "06-07", "06-08", "06-09"},
     2026: {"03-20", "05-27", "05-28", "05-29", "05-30", "03-21", "03-22"},
     2027: {"03-09", "03-10", "03-11", "05-16", "05-17", "05-18", "05-19"},
 }
 HALF = {
+    2024: {"04-09", "06-15"},
     2025: {"03-29", "06-05"},
     2026: {"03-19", "05-26"},
     2027: {"03-08", "05-15"},
@@ -20,11 +24,11 @@ HALF = {
 FIXED = {"01-01", "04-23", "05-01", "05-19", "07-15", "08-30", "10-29"}
 
 
-VERIFIED_CALENDAR_YEARS = {2026}
+VERIFIED_CALENDAR_YEARS = {2024, 2025, 2026}
 
 
 def calendar_status(day):
-    return {2026: "BIST_2026", 2027: "PROVISIONAL_2027"}.get(
+    return {2024: "BIST_2024", 2025: "BIST_2025", 2026: "BIST_2026", 2027: "PROVISIONAL_2027"}.get(
         day.year, "FIXED_HOLIDAYS_ONLY"
     )
 

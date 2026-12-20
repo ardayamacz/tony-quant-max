@@ -1,0 +1,422 @@
+{
+  "session": "2026-12-18",
+  "version": "selection-v1",
+  "champion_promoted": 0,
+  "forward": {
+    "rules": {
+      "BASE": {
+        "n": 0,
+        "down": 0,
+        "changed": 0,
+        "active": 0,
+        "loss_rate": null,
+        "base_loss": null,
+        "down_active": 0,
+        "down_positive": 0,
+        "base_hits": 0,
+        "hits": 0,
+        "loss": 0,
+        "net_diff": null,
+        "review_ready": false
+      },
+      "CONTEXT": {
+        "n": 0,
+        "down": 0,
+        "changed": 0,
+        "active": 0,
+        "loss_rate": null,
+        "base_loss": null,
+        "down_active": 0,
+        "down_positive": 0,
+        "base_hits": 0,
+        "hits": 0,
+        "loss": 0,
+        "net_diff": null,
+        "review_ready": false
+      },
+      "ADAPT": {
+        "n": 0,
+        "down": 0,
+        "changed": 0,
+        "active": 0,
+        "loss_rate": null,
+        "base_loss": null,
+        "down_active": 0,
+        "down_positive": 0,
+        "base_hits": 0,
+        "hits": 0,
+        "loss": 0,
+        "net_diff": null,
+        "review_ready": false
+      },
+      "TAIL": {
+        "n": 0,
+        "down": 0,
+        "changed": 0,
+        "active": 0,
+        "loss_rate": null,
+        "base_loss": null,
+        "down_active": 0,
+        "down_positive": 0,
+        "base_hits": 0,
+        "hits": 0,
+        "loss": 0,
+        "net_diff": null,
+        "review_ready": false
+      },
+      "SELECTIVE": {
+        "n": 0,
+        "down": 0,
+        "changed": 0,
+        "active": 0,
+        "loss_rate": null,
+        "base_loss": null,
+        "down_active": 0,
+        "down_positive": 0,
+        "base_hits": 0,
+        "hits": 0,
+        "loss": 0,
+        "net_diff": null,
+        "review_ready": false
+      },
+      "DISTINCT": {
+        "n": 0,
+        "down": 0,
+        "changed": 0,
+        "active": 0,
+        "loss_rate": null,
+        "base_loss": null,
+        "down_active": 0,
+        "down_positive": 0,
+        "base_hits": 0,
+        "hits": 0,
+        "loss": 0,
+        "net_diff": null,
+        "review_ready": false
+      },
+      "SECTOR": {
+        "n": 0,
+        "down": 0,
+        "changed": 0,
+        "active": 0,
+        "loss_rate": null,
+        "base_loss": null,
+        "down_active": 0,
+        "down_positive": 0,
+        "base_hits": 0,
+        "hits": 0,
+        "loss": 0,
+        "net_diff": null,
+        "review_ready": false
+      }
+    },
+    "observed": 0,
+    "scored": 0,
+    "joint_bss": null
+  },
+  "status": "RETROSPECTIVE_PREVIEW",
+  "signal": {
+    "version": "selection-v1",
+    "kind": "RETROSPECTIVE_PREVIEW",
+    "session": "2026-12-18",
+    "target": "2026-12-21",
+    "source_utc": "2026-12-18T16:56:51.824560+00:00",
+    "created": "2026-12-20T13:25:00.046822+00:00",
+    "inputs": [
+      {
+        "day": "2026-12-18",
+        "symbol": "HRKET.IS",
+        "BASE": 77.86,
+        "daily_excess": 0.04482656027642418,
+        "market": 0.010876367895836125,
+        "resilience": 52.35,
+        "relative": 100.0,
+        "trend": 72.26,
+        "risk": 52.68,
+        "liquidity": 66.45,
+        "volume": 25.14
+      },
+      {
+        "day": "2026-12-18",
+        "symbol": "BAHKM.IS",
+        "BASE": 72.14,
+        "daily_excess": 0.05618696127991041,
+        "market": 0.010876367895836125,
+        "resilience": 47.34,
+        "relative": 57.18,
+        "trend": 70.56,
+        "risk": 38.3,
+        "liquidity": 70.4,
+        "volume": 34.3
+      },
+      {
+        "day": "2026-12-18",
+        "symbol": "DMRGD.IS",
+        "BASE": 61.43,
+        "daily_excess": 0.04934776560788534,
+        "market": 0.010876367895836125,
+        "resilience": 39.12,
+        "relative": 49.18,
+        "trend": 81.41,
+        "risk": 40.9,
+        "liquidity": 62.55,
+        "volume": 78.37
+      },
+      {
+        "day": "2026-12-18",
+        "symbol": "HKTM.IS",
+        "BASE": 54.29,
+        "daily_excess": 0.009372870873014971,
+        "market": 0.010876367895836125,
+        "resilience": 56.26,
+        "relative": 22.24,
+        "trend": 64.2,
+        "risk": 70.86,
+        "liquidity": 27.03,
+        "volume": 38.74
+      },
+      {
+        "day": "2026-12-18",
+        "symbol": "KLSYN.IS",
+        "BASE": 50.71,
+        "daily_excess": 0.06386204701050668,
+        "market": 0.010876367895836125,
+        "resilience": 31.41,
+        "relative": 48.56,
+        "trend": 64.88,
+        "risk": 65.76,
+        "liquidity": 2.08,
+        "volume": 67.68
+      },
+      {
+        "day": "2026-12-18",
+        "symbol": "KRGYO.IS",
+        "BASE": 42.14,
+        "daily_excess": 0.018193371339392028,
+        "market": 0.010876367895836125,
+        "resilience": 29.56,
+        "relative": 49.55,
+        "trend": 61.18,
+        "risk": 53.4,
+        "liquidity": 31.03,
+        "volume": 25.69
+      },
+      {
+        "day": "2026-12-18",
+        "symbol": "USHOL.IS",
+        "BASE": 41.43,
+        "daily_excess": 0.018420506667606418,
+        "market": 0.010876367895836125,
+        "resilience": 29.57,
+        "relative": 41.65,
+        "trend": 50.0,
+        "risk": 58.22,
+        "liquidity": 28.83,
+        "volume": 4.34
+      }
+    ],
+    "model_hash": "f8086761bae00561b90faf1c78e507282f64588d9cc9b54f8ea41d65090ace7e",
+    "votes": {
+      "accounts": 103,
+      "active": 95,
+      "distinct": 20,
+      "by_symbol": {
+        "HRKET.IS": {
+          "raw": 74,
+          "distinct": 7
+        },
+        "BAHKM.IS": {
+          "raw": 65,
+          "distinct": 9
+        },
+        "DMRGD.IS": {
+          "raw": 70,
+          "distinct": 8
+        },
+        "HKTM.IS": {
+          "raw": 34,
+          "distinct": 9
+        },
+        "KLSYN.IS": {
+          "raw": 18,
+          "distinct": 7
+        },
+        "KRGYO.IS": {
+          "raw": 4,
+          "distinct": 3
+        },
+        "USHOL.IS": {
+          "raw": 7,
+          "distinct": 6
+        }
+      }
+    },
+    "context": {
+      "count": 7,
+      "matched": 7,
+      "mismatched": 0,
+      "missing": 0,
+      "rows": [
+        {
+          "symbol": "HRKET.IS",
+          "day": "2026-12-18",
+          "provider_close": 7.960000038146973,
+          "reference_close": 7.96,
+          "deviation_pct": 4.792333196945719e-07,
+          "match": true,
+          "reference": "https://www.hangikredi.com/yatirim-araclari/hisse-senetleri/hrket"
+        },
+        {
+          "symbol": "BAHKM.IS",
+          "day": "2026-12-18",
+          "provider_close": 197.3000030517578,
+          "reference_close": 197.3,
+          "deviation_pct": 1.5467601643948115e-06,
+          "match": true,
+          "reference": "https://www.hangikredi.com/yatirim-araclari/hisse-senetleri/bahkm"
+        },
+        {
+          "symbol": "DMRGD.IS",
+          "day": "2026-12-18",
+          "provider_close": 7.570000171661377,
+          "reference_close": 7.57,
+          "deviation_pct": 2.267653598231334e-06,
+          "match": true,
+          "reference": "https://www.hangikredi.com/yatirim-araclari/hisse-senetleri/dmrgd"
+        },
+        {
+          "symbol": "HKTM.IS",
+          "day": "2026-12-18",
+          "provider_close": 13.100000381469727,
+          "reference_close": 13.1,
+          "deviation_pct": 2.9119826550072503e-06,
+          "match": true,
+          "reference": "https://www.hangikredi.com/yatirim-araclari/hisse-senetleri/hktm"
+        },
+        {
+          "symbol": "KLSYN.IS",
+          "day": "2026-12-18",
+          "provider_close": 14.380000114440918,
+          "reference_close": 14.38,
+          "deviation_pct": 7.958339098834699e-07,
+          "match": true,
+          "reference": "https://www.hangikredi.com/yatirim-araclari/hisse-senetleri/klsyn"
+        },
+        {
+          "symbol": "KRGYO.IS",
+          "day": "2026-12-18",
+          "provider_close": 3.5399999618530273,
+          "reference_close": 3.54,
+          "deviation_pct": 1.0775980996413637e-06,
+          "match": true,
+          "reference": "https://www.hangikredi.com/yatirim-araclari/hisse-senetleri/krgyo"
+        },
+        {
+          "symbol": "USHOL.IS",
+          "day": "2026-12-18",
+          "provider_close": 52.70000076293945,
+          "reference_close": 52.7,
+          "deviation_pct": 1.4477029353088255e-06,
+          "match": true,
+          "reference": "https://www.hangikredi.com/yatirim-araclari/hisse-senetleri/ushol"
+        }
+      ],
+      "sectors": {
+        "HRKET.IS": "XUHIZ",
+        "BAHKM.IS": "XUSIN",
+        "DMRGD.IS": "XUSIN",
+        "HKTM.IS": "XUSIN",
+        "KLSYN.IS": "XUSIN",
+        "KRGYO.IS": "XUMAL",
+        "USHOL.IS": "XUMAL"
+      }
+    },
+    "picks": {
+      "BASE": [
+        "HRKET.IS",
+        "BAHKM.IS",
+        "DMRGD.IS"
+      ],
+      "CONTEXT": [
+        "HRKET.IS",
+        "DMRGD.IS",
+        "BAHKM.IS"
+      ],
+      "ADAPT": [
+        "HRKET.IS",
+        "BAHKM.IS",
+        "HKTM.IS"
+      ],
+      "TAIL": [
+        "HKTM.IS",
+        "HRKET.IS",
+        "BAHKM.IS"
+      ],
+      "SELECTIVE": [],
+      "DISTINCT": [
+        "BAHKM.IS",
+        "HKTM.IS",
+        "DMRGD.IS"
+      ],
+      "SECTOR": [
+        "HKTM.IS",
+        "HRKET.IS",
+        "USHOL.IS"
+      ]
+    },
+    "forecasts": [
+      {
+        "symbol": "HRKET.IS",
+        "prob": 0.4404137492515243,
+        "tail": 0.2674602726156906,
+        "prior": 0.4663615560640732,
+        "tail_prior": 0.18993135011441648
+      },
+      {
+        "symbol": "BAHKM.IS",
+        "prob": 0.4329649347346963,
+        "tail": 0.2935006105522674,
+        "prior": 0.4663615560640732,
+        "tail_prior": 0.18993135011441648
+      },
+      {
+        "symbol": "DMRGD.IS",
+        "prob": 0.3963112393028631,
+        "tail": 0.34625379742079404,
+        "prior": 0.4663615560640732,
+        "tail_prior": 0.18993135011441648
+      },
+      {
+        "symbol": "HKTM.IS",
+        "prob": 0.41002240811570495,
+        "tail": 0.16578762705000433,
+        "prior": 0.4663615560640732,
+        "tail_prior": 0.18993135011441648
+      },
+      {
+        "symbol": "KLSYN.IS",
+        "prob": 0.2958006987821729,
+        "tail": 0.3031265572541519,
+        "prior": 0.4663615560640732,
+        "tail_prior": 0.18993135011441648
+      },
+      {
+        "symbol": "KRGYO.IS",
+        "prob": 0.29815179884982435,
+        "tail": 0.29315963619333507,
+        "prior": 0.4663615560640732,
+        "tail_prior": 0.18993135011441648
+      },
+      {
+        "symbol": "USHOL.IS",
+        "prob": 0.2875842195874202,
+        "tail": 0.2512294925466371,
+        "prior": 0.4663615560640732,
+        "tail_prior": 0.18993135011441648
+      }
+    ],
+    "regime": "UP",
+    "champion_promoted": 0,
+    "record_hash": "99c39f143684c15ed157e630a0aa43f11e90fa670faaa00d698a1fdcdfaae8a0"
+  }
+}
