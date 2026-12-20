@@ -23,11 +23,11 @@ def lines(rows):
 
 def risk_notes(item):
     alerts = []
-    if item.get("volume_ratio",1) < 1:
+    if item.get("volume_ratio") is not None and item["volume_ratio"] < 1:
         alerts.append("Hacim ortalama altında")
-    if item.get("down_excess",1) < .002:
+    if item.get("down_excess") is not None and item["down_excess"] < .002:
         alerts.append("Düşüş avantajı < 0,20 yp")
-    if item.get("down_hit_rate",1) < .46:
+    if item.get("down_hit_rate") is not None and item["down_hit_rate"] < .46:
         alerts.append("Dayanıklılık eşiğine yakın")
     matrix = item.get("diagnostics",{}).get("matrix",{})
     if matrix.get("available")==4 and matrix.get("positive",4)<2:
@@ -38,20 +38,6 @@ def risk_notes(item):
 def switch():
     st.session_state["xt_navigation"] = "Hisse Radar"
     st.session_state["v982_radar"] = "Seçim günlüğü"
-
-
-def overview(history):
-    rows=recent(history,{},4)
-    done=next((r for r in rows if r["net"] is not None),None)
-    if done:
-        st.markdown(f"**{short_date(done['execution'])} sonucu**  ·  "
-                    f"{short_date(done['signal'],False)} sepeti {pct(done['net'])}  ·  "
-                    f"BIST 100 {pct(done['benchmark'])}  ·  "
-                    f"{done['joint']}/{done['members']} hisse hem pozitif hem endeks üstü")
-        st.caption("Eşit ağırlıkla sonraki seansın açılışından kapanışına. Hisse başına toplam 20 baz puan maliyet.")
-    if rows:
-        st.button("Seçimleri ve sonuçları incele", on_click=switch, key="xt_review_open",
-                  width="stretch", icon=":material/query_stats:")
 
 
 def render(history, archive, read):
@@ -70,7 +56,9 @@ def render(history, archive, read):
             "Pozitif":f"{r['positive']}/{r['members']}" if r["positive"] is not None else "—",
             "Pozitif ve endeks üstü":f"{r['joint']}/{r['members']}" if r["joint"] is not None else "—"}
            for r in rows])
-    baskets={b["session"]:b for b in history["baskets"]}
+    baskets = {}
+    for basket in sorted(history["baskets"], key=lambda x:x["generated_utc"]):
+        baskets.setdefault(basket["session"],basket)
     dates=sorted(baskets,reverse=True)
     default=next((r["signal"] for r in rows if r["net"] is not None),dates[0])
     day=st.selectbox("Seçim kapanışı",dates,index=dates.index(default),format_func=short_date,key="review_session")
@@ -112,17 +100,17 @@ def render(history, archive, read):
                         "Çıkış TL":number(o["exit"]),"Net TL":number(o["pnl"]),
                         "Çıkış":"Stop" if o["exit_reason"]=="STOP_PROXY" else "Kapanış"}
                        for s,o in orders.items()])
-    st.markdown("**Neden seçildiler?**")
-    st.caption("Hisse pozitif olmalı, endeksi hem o gün hem son 20 seansta geçmeli. "
-               "Önceki 20 seansın medyan cirosu en az 10 milyon TL olmalı. Önceki 60 seansta en az 10 düşüş aranır. "
-               "Bu düşüşlerin en az %45’inde hisse yükselmeli, ortalama endeks farkı pozitif olmalı.")
-    lines([{"Hisse":names([x["symbol"]]),"Günlük":pct(x.get("daily_return")),
-            "BIST farkı":pp(x.get("daily_excess")),"20g fark":pp(x.get("relative_20")),
-            "Düşüşte pozitif":fraction(x.get("down_hit_rate")),
-            "Düşüşte fark":pp(x.get("down_excess")),
-            "Hacim":number(x["volume_ratio"])+"×" if x.get("volume_ratio") is not None else "—",
-            "Ciro (mn TL)":number(x["median_turnover_try"]/1e6,1) if x.get("median_turnover_try") else "—"}
-           for x in items])
+    with st.expander("Neden seçildiler?"):
+        st.caption("Hisse pozitif olmalı, endeksi hem o gün hem son 20 seansta geçmeli. "
+                   "Önceki 20 seansın medyan cirosu en az 10 milyon TL olmalı. Önceki 60 seansta en az 10 düşüş aranır. "
+                   "Bu düşüşlerin en az %45’inde hisse yükselmeli, ortalama endeks farkı pozitif olmalı.")
+        lines([{"Hisse":names([x["symbol"]]),"Günlük":pct(x.get("daily_return")),
+                "BIST farkı":pp(x.get("daily_excess")),"20g fark":pp(x.get("relative_20")),
+                "Düşüşte pozitif":fraction(x.get("down_hit_rate")),
+                "Düşüşte fark":pp(x.get("down_excess")),
+                "Hacim":number(x["volume_ratio"])+"×" if x.get("volume_ratio") is not None else "—",
+                "Ciro (mn TL)":number(x["median_turnover_try"]/1e6,1) if x.get("median_turnover_try") else "—"}
+               for x in items])
     with st.expander("Puanın bileşenleri ve teknik göstergeler"):
         st.caption("Günlük fark %25, 20 günlük fark %25, düşüşte pozitif oranı %25, "
                    "düşüşte ortalama fark %15 ve göreli hacim %10. "
@@ -142,7 +130,8 @@ def render(history, archive, read):
                 votes.append({"Hisse":names([x["symbol"]]),**{f["family"]:{1:"Olumlu",-1:"Olumsuz",0:"Nötr"}.get(f["vote"],"—") for f in families}})
         if votes:
             lines(votes)
-    show_alternatives(b, read)
+    with st.expander("Diğer kurallar hangi hisseleri seçti?"):
+        show_alternatives(b, read)
     with st.expander("Ana sıra ve savunmacı sıra · gerçekleşen günler"):
         pairs,missed = paired_monitor(history,read)
         if pairs:
@@ -168,7 +157,7 @@ def render(history, archive, read):
     if audit and audit.get("symbols",b["symbols"])==b["symbols"]:
         show_gates(audit)
     if evidence:
-        show_study(evidence)
+        st.caption("Geçmiş kural karşılaştırmaları Araştırma bölümünde.")
 
 
 def show_alternatives(b, read):
@@ -209,8 +198,8 @@ def show_gates(audit):
 
 
 def show_study(e):
-    with st.expander("13 kuralın geçmiş karşılaştırması"):
-        st.caption("Sabit 575 hisselik evren, 17 Aralık 2026’ya kadar. Araştırmada aynı dönem daha önce kullanıldı. "
+    with st.expander("Kural, dönem ve kaynak karşılaştırması"):
+        st.caption(f"Sabit {e['universe']} hisselik evren, {short_date(e['through'])} kapanışına kadar. Araştırmada aynı dönem daha önce kullanıldı. "
                    "Düşüş, endeksin işlem gününde açılıştan kapanışa gerilemesidir. Bu bilgi seçimde kullanılmaz.")
         variant=st.radio("Veri kapsamı", ["Eksik endeks günleri ayrı kaynaktan", "Yalnızca ana kaynak"],
                          horizontal=True, key="review_source")
@@ -219,6 +208,9 @@ def show_study(e):
         result=data["periods"][period]
         st.caption(f"{result['setups']} seçim günü. Sonucu eksik sepetler karşılaştırmaya girmez. "
                    "Farklar aynı günlerdeki ana ilk üçle hesaplanır. Her sütunun gözlem sayısı değişebilir.")
+        if result.get("ranks"):
+            display_rank_check(result["ranks"])
+        st.markdown("**13 seçim kuralı**")
         labels=dict(VARIANTS, ALL="Tüm liste",BASE3="Ana ilk üç",BASE1="Ana ilk sıra",VOLUME="Hacim ≥ 1×",
                     RSI14="RSI 50–70",TREND="Trend",CMF20="CMF ve hacim",LOW_BETA="Düşük beta")
         lines([{"Kural":labels.get(k,k),"Ölçülen":x["evaluated"],"Eksik":x["missing"],
@@ -229,3 +221,17 @@ def show_study(e):
         st.caption("Üç adet 25 Aralık endeks boşluğu için Anadolu Ajansı açılış ve kapanışları yalnızca ikinci hesapta kullanıldı. "
                    "Geçmişteki endeks üyeliği, gerçekleşebilir fiyatlar ve çoklu deneme etkisi belirsiz. "
                    "Sonuçlar tanımlayıcıdır. Canlı sıralama değişmedi.")
+
+def display_rank_check(r):
+    st.markdown("**İlk sıradaki hisse daha mı başarılı?**")
+    st.caption(f"{r['measured']} tam seans · {r['fewer_than_three']} günde üç aday yok · "
+               f"{r['missing']} günde sonuç eksik. Eksik hissenin yerine yedek alınmadı.")
+    lines([{"Sıra":x["rank"],"Pozitif ve endeks üstü":fraction(x["joint"]),
+            "Düşüşte pozitif":fraction(x["positive_down"]), "Ort. net":pct(x["mean_net"])}
+           for x in r["slots"]])
+    if r.get("ci95"):
+        lo, hi = r["ci95"]
+        txt = " Fark sıfırla da uyumlu." if lo <= 0 <= hi else ""
+        st.caption(f"İlk sıranın başarı oranı ile ikinci ve üçüncü sıraların ortalaması arasındaki fark "
+                   f"{pp(r['first_vs_next'])}. %95 aralık {pp(lo)} ile {pp(hi)} arasında.{txt} "
+                   "Beş günlük bloklarla 4.000 tekrar. Sonuçlar araştırma amaçlıdır.")

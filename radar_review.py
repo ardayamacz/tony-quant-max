@@ -120,9 +120,24 @@ def alternatives(basket, score, lab):
             for label, names in chosen]
 
 
+def measured_baskets(history):
+    """Only the first verifiable basket for each next-session measurement counts."""
+    seen = set()
+    for b in sorted(history.get("baskets", []), key=lambda x:(x["generated_utc"], x["session"])):
+        h, returns = outcome(b)
+        if returns and h["entry"] not in seen:
+            seen.add(h["entry"])
+            yield b, h, returns
+
+
 def recent(history, league, limit=4):
     rows = []
-    for b in sorted(history.get("baskets",[]), key=lambda b:b["session"], reverse=True)[:limit]:
+    # Match the summary's first-observed-basket convention while retaining pending dates.
+    chosen = {h["entry"]: b for b,h,_ in measured_baskets(history)}
+    for b in history.get("baskets",[]):
+        chosen.setdefault(target(b), b)
+    for key in sorted(chosen, reverse=True)[:limit]:
+        b = chosen[key]
         h, ret = outcome(b)
         account, _ = paper(b,league)
         rows.append(dict(signal=b["session"], execution=target(b), members=len(b["symbols"]),
@@ -135,14 +150,9 @@ def recent(history, league, limit=4):
 
 def paired_monitor(history, read):
     """Evaluate pre-existing frozen lists. One pair per execution day, no fallback picks."""
-    seen = set()
     pairs = []
     unmatched = 0
-    for b in sorted(history.get("baskets",[]),key=lambda b:b["generated_utc"]):
-        h, ret = outcome(b)
-        if not ret or h["entry"] in seen:
-            continue
-        seen.add(h["entry"])
+    for b,h,_ in measured_baskets(history):
         snap=read("score_research/score-"+b["session"]+".json")
         rows={k:(v,n) for k,v,n in alternatives(b,snap,{})}
         base, x=rows.get(VARIANTS["BASE"],([],None))

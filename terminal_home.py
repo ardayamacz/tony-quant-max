@@ -1,0 +1,230 @@
+"""Presentation only. Read the archived snapshots, never recompute a live selection."""
+import logging
+import math
+import sqlite3
+from collections import Counter
+from html import escape
+from pathlib import Path
+
+import pandas as pd
+import streamlit as st
+
+from overview_xtony import DB, current_close, ledger_history, usable
+from radar_review import recent
+from radar_review_view import switch
+from ui_kit_xtony import _icon, _spark, number, pct, short_date, tone
+
+NAV = {"Genel Bakış": "Özet", "Hisse Radar": "Radar", "Araştırma": "Araştırma",
+       "Portföyler": "Portföy", "Sistem": "Sistem"}
+
+
+def verified_report(health, report, expected):
+    return bool(current_close(report, expected) and health.get("as_of") == expected
+                and report.get("generated_utc")
+                and report["generated_utc"] == health.get("radar_generated"))
+
+
+def header(expected, health, latest):
+    st.html("<style>" + Path(__file__).with_name("terminal_home.css").read_text(encoding="utf-8") + "</style>")
+    current = current_close(latest, expected)
+    ok = verified_report(health, latest, expected) and health.get("status") == "OK"
+    if not current:
+        status = "Rapor bekleniyor"
+    elif ok:
+        status = "Kontroller geçti"
+    elif health.get("status") == "PARTIAL" and verified_report(health, latest, expected):
+        status = "Kısmi doğrulama"
+    else:
+        status = "Kontrol bekleniyor"
+    mark = _icon("0 0 34 32", '<path fill="#50e4b4" d="M0 2h10l8 11-5 7zM20 10l6-8h8L24 16z"/>'
+                 '<path fill="#edf4fa" d="M0 30l10-13 4 6-5 7zM16 21l5-7 13 16H24z"/>')
+    st.html(f"""<div class="qh qh-brand"><div>{mark}XTONY<span>QUANT MAX</span></div>
+    <div class="qh-status"><time>{short_date(expected)}</time>
+    <span class="{'ok' if ok else 'warn'}">{status}</span></div></div>""")
+    return st.radio("Ana menü", list(NAV), format_func=NAV.get, horizontal=True,
+                    label_visibility="collapsed", key="xt_navigation", width="stretch")
+
+
+@st.cache_data(show_spinner=False, max_entries=4)
+def _read_index(path, session, revision):
+    return ledger_history(Path(path), session)
+
+
+def index_frame(report):
+    """Require the exact date and agreement to 1 bp with the close report."""
+    try:
+        day = report["session"]
+        frame = _read_index(str(DB), day, DB.stat().st_mtime_ns)
+        if usable(frame, day) and math.isclose(float(frame.close.iloc[-1]/frame.close.iloc[-2]-1),
+                                                float(report["market_return"]), abs_tol=.0001):
+            return frame
+    except (sqlite3.Error, pd.errors.DatabaseError, KeyError, TypeError, ValueError, OSError):
+        logging.warning("Cannot match closing series to radar", exc_info=True)
+    return None
+
+
+def index_line(series):
+    values = series.tolist()
+    lo, hi = min(values), max(values)
+    ink = "#58e0b5" if values[-1] >= values[0] else "#ff898b"
+    xy = [(3 + i*553/(len(values)-1), 46 if hi==lo else 82 - 72*(v-lo)/(hi-lo))
+          for i,v in enumerate(values)]
+    path = "M" + " L".join(f"{x:.1f},{y:.1f}" for x,y in xy)
+    x, y = xy[-1]
+    svg = f"""<defs><linearGradient id="wash" x1="0" x2="0" y1="0" y2="1">
+        <stop stop-color="{ink}" stop-opacity=".27"/><stop offset="1" stop-color="{ink}" stop-opacity=".005"/>
+        </linearGradient></defs>
+        <path d="M2 14H560M2 47H560M2 80H560" fill="none" stroke="#273436" stroke-dasharray="3 5"/>
+        <path d="{path} L556,94 L3,94Z" fill="url(#wash)"/>
+        <path d="{path}" fill="none" stroke="{ink}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="{x}" cy="{y}" r="7" fill="{ink}" fill-opacity=".15"/>
+        <circle cx="{x}" cy="{y}" r="3.3" fill="{ink}"/>"""
+    return _icon("0 0 564 94", svg, f"BIST 100 son {len(series)} kapanış. En düşük {number(lo)}, en yüksek {number(hi)}.")
+
+
+def market_card(latest, frame):
+    move = latest.get("market_return")
+    label = short_date(latest["session"], False)
+    if frame is None:
+        return f"""<div class="qh-card"><div class="qh-head">BIST 100 <small>{label}</small></div>
+        <div class="qh-num {tone(move)}">{pct(move)}</div><div class="qh-muted">Günlük değişim</div>
+        <p>Bu tarih için endeks grafiği doğrulanamadı.</p></div>"""
+    series = frame.close.tail(60)
+    return f"""<div class="qh-card qh-market">
+        <div class="qh-head">BIST 100 <small>Son {len(series)} seans</small></div>
+        <div class="qh-numbers"><span class="qh-num">{number(float(series.iloc[-1]))}</span>
+        <span class="qh-change {tone(move)}">{pct(move)}</span><small>Günlük</small></div>
+        <div class="qh-line">{index_line(series)}</div>
+        <div class="qh-axis"><span>{short_date(series.index[0],False)}</span>
+        <span>{short_date(series.index[len(series)//2],False)}</span><span>{label}</span></div></div>"""
+
+
+def result_card(row):
+    if not row:
+        return '<div class="qh-card"><div class="qh-head">Son sepet sonucu</div><p>İlk tam ölçüm bekleniyor.</p></div>'
+    net = row["net"]
+    signal, day = [short_date(row[k], False) for k in ("signal", "execution")]
+    parts = [("BIST 100", pct(row["benchmark"])), ("Sanal hesap", pct(row["paper"])),
+             ("Pozitif ve endeks üstü", f"{row['joint']}/{row['members']}")]
+    facts = "".join(f'<div><span>{k}</span><strong>{v}</strong></div>' for k,v in parts)
+    return f"""<div class="qh-card qh-result">
+        <div class="qh-head">Son sepet sonucu <small>{signal} seçimi</small></div>
+        <div class="qh-numbers"><span class="qh-num {tone(net)}">{pct(net)}</span>
+        <small>{day} · Açılış → kapanış</small></div>
+        <div class="qh-facts">{facts}</div>
+        <small>Eşit ağırlıklı sepet · %0,20 işlem maliyeti dahil</small></div>"""
+
+
+def stock_grid(rows, *, intraday=False):
+    # Never re-sort displayed candidates by their realized outcome or chart.
+    chart = not intraday and any(r.get("chart") for r in rows)
+    price = "Fiyat" if intraday else "Kapanış"
+    trend = '<th class="trend">20 seans</th>' if chart else ""
+    parts = []
+    for i, r in enumerate(rows,1):
+        code = escape(str(r.get("symbol","—")).removesuffix(".IS"))
+        close = number(r.get("price" if intraday else "close_try"))
+        ret = r.get("daily_return")
+        ratio = r.get("volume_ratio")
+        volume = number(ratio)+"×" if number(ratio)!="—" else "—"
+        score = r.get("score")
+        points = number(score,1)
+        width = min(max(0, score),100) if points != "—" else 0
+        hit = r.get("down_hit_rate")
+        resilience = "%"+number(hit*100,1) if number(hit)!="—" else "—"
+        spark = '<td class="trend">'+_spark(r.get("chart") or [])+'</td>' if chart else ""
+        parts.append(f"""<tr><th scope="row"><span class="qh-rank">{i:02d}</span>{code}</th>
+          {spark}<td>{close}</td><td class="{tone(ret)}">{pct(ret)}</td>
+          <td class="wide">{resilience}</td><td class="wide">{volume}</td>
+          <td><span class="qh-bar"><i style="width:{width:.1f}%"></i></span>{points}</td></tr>""")
+    return f"""<div class="qh qh-table"><table aria-label="Radar sıralaması">
+      <thead><tr><th>Hisse</th>{trend}<th>{price} ₺</th><th>Günlük</th>
+      <th class="wide">Düşüşte pozitif</th><th class="wide">Hacim</th><th>Puan</th></tr></thead>
+      <tbody>{''.join(parts)}</tbody></table></div>"""
+
+
+def open_radar(name):
+    st.session_state.xt_navigation = "Hisse Radar"
+    st.session_state.v982_radar = name
+
+
+def dashboard(expected, health, history, latest, read):
+    rows = recent(history, read("league.json"), len(history.get("baskets", [])))
+    done = [r for r in rows if r["net"] is not None]
+    last = result_card(done[0] if done else None)
+    valid = current_close(latest, expected)
+    frame = index_frame(latest) if valid else None
+    if valid:
+        st.html(f'<div class="qh qh-hero">{market_card(latest,frame)}{last}</div>')
+        candidates = latest.get("candidates") or []
+        matched = verified_report(health, latest, expected)
+        fresh = (health if matched else {}).get("fresh", latest.get("fresh_equities"))
+        count = latest.get("requested")
+        total = f'{int(fresh)} / {int(count)} hisse güncel' if fresh is not None and count else ''
+        signal = next((r for r in rows if r["signal"] == expected), None)
+        status = ("İlk ölçüm " + short_date(signal["execution"],False)
+                  if signal and signal["status"] == "PENDING" else short_date(expected,False)+" kapanışı")
+        title = f"""<div class="qh qh-title"><div>Kapanış radarı <span>{len(candidates)}</span></div>
+                  <small>{escape(total)} <b>·</b> {status}</small></div>"""
+        st.html(title+(stock_grid(candidates[:7]) if candidates else ''))
+        if not candidates:
+            st.caption("Bu kapanışta seçim kriterlerini geçen hisse yok.")
+        else:
+            tail = "İlk 7 hisse gösteriliyor. " if len(candidates)>7 else ""
+            st.caption(tail+"Günlük değişim önceki kapanışa göredir. Puan, listedeki göreli gücü gösterir. "
+                       "Yükseliş olasılığı olarak yorumlanamaz.")
+    else:
+        st.warning(f"{short_date(expected)} kapanış raporu bekleniyor. Önceki listelere arşivden ulaşabilirsin.")
+        st.html(f'<div class="qh">{last}</div>')
+    with st.container(horizontal=True, key="qh_actions", gap="small"):
+        st.button("Hisseleri incele" if valid else "Arşivi aç",
+                  on_click=open_radar, args=("Kapanış Radarı" if valid else "Öneri Arşivi",),
+                  key="xt_radar_open", type="primary", width="stretch")
+        st.button("Seçim günlüğü", on_click=switch, key="xt_review_open", width="stretch")
+    return frame, done
+
+
+def overlap(cohort):
+    """Group equal symbol sets once. Ignore rank, account size and order fills."""
+    choices = cohort.get("strategies", {})
+    groups = Counter(tuple(sorted(set(v))) for v in choices.values() if v)
+    active = sum(groups.values())
+    common, n = groups.most_common(1)[0] if groups else ((), 0)
+    return dict(day=cohort["session"], accounts=len(choices), active=active, sets=len(groups),
+                common=common, n=n, groups=groups)
+
+
+def portfolio_summary(league, history):
+    cohorts = sorted(league.get("cohorts", []), key=lambda x:x["session"], reverse=True)
+    if not cohorts:
+        st.info("Sanal hesaplar için henüz seçim kaydı yok.")
+        return
+    stats = [overlap(c) for c in cohorts]
+    s = stats[0]
+    from ui_kit_v982 import render_kpi_strip
+    st.subheader("Stratejiler ne kadar farklı?")
+    st.caption(f"{short_date(s['day'])} kapanışı · Sanal portföyler")
+    render_kpi_strip([dict(label=key, value=str(value)) for key,value in (
+        ("Strateji",s["accounts"]), ("Seçim yapan",s["active"]), ("Farklı sepet",s["sets"]),
+        ("Seçim yapmayan",s["accounts"]-s["active"]))])
+    if s["active"]:
+        names = " · ".join(x.removesuffix(".IS") for x in s["common"])
+        st.markdown(f"**{names}**  ·  {s['active']} seçimden {s['n']} tanesi bu sepeti içeriyor.")
+    st.caption("Aynı hisseler farklı sırada seçilse de tek sepet sayılır. Ağırlıklar ve gerçekleşen sanal işlemler farklı olabilir.")
+    with st.expander("Sepetler ve tekrar sayıları"):
+        day = st.selectbox("Kapanış", [x["day"] for x in stats], format_func=short_date, key="qh_day")
+        group = next(x for x in stats if x["day"]==day)
+        if group["active"]:
+            st.dataframe([{"Hisseler":" · ".join(t.removesuffix(".IS") for t in basket),
+                           "Strateji":n, "Seçimlerdeki payı": "%"+number(100*n/group["active"],1)}
+                          for basket,n in group["groups"].most_common()], hide_index=True, width="stretch")
+        else:
+            st.caption("Bu seansta seçim yok.")
+    st.subheader("Ana sanal hesap")
+    rows = recent(history, league, 12)
+    st.caption("Sepet tüm adayları eşit ağırlıkla ölçer. Sanal hesap en fazla üç hisseye, risk sınırları içinde pay ayırır.")
+    if rows:
+        st.dataframe([{"İşlem günü":short_date(x["execution"]), "Sanal hesap":pct(x["paper"]),
+                       "Tüm sepet":pct(x["net"]), "BIST 100":pct(x["benchmark"])}
+                      for x in rows], hide_index=True, width="stretch")
+    st.button("Lotları ve sonuçları incele", on_click=switch, key="qh_book")

@@ -18,7 +18,7 @@ class TestAppE2E(unittest.TestCase):
         self.assertFalse(at.exception, f"Default page raised: {at.exception}")
         for page in PAGES:
             with self.subTest(page=page):
-                at.selectbox(key="xt_navigation").set_value(page).run()
+                at.radio(key="xt_navigation").set_value(page).run()
                 self.assertFalse(at.exception, f"Page '{page}' raised: {at.exception}")
 
 

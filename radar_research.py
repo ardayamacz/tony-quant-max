@@ -122,6 +122,28 @@ def compare(results, days):
     return out
 
 
+def rank_check(panel, days):
+    """Exact matched dates, no substitutes. Relative rank is fixed before labels are read."""
+    picked = panel.loc[selection(panel, POLICIES["BASE3"])].copy()
+    picked["slot"] = picked.groupby("day").cumcount() + 1
+    picked = picked[picked.day.isin(days)]
+    raw = picked.pivot(index="day",columns="slot",values="net1").reindex(index=days,columns=[1,2,3])
+    count = picked.groupby("day").size().reindex(days,fill_value=0)
+    bm = picked.groupby("day").benchmark.first().reindex(days)
+    valid = (count == 3) & np.isfinite(raw).all(axis=1) & np.isfinite(bm)
+    measured = raw.loc[valid]
+    win = measured.gt(bm.loc[valid].clip(lower=0), axis=0)
+    down = bm.loc[valid].lt(0)
+    delta = (win[1].astype(float)-win[[2,3]].mean(axis=1)).reindex(days)
+    def avg(series):
+        return float(series.mean()) if len(series) else None
+    return dict(setups=len(days), fewer_than_three=int((count<3).sum()),
+                missing=int(((count==3) & ~valid).sum()), measured=len(measured), down=int(down.sum()),
+                first_vs_next=avg(delta.dropna()), ci95=intervals(delta),
+                slots=[dict(rank=k, joint=avg(win[k]), mean_net=avg(measured[k]),
+                            positive_down=avg(measured.loc[down,k] > 0)) for k in (1,2,3)])
+
+
 def run(path, through, with_references=False):
     symbols = json.loads(Path("universe_all.json").read_text())["symbols"]
     with closing(sqlite3.connect(path.resolve().as_uri()+"?mode=ro", uri=True)) as db:
@@ -173,7 +195,8 @@ def run(path, through, with_references=False):
                               ("2026","2026-01-01",through),
                               ("2025-26","2025-01-01",through)]:
         days = sorted({d for d in panel.day if start <= d and next_session(date.fromisoformat(d)) <= end})
-        report["periods"][name] = dict(setups=len(days), first=days[0], last=days[-1], rules=compare(results, days))
+        report["periods"][name] = dict(setups=len(days), first=days[0], last=days[-1], rules=compare(results, days),
+                                        ranks=rank_check(panel, days))
     # Verify a replay only against the frozen universe, never reclassify it as a live choice.
     from types import SimpleNamespace
     import xtony

@@ -117,9 +117,11 @@ class Release(unittest.TestCase):
         expected = {
             "Genel Bakış", "Hisse Radar", "Araştırma", "Portföyler", "Sistem",
         }
-        self.assertEqual(set(app.selectbox(key="xt_navigation").options), expected)
+        self.assertEqual(app.radio(key="xt_navigation").options,
+                         ["Özet", "Radar", "Araştırma", "Portföy", "Sistem"])
         for name in sorted(expected):
-            app.selectbox(key="xt_navigation").set_value(name).run()
+            app.radio(key="xt_navigation").set_value(name).run()
+            self.assertEqual(app.radio(key="xt_navigation").value, name)
             self.assertFalse(app.exception, name)
 
 

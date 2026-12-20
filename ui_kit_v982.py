@@ -10,8 +10,6 @@ import streamlit as st
 
 THEME_CSS = """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
-
 :root {
   --xt-bg: #0B0D10;
   --xt-surface: #15181D;
@@ -118,39 +116,6 @@ html, body, [class*="css"] {
 .xt-badge-err { background: var(--xt-red-dim); color: var(--xt-red); }
 .xt-badge-neutral { background: rgba(255,255,255,0.08); color: var(--xt-text); }
 
-.xt-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 0.65rem;
-  margin: 0.65rem 0 0.9rem 0;
-}
-
-.xt-stock {
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr 0.8fr 0.9fr;
-  align-items: center;
-  gap: 0.4rem;
-  background: var(--xt-surface);
-  border: 1px solid var(--xt-border);
-  border-radius: 10px;
-  padding: 0.75rem 0.9rem;
-}
-
-.xt-stock small {
-  display: block;
-  font-size: 0.68rem;
-  color: var(--xt-muted);
-  text-transform: uppercase;
-}
-
-.xt-stock strong {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.92rem;
-}
-
-.xt-up strong { color: var(--xt-emerald); }
-.xt-down strong { color: var(--xt-red); }
-
 @media (max-width: 768px) {
   .block-container {
     padding-left: 0.75rem;
@@ -160,12 +125,6 @@ html, body, [class*="css"] {
   .xt-kpi-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.5rem;
-  }
-  .xt-list {
-    grid-template-columns: 1fr;
-  }
-  .xt-stock {
-    padding: 0.65rem 0.75rem;
   }
 }
 
@@ -177,7 +136,7 @@ html, body, [class*="css"] {
 
 
 def inject_theme() -> None:
-    st.markdown(THEME_CSS, unsafe_allow_html=True)
+    st.html(THEME_CSS)
 
 
 def badge_html(text: str, tone: str = "neutral") -> str:
