@@ -92,7 +92,7 @@ def evaluate_cohort(rec, benchmark, load, as_of):
                 missing.append(sym)
                 continue
             returns.append(
-                {"symbol": sym, "net_proxy": net_return(adjusted_open, z.adj_close),
+                {"symbol": sym, "net_proxy": float(net_return(adjusted_open, z.adj_close)),
                  "entry_open":float(a.open), "exit_close":float(z.close)}
             )
         if missing or not returns:
@@ -102,6 +102,12 @@ def evaluate_cohort(rec, benchmark, load, as_of):
                 "end": str(end),
                 "missing_count": len(missing), "missing_symbols": missing,
             }
+            # Keep the full basket INCOMPLETE. A different, already frozen subset can
+            # still be measured if *all its own members* passed the same checks.
+            if n == 1 and returns:
+                bar = benchmark.loc[start]
+                result[key]["verified_members"] = returns
+                result[key]["verified_index"] = {"open": float(bar.open), "close": float(bar.close)}
             continue
         a = benchmark.loc[start]
         z = benchmark.loc[end]

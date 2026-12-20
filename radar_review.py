@@ -3,7 +3,7 @@ from datetime import date, datetime
 import math
 from statistics import mean
 
-from market_rules import TZ, next_session
+from market_rules import TZ, next_session, net_return
 from xtony import RULES, WEIGHTS, rank_components
 
 LABELS = {
@@ -81,6 +81,39 @@ def outcome(basket, n=1):
     return (h,ret) if valid else ({"status":"INCOMPLETE"},{})
 
 
+def subset_outcome(basket, *, strict=False):
+    """Verified one-day quotes for a frozen subset. Full basket status stays unchanged."""
+    full,ret=outcome(basket)
+    if ret:
+        return full,ret
+    h=basket.get("horizons",{}).get("1",{})
+    if h.get("status")!="INCOMPLETE" or not h.get("verified_members"):
+        return full,{}
+    try:
+        if h.get("entry")!=target(basket) or h.get("end")!=h["entry"]:
+            raise ValueError("invalid partial date")
+        rows=h["verified_members"]
+        missing=h.get("missing_symbols",[])
+        names=basket["symbols"]
+        present=[x["symbol"] for x in rows]
+        if (not missing or len(missing)!=h.get("missing_count") or
+            len(set(names))!=len(names) or sorted(present+missing)!=sorted(names)):
+            raise ValueError("inconsistent incomplete basket")
+        index=h["verified_index"]
+        quotes=[index["open"],index["close"]]+[x[k] for x in rows for k in ("entry_open","exit_close")]
+        if any(not math.isfinite(z) or z<=0 for z in quotes):
+            raise ValueError("invalid partial prices")
+        if any(not math.isclose(net_return(x["entry_open"],x["exit_close"]),x["net_proxy"],
+                                abs_tol=1e-12,rel_tol=0.) for x in rows):
+            raise ValueError("inconsistent partial net return")
+        ret={x["symbol"]:float(x["net_proxy"]) for x in rows}
+        return dict(h,benchmark=float(index["close"]/index["open"]-1)),ret
+    except (TypeError,KeyError,ValueError,OverflowError) as exc:
+        if strict:
+            raise ValueError(str(exc)) from exc
+        return full,{}
+
+
 def paper(basket, league):
     a = league.get("accounts",{}).get("BASE",{})
     key = (basket["session"], target(basket))
@@ -115,16 +148,18 @@ def alternatives(basket, score, lab):
                 if k in cohort["strategies"]:
                     chosen.append((label,cohort["strategies"][k][:3]))
             break
-    _, net = outcome(basket)
-    return [(label, names, mean(net[s] for s in names) if names and all(s in net for s in names) else None)
+    _, net = subset_outcome(basket)
+    return [(label, names, mean(net[s] for s in names) if names and len(set(names))==len(names) and all(s in net for s in names) else None)
             for label, names in chosen]
 
 
-def measured_baskets(history):
+def measured_baskets(history, *, first_three=False):
     """Only the first verifiable basket for each next-session measurement counts."""
     seen = set()
     for b in sorted(history.get("baskets", []), key=lambda x:(x["generated_utc"], x["session"])):
-        h, returns = outcome(b)
+        h, returns = subset_outcome(b) if first_three else outcome(b)
+        if first_three and not set(b["symbols"][:3])<=returns.keys():
+            continue
         if returns and h["entry"] not in seen:
             seen.add(h["entry"])
             yield b, h, returns
@@ -152,7 +187,7 @@ def paired_monitor(history, read):
     """Evaluate pre-existing frozen lists. One pair per execution day, no fallback picks."""
     pairs = []
     unmatched = 0
-    for b,h,_ in measured_baskets(history):
+    for b,h,_ in measured_baskets(history,first_three=True):
         snap=read("score_research/score-"+b["session"]+".json")
         rows={k:(v,n) for k,v,n in alternatives(b,snap,{})}
         base, x=rows.get(VARIANTS["BASE"],([],None))

@@ -223,6 +223,106 @@ class Forward(unittest.TestCase):
         self.assertFalse(self.folder.exists())
 
 
+    def partial_history(self, excluded=()):
+        from performance_xtony import evaluate_cohort
+        book=deepcopy(self.hist)
+        b=book["baskets"][0]
+        b["factors"]={s:1. for s in b["symbols"]}
+        def frame(symbol):
+            if symbol in excluded:
+                return None
+            close={"A":104.,"B":102.,"C":98.,"D":101.}.get(symbol,100.)
+            return pd.DataFrame(dict(open=[100.],high=[108.],low=[90.],close=[close],
+                                     adj_close=[close],volume=[1000.]),index=[ENTRY])
+        evaluate_cohort(b,frame("M"),frame,ENTRY)
+        return book
+
+    def test_missing_unselected_does_not_censor_complete_first_three(self):
+        from radar_review import outcome
+        self.run_signal()
+        history=self.partial_history({"D"})
+        b=history["baskets"][0]
+        self.assertEqual(b["horizons"]["1"]["status"],"INCOMPLETE")
+        self.assertEqual(outcome(b)[1],{})
+        out=sw.resolve(self.root,history,ENTRY)
+        self.assertEqual(out["observed"],1)
+        self.assertEqual(out["incomplete"],[ENTRY])
+        self.assertEqual(out["rules"]["BASE"]["n"],1)
+        self.assertEqual(out["scored"],3)
+        self.assertEqual(out,sw.resolve(self.root,history,ENTRY))
+        self.assertEqual(len(list(self.folder.glob("partial-*"))),1)
+        complete=sw.resolve(self.root,self.partial_history(),ENTRY)
+        self.assertEqual(complete["incomplete"],[])
+        self.assertEqual(complete["observed"],1)
+        self.assertEqual(complete["scored"],4)
+        self.assertEqual(complete["rules"]["BASE"],out["rules"]["BASE"])
+
+    def test_missing_selected_is_not_repaired_or_counted_as_cash(self):
+        self.run_signal()
+        out=sw.resolve(self.root,self.partial_history({"C"}),ENTRY)
+        self.assertEqual(out["observed"],0)
+        self.assertTrue(all(r["n"]==0 for r in out["rules"].values()))
+        self.assertEqual(out["incomplete"],[ENTRY])
+        self.assertEqual(out["scored"],3)
+        evidence=sw.load(next(self.folder.glob("partial-*")))
+        self.assertNotIn("BASE",evidence["rules"])
+        self.assertNotIn("C",evidence["net"])
+
+    def test_late_member_cannot_overwrite_measured_prices(self):
+        self.run_signal()
+        h=self.partial_history({"D"})
+        sw.resolve(self.root,h,ENTRY)
+        x=self.partial_history()
+        z=x["baskets"][0]["horizons"]["1"]
+        z["member_returns"][0]["net_proxy"]+=.01
+        z["net_proxy"]+=.0025
+        with self.assertRaisesRegex(ValueError,"partial settlement"):
+            sw.resolve(self.root,x,ENTRY)
+
+    def test_partial_price_and_membership_must_reconcile(self):
+        self.run_signal()
+        h=self.partial_history({"D"})
+        row=h["baskets"][0]["horizons"]["1"]["verified_members"][0]
+        row["net_proxy"]+=.002
+        with self.assertRaisesRegex(ValueError,"partial net"):
+            sw.resolve(self.root,h,ENTRY)
+        row["symbol"]="D"
+        with self.assertRaisesRegex(ValueError,"incomplete basket"):
+            sw.resolve(self.root,h,ENTRY)
+
+    def test_partial_scope_is_identical_in_casebook_and_comparison(self):
+        from radar_review import alternatives, measured_baskets, paired_monitor
+        from selection_watch_view import recent_cases
+        h=self.partial_history({"D"})
+        rows=self.score["rankings"]["BASE"]
+        self.score["rankings"]["DEFENSIVE"]=rows[:3]
+        self.assertEqual(list(measured_baskets(h)),[])
+        case=recent_cases(h,{})[0]
+        self.assertEqual(case["missing"],1)
+        self.assertEqual(case["missed"],[])
+        pair=paired_monitor(h,lambda _: self.score)[0][0]
+        self.assertAlmostEqual(pair["base"],case["top"])
+        self.score["rankings"]["DEFENSIVE"]=rows[1:]
+        self.assertIsNone(alternatives(h["baskets"][0],self.score,{})[-1][2])
+        self.assertEqual(paired_monitor(h,lambda _:self.score),([],1))
+        self.assertEqual(recent_cases(self.partial_history({"B"}),{}),[])
+
+    def test_corrupt_partial_snapshot_is_excluded_from_display(self):
+        from selection_watch_view import recent_cases
+        h=self.partial_history({"D"})
+        h["baskets"][0]["horizons"]["1"]["verified_index"]["open"]=0.
+        self.assertEqual(recent_cases(h,{}),[])
+        with self.assertRaisesRegex(ValueError,"partial prices"):
+            sw.observations_by_source(h)
+
+    def test_duplicate_sources_rejected(self):
+        self.run_signal()
+        h=self.partial_history()
+        h["baskets"].append(deepcopy(h["baskets"][0]))
+        with self.assertRaisesRegex(ValueError,"duplicate"):
+            sw.resolve(self.root,h,ENTRY)
+
+
 class SectorTests(unittest.TestCase):
     def test_retry_missing_index_uses_same_source_and_fails_closed_on_bad_benchmark(self):
         d=pd.bdate_range(end=DAY,periods=22)
@@ -310,3 +410,130 @@ class ViewAndArchive(unittest.TestCase):
         stats=sw.aggregate([(a,b)]*75)["rules"]["SELECTIVE"]
         self.assertFalse(stats["review_ready"])
         self.assertEqual((stats["active"],stats["base_hits"]),(0,75))
+
+
+class EligibilityAndExecution(unittest.TestCase):
+    def test_consecutive_gaps_do_not_move_an_outcome_to_a_later_session(self):
+        from score_xtony import aligned_benchmark
+        idx=["2026-12-15","2026-12-18"]
+        frame=pd.DataFrame({"close":[100.,120.]},index=idx)
+        result=aligned_benchmark(frame)
+        self.assertEqual(result.index.tolist(),["2026-12-15","2026-12-16","2026-12-17","2026-12-18"])
+        self.assertTrue(result.close.iloc[1:3].isna().all())
+        with self.assertRaisesRegex(ValueError,"ambiguous"):
+            aligned_benchmark(pd.concat([frame,frame]))
+
+    def test_validity_matches_scalar_future_prices_for_all_horizons(self):
+        rng=np.random.default_rng(731)
+        c=rng.uniform(12,120,100)
+        x=pd.DataFrame(dict(open=c,high=c*1.1,low=c*.9,close=c,adj_close=c,volume=1000.))
+        x.loc[7,["high","low"]]=x.loc[7,"close"]
+        x.loc[18,"open"]=np.nan
+        x.loc[36:,"adj_close"]*=.8
+        x.loc[53,"volume"]=np.inf
+        x.loc[60,"volume"]=0.
+        x.loc[75,"high"]=np.inf
+        x.loc[82,"close"]=np.nan
+        horizons=(1,3,5,10,110)
+        masks=cal.tradable_paths(x,horizons)
+        bars=list(x.itertuples())
+        for n in horizons:
+            for i,bar in enumerate(bars):
+                expected=(i+n<len(x) and bar.close>0 and all(
+                    np.isfinite(t[1:]).all() and t.low>0 and t.high>t.low and t.volume>0 and
+                    t.low<=t.open<=t.high and t.low<=t.close<=t.high and
+                    abs((t.adj_close/t.close)/(bar.adj_close/bar.close)-1)<=.001
+                    for t in bars[i+1:i+n+1]))
+                self.assertEqual(masks[n].iloc[i],expected,(i,n))
+
+    def test_model_cannot_train_or_report_on_any_day_after_cutoff(self):
+        import model_xtony as model
+        days=list(pd.bdate_range("2025-01-02",periods=205).strftime("%Y-%m-%d"))
+        rng=np.random.default_rng(37)
+        p=pd.DataFrame(rng.normal(size=(len(days)*6,len(model.FEATURES))),columns=model.FEATURES)
+        p["day"]=np.repeat(days,6)
+        p["symbol"]=list("ABCDEF")*len(days)
+        p["market"]=.01
+        p["target5"]=rng.normal(scale=.03,size=len(p))
+        p["net5"]=p["target5"]+.002
+        end=days[164]
+        original=model.evaluate(p[p.day<=end],days[:165],5,end,optimize=True)
+        self.assertGreater(len(original["folds"]),0)
+        p.loc[p.day>end,model.FEATURES]=1000.
+        p.loc[p.day>days[159],["target5","net5"]]=-.99
+        self.assertEqual(original,model.evaluate(p,days,5,end,optimize=True))
+
+    def test_missing_stock_or_index_history_cannot_pass_either_model(self):
+        import score_xtony as score
+        import model_xtony as model
+        dates=pd.bdate_range("2026-08-31",periods=90).strftime("%Y-%m-%d")
+        def frame(c):
+            return pd.DataFrame(dict(open=c,high=c+1,low=c-1,close=c,adj_close=c,volume=1000000.),index=dates)
+        b=frame(np.tile([101.,100.],45))
+        f=frame(100.+.03*np.arange(len(dates)))
+        for fn in (score.panel,model.feature_panel):
+            self.assertGreater(len(fn(f,b,"A")),0)
+            self.assertEqual(len(fn(f,b.drop(index=dates[45]),"A")),0)
+            bad=f.copy()
+            bad.loc[dates[-3],"volume"]=np.inf
+            self.assertNotIn(dates[-1],fn(bad,b,"A").index)
+
+
+class ScoreSettlement(unittest.TestCase):
+    def setUp(self):
+        folder=TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root=Path(folder.name)
+        self.snap=dict(session=DAY,published=TS,rankings={
+            "BASE":[dict(symbol="A",factor=1.)],
+            "DEFENSIVE":[dict(symbol="A",factor=1.),dict(symbol="B",factor=1.)]})
+        sw.write(self.root/("score-"+DAY+".json"),self.snap)
+        self.index=self.bars(99.)
+        self.quotes={"A":self.bars(103.),"B":self.bars(92.).drop(index=ENTRY)}
+        self.core=SimpleNamespace(load=Mock(side_effect=lambda db,s:self.quotes[s]))
+
+    def bars(self,price):
+        return pd.DataFrame(dict(open=100.,close=[100.,price,109.],adj_close=[100.,price,109.],
+                                 high=110.,low=91.,volume=1000.),index=[DAY,ENTRY,"2026-12-22"])
+
+    def check(self,asof=ENTRY):
+        import score_xtony
+        return score_xtony.forward(self.root,None,self.core,self.index,asof)
+
+    def test_missing_late_quote_resolves_once_without_changing_completed_scores(self):
+        old=self.check()
+        self.assertEqual(old["scores"]["BASE"]["common"],1)
+        self.assertEqual(old["scores"]["DEFENSIVE"]["common"],0)
+        self.assertEqual(old,self.check("2026-12-22"))
+        self.quotes["B"]=self.bars(92.)
+        complete=self.check("2026-12-22")
+        self.assertEqual(complete["scores"]["BASE"],old["scores"]["BASE"])
+        defense=complete["scores"]["DEFENSIVE"]
+        self.assertEqual(defense["common"],1)
+        self.assertAlmostEqual(defense["mean"],.1*(cal.net_return(100.,103.)+cal.net_return(100.,92.)))
+        self.quotes["B"]=self.bars(109.)
+        self.assertEqual(self.check("2026-12-22"),complete)
+        self.assertEqual(self.check(ENTRY),old)
+        self.assertEqual(complete["observed"],1)
+        self.assertEqual(self.check(DAY)["observed"],0)
+
+    def test_missing_base_is_not_observed_or_a_next_day_fill(self):
+        self.quotes["A"]=self.quotes["A"].drop(index=ENTRY)
+        out=self.check("2026-12-22")
+        self.assertEqual(out["observed"],0)
+        self.assertEqual(out["scores"]["BASE"]["common"],0)
+
+    def test_partial_quote_revision_must_not_reprice_old_scores(self):
+        self.check()
+        self.quotes.update(A=self.bars(98.),B=self.bars(92.))
+        with self.assertRaisesRegex(ValueError,"changed"):
+            self.check("2026-12-22")
+
+    def test_shared_quotes_are_read_once_and_snapshot_drift_is_rejected(self):
+        self.quotes["B"]=self.bars(92.)
+        self.check()
+        self.assertEqual(self.core.load.call_count,2)
+        self.snap["rankings"]["BASE"][0]["symbol"]="B"
+        sw.write(self.root/("score-"+DAY+".json"),self.snap,replace=True)
+        with self.assertRaisesRegex(ValueError,"ranking changed"):
+            self.check()

@@ -9,7 +9,7 @@ from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
 from xtony import WEIGHTS as OLD_WEIGHTS
-from market_rules import tradable_path, net_return, next_session
+from market_rules import tradable_paths, net_return, next_session
 
 VERSION="score-v1.1"
 CHALLENGERS=("DOWNSIDE","CAPPED","BREADTH","RVOL10_2","STOCH_RSI")
@@ -31,21 +31,46 @@ def rsi(c,n):
     return (100-100/(1+g/l)).mask((l==0)&(g==0),50)
 @lru_cache(maxsize=16)
 def gaps(days):
-    # A missing market day must not shift any return horizon to a later quote.
-    return tuple(i for i in range(1,len(days))
-                 if days[i-1] >= "2025-01-01" and next_session(date.fromisoformat(days[i-1])) < days[i])
+    # Preserve the number of missing sessions, including consecutive gaps.
+    absent=[]
+    for previous,day in zip(days,days[1:]):
+        if previous<"2024-01-01":
+            continue
+        expected=next_session(date.fromisoformat(previous))
+        while expected<day:
+            absent.append(expected)
+            expected=next_session(date.fromisoformat(expected))
+    return tuple(absent)
+
+
+def aligned_benchmark(b):
+    if not b.index.is_unique or not b.index.is_monotonic_increasing:
+        raise ValueError("ambiguous index sessions")
+    dates=gaps(tuple(str(v)[:10] for v in b.index))
+    if not dates:
+        return b
+    if isinstance(b.index,pd.DatetimeIndex):
+        dates=pd.DatetimeIndex(dates,tz=b.index.tz)
+    return b.reindex(b.index.union(dates).sort_values())
+
+
+def eligible(x,b,r,dn,daily,rel20,hit,ex,turn,rv):
+    """One signal-date eligibility mask shared by radar replay and continuation model."""
+    c=x.adj_close
+    bc=b.adj_close
+    valid=r.notna().shift(1).rolling(60).sum()==60
+    good=valid&(dn>=10)&(r>0)&(daily>0)&(rel20>0)&(hit>=.45)&(ex>0)&(turn>=1e7)&(x.volume>0)&(r.abs().rolling(61).max()<=.25)
+    good &= ((x.close>0) & (x.volume>=0) & np.isfinite(x.volume) & np.isfinite(x.close)).rolling(21).min().eq(1)
+    good &= ((c>0) & (bc>0) & np.isfinite(c) & np.isfinite(bc)).rolling(62).min().eq(1)
+    good &= np.isfinite(rv)
+    return good
 
 
 def panel(f,b,symbol):
-    breaks=gaps(tuple(str(v)[:10] for v in b.index))
-    if breaks:
-        dates=[next_session(date.fromisoformat(str(b.index[i-1])[:10])) for i in breaks]
-        if isinstance(b.index,pd.DatetimeIndex):
-            dates=pd.to_datetime(dates)
-        b=b.reindex(b.index.union(dates).sort_values())
+    b=aligned_benchmark(b)
     x=f.reindex(b.index);c=x.adj_close;bc=b.adj_close
     r=c.pct_change(fill_method=None);br=bc.pct_change(fill_method=None);down=(br<0).astype(float)
-    dn=down.shift(1).rolling(60).sum();valid=r.notna().shift(1).rolling(60).sum()==60
+    dn=down.shift(1).rolling(60).sum()
     hit=((r>0).astype(float)*down).shift(1).rolling(60).sum()/dn.replace(0,np.nan)
     ex=((r-br)*down).shift(1).rolling(60).sum()/dn.replace(0,np.nan)
     turn=(x.close*x.volume).shift(1).rolling(20).median()
@@ -66,27 +91,33 @@ def panel(f,b,symbol):
        "volume":100*clip((rv-.5)/1.5),
        "beta":beta,"atr":atr,"market":br,"daily":r,"close":x.close,"turnover":turn,"factor":factor})
     # Ranking candidates all satisfy the same incumbent gates; no top-15 truncation before scoring.
-    good=valid&(dn>=10)&(r>0)&(daily>0)&(rel20>0)&(hit>=.45)&(ex>0)&(turn>=1e7)&(x.volume>0)&(r.abs().rolling(61).max()<=.25)
-    good &= ((x.close>0) & (x.volume>=0) & np.isfinite(x.volume) & np.isfinite(x.close)).rolling(21).min().eq(1)
-    good &= ((c>0) & (bc>0) & np.isfinite(c) & np.isfinite(bc)).rolling(62).min().eq(1)
-    good &= np.isfinite(rv)
+    good=eligible(x,b,r,dn,daily,rel20,hit,ex,turn,rv)
     for n in PERIODS:p[f"ma{n}"]=c/c.rolling(n).mean()-1
     for n in RSI_PERIODS:p[f"rsi{n}"]=rsi(c,n)
     for n in ATR_PERIODS:p[f"atr{n}"]=tr.ewm(alpha=1/n,adjust=False,min_periods=n).mean()/c
     # Known signal date features; labels are separate. Use raw price paths only if adjustment unchanged.
+    valid_path=tradable_paths(x,HORIZONS)
+    next_open=x.open.shift(-1)
     for n in HORIZONS:
-        p[f"net{n}"]=net_return(x.open.shift(-1),x.close.shift(-n)).where(tradable_path(x,n))
+        p[f"net{n}"]=net_return(next_open,x.close.shift(-n)).where(valid_path[n])
     # The trade enters at the next open. Exclude the preceding overnight gap.
     bm_intraday = (b.close / b.open - 1).where((b.open > 0) & (b.close > 0))
     p["execution_market"] = bm_intraday.shift(-1)
     p["execution_down"] = p.execution_market < 0
     # Fixed 1-day ATR stops/targets. Both hit -> stop first; daily bars cannot verify fills.
-    op=x.open.shift(-1);hi=x.high.shift(-1);lo=x.low.shift(-1);end=x.close.shift(-1)
-    for n in ATR_PERIODS:
-        for stop,take in EXITS[1:]:
-            low=op*(1-stop*p[f"atr{n}"]);high=op*(1+take*p[f"atr{n}"])
-            px=end.where(hi<high,high).where(lo>low,low)
-            p[exit_name(n,stop,take)]=(px*(1-COST)/(op*(1+COST))-1).where(p.net1.notna()&(low>0)&(p[f"atr{n}"]>0))
+    op=next_open.to_numpy(dtype=float)
+    hi,lo,end=(x[k].shift(-1).to_numpy(dtype=float) for k in ("high","low","close"))
+    filled=p.net1.notna().to_numpy()
+    exits={}
+    with np.errstate(invalid="ignore",divide="ignore",over="ignore"):
+        for n in ATR_PERIODS:
+            atr=p[f"atr{n}"].to_numpy(dtype=float)
+            for stop,take in EXITS[1:]:
+                low=op*(1-stop*atr)
+                high=op*(1+take*atr)
+                px=np.where(lo>low,np.where(hi<high,end,high),low)
+                exits[exit_name(n,stop,take)]=np.where(filled&(low>0)&(atr>0),net_return(op,px,COST),np.nan)
+    p=pd.concat([p,pd.DataFrame(exits,index=p.index)],axis=1)
     p=p.replace([np.inf,-np.inf],np.nan).loc[good].copy()
     p["symbol"]=symbol;p["day"]=p.index
     return p
@@ -172,13 +203,116 @@ def live_snapshot(p,day,valid_symbols):
         y=x[x[k].notna()].sort_values([k,"daily_excess","symbol"],ascending=[False,False,True]).head(15)
         out[k]=[{"symbol":r["symbol"],"score":round(float(r[k]),2),"components":{c:round(float(r[c]),2) if pd.notna(r[c]) else None for c in WEIGHTS["BALANCED"]},"close":float(r["close"]),"factor":float(r["factor"])} for _,r in y.iterrows()]
     return out
+def _measure_score(snap, db, core, execution, bm, previous=None):
+    """Read each stock once. Retrying never changes a quote already used by another rule."""
+    from lab_xtony import quote
+    from selection_lab import digest
+
+    market=bm["close"]/bm["open"]-1
+    evidence=dict(snapshot=digest(snap),index=[bm["open"],bm["close"]],members={})
+    if previous is not None:
+        prior=previous.get("evidence",{})
+        if (previous["day"]!=execution or previous["market"]!=market or
+            (prior and (prior["index"]!=evidence["index"] or prior["snapshot"]!=evidence["snapshot"]))):
+            raise ValueError("score source or benchmark changed")
+        evidence["members"].update(prior.get("members",{}))
+    known=evidence["members"]
+    factors={}
+    returns={}
+    for name,rows in snap["rankings"].items():
+        symbols=[r["symbol"] for r in rows[:3]]
+        if len(set(symbols))!=len(symbols):
+            raise ValueError("duplicate score selection")
+        for r in rows[:3]:
+            s=r["symbol"]
+            if s in factors:
+                if factors[s]!=r.get("factor"):
+                    raise ValueError("inconsistent frozen factor")
+                continue
+            factors[s]=r.get("factor")
+            f=core.load(db,s)
+            q=quote(f,execution)
+            if q is None or q["high"]==q["low"]:
+                continue
+            factor=r.get("factor")
+            if factor is None:
+                signal=quote(f,snap["session"])
+                if signal is None:
+                    continue
+                factor=signal["adj_close"]/signal["close"]
+            if not math.isfinite(factor) or factor<=0 or abs((q["adj_close"]/q["close"])/factor-1)>.001:
+                continue
+            prices=[q["open"],q["close"]]
+            if s in known and known[s]!=prices:
+                raise ValueError("previously measured score price changed")
+            known[s]=prices
+        returns[name]=None
+        if all(s in known for s in symbols):
+            net=sum(net_return(*known[s],fee=COST) for s in symbols)*.10
+            returns[name]=dict(net=float(net),active=bool(symbols),down=market<0)
+    if previous is not None:
+        for k,v in previous["returns"].items():
+            if v is None:
+                continue
+            if returns.get(k) is not None and v!=returns[k]:
+                raise ValueError("measured score changed")
+            returns[k]=v
+    return dict(day=execution,direction_basis="OPEN_TO_CLOSE",returns=returns,market=market,
+                macro_context=snap.get("macro_context",{}),evidence=evidence)
+
+
+def _score_result(root,snap,db,core,execution,bm,as_of):
+    """Legacy results stay immutable. Only append when the original session gains evidence."""
+    from selection_watch import write
+    from selection_lab import digest
+    day=snap["session"]
+    op=root/("result-"+day+".json")
+    if not op.exists():
+        if bm is None:
+            return None
+        out=_measure_score(snap,db,core,execution,bm)
+        out["measured_on"]=as_of
+        write(op,out)
+        return out
+    out=json.loads(op.read_text())
+    if out["day"]!=execution or out.get("measured_on",execution)>as_of:
+        return None
+    if "evidence" in out and out["evidence"]["snapshot"]!=digest(snap):
+        raise ValueError("frozen ranking changed")
+    if out.get("direction_basis")!="OPEN_TO_CLOSE":
+        if bm is None:
+            return None
+        for item in out["returns"].values():
+            if item is not None:
+                item["down"]=bm["close"]<bm["open"]
+        return out
+    if None not in out["returns"].values():
+        return out
+    updates=sorted(root.glob("late-"+day+"-*.json"))
+    for patch in updates:
+        newer=json.loads(patch.read_text())
+        if newer["measured_on"]>as_of:
+            return out
+        if (newer["day"]!=execution or newer["evidence"]["snapshot"]!=digest(snap)
+            or newer["market"]!=out["market"] or any(
+                v is not None and newer["returns"].get(k)!=v for k,v in out["returns"].items())):
+            raise ValueError("late score session or evidence changed")
+        out=newer
+    if bm is not None and None in out["returns"].values():
+        newer=_measure_score(snap,db,core,execution,bm,out)
+        if newer["returns"]!=out["returns"] or newer["evidence"]!=out.get("evidence"):
+            newer["measured_on"]=as_of
+            write(root/f"late-{day}-{len(updates)+1:04d}.json",newer)
+            out=newer
+    return out
+
+
 def forward(root,db,core,b,day):
     from lab_xtony import quote
     snapshots=[json.loads(p.read_text()) for p in sorted(root.glob("score-*.json"))]
     records=[];seen=set()
     for snap in snapshots:
         if snap["session"]>=day:continue
-        op=root/("result-"+snap["session"]+".json")
         # Missing or timezone-free publication stamps cannot establish precedence.
         try:
             published=datetime.fromisoformat(snap.get("published",""))
@@ -190,29 +324,10 @@ def forward(root,db,core,b,day):
         execution=next_session(date.fromisoformat(max(pub,snap["session"])))
         if execution>day:continue
         bm=quote(b,execution,index=True)
-        if op.exists():
-            o=json.loads(op.read_text())
-            if o["day"]!=execution:continue
-            if o.get("direction_basis")!="OPEN_TO_CLOSE":
-                # Legacy labels are adapted in memory only. Preserve frozen files.
-                if bm is None:continue
-                for item in o["returns"].values():
-                    if item is not None:item["down"]=bm["close"]<bm["open"]
-        else:
-            if bm is None:continue
-            returns={};market=bm["close"]/bm["open"]-1
-            for name,rows in snap["rankings"].items():
-                values=[]
-                for r in rows[:3]:
-                    f=core.load(db,r["symbol"]);q=quote(f,execution)
-                    prior=quote(f,snap["session"])
-                    if q is None or prior is None or q["high"]==q["low"] or abs((q["adj_close"]/q["close"])/r.get("factor",prior["adj_close"]/prior["close"])-1)>.001:
-                        values=None;break
-                    values.append(q["close"]*(1-COST)/(q["open"]*(1+COST))-1)
-                returns[name]=None if values is None else {"net":float(sum(values)*.10),"active":bool(values),"down":market<0}
-            o={"day":execution,"direction_basis":"OPEN_TO_CLOSE","returns":returns,"market":market,"macro_context":snap.get("macro_context",{})}
-            save(op,o)
-        if o["day"]<=day and o["day"] not in seen:records.append(o);seen.add(o["day"])
+        o=_score_result(root,snap,db,core,execution,bm,day)
+        if o and o["returns"].get("BASE") is not None and execution not in seen:
+            records.append(o)
+            seen.add(execution)
     scores={}
     for name in ("BASE",*WEIGHTS,"REGIME","MACRO",*CHALLENGERS):
         pairs=[(r["returns"][name],r["returns"]["BASE"]) for r in records if r["returns"].get(name) is not None and r["returns"].get("BASE") is not None]
@@ -241,7 +356,7 @@ def experimental_weight_diagnostics(p, day):
 def run(db,core,rad,report,root):
     root=Path(root);root.mkdir(parents=True,exist_ok=True)
     if rad.get("status") not in ("CANDIDATES","NO_QUALIFYING_CANDIDATES"):return None
-    day=rad["session"];b=core.load(db,core.CFG["benchmark"]).loc[:day].tail(320)
+    day=rad["session"];b=aligned_benchmark(core.load(db,core.CFG["benchmark"]).loc[:day].tail(320))
     ok={r["symbol"] for r in report["fetch_log"] if r["status"]=="ok"};bad={r["symbol"] for r in report.get("audit",{}).get("reference_check",{}).get("rows",[]) if not r["match"]}
     from research_features import regime_frame,extra_factors,challengers,patterns
     from indicators_xtony import calculate

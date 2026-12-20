@@ -13,7 +13,6 @@ from types import SimpleNamespace
 import pandas as pd
 
 from market_rules import TZ, completed_session, next_session, trading_end
-from radar_review import measured_baskets
 from selection_lab import COMP, KNOWN, TRIALS, VERSION, digest, fit_month, pick, predict
 
 REF = Path(__file__).resolve().parent / "reference"
@@ -173,6 +172,23 @@ def verify(rec):
         raise ValueError("invalid publication")
 
 
+def observations_by_source(history):
+    """Match only the actual time-stamped source. Never settle on a replacement date."""
+    from radar_review import subset_outcome
+
+    observations={}
+    seen=set()
+    for basket in history.get("baskets",[]):
+        key=(basket["session"],basket["generated_utc"])
+        if key in seen:
+            raise ValueError("duplicate source basket")
+        seen.add(key)
+        h,ret=subset_outcome(basket,strict=True)
+        if ret:
+            observations[key]=(basket,h,ret)
+    return observations
+
+
 def evaluate(rec,observations,through):
     verify(rec)
     if rec["target"]>through:
@@ -182,11 +198,15 @@ def evaluate(rec,observations,through):
         if (b["session"],b["generated_utc"],b["symbols"],h["entry"])!=(
                 rec["session"],rec["source_utc"],names,rec["target"]):
             continue
-        if set(ret)!=set(names) or h["entry"]!=h["end"]:
+        if not ret or not set(ret)<=set(names) or h["entry"]!=h["end"]:
+            continue
+        if set(ret)!=set(names) and not h.get("verified_members"):
             continue
         bm=h["benchmark"]
         rules={}
         for k,picks in rec["picks"].items():
+            if not set(picks)<=set(ret):
+                continue
             value=mean(ret[s] for s in picks) if picks else 0.
             rules[k]=dict(net=value,active=bool(picks),joint=bool(picks) and value>max(bm,0),
                           loss=sum(ret[s]<=-.03 for s in picks),n=len(picks))
@@ -199,10 +219,11 @@ def aggregate(pairs):
     # Evaluate each comparison on its own paired days. An absent sector variant is not cash.
     rules={}
     for rule in [*TRIALS,"DISTINCT","SECTOR"]:
-        days=[(p,q) for p,q in pairs if rule in q["rules"]]
+        days=[(p,q) for p,q in pairs if rule in q["rules"] and "BASE" in q["rules"]]
         n=len(days)
         down=sum(q["benchmark"]<0 for _,q in days)
-        changed=sum(set(p["picks"][rule])!=set(p["picks"]["BASE"]) for p,q in days)
+        changed=sum(q["rules"][rule]["active"] and
+                    set(p["picks"][rule])!=set(p["picks"]["BASE"]) for p,q in days)
         series=[q["rules"][rule] for p,q in days]
         active=[q for p,q in days if q["rules"][rule]["active"]]
         losses=[q["rules"][rule]["loss"]/q["rules"][rule]["n"] for q in active]
@@ -218,17 +239,19 @@ def aggregate(pairs):
     scores=[]
     for p,q in pairs:
         for f in p["forecasts"]:
+            if f["symbol"] not in q["net"]:
+                continue
             r=q["net"][f["symbol"]]
             y=int(r>max(0.,q["benchmark"]))
             scores.append(((f["prob"]-y)**2,(f["prior"]-y)**2))
     denom=sum(x[1] for x in scores)
-    return dict(rules=rules,observed=len(pairs),scored=len(scores),
+    return dict(rules=rules,observed=rules["BASE"]["n"],scored=len(scores),
                 joint_bss=1-sum(x[0] for x in scores)/denom if denom else None)
 
 
 def resolve(root, history, through):
     folder=root/SHADOW
-    observations=list(measured_baskets(history))
+    observations=observations_by_source(history)
     pending,late,checked,pairs=[],[],set(),[]
     for file in sorted(folder.glob("picks-*.json")):
         rec=load(file)
@@ -238,14 +261,28 @@ def resolve(root, history, through):
             raise ValueError("duplicate or misdated record")
         checked.add(rec["target"])
         target=folder/("result-"+day+".json")
-        out=evaluate(rec,observations,through)
+        source=observations.get((day,rec["source_utc"]))
+        out=evaluate(rec,[source] if source else [],through)
         if target.exists() and load(target)!=out:
             raise ValueError("settlement or source changed")
+        # A late quote may extend a partial record, but must never rewrite
+        # prices, the index, or a basket already measured for this session.
+        for prior in folder.glob("partial-"+day+"-*.json"):
+            previous=load(prior)
+            if (out is None or previous["record_hash"]!=out["record_hash"] or
+                previous["target"]!=out["target"] or
+                not math.isclose(previous["benchmark"],out["benchmark"],abs_tol=1e-12) or
+                any(s not in out["net"] or not math.isclose(v,out["net"][s],abs_tol=1e-12)
+                    for s,v in previous["net"].items()) or
+                any(out["rules"].get(k)!=v for k,v in previous["rules"].items())):
+                raise ValueError("partial settlement or source changed")
         if out is None:
             (late if rec["target"]<=through else pending).append(rec["target"])
         else:
-            if not target.exists():
-                write(target,out)
+            if len(out["net"])<len(rec["inputs"]):
+                late.append(rec["target"])
+                target=folder/("partial-"+day+"-"+str(len(out["net"]))+".json")
+            write(target,out)
             pairs.append((rec,out))
     return dict(frozen=len(checked),pending=pending,incomplete=late,**aggregate(pairs))
 

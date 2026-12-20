@@ -7,23 +7,26 @@ import math
 
 FEATURES=["daily_excess","relative_20","down_hit","down_excess","rvol","momentum_5","vol20"]
 WEIGHTS={"daily_excess":.25,"relative_20":.25,"down_hit":.25,"down_excess":.15,"rvol":.10}
-from market_rules import tradable_path,net_return
+from market_rules import tradable_paths,net_return
+from score_xtony import aligned_benchmark, eligible
 
 def feature_panel(f,b,sym):
     # Keep benchmark calendar; gaps make affected rolling windows unavailable.
+    b=aligned_benchmark(b)
     x=f.reindex(b.index);c=x.adj_close;bc=b.adj_close
     r=c.pct_change(fill_method=None);br=bc.pct_change(fill_method=None)
     down=(br<0).astype(float)
-    valid=r.notna().shift(1).rolling(60).sum()==60
     dn=down.shift(1).rolling(60).sum()
     hit=((r>0).astype(float)*down).shift(1).rolling(60).sum()/dn.replace(0,np.nan)
     ex=((r-br)*down).shift(1).rolling(60).sum()/dn.replace(0,np.nan)
     p=pd.DataFrame({"daily_excess":r-br,"relative_20":c.pct_change(20,fill_method=None)-bc.pct_change(20,fill_method=None),"down_hit":hit,"down_excess":ex,"rvol":x.volume/x.volume.shift(1).rolling(20).mean(),"momentum_5":c.pct_change(5,fill_method=None),"vol20":r.rolling(20).std(),"daily":r,"market":br})
     turnover=(x.close*x.volume).shift(1).rolling(20).median()
-    good=valid&(dn>=10)&(r>0)&(p.daily_excess>0)&(p.relative_20>0)&(hit>=.45)&(ex>0)&(turnover>=1e7)&(x.volume>0)&(r.abs().rolling(61).max()<=.25)
+    good=eligible(x,b,r,dn,p.daily_excess,p.relative_20,hit,ex,turnover,p.rvol)
     bo=b.open*b.adj_close/b.close
+    paths=tradable_paths(x,(1,5))
+    valid_index=(np.isfinite(bo)&(bo>0)&np.isfinite(bc)&(bc>0)&(b.close>0))
     for n in (1,5):
-        good_future=tradable_path(x,n)
+        good_future=paths[n] & valid_index.rolling(n).sum().eq(n).shift(-n,fill_value=False)
         net=net_return(x.open.shift(-1),x.close.shift(-n))
         p[f"net{n}"]=net.where(good_future)
         p[f"target{n}"]=p[f"net{n}"]-(bc.shift(-n)/bo.shift(-1)-1)
@@ -54,11 +57,18 @@ def select_alpha(train,train_days,horizon,target):
 
 def evaluate(panel,calendar,horizon,current,optimize=False):
     target=f"target{horizon}";net=f"net{horizon}"
-    days=list(calendar);rows=[];folds=[]
-    if panel.empty:return {"status":"INSUFFICIENT_DATA","folds":[]}
-    p=panel.copy()
+    days=[d for d in calendar if d<=current]
+    rows=[];folds=[]
+    if len(days)!=len(set(days)) or days!=sorted(days):
+        raise ValueError("ambiguous evaluation calendar")
+    if panel.empty or current not in days:
+        return {"status":"INSUFFICIENT_DATA","folds":[]}
+    p=panel[panel.day.isin(days)].copy()
+    if p.duplicated(["day","symbol"]).any():
+        raise ValueError("duplicate observation")
     p["base_score"]=sum(p.groupby("day")[k].rank(pct=True)*w for k,w in WEIGHTS.items())
-    labeled=p.dropna(subset=[target,net])
+    p["base_score"]=(100*p["base_score"]).map(lambda x:round(float(x),2))
+    labeled=p[p.day.isin(days[:-horizon])].dropna(subset=[target,net])
     # Entire sessions, embargo future label exit; fixed hyperparameter; no test optimization.
     for i in range(125,len(days)-horizon-19,20):
         train=labeled[labeled.day.isin(days[:i-horizon])]
@@ -69,7 +79,7 @@ def evaluate(panel,calendar,horizon,current,optimize=False):
         daily=[]
         for day,g in test.groupby("day"):
             a=g.sort_values(["pred","symbol"],ascending=[False,True]).head(5)
-            b=g.sort_values(["base_score","symbol"],ascending=[False,True]).head(5)
+            b=g.sort_values(["base_score","daily_excess","symbol"],ascending=[False,False,True]).head(5)
             # Never let tomorrow's missing result promote the sixth-ranked name.
             if a[[net,target]].isna().any().any() or b[[net,target]].isna().any().any():continue
             daily.append({"day":day,"model":float(a[net].mean()),"baseline":float(b[net].mean()),"model_excess":float(a[target].mean()),"baseline_excess":float(b[target].mean()),"market_down":bool(g.market.iloc[0]<0)})
@@ -95,7 +105,7 @@ def evaluate(panel,calendar,horizon,current,optimize=False):
 def run(db,core,rad):
     out={"status":"NO_FRESH_DATA","horizons":{},"method":"Fixed ridge, causal features, purged expanding chronological folds; compares top five by model to top five by original XTONY score among available historical candidates. Current universe/revised data bias; both top-five baskets selected before checking labels, incomplete pairs excluded; overlapping 5-day cohorts; not validated forecasts. No production ranking change. A separate nested optimization chooses alpha from 10/100/500 on purged inner training validation; outer folds remain untouched."}
     if rad.get("status") not in ("CANDIDATES","NO_QUALIFYING_CANDIDATES"):return out
-    b=core.load(db,core.CFG["benchmark"]).loc[:rad["session"]].tail(300)
+    b=aligned_benchmark(core.load(db,core.CFG["benchmark"]).loc[:rad["session"]].tail(300))
     if len(b)<160:return out
     parts=[]
     for s in core.CFG["symbols"]:

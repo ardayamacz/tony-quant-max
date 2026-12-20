@@ -84,22 +84,31 @@ def net_return(entry, exit_price, fee=FEE):
     return exit_price * (1 - fee) / (entry * (1 + fee)) - 1
 
 
+def tradable_paths(x, horizons):
+    """Cumulative validity through each horizon, always relative to the signal's factor."""
+    import numpy as np
+    import pandas as pd
+    horizons=set(horizons)
+    if not horizons or min(horizons)<1:
+        raise ValueError("positive horizon required")
+    o,hi,lo,c,adj,v=(x[k].to_numpy(dtype=float,na_value=np.nan) for k in
+                     ("open","high","low","close","adj_close","volume"))
+    with np.errstate(invalid="ignore",divide="ignore",over="ignore"):
+        factor=adj/c
+        good=np.isfinite(factor)&(factor>0)&(c>0)
+        valid=(good & np.isfinite(hi) & np.isfinite(v) & (v>0) & (hi>lo) & (lo>0)
+               & (lo<=o) & (o<=hi) & (lo<=c) & (c<=hi))
+        masks={}
+        for k in range(1,max(horizons)+1):
+            good[-k:]=False
+            good[:-k] &= valid[k:] & (np.abs(factor[k:]/factor[:-k]-1)<=.001)
+            if k in horizons:
+                masks[k]=pd.Series(good.copy(),index=x.index)
+    return masks
+
+
 def tradable_path(x, n):
-    """Valid raw next-open through session n, never a signal-date filter."""
-    factor = x.adj_close / x.close
-    bar = (
-        (x.volume > 0)
-        & (x.high > x.low)
-        & (x.low > 0)
-        & x.open.between(x.low, x.high)
-        & x.close.between(x.low, x.high)
-    )
-    good = factor > 0
-    for k in range(1, n + 1):
-        good &= bar.shift(-k, fill_value=False) & (
-            (factor.shift(-k) / factor - 1).abs() <= 0.001
-        )
-    return good
+    return tradable_paths(x,(n,))[n]
 
 
 def fresh_symbols(log, expected):

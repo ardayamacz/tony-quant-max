@@ -35,10 +35,10 @@ def recent_cases(history, archive):
     """A miss is limited to the frozen radar pool, never inferred from the whole exchange."""
     from radar_review import measured_baskets, record_for, points, LABELS as FACTORS
     result=[]
-    for b,h,ret in list(measured_baskets(history))[-3:]:
+    for b,h,ret in list(measured_baskets(history,first_three=True))[-3:]:
         cutoff=max(0.,h["benchmark"])
         first=b["symbols"][:3]
-        missed=[s for s in b["symbols"][3:] if ret[s]>cutoff]
+        missed=[s for s in b["symbols"][3:] if s in ret and ret[s]>cutoff]
         low=min(first,key=ret.get)
         components=points(record_for(b,archive))
         def drivers(sym):
@@ -46,7 +46,7 @@ def recent_cases(history, archive):
             return " · ".join(FACTORS.get(k,k) for k in sorted(row,key=row.get,reverse=True)[:2]) or "—"
         result.append(dict(signal=b["session"],day=h["entry"],index=h["benchmark"],
             top=sum(ret[s] for s in first)/len(first),n=len(first),wins=sum(ret[s]>cutoff for s in first),
-            weakest=low,weak_net=ret[low],drivers=drivers(low),
+            missing=len(b["symbols"])-len(ret),weakest=low,weak_net=ret[low],drivers=drivers(low),
             missed=[(s,ret[s],drivers(s)) for s in missed]))
     return result
 
@@ -58,11 +58,13 @@ def show_cases(read):
     with st.expander("Son üç sonuç · İlk üç neleri kaçırdı?"):
         st.caption("Kapanışta ilk üç sırayı alanlara eşit ağırlık verildi. Tablodaki gün, ertesi seanstaki ölçüm günüdür.")
         lines([{"Gün":short_date(r["day"],False),"İlk üç":pct(r["top"]),"BIST 100":pct(r["index"]),
-                "Başarı":f'{r["wins"]}/{r["n"]}',"İlk üç dışındaki başarılılar":names([s for s,_,_ in r["missed"]]) if r["missed"] else "Yok"}
+                "Başarı":f'{r["wins"]}/{r["n"]}',"İlk üç dışındaki başarılılar":names([s for s,_,_ in r["missed"]]) if r["missed"] else ("Eksik veri" if r["missing"] else "Yok")}
                for r in rows])
         for r in reversed(rows):
             st.write(f"**{short_date(r['day'],False)}** · En düşük getiri {names([r['weakest']])} ({pct(r['weak_net'])})")
             st.caption("Puanına en çok katkı yapanlar · "+r["drivers"])
+            if r["missing"]:
+                st.caption(f'İlk üç dışındaki {r["missing"]} hissenin sonucu henüz ölçülemedi.')
             for sym,net,why in r["missed"]:
                 st.caption(f"İlk üç dışında · {names([sym])} ({pct(net)}) · {why}")
         st.caption("Yalnızca yayımlanmış adaylara bakılır. Katkılar sıralamayı açıklar. Fiyat hareketinin nedeni bu veriden çıkarılamaz.")
@@ -82,16 +84,16 @@ def show_forward(read,expected):
     elif latest.get("session")!=expected:
         st.warning("Bu ekran en son kapanışa ait değil. Güncel kayıt bekleniyor.")
     if f.get("incomplete"):
-        st.warning("Sonucu eksik seanslar · " + ", ".join(f["incomplete"][-5:]))
+        st.warning("Bazı fiyatları eksik seanslar · " + ", ".join(f["incomplete"][-5:]))
     if latest:
-        st.write(f"**{f.get('observed',0)}** tamamlanan seans · **{len(f.get('pending',[]))}** bekleyen seans")
+        st.write(f"**{f.get('observed',0)}** ilk üç sonucu · **{len(f.get('pending',[]))}** bekleyen seans")
         if f.get("observed"):
             lines([{"Kural":LABELS[k],"Ortak gün":r["n"],"Farklı sepet":r["changed"],
                     "Aktif":r["active"],"Başarı":r["hits"],"Mevcut":r["base_hits"],
                     "Düşüşte pozitif":f"{r['down_positive']}/{r['down_active']}" if r["down_active"] else "—",
                     "≥ %3 kayıp":fraction(r["loss_rate"]),"Mevcut kayıp":fraction(r["base_loss"]),
                     "Net fark":pp(r["net_diff"])} for k,r in f["rules"].items() if r["n"]])
-            st.caption("İlk inceleme için en az 60 ortak aktif seans, 20 aktif düşüş seansı ve 20 farklı seçim gerekiyor. Otomatik geçiş yok.")
+            st.caption("Her karşılaştırmada iki sepetin de tüm fiyatları gerekir. İlk inceleme için en az 60 ortak aktif seans, 20 aktif düşüş seansı ve 20 farklı aktif seçim gerekiyor. Otomatik geçiş yok.")
     s=now.get("signal")
     if not s:
         st.caption("Yeni bir sepet kaydedilmedi.")
