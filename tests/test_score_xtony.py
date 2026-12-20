@@ -35,7 +35,13 @@ class TestScoring(unittest.TestCase):
         p=panel(f,b,"A");self.assertIn(day,p.index)
         self.assertLess(p.loc[day,exit_name(14,1,2)],0)
     def test_historical_purge(self):
-        f,b=fixtures();p=add_scores(panel(f,b,"A"));d=research(p,b.index)
+        f,b=fixtures()
+        # The original synthetic index always rose intraday despite its alternating
+        # close-to-close returns. Use both execution directions for the purge test.
+        b.loc[b.index[::2],"open"] = b.close.iloc[::2] * 1.005
+        p=add_scores(panel(f,b,"A"))
+        self.assertGreater(p.execution_down.sum(), 12)
+        d=research(p,b.index)
         self.assertTrue(d["outer_folds"])
         for row in d["outer_folds"]:
             self.assertGreaterEqual(b.index.get_loc(row["test_start"])-b.index.get_loc(row["train_end"]),row["horizon"]+1)

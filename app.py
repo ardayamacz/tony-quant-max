@@ -107,7 +107,9 @@ def delta_summary(rows, current_session, history_data, archive_data):
     )
 
 
-def score_breakdown_view(item):
+def score_breakdown_view(item, record):
+    from radar_review import points
+    contributions = points(record).get(item['symbol'], {})
     rows = []
     for key, (label, weight) in XTONY_WEIGHTS.items():
         val = item.get(key)
@@ -119,7 +121,8 @@ def score_breakdown_view(item):
             formatted = f"%{val * 100:.1f}"
         else:
             formatted = f"{val * 100:+.2f}%"
-        rows.append({"Bileşen": label, "Ağırlık": f"%{int(weight * 100)}", "Gözlenen değer": formatted})
+        rows.append({"Bileşen": label, "Ağırlık": f"%{int(weight * 100)}", "Gözlenen değer": formatted,
+                     "Puana katkı": f"{contributions[key]:.2f}" if key in contributions else "—"})
     with st.expander("Neden bu puanı aldı? (5 bileşenli XTONY kırılımı)", expanded=False):
         st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
         st.caption("XTONY puanı, o gün kriterleri geçen hisseler arasında bu 5 metriğin yüzdelik sıralama ağırlıklarıyla hesaplanır.")
@@ -236,7 +239,11 @@ def candidate_view(r, intraday=False, archived=False, history_data=None, archive
     item = choices[chosen]
     if item.get("reasons"):
         st.caption("Seçim gerekçeleri: " + " · ".join(item["reasons"]))
-    score_breakdown_view(item)
+    if intraday:
+        st.caption("Seans içi puan günlük endeks farkına %35, 20 günlük göreli güce %25, "
+                   "düşüşlerde pozitif gün oranına %25 ve ortalama farka %15 ağırlık verir.")
+    else:
+        score_breakdown_view(item, r)
     if not archived and not intraday:
         import study_view
         study_view.detail(item, r, quality, read("league_summary.json"))
@@ -277,6 +284,8 @@ def render_overview(expected, health, history, latest):
         {"label": "İleri Gözlem", "value": f"{min(n_obs, 60)}/60", "sub": f"Dondurulan sepet: {cohorts}"},
     ])
 
+    from radar_review_view import overview as review_overview
+    review_overview(history)
     st.subheader("BIST 100 · Teknik & Rejim Zekâsı")
     if st.toggle("BIST 100 kapsamlı teknik analiz ve S/R motorunu çalıştır", value=False, key="xt_bist_intel_toggle"):
         try:
@@ -354,8 +363,12 @@ def render_overview(expected, health, history, latest):
 
 
 def render_radar_section(expected, health, history, archive):
-    views = ["Kapanış Radarı", "Seans İçi Fırsat", "Öneri Arşivi"]
+    views = ["Kapanış Radarı", "Seans İçi Fırsat", "Öneri Arşivi", "Seçim günlüğü"]
     active = st.radio("Radar görünümü", views, key="v982_radar", horizontal=True, label_visibility="collapsed")
+    if active == views[3]:
+        from radar_review_view import render
+        render(history, archive, read)
+        return
     if active == views[0]:
         live_track_record_strip(history)
         r = read("latest.json")
@@ -427,7 +440,8 @@ def render_radar_section(expected, health, history, archive):
             if dt_val in replay:
                 return dt_val + " · Geçmiş simülasyon"
             return dt_val + " · Kayıt yok"
-        dt = st.selectbox("Tarih seç", dates, format_func=arch_label)
+        default = next((i for i, d in enumerate(dates) if d in actual), 0)
+        dt = st.selectbox("Tarih seç", dates, index=default, format_func=arch_label)
         st.dataframe(pd.DataFrame([{"Tarih": d_i, "Durum": ("Gerçek kayıt" if d_i in actual else "Geçmiş simülasyon" if d_i in replay else "Kayıt yok"), "Aday": len((actual.get(d_i) or replay.get(d_i) or {}).get("candidates", [])) if d_i in actual or d_i in replay else None} for d_i in dates]), hide_index=True, width="stretch")
         record = actual.get(dt) or replay.get(dt)
         if not record:
@@ -443,7 +457,7 @@ def render_radar_section(expected, health, history, archive):
                 st.caption("İlk boş rapordan sonra aynı seanstaki ilk gerçek seçim.")
             candidate_view(record, archived=True)
             rec = next((x for x in history.get("baskets", []) if x["session"] == dt), None)
-            if rec:
+            if rec and dt in actual:
                 st.subheader("Bu seçimin sonraki performansı")
                 h_rows = []
                 for n in ("1", "2", "3", "5", "10", "15", "20"):

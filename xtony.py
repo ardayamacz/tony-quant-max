@@ -1,5 +1,7 @@
 """XTONY daily resistance radar; research only, not an approved trading strategy."""
 import math
+from datetime import date
+from market_rules import next_session
 import numpy as np
 import pandas as pd
 
@@ -8,11 +10,18 @@ RULES={"min_daily_return":0.0,"min_relative_20":0.0,"min_median_turnover_try":10
        "max_abs_adjusted_move":0.25,"round_trip_cost_bps":20}
 WEIGHTS={"daily_excess":.25,"relative_20":.25,"down_hit_rate":.25,"down_excess":.15,"volume_ratio":.10}
 
-def measure(f,b,rules=RULES):
+def measure(f,b,rules=RULES, *, trace=None):
     n=rules["lookback"]+2
     if len(b)<n or len(f)<n or not f.index[-n:].equals(b.index[-n:]):return None,"history_or_alignment"
     f=f.tail(n);b=b.tail(n);c=f.adj_close;bc=b.adj_close
-    r=c.pct_change();br=bc.pct_change()
+    if not f.index.is_unique or not f.index.is_monotonic_increasing:
+        return None,"history_or_alignment"
+    if not (np.isfinite(c).all() and np.isfinite(bc).all() and (c>0).all() and (bc>0).all()):
+        return None,"nonfinite"
+    if not (np.isfinite(f.volume.tail(21)).all() and (f.volume.tail(21)>=0).all()
+            and np.isfinite(f.close.tail(21)).all() and (f.close.tail(21)>0).all()):
+        return None,"invalid_liquidity"
+    r=c.pct_change(fill_method=None);br=bc.pct_change(fill_method=None)
     if not np.isfinite(r.iloc[1:]).all() or not np.isfinite(br.iloc[1:]).all():return None,"nonfinite"
     if (r.iloc[1:].abs()>rules["max_abs_adjusted_move"]).any():return None,"corporate_action_or_anomaly"
     # Prior 60 sessions only: today's move never boosts its own historical resilience.
@@ -29,11 +38,30 @@ def measure(f,b,rules=RULES):
             "median_turnover_try":turnover,"volume_ratio":float(f.volume.iloc[-1]/baseline),
             "close_try":float(f.close.iloc[-1]),"bars_available":len(f)}
     if not all(math.isfinite(v) for v in values.values()):return None,"nonfinite"
-    if values["daily_return"]<=rules["min_daily_return"]:return None,"not_positive_today"
-    if values["daily_excess"]<=0 or values["relative_20"]<=rules["min_relative_20"]:return None,"relative_strength"
-    if turnover<rules["min_median_turnover_try"] or f.volume.iloc[-1]<=0:return None,"liquidity"
-    if values["down_hit_rate"]<rules["min_down_hit_rate"] or values["down_excess"]<=0:return None,"downside_resilience"
+    gates = [
+        ("not_positive_today", values["daily_return"] <= rules["min_daily_return"]),
+        ("daily_excess", values["daily_excess"] <= 0),
+        ("relative_20", values["relative_20"] <= rules["min_relative_20"]),
+        ("liquidity", turnover < rules["min_median_turnover_try"] or f.volume.iloc[-1] <= 0),
+        ("down_hit_rate", values["down_hit_rate"] < rules["min_down_hit_rate"]),
+        ("down_excess", values["down_excess"] <= 0),
+    ]
+    failed = [key for key, fail in gates if fail]
+    if failed:
+        if trace is not None:
+            trace.update(failed=failed)
+            if len(failed) == 1 and failed[0] != "liquidity":
+                trace.update(metrics={k:values[k] for k in ("daily_return", *WEIGHTS)})
+        return None, {"daily_excess":"relative_strength", "relative_20":"relative_strength",
+                      "down_hit_rate":"downside_resilience", "down_excess":"downside_resilience"}.get(failed[0],failed[0])
     return values,None
+
+
+def rank_components(rows, weights=WEIGHTS):
+    """Weighted rank contributions, computed before the display cap. Ties share the average rank."""
+    frame = pd.DataFrame(rows)
+    return pd.DataFrame({k: frame[k].rank(pct=True,method="average")*w
+                         for k,w in weights.items()})
 
 def radar(db,core,report):
     q=report.get("quality",{});cfg=core.CFG
@@ -43,7 +71,17 @@ def radar(db,core,report):
          "source":"Yahoo Finance via yfinance (unofficial)","limitations":["EOD research, not live quotes or buy signals","Fixed current universe snapshot; source not fully independently verified","Ranking is heuristic, not probability of gain","No approved strategy or actual orders"]}
     if not q.get("benchmark_fresh") or report["mode"]=="SYNTHETIC":return out
     b=core.load(db,cfg["benchmark"])
-    if len(b)<RULES["lookback"]+2:return out
+    if (len(b)<RULES["lookback"]+2 or str(b.index[-1]) != str(out["session"])
+            or not b.index.is_unique or not b.index.is_monotonic_increasing
+            or not np.isfinite(b.adj_close.tail(62)).all() or (b.adj_close.tail(62)<=0).any()):
+        return out
+    window = b.index[-(RULES["lookback"]+2):]
+    missing = [next_session(date.fromisoformat(str(a))) for a,z in zip(window,window[1:])
+               if str(a)>="2025-01-01" and next_session(date.fromisoformat(str(a))) < str(z)]
+    if missing:
+        out["status"]="INCOMPLETE_BENCHMARK"
+        out["missing_sessions"]=missing
+        return out
     m=float(b.adj_close.iloc[-1]/b.adj_close.iloc[-2]-1)
     if not math.isfinite(m):return out
     out.update(market_return=m,regime="DOWN" if m<0 else "UP" if m>0 else "FLAT",status="NO_QUALIFYING_CANDIDATES")
@@ -51,23 +89,37 @@ def radar(db,core,report):
     bad={r["symbol"] for r in report.get("audit",{}).get("reference_check",{}).get("rows",[]) if not r["match"]}
     ref={r["symbol"] for r in report.get("audit",{}).get("reference_check",{}).get("rows",[]) if r["match"]}
     rows=[]
-    for sym in cfg["symbols"]:
-        if sym not in ok or sym in bad:continue
-        f=core.load(db,sym)
-        values,_=measure(f,b)
-        if values is None:continue
+    audit = {"weights":dict(WEIGHTS), "rejected":{}, "single_gate":[], "below_cap":[]}
+    out["selection_audit"] = audit
+    for sym in dict.fromkeys(cfg["symbols"]):
+        info = {}
+        if sym not in ok or sym in bad:
+            reason = "reference_mismatch" if sym in bad else "not_fresh"
+            values = None
+        else:
+            f=core.load(db,sym)
+            values,reason=measure(f,b,trace=info)
+        if values is None:
+            reason = info.get("failed", [reason])[0]
+            audit["rejected"][reason] = audit["rejected"].get(reason,0)+1
+            if "metrics" in info:
+                audit["single_gate"].append(dict(symbol=sym, gate=reason, **info["metrics"]))
+            continue
         values.update(symbol=sym,reference_matched=sym in ref)
         # Small candidate-only close series, dates explicit.
         values["chart"]=[{"day":str(d),"close":float(v)} for d,v in f.close.tail(30).items()]
         rows.append(values)
     out["eligible_count"]=len(rows)
     if rows:
-        frame=pd.DataFrame(rows)
-        # Percentile ranking among passing candidates; absolute gates already applied.
-        score=sum(frame[k].rank(pct=True,method="average")*w for k,w in WEIGHTS.items())*100
-        for i,r in enumerate(rows):r["score"]=round(float(score.iloc[i]),2)
+        points = rank_components(rows)
+        score = sum(points[k] for k in WEIGHTS)*100
+        for i,r in enumerate(rows):
+            r["score_points"] = {key:round(float(v)*100,6) for key,v in points.iloc[i].items()}
+            # Retain the original floating point expression for archived tie compatibility.
+            r["score"] = round(float(score.iloc[i]), 2)
         rows.sort(key=lambda r:(-r["score"],-r["daily_excess"],r["symbol"]))
         selected=rows[:RULES["max_candidates"]]
+        audit["below_cap"] = [{k:r[k] for k in ("symbol","score")} for r in rows[len(selected):]]
         for item in selected:
             f=core.load(db,item["symbol"]).tail(280)
             item["ohlcv"]=[dict(day=str(d),**{k:float(row[k]) for k in ("open","high","low","close","adj_close","volume")}) for d,row in f.iterrows()]

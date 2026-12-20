@@ -3,12 +3,13 @@ Historical comparisons use current universe/revised data, next-session execution
 Never replaces production or rewrites archived signals."""
 import math,json
 from pathlib import Path
-from datetime import datetime
+from datetime import date, datetime
+from functools import lru_cache
 from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
 from xtony import WEIGHTS as OLD_WEIGHTS
-from market_rules import tradable_path, net_return
+from market_rules import tradable_path, net_return, next_session
 
 VERSION="score-v1.1"
 CHALLENGERS=("DOWNSIDE","CAPPED","BREADTH","RVOL10_2","STOCH_RSI")
@@ -28,7 +29,20 @@ def rsi(c,n):
     delta=c.diff();g=delta.clip(lower=0).ewm(alpha=1/n,adjust=False,min_periods=n).mean()
     l=(-delta.clip(upper=0)).ewm(alpha=1/n,adjust=False,min_periods=n).mean()
     return (100-100/(1+g/l)).mask((l==0)&(g==0),50)
+@lru_cache(maxsize=16)
+def gaps(days):
+    # A missing market day must not shift any return horizon to a later quote.
+    return tuple(i for i in range(1,len(days))
+                 if days[i-1] >= "2025-01-01" and next_session(date.fromisoformat(days[i-1])) < days[i])
+
+
 def panel(f,b,symbol):
+    breaks=gaps(tuple(str(v)[:10] for v in b.index))
+    if breaks:
+        dates=[next_session(date.fromisoformat(str(b.index[i-1])[:10])) for i in breaks]
+        if isinstance(b.index,pd.DatetimeIndex):
+            dates=pd.to_datetime(dates)
+        b=b.reindex(b.index.union(dates).sort_values())
     x=f.reindex(b.index);c=x.adj_close;bc=b.adj_close
     r=c.pct_change(fill_method=None);br=bc.pct_change(fill_method=None);down=(br<0).astype(float)
     dn=down.shift(1).rolling(60).sum();valid=r.notna().shift(1).rolling(60).sum()==60
@@ -53,14 +67,19 @@ def panel(f,b,symbol):
        "beta":beta,"atr":atr,"market":br,"daily":r,"close":x.close,"turnover":turn,"factor":factor})
     # Ranking candidates all satisfy the same incumbent gates; no top-15 truncation before scoring.
     good=valid&(dn>=10)&(r>0)&(daily>0)&(rel20>0)&(hit>=.45)&(ex>0)&(turn>=1e7)&(x.volume>0)&(r.abs().rolling(61).max()<=.25)
+    good &= ((x.close>0) & (x.volume>=0) & np.isfinite(x.volume) & np.isfinite(x.close)).rolling(21).min().eq(1)
+    good &= ((c>0) & (bc>0) & np.isfinite(c) & np.isfinite(bc)).rolling(62).min().eq(1)
+    good &= np.isfinite(rv)
     for n in PERIODS:p[f"ma{n}"]=c/c.rolling(n).mean()-1
     for n in RSI_PERIODS:p[f"rsi{n}"]=rsi(c,n)
     for n in ATR_PERIODS:p[f"atr{n}"]=tr.ewm(alpha=1/n,adjust=False,min_periods=n).mean()/c
     # Known signal date features; labels are separate. Use raw price paths only if adjustment unchanged.
     for n in HORIZONS:
         p[f"net{n}"]=net_return(x.open.shift(-1),x.close.shift(-n)).where(tradable_path(x,n))
-    p["execution_down"]=br.shift(-1)<0
-    p["execution_market"]=br.shift(-1)
+    # The trade enters at the next open. Exclude the preceding overnight gap.
+    bm_intraday = (b.close / b.open - 1).where((b.open > 0) & (b.close > 0))
+    p["execution_market"] = bm_intraday.shift(-1)
+    p["execution_down"] = p.execution_market < 0
     # Fixed 1-day ATR stops/targets. Both hit -> stop first; daily bars cannot verify fills.
     op=x.open.shift(-1);hi=x.high.shift(-1);lo=x.low.shift(-1);end=x.close.shift(-1)
     for n in ATR_PERIODS:
@@ -74,7 +93,8 @@ def panel(f,b,symbol):
 def exit_name(n,s,t):return f"atr{n}_stop{s:g}_take{t:g}"
 def add_scores(p):
     p=p.copy()
-    p["BASE"]=sum(p.groupby("day")[k].rank(pct=True,method="average")*w*100 for k,w in OLD_WEIGHTS.items())
+    p["BASE"]=sum(p.groupby("day")[k].rank(pct=True,method="average")*w for k,w in OLD_WEIGHTS.items())*100
+    p["BASE"] = p.BASE.map(lambda v:round(float(v),2))
     for key,w in WEIGHTS.items():
         # Require every component; unavailable risk/history cannot silently inflate rank.
         p[key]=sum(p[k]*v for k,v in w.items())
@@ -143,7 +163,7 @@ def research(p,calendar):
             pairs=compare(results,chosen,test);m=metric(pairs)
             folds.append(dict(m,rule=key(chosen),horizon=h,train_end=train[-1],test_start=test[0],test_end=test[-1]))
             pooled.extend((h,x,y) for x,y in pairs)
-    return {"variants":len(SPECS),"historical":full,"outer_folds":folds,"outer_summary":{str(h):metric([(x,y) for n,x,y in pooled if n==h]) for h in HORIZONS},"note":"Exploratory current-universe revised history; selection before labels; train/test separated by holding horizon; same-date same-horizon baseline, next first-session direction defines down regime. 3/5/10 cohorts overlap; 30% hypothetical gross exposure, not continuous portfolio. No promotion."}
+    return {"variants":len(SPECS),"historical":full,"outer_folds":folds,"outer_summary":{str(h):metric([(x,y) for n,x,y in pooled if n==h]) for h in HORIZONS},"note":"Exploratory current-universe revised history; selection before labels; train/test separated by holding horizon; same-date same-horizon baseline, first execution open-to-close defines down regime. 3/5/10 cohorts overlap; 30% hypothetical gross exposure, not continuous portfolio. No promotion."}
 def live_snapshot(p,day,valid_symbols):
     x=p[(p.day==day)&p.symbol.isin(valid_symbols)].copy()
     out={}
@@ -157,16 +177,30 @@ def forward(root,db,core,b,day):
     snapshots=[json.loads(p.read_text()) for p in sorted(root.glob("score-*.json"))]
     records=[];seen=set()
     for snap in snapshots:
+        if snap["session"]>=day:continue
         op=root/("result-"+snap["session"]+".json")
-        if op.exists():o=json.loads(op.read_text())
+        # Missing or timezone-free publication stamps cannot establish precedence.
+        try:
+            published=datetime.fromisoformat(snap.get("published",""))
+        except (ValueError, TypeError):
+            continue
+        if published.tzinfo is None:continue
+        pub=published.astimezone(ZoneInfo("Europe/Istanbul")).date().isoformat()
+        if pub < snap["session"]:continue
+        execution=next_session(date.fromisoformat(max(pub,snap["session"])))
+        if execution>day:continue
+        bm=quote(b,execution,index=True)
+        if op.exists():
+            o=json.loads(op.read_text())
+            if o["day"]!=execution:continue
+            if o.get("direction_basis")!="OPEN_TO_CLOSE":
+                # Legacy labels are adapted in memory only. Preserve frozen files.
+                if bm is None:continue
+                for item in o["returns"].values():
+                    if item is not None:item["down"]=bm["close"]<bm["open"]
         else:
-            pub=datetime.fromisoformat(snap["published"]).astimezone(ZoneInfo("Europe/Istanbul")).date().isoformat()
-            future=b.index[(b.index>max(pub,snap["session"]))&(b.index<=day)]
-            if not len(future):continue
-            execution=str(future[0]);i=b.index.get_loc(execution)
-            if i<1 or quote(b,execution,index=True) is None:continue
-            returns={};market=float(b.adj_close.iloc[i]/b.adj_close.iloc[i-1]-1)
-            if not math.isfinite(market):continue
+            if bm is None:continue
+            returns={};market=bm["close"]/bm["open"]-1
             for name,rows in snap["rankings"].items():
                 values=[]
                 for r in rows[:3]:
@@ -176,7 +210,7 @@ def forward(root,db,core,b,day):
                         values=None;break
                     values.append(q["close"]*(1-COST)/(q["open"]*(1+COST))-1)
                 returns[name]=None if values is None else {"net":float(sum(values)*.10),"active":bool(values),"down":market<0}
-            o={"day":execution,"returns":returns,"market":market,"macro_context":snap.get("macro_context",{})}
+            o={"day":execution,"direction_basis":"OPEN_TO_CLOSE","returns":returns,"market":market,"macro_context":snap.get("macro_context",{})}
             save(op,o)
         if o["day"]<=day and o["day"] not in seen:records.append(o);seen.add(o["day"])
     scores={}

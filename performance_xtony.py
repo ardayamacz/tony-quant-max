@@ -1,16 +1,19 @@
 """Frozen daily cohorts and forward-only benchmark comparison, not an investable index."""
 
 import json, math
-from datetime import datetime
+from datetime import date, datetime
 from zoneinfo import ZoneInfo
 import numpy as np
 
 HORIZONS = (1, 2, 3, 5, 10, 15, 20)
-from market_rules import net_return
+from market_rules import net_return, next_session
 
 
 def finite_positive(x):
-    return math.isfinite(float(x)) and float(x) > 0
+    try:
+        return math.isfinite(float(x)) and float(x) > 0
+    except (ValueError, TypeError):
+        return False
 
 
 def evaluate_cohort(rec, benchmark, load, as_of):
@@ -20,9 +23,14 @@ def evaluate_cohort(rec, benchmark, load, as_of):
         .date()
         .isoformat()
     )
-    days = benchmark.index[
-        (benchmark.index > max(publish, rec["session"])) & (benchmark.index <= as_of)
-    ]
+    # Target dates come from the session calendar, never from available prices.
+    days = []
+    day = max(publish, rec["session"])
+    for _ in range(max(HORIZONS)):
+        day = next_session(date.fromisoformat(day))
+        if day > as_of:
+            break
+        days.append(day)
     result = rec.setdefault("horizons", {})
     for n in HORIZONS:
         key = str(n)
@@ -33,21 +41,29 @@ def evaluate_cohort(rec, benchmark, load, as_of):
             continue
         window = days[:n]
         start, end = window[0], window[-1]
+        missing_bm = [d for d in window if d not in benchmark.index]
+        if missing_bm or not benchmark.index.is_unique or not benchmark.index.is_monotonic_increasing:
+            result[key] = {"status":"INCOMPLETE", "reason":"missing or ambiguous benchmark session",
+                           "entry":start, "end":end, "missing_sessions":missing_bm}
+            continue
+        if any(not finite_positive(v) for v in benchmark.loc[window, ["open","close","adj_close"]].to_numpy().flat):
+            result[key] = {"status":"INCOMPLETE", "reason":"invalid benchmark"}
+            continue
+        if len(set(rec.get("symbols", []))) != len(rec.get("symbols", [])):
+            result[key] = {"status":"INCOMPLETE", "reason":"duplicate symbol"}
+            continue
         returns = []
         missing = []
         for sym in rec.get("symbols", []):
             f = load(sym)
-            if not window.isin(f.index).all():
+            if f is None or not f.index.is_unique or not all(d in f.index for d in window):
                 missing.append(sym)
                 continue
             a = f.loc[start]
             z = f.loc[end]
             bars = f.loc[window]
             if (
-                not all(
-                    finite_positive(x)
-                    for x in (a.open, a.close, a.adj_close, z.adj_close)
-                )
+                not all(finite_positive(x) for x in bars[["open","high","low","close","adj_close","volume"]].to_numpy().flat)
                 or not (
                     (bars.volume > 0)
                     & (bars.high > bars.low)
@@ -61,7 +77,7 @@ def evaluate_cohort(rec, benchmark, load, as_of):
             factor = rec.get("factors", {}).get(sym)
             if factor is None and rec["session"] in f.index:
                 prior = f.loc[rec["session"]]
-                if finite_positive(prior.close):
+                if finite_positive(prior.close) and finite_positive(prior.adj_close):
                     factor = float(prior.adj_close / prior.close)
             if (
                 factor is None
@@ -76,14 +92,15 @@ def evaluate_cohort(rec, benchmark, load, as_of):
                 missing.append(sym)
                 continue
             returns.append(
-                {"symbol": sym, "net_proxy": net_return(adjusted_open, z.adj_close)}
+                {"symbol": sym, "net_proxy": net_return(adjusted_open, z.adj_close),
+                 "entry_open":float(a.open), "exit_close":float(z.close)}
             )
         if missing or not returns:
             result[key] = {
                 "status": "INCOMPLETE",
                 "entry": str(start),
                 "end": str(end),
-                "missing_count": len(missing),
+                "missing_count": len(missing), "missing_symbols": missing,
             }
             continue
         a = benchmark.loc[start]
@@ -108,7 +125,7 @@ def evaluate_cohort(rec, benchmark, load, as_of):
         }
         if n == 1:
             i = benchmark.index.get_loc(start)
-            if i > 0:
+            if i > 0 and finite_positive(benchmark.adj_close.iloc[i - 1]):
                 result[key]["market_close_return"] = float(
                     a.adj_close / benchmark.adj_close.iloc[i - 1] - 1
                 )
@@ -116,7 +133,7 @@ def evaluate_cohort(rec, benchmark, load, as_of):
 
 
 def summary(history):
-    cohorts = history.get("baskets", [])
+    cohorts = sorted(history.get("baskets", []), key=lambda r:(r["generated_utc"],r["session"]))
     stats = {}
     curve = []
     idx = 100.0
@@ -132,7 +149,7 @@ def summary(history):
             by_end.setdefault(x["end"], x)
         vals = list(by_end.values())
         downs = (
-            [x for x in vals if x.get("market_close_return", 0) < 0] if n == 1 else []
+            [x for x in vals if x["benchmark"] < 0] if n == 1 else []
         )
         stats[str(n)] = {
             "observed": len(vals),
@@ -156,6 +173,7 @@ def summary(history):
             )
             if vals
             else None,
+            "direction_basis": "OPEN_TO_CLOSE" if n == 1 else None,
             "down_market_observations": len(downs) if n == 1 else None,
             "positive_in_down_market_fraction": float(
                 np.mean([x["net_proxy"] > 0 for x in downs])
@@ -231,6 +249,8 @@ def update(db, core, rad, path):
                 "symbols": [r["symbol"] for r in evidence],
                 "evidence": evidence,
                 "rules": rad["rules"],
+                "eligible_count":rad.get("eligible_count"),
+                "selection_audit":rad.get("selection_audit"),
                 "horizons": {
                     str(n): {"status": "PENDING", "sessions_elapsed": 0}
                     for n in HORIZONS

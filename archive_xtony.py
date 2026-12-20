@@ -6,7 +6,7 @@ def slim(row):
     return {k:v for k,v in row.items() if k not in ("chart","ohlcv")}
 
 def snapshot(rad):
-    return {"session":rad.get("session"),"generated_utc":rad.get("generated_utc"),"status":rad.get("status"),"regime":rad.get("regime"),"market_return":rad.get("market_return"),"fresh_equities":rad.get("fresh_equities"),"requested":rad.get("requested"),"rules":rad.get("rules"),"candidates":[slim(r) for r in rad.get("candidates",[])]}
+    return {"eligible_count":rad.get("eligible_count"),"selection_audit":rad.get("selection_audit"),"session":rad.get("session"),"generated_utc":rad.get("generated_utc"),"status":rad.get("status"),"regime":rad.get("regime"),"market_return":rad.get("market_return"),"fresh_equities":rad.get("fresh_equities"),"requested":rad.get("requested"),"rules":rad.get("rules"),"candidates":[slim(r) for r in rad.get("candidates",[])]}
 
 def update(db,core,rad,path,history_path):
     import xtony

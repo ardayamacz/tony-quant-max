@@ -1,7 +1,7 @@
 """XTONY experimental laboratory. Fixed candidate cohorts, forward only.
 No strategy approval, no broker connection. Candlestick confirmation is our own rule."""
 import json,math
-from datetime import datetime
+from datetime import datetime, date
 from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
@@ -9,7 +9,7 @@ from indicators_xtony import calculate
 
 VERSION="lab-v1"
 START="2026-12-15"
-from market_rules import net_return
+from market_rules import net_return, next_session
 RULES={
  "BASE":"Original XTONY score, top 3",
  "TREND":"Price above SMA50 and EMA20 above EMA50",
@@ -72,11 +72,11 @@ def freeze(rad):
       "strategies":{k:[r["symbol"] for r in items if r["flags"][k]][:3] for k in RULES},"outcomes":{}}
 
 def day_after(b,day):
-    later=b.index[b.index>day]
-    return str(later[0]) if len(later) else None
+    # Never advance a missed trade to the next available quote.
+    return next_session(date.fromisoformat(day))
 
 def quote(f,day,*,index=False):
-    if day not in f.index:return None
+    if f is None or day not in f.index or not f.index.is_unique:return None
     z=f.loc[day]
     fields={k:num(z[k]) for k in ("open","high","low","close","adj_close","volume")}
     if any(v is None for v in fields.values()):return None
@@ -93,6 +93,8 @@ def outcome(cohort,key,b,load,asof):
     symbols=cohort["strategies"][key]
     if not symbols:return {"status":"NO_SELECTION"}
     if not first or first>asof:return {"status":"PENDING"}
+    if quote(b,first,index=True) is None:
+        return {"status":"INCOMPLETE","reason":"missing benchmark session","day":first}
     setup={x["symbol"]:x for x in cohort["items"]}
     selected=list(symbols);conf=key.startswith("CANDLE")
     if conf:
@@ -118,10 +120,10 @@ def outcome(cohort,key,b,load,asof):
     bm=quote(b,entry,index=True)
     if bm is None:return {"status":"INCOMPLETE","reason":"benchmark data missing"}
     i=b.index.get_loc(entry)
-    market=float(bm["adj_close"]/b.adj_close.iloc[i-1]-1)
+    market=float(bm["adj_close"]/b.adj_close.iloc[i-1]-1) if i>0 and b.adj_close.iloc[i-1]>0 else None
     bench=bm["close"]/bm["open"]-1
     net=float(np.mean([r["net"] for r in rows]))
-    return {"status":"OBSERVED","entry":entry,"net":net,"benchmark":bench,"excess":net-bench,"market_down":market<0,"market_return":market,"members":rows,"confirmation_day":first if conf else None}
+    return {"status":"OBSERVED","entry":entry,"net":net,"benchmark":bench,"excess":net-bench,"market_down":bench<0,"market_return":bench,"market_close_return":market,"members":rows,"confirmation_day":first if conf else None}
 
 def scoreboard(cohorts):
     result=[]
@@ -131,8 +133,8 @@ def scoreboard(cohorts):
             o=c.get("outcomes",{}).get(key,{})
             status=o.get("status","PENDING");counts[status]=counts.get(status,0)+1
             if status=="OBSERVED" and o["entry"] not in seen:obs.append(o);seen.add(o["entry"])
-        # Regime defined by execution session close, not setup session.
-        down=[o for o in obs if o["market_down"]]
+        # Derive from the equal-window benchmark even for legacy, immutable outcomes.
+        down=[o for o in obs if o["benchmark"] < 0]
         mean=lambda a,k:float(np.mean([o[k] for o in a])) if a else None
         hit=lambda a:float(np.mean([o["net"]>0 for o in a])) if a else None
         result.append({"strategy":key,"description":label,"observed":len(obs),"down_days":len(down),"mean_net":mean(obs,"net"),"mean_excess":mean(obs,"excess"),"hit_rate":hit(obs),"down_hit_rate":hit(down),"down_mean_net":mean(down,"net"),"counts":counts})
@@ -172,7 +174,7 @@ def update(db,core,rad,path):
         days=sorted(set(base)&set(o))
         row["common_sessions_vs_base"]=len(days)
         row["common_mean_difference"]=float(np.mean([o[day]["net"]-base[day]["net"] for day in days])) if days else None
-        downs=[day for day in days if base[day]["market_down"]]
+        downs=[day for day in days if base[day]["benchmark"] < 0]
         row["common_down_sessions"]=len(downs)
         row["common_down_mean_difference"]=float(np.mean([o[day]["net"]-base[day]["net"] for day in downs])) if downs else None
     def stats(key,rr):

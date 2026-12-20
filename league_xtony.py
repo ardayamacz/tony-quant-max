@@ -67,14 +67,13 @@ def advance(a,key,cohorts,b,load,asof):
     earliest=min(publication_day(c) for c in cohorts)
     last=a["sessions"][-1]["day"] if a["sessions"] else earliest
     a["blocked"]=None
-    for rawday in b.index[(b.index>last)&(b.index<=asof)]:
-        day=str(rawday)
+    day=day_after(b,last)
+    while day<=asof:
         c,confirm=plans.get(day,(None,None))
-        i=b.index.get_loc(day)
-        if i<1:continue
-        market=num(b.adj_close.iloc[i]/b.adj_close.iloc[i-1]-1)
-        if market is None:
-            a["blocked"]={"day":day,"reason":"invalid benchmark"};break
+        bm=quote(b,day,index=True)
+        if bm is None:
+            a["blocked"]={"day":day,"reason":"missing or invalid benchmark session"};break
+        market=bm["close"]/bm["open"]-1
         paused=a["review"]["paused_after"] is not None and day>a["review"]["paused_after"]
         syms,error=([],None) if paused else select(c,key,confirm,load)
         if error:
@@ -84,10 +83,11 @@ def advance(a,key,cohorts,b,load,asof):
         if error:
             a["blocked"]={"day":day,"reason":error};break
         rec,orders=result
-        rec.update(market_return=market,market_regime=regime(market),market_down=market<0,
+        rec.update(direction_basis="OPEN_TO_CLOSE",market_return=market,market_regime=regime(market),market_down=market<0,
           setup_regime=c.get("setup_regime") if c else None,signal_status="PAUSED" if paused else "NO_PUBLISHED_SETUP" if c is None else "SELECTED" if syms else "NO_CONFIRMED_SELECTION" if confirm else "NO_SELECTION",confirmation_day=confirm)
         for o in orders:o.update(market_regime=rec["market_regime"],market_down=rec["market_down"])
         a["sessions"].append(rec);a["orders"].extend(orders);a["cash"]=rec["equity"];a["equity"]=rec["equity"];a["peak"]=max(a["peak"],rec["equity"])
+        day=day_after(b,day)
     a["status"]="BLOCKED_MISSING_DATA" if a["blocked"] else "PAUSED_WEAK_EVIDENCE" if a["review"]["paused_after"] else "ACTIVE_EXPERIMENTAL"
 
 def averages(rows):
