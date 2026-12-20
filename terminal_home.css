@@ -138,3 +138,18 @@
  .qh-brand .qh-status {flex-direction:column; gap:2px; align-items:flex-end}
  .qh-result .qh-facts {font-size:11px}
 }
+.stApp [data-testid="stCaptionContainer"] {opacity:1}
+.stApp :is(.st-key-xt_navigation,.st-key-v982_radar) label[data-testid="stRadioOption"]>div>div:first-child:not([data-testid]) {display:none}
+.stApp :is(.st-key-xt_navigation,.st-key-v982_radar) label:has(input:focus-visible) {outline:1px solid #548778; outline-offset:2px; border-radius:3px}
+.stApp .xt-kpi-label {text-transform:none; letter-spacing:0; font-size:13px}
+.qh-pick {background:linear-gradient(105deg,#101d22,#111821 75%)}
+.qh-reasons {display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin:16px 0 12px}
+.qh-reasons strong {display:block; font-size:18px; font-weight:550; margin-top:3px; letter-spacing:-.25px}
+.qh-alert {border-top:1px solid var(--edge); color:#f6c78a; margin-top:14px; padding-top:12px; font-size:14px}
+@media(max-width:780px){
+ .stApp .st-key-v982_radar [role=radiogroup]>div {flex:1; min-width:0}
+ .stApp .st-key-v982_radar [role=radiogroup] label {width:100%}
+ .qh-reasons {grid-template-columns:1fr 1fr}
+ .qh-reasons strong {font-size:16px}
+ .qh-reasons small,.qh-pick>small {font-size:12px}
+}

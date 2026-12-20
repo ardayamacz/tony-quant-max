@@ -128,3 +128,13 @@ class SelectionTests(unittest.TestCase):
         history = {"baskets":[sample(19,.05),sample(17,-.02)]}
         self.assertEqual(len(list(measured_baskets(history))),1)
         self.assertEqual([x["net"] for x in recent(history,{})],[-.02])
+
+    def test_explanation_uses_only_observed_signals(self):
+        from terminal_home import candidate_brief
+        pick = dict(symbol="B.IS", score=72., daily_excess=.023, relative_20=.110,
+                    down_hit_rate=.5, down_sessions=26, volume_ratio=.82)
+        detail = candidate_brief(pick)
+        for token in ("13 / 26", "0,82×", "2,30 puan", "Hacim ortalama altında"):
+            self.assertIn(token, detail)
+        self.assertEqual(detail,candidate_brief(dict(pick,net1=-.09,benchmark=.025)))
+        self.assertFalse(candidate_brief(dict(pick,down_sessions=None)))

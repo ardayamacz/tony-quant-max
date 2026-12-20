@@ -91,7 +91,7 @@ def market_card(latest, frame):
         <p>Bu tarih için endeks grafiği doğrulanamadı.</p></div>"""
     series = frame.close.tail(60)
     return f"""<div class="qh-card qh-market">
-        <div class="qh-head">BIST 100 <small>Son {len(series)} seans</small></div>
+        <div class="qh-head">BIST 100 <small>Son {len(series)} kapanış · <span class="{tone(series.iloc[-1]-series.iloc[0])}">{pct(float(series.iloc[-1]/series.iloc[0]-1))}</span></small></div>
         <div class="qh-numbers"><span class="qh-num">{number(float(series.iloc[-1]))}</span>
         <span class="qh-change {tone(move)}">{pct(move)}</span><small>Günlük</small></div>
         <div class="qh-line">{index_line(series)}</div>
@@ -143,6 +143,33 @@ def stock_grid(rows, *, intraday=False):
       <tbody>{''.join(parts)}</tbody></table></div>"""
 
 
+def candidate_brief(item):
+    """Explain the cut-off snapshot, never the next day's move."""
+    from radar_review_view import risk_notes
+    symbol = escape(str(item["symbol"]).removesuffix(".IS"))
+    day, month, hit, n, vol = (item.get(k) for k in (
+        "daily_excess","relative_20","down_hit_rate","down_sessions","volume_ratio"))
+    if any(number(v)=="—" for v in (day, month, hit, n, vol)) or n<=0:
+        return ""
+    if not (0 <= hit <= 1 and n == int(n) and math.isclose(hit*n,round(hit*n),abs_tol=.01)):
+        return ""
+    facts = [
+        ("Günlük BIST farkı", number(100*day)+" puan"),
+        ("20 seanslık fark", number(100*month)+" puan"),
+        ("Düşüşte pozitif", f"{round(hit*n)} / {int(n)} gün"),
+        ("Göreli hacim", number(vol)+"×"),
+    ]
+    labels = "".join(f"<div><small>{title}</small><strong>{value}</strong></div>"
+                     for title,value in facts)
+    note = risk_notes(item)
+    alert = f'<div class="qh-alert">İzlenecek nokta · {escape(note)}</div>' if note != "—" else ""
+    return f"""<div class="qh qh-card qh-pick">
+        <div class="qh-head">{symbol} neden seçildi?<small>{number(item.get('score'),1)} / 100</small></div>
+        <div class="qh-reasons">{labels}</div>
+        <small>Fark, hissenin getirisi ile BIST 100 getirisi arasındadır. Düşüş günleri önceki 60 seanstan,
+        hacim ortalaması önceki 20 seanstan alınır.</small>{alert}</div>"""
+
+
 def open_radar(name):
     st.session_state.xt_navigation = "Hisse Radar"
     st.session_state.v982_radar = name
@@ -171,8 +198,7 @@ def dashboard(expected, health, history, latest, read):
             st.caption("Bu kapanışta seçim kriterlerini geçen hisse yok.")
         else:
             tail = "İlk 7 hisse gösteriliyor. " if len(candidates)>7 else ""
-            st.caption(tail+"Günlük değişim önceki kapanışa göredir. Puan, listedeki göreli gücü gösterir. "
-                       "Yükseliş olasılığı olarak yorumlanamaz.")
+            st.caption(tail+"Günlük değişim önceki kapanışa göredir. Puan yalnızca adayların sıralamasını gösterir.")
     else:
         st.warning(f"{short_date(expected)} kapanış raporu bekleniyor. Önceki listelere arşivden ulaşabilirsin.")
         st.html(f'<div class="qh">{last}</div>')
@@ -209,7 +235,7 @@ def portfolio_summary(league, history):
         ("Seçim yapmayan",s["accounts"]-s["active"]))])
     if s["active"]:
         names = " · ".join(x.removesuffix(".IS") for x in s["common"])
-        st.markdown(f"**{names}**  ·  {s['active']} seçimden {s['n']} tanesi bu sepeti içeriyor.")
+        st.markdown(f"**{names}**  ·  {s['active']} stratejinin {s['n']} tanesi bu sepeti seçti.")
     st.caption("Aynı hisseler farklı sırada seçilse de tek sepet sayılır. Ağırlıklar ve gerçekleşen sanal işlemler farklı olabilir.")
     with st.expander("Sepetler ve tekrar sayıları"):
         day = st.selectbox("Kapanış", [x["day"] for x in stats], format_func=short_date, key="qh_day")

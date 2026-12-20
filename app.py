@@ -10,7 +10,7 @@ import streamlit as st
 from market_rules import completed_session, intraday_open
 from ui_kit_v982 import inject_theme, render_kpi_strip
 from ui_kit_xtony import number, pct, short_date
-from terminal_home import dashboard, header, portfolio_summary, stock_grid, verified_report
+from terminal_home import candidate_brief, dashboard, header, portfolio_summary, stock_grid, verified_report
 
 st.set_page_config(page_title="XTONY · Borsa İstanbul", layout="wide")
 inject_theme()
@@ -94,10 +94,10 @@ def score_breakdown_view(item, record):
         elif key == "down_hit_rate":
             formatted = "%"+number(val*100,1)
         else:
-            formatted = pct(val)
+            formatted = number(val*100)+" puan"
         rows.append({"Bileşen": label, "Ağırlık": f"%{int(weight * 100)}", "Gözlenen değer": formatted,
                      "Puana katkı": number(contributions[key]) if key in contributions else "—"})
-    with st.expander("Puanın beş bileşeni", expanded=True):
+    with st.expander("Puanın beş bileşeni"):
         st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
         st.caption("XTONY puanı, o gün kriterleri geçen hisseler arasında bu 5 metriğin yüzdelik sıralama ağırlıklarıyla hesaplanır.")
 
@@ -188,10 +188,6 @@ def candidate_view(r, intraday=False, archived=False, history_data=None, archive
     if not rows:
         st.info("Bu seans için kriterleri geçen kayıt yok.")
         return
-    table(rows, intraday)
-    if not archived and not intraday:
-        with st.expander("Önceki listeye göre değişim"):
-            delta_summary(rows, r.get("session", ""), history_data or {}, archive_data or {})
     choices = {x["symbol"]: x for x in rows}
     topics = ["Seçim gerekçesi", "Teknik görünüm", "Grafik ve göstergeler", "Diğer zaman aralıkları"]
     if not archived:
@@ -203,16 +199,17 @@ def candidate_view(r, intraday=False, archived=False, history_data=None, archive
     topic = b.selectbox("İnceleme", topics, key="qh_topic")
     item = choices[chosen]
     if topic == topics[0]:
-        from radar_review_view import risk_notes
-        if item.get("reasons"):
-            st.caption(" · ".join(item["reasons"]))
         if intraday:
             st.caption("Seans içi puanda günlük endeks farkı %35, 20 günlük göreli güç %25, "
                        "düşüşlerde pozitif gün oranı %25 ve ortalama fark %15 ağırlık taşır.")
         else:
-            note = risk_notes(item)
-            if note != "—":
-                st.caption("İzlenecek nokta · " + note)
+            brief = candidate_brief(item)
+            if brief:
+                st.html(brief)
+            elif item.get("reasons"):
+                st.caption(" · ".join(item["reasons"]))
+            else:
+                st.caption("Bu tarihin seçim gerekçesi arşivde eksik.")
             score_breakdown_view(item, r)
     elif topic == topics[1]:
         from intel_view_xtony import view
@@ -237,6 +234,11 @@ def candidate_view(r, intraday=False, archived=False, history_data=None, archive
         study_view.detail(item, r, quality, read("league_summary.json"))
     elif topic == "Şirket ve haberler":
         company_view(chosen)
+    st.subheader("Adayları karşılaştır")
+    table(rows, intraday)
+    if not archived and not intraday:
+        with st.expander("Önceki listeye göre değişim"):
+            delta_summary(rows, r.get("session", ""), history_data or {}, archive_data or {})
 
 
 def render_overview(expected, health, history, latest):
@@ -398,7 +400,7 @@ def show_selection_study():
     st.subheader("Savunmacı sıralama testi")
     st.caption("Savunmacı kural düşüşe dayanıklılık ve riske daha fazla ağırlık verir. "
                "İki kuralın aynı gün yayımlanmış ilk üç hissesi eşit ağırlıkla karşılaştırılır.")
-    st.write(f"{len(pairs)} ortak seanstan {changed} tanesinde iki kural farklı hisse seçti.")
+    st.write(f"Ortak seans sayısı {len(pairs)} · Farklı hisse seçilen seans sayısı {changed}")
     st.progress(min(1.0,len(pairs)/60), text=f"Ortak seans · {len(pairs)} / 60")
     st.progress(min(1.0,len(down)/20), text=f"Düşüş seansı · {len(down)} / 20")
     st.caption("Bu eşikler ilk inceleme içindir. Seans sayısı tek başına model değiştirmeye yetmez."
