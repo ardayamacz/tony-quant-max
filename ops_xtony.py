@@ -143,6 +143,20 @@ def read(p):
     return json.loads(p.read_text(encoding="utf-8"), parse_constant=bad)
 
 
+def check_frozen_order(snapshot, *ledgers):
+    """The first published selection is authoritative even after a same-day refresh."""
+    day = snapshot["session"]
+    symbols = [row["symbol"] for row in snapshot["candidates"]]
+    require(len(symbols) == len(set(symbols)), "Duplicate published candidates")
+    for ledger in ledgers:
+        records = [c for c in ledger["cohorts"] if c["session"] == day]
+        require(len(records) == 1, "Missing or duplicate frozen cohort")
+        record = records[0]
+        require(record["strategies"]["BASE"] == symbols[:3], "Published top three changed")
+        ready = [x["symbol"] for x in record["items"]]
+        require([s for s in symbols if s in ready] == ready, "Frozen candidate order changed")
+
+
 def audit(root, day, strict=True):
     from discovery_xtony import fingerprint
     from league_xtony import DEFINITIONS
@@ -187,11 +201,12 @@ def audit(root, day, strict=True):
         warnings.append("Legacy freshness overcount")
     if stale:
         warnings.append(f"{len(stale)} unavailable symbols")
+    published = get("archive")["actual"]
     require(
-        day in get("archive")["actual"] and get("intraday_baseline")["session"] == day,
+        day in published and published[day]["session"] == day and get("intraday_baseline")["session"] == day,
         "Missing archived signal or intraday base",
     )
-    require(any(c["session"] == day for c in get("lab")["cohorts"]), "Missing cohort")
+    check_frozen_order(published[day], get("lab"), league)
     require(
         league["generated_utc"] == rad["generated_utc"] == summary["generated_utc"],
         "League provenance mismatch",

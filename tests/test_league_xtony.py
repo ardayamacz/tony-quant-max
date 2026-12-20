@@ -51,4 +51,88 @@ class TestLeague(unittest.TestCase):
                 x["sessions"].append({"day":day,"net_return":ret,"orders":1,"market_down":i%2==0,"signal_status":"SELECTED"})
         review(a,base);self.assertIsNone(a["review"]["paused_after"])
         review(a,base);self.assertEqual(a["review"]["paused_after"],a["sessions"][-1]["day"])
+
+
+
+class FrozenOrder(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        f=frame(n=122)
+        cls.f=f
+        cls.signal=radar(f,120)
+
+    def signal_with_tie(self):
+        snap=self.signal.copy()
+        first=snap["candidates"][0]
+        snap["candidates"]=[dict(first,symbol=s,score=score,daily_excess=excess)
+                            for s,score,excess in (("X",98,.05),("Y",88,.07),("Z",70,.08),("A",70,.02))]
+        return snap
+
+    def test_daily_excess_tie_keeps_original_third_stock_in_both_ledgers(self):
+        import lab_xtony
+        snap=self.signal_with_tie()
+        for fn in (lab_xtony.freeze,freeze):
+            data=fn(snap)
+            self.assertEqual(data["strategies"]["BASE"],["X","Y","Z"])
+            self.assertEqual([i["symbol"] for i in data["items"]],list("XYZA"))
+            self.assertEqual(data["strategies"]["CONSENSUS"],["X","Y","Z"])
+
+    def test_absent_setup_cannot_promote_fourth_name(self):
+        import lab_xtony
+        from paper_xtony import simulate,initial
+        snap=self.signal_with_tie()
+        snap["candidates"][1]["ohlcv"]=[]
+        data=freeze(snap)
+        self.assertEqual(data["strategies"]["BASE"],list("XYZ"))
+        target=self.f.index[-1]
+        result=lab_xtony.outcome(data,"BASE",self.f,lambda _:self.f,target)
+        self.assertEqual(result["status"],"INCOMPLETE")
+        (row,orders),err=simulate(initial(),data,self.f,lambda _:self.f,target)
+        self.assertIsNone(err)
+        self.assertEqual([o["symbol"] for o in orders],["X","Z"])
+        self.assertEqual([i["symbol"] for i in row["skips"]],["Y"])
+
+    def test_duplicates_rejected_even_beyond_top_three(self):
+        snap=self.signal_with_tie()
+        snap["candidates"][-1]["symbol"]="X"
+        with self.assertRaisesRegex(ValueError,"duplicate"):
+            freeze(snap)
+
+    def test_release_check_compares_with_first_published_order(self):
+        from ops_xtony import check_frozen_order
+        snap=self.signal_with_tie()
+        data=freeze(snap)
+        ledger=dict(cohorts=[data])
+        check_frozen_order(snap,ledger)
+        data["strategies"]["BASE"][-1]="A"
+        with self.assertRaisesRegex(ValueError,"top three changed"):
+            check_frozen_order(snap,ledger)
+        data["strategies"]["BASE"][-1]="Z"
+        data["items"].reverse()
+        with self.assertRaisesRegex(ValueError,"order changed"):
+            check_frozen_order(snap,ledger)
+
+    def test_empty_published_radar_is_not_a_missing_cohort(self):
+        from ops_xtony import check_frozen_order
+        snap=dict(self.signal,candidates=[],status="NO_QUALIFYING_CANDIDATES")
+        data=freeze(snap)
+        check_frozen_order(snap,dict(cohorts=[data]))
+        self.assertTrue(all(v==[] for v in data["strategies"].values()))
+        for entries in ([],[data,data]):
+            with self.assertRaisesRegex(ValueError,"cohort"):
+                check_frozen_order(snap,dict(cohorts=entries))
+
+    def test_indicators_calculated_once_for_all_103_accounts(self):
+        import lab_xtony
+        import league_xtony
+        from unittest.mock import patch
+        snap=self.signal_with_tie()
+        with patch.object(lab_xtony,"calculate",wraps=calculate) as calc, \
+             patch.object(league_xtony,"calculate",side_effect=AssertionError("redundant pass"),create=True):
+            data=freeze(snap)
+        self.assertEqual(calc.call_count,4)
+        self.assertEqual(len(data["strategies"]),103)
+        self.assertEqual(len(data["items"][0]["indicator_flags"]),78)
+
+
 if __name__=="__main__":unittest.main()

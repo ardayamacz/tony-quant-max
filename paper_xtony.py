@@ -3,7 +3,7 @@ import json,math
 from datetime import datetime
 from zoneinfo import ZoneInfo
 from pathlib import Path
-from lab_xtony import quote,day_after
+from lab_xtony import quote,day_after,num
 
 CAPITAL=100000.
 RULES={"max_positions":3,"max_weight":.10,"risk_per_trade":.005,"weekly_loss_limit":.03,"drawdown_limit":.10,"fee_each_side":.001,"atr_stop_multiple":2.,"max_prior_volume_fraction":.01,"strategy":"BASE"}
@@ -16,10 +16,17 @@ def simulate(state,cohort,b,load,day):
     qbm=quote(b,day,index=True)
     if qbm is None:return None,"benchmark missing"
     items={x["symbol"]:x for x in cohort["items"]}
+    if len(items)!=len(cohort["items"]):return None,"duplicate frozen setup"
     symbols=cohort["strategies"]["BASE"][:RULES["max_positions"]]
     if len(set(symbols))!=len(symbols):return None,"duplicate selection"
-    bar={}
+    bar={};skips=[]
     for s in symbols:
+        # A missing setup is known at selection time. Keep its slot in cash.
+        item=items.get(s)
+        if not item or any(not isinstance(item.get(k),(float,int)) or isinstance(item[k],bool)
+                           or (num(item[k]) or 0)<=0 for k in ("factor","atr_pct","median_volume")):
+            skips.append({"symbol":s,"reason":"missing or invalid frozen risk data"})
+            continue
         q=quote(load(s),day)
         if q is None:return None,"missing daily bar for "+s
         if abs(q["adj_close"]/q["close"]/items[s]["factor"]-1)>.001:return None,"corporate action adjustment changed for "+s
@@ -28,9 +35,9 @@ def simulate(state,cohort,b,load,day):
     prev=[r for r in state["sessions"] if iso_week(r["day"])==week]
     weekly_base=prev[0]["starting_cash"] if prev else starting
     freeze=starting<=peak*(1-RULES["drawdown_limit"]) or starting<=weekly_base*(1-RULES["weekly_loss_limit"])
-    free=starting;orders=[];skips=[];fee=RULES["fee_each_side"]
+    free=starting;orders=[];fee=RULES["fee_each_side"]
     if not freeze:
-        for s in symbols:
+        for s in bar:
             q=bar[s];item=items[s]
             if q["high"]==q["low"]:
                 skips.append({"symbol":s,"reason":"flat daily bar, possible locked price"});continue

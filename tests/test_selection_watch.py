@@ -158,6 +158,13 @@ class Forward(unittest.TestCase):
     def run_signal(self,**kwargs):
         return sw.daily(self.root,self.radar,NOW,ref=self.root,**kwargs)
 
+    def test_changed_third_pick_cannot_become_the_frozen_reference(self):
+        self.cohort["strategies"]["BASE"]=["A","B","D"]
+        sw.write(self.root/"league.json",{"cohorts":[self.cohort]},replace=True)
+        with self.assertRaisesRegex(ValueError,"league base differs"):
+            self.run_signal()
+        self.assertFalse(list(self.folder.glob("picks-*.json")))
+
     def test_lifecycle_idempotency_immutable_and_exact_target(self):
         first=self.run_signal()
         self.assertEqual(self.run_signal(),first)

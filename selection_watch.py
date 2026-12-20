@@ -128,6 +128,8 @@ def propose(radar,score,cohort,model,now,ref=REF,preview=False):
     scored=score["rankings"]["BASE"]
     if not 0<len(rows)<=15 or len(names)!=len(set(names)) or names != [r["symbol"] for r in scored]:
         raise ValueError("inconsistent universe")
+    if "BASE" in cohort["strategies"] and cohort["strategies"]["BASE"]!=names[:3]:
+        raise ValueError("league base differs from published radar")
     sectors=context(rows,day,ref,preview)
     if sectors["mismatched"]:
         raise ValueError("price discrepancy")

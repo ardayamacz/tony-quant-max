@@ -110,6 +110,54 @@ def loss_bounds(pred, actual):
             float((known + unknown.clip(lower=0).sum()) / days)]
 
 
+def tie_impact(pred):
+    """Replay the legacy secondary sort after the same published 15-name cap."""
+    expected = lab.pick(pred, "BASE").groupby("day").symbol.agg(list)
+    old = pred.sort_values(["day", "BASE", "symbol"], ascending=[True, False, True])
+    legacy = old.groupby("day").head(3).groupby("day").symbol.agg(list)
+    return dict(days=len(expected), order=sum(expected[d] != legacy[d] for d in expected.index),
+                members=sum(set(expected[d]) != set(legacy[d]) for d in expected.index))
+
+
+def down_attribution(pred, actual, market, base, tail):
+    """Next-session index direction is observed only after selections have been locked."""
+    from radar_research import intervals
+
+    down = market.lt(0) & base.net.notna() & tail.net.notna()
+    base_hit = base.net.gt(0)
+    tail_hit = tail.net.gt(0)
+    diff = tail_hit.astype(float) - base_hit.astype(float)
+    out = dict(days=int(down.sum()), rescued=int((down & tail_hit & ~base_hit).sum()),
+               forfeited=int((down & base_hit & ~tail_hit).sum()), hit_ci=intervals(diff.where(down)))
+    for key, result in (("BASE", base), ("TAIL", tail)):
+        chosen = lab.pick(pred, key)
+        picked = chosen[chosen.day.isin(down.index[down])]
+        r = actual.loc[picked.index, "net1"]
+        if r.isna().any():
+            raise AssertionError("Incomplete pair in attribution")
+        loss, winner = r.le(-.03), r.ge(.03)
+        # First average inside the basket, then weight each session equally.
+        def daily_average(x):
+            return float(x.groupby(picked.day).mean().mean())
+        item = dict(loss_share=daily_average(loss), winner_share=daily_average(winner),
+                    negative=daily_average(r.where(loss, 0.)),
+                    middle=daily_average(r.where(~(loss | winner), 0.)),
+                    positive=daily_average(r.where(winner, 0.)),
+                    mean=float(result.net[down].mean()))
+        if not np.isclose(item["negative"] + item["middle"] + item["positive"],
+                          item["mean"], rtol=0., atol=1e-12):
+            raise AssertionError("Loss and winner contributions do not sum to the basket")
+        out[key] = item
+    # Isolate the risk term from the change to the base success ranking.
+    adapt = lab.outcomes(pred, actual, "ADAPT", market.index, 20)
+    trio = down & adapt.net.notna()
+    out["triple_comparison"] = dict(days=int(trio.sum()), **{
+        key: dict(positive=float(v.net[trio].gt(0).mean()), loss=float(v.losses[trio].mean()),
+                  mean=float(v.net[trio].mean()))
+        for key, v in (("BASE", base), ("ADAPT", adapt), ("TAIL", tail))})
+    return out
+
+
 def audit(p, start):
     pred = predict_as_of_month(p, start)
     actual = p.loc[pred.index, ["net1", "benchmark"]]
@@ -120,7 +168,8 @@ def audit(p, start):
     tail = lab.outcomes(pred, actual, "TAIL", days, 20)
     report = dict(setups=len(days), full_gate=int(whole.sum()),
                   own_gate=int((base.net.notna() & market.notna()).sum()),
-                  loss_bounds=loss_bounds(pred, actual),
+                  loss_bounds=loss_bounds(pred, actual), ties=tie_impact(pred),
+                  down=down_attribution(pred, actual, market, base, tail),
                   old=lab.comparison(tail[whole], base[whole], market[whole]),
                   paired=lab.comparison(tail, base, market), by_year={}, penalties={})
     settled = p.groupby("day").execution.first().reindex(days)

@@ -4,22 +4,18 @@ from pathlib import Path
 from datetime import datetime
 from zoneinfo import ZoneInfo
 import numpy as np
-import pandas as pd
-from indicators_xtony import calculate
-from lab_xtony import RULES as ORIGINAL,freeze as freeze_original,quote,day_after,num
+from lab_xtony import RULES as ORIGINAL,freeze as freeze_original,quote,day_after
 from indicator_experiments import CATALOG,PAIRS,REGIMES,regime,flags,description
 from paper_xtony import initial,simulate,CAPITAL
 
 VERSION="league-v1"
 DEFINITIONS={**ORIGINAL,**{"IND:"+k:description(k) for k in CATALOG},**{k:" AND ".join(v) for k,v in PAIRS.items()},**REGIMES}
 def freeze(rad):
-    c=freeze_original(rad)
-    by_symbol={r["symbol"]:r for r in rad["candidates"]}
+    c=freeze_original(rad,indicator_flags=flags)
+    published=c["strategies"]["BASE"]
     rr=regime(rad.get("market_return"))
     for item in c["items"]:
-        f=pd.DataFrame(by_symbol[item["symbol"]]["ohlcv"]).set_index("day")
-        votes=flags(calculate(f))
-        item["indicator_flags"]=votes
+        votes=item["indicator_flags"]
         item["flags"].update({"IND:"+k:v for k,v in votes.items()})
         item["flags"].update({k:all(votes[x] is True for x in pair) for k,pair in PAIRS.items()})
         old=item["flags"]
@@ -28,6 +24,7 @@ def freeze(rad):
          "REGIME_FLAT":rr=="FLAT" and (old["FLOW"] or old["BREAKOUT"])})
     c.update(version=VERSION,setup_regime=rr,market_return=rad.get("market_return"))
     c["strategies"]={k:[x["symbol"] for x in c["items"] if x["flags"].get(k) is True][:3] for k in DEFINITIONS}
+    c["strategies"]["BASE"]=published
     return c
 
 def account(key):

@@ -74,6 +74,39 @@ Yıllık satırlarda seçim ve sonuç aynı yıla aittir. Toplamlarda dönem iç
 
 Dört eksik endeks günü için yalnızca bellekte açılış ve kapanış kontrolü yapıldı. [25 Aralık 2020 açılışı](https://www.aa.com.tr/tr/ekonomi/borsa-gune-rekorla-basladi/2088199) ve [kapanışı](https://www.borsaningundemi.com/haber/borsa-istanbulda-burun-farkiyla-rekor-1538948), [2 Nisan 2021 açılışı](https://f.aa.com.tr/tr/ekonomi/borsa-gune-yukselisle-basladi/2195933) ve [kapanışı](https://mobile.aa.com.tr/tr/ekonomi/borsa-gunu-yukselisle-tamamladi/2196457) ile [25 Aralık 2023 ve 2024 referansları](../radar_index_references.csv) kullanıldı. Hisse fiyatı eklenmedi. [Kronolojik doğrulama](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html) ve [çok sayıda strateji denemenin seçim yanlılığı](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2739335) araştırmada temel alınan yöntemsel riskleri açıklar.
 
+### Endeks düşerken sonuç neden değişti?
+
+Ertesi seans açılıştan kapanışa BIST 100'ün düştüğü günlerde, ana ilk üç ve kayıp riski ayarlı ilk üç eşleştirildi. Düşüş bilgisi sadece ölçüm aşamasında kullanıldı. Her hisse getirisi gidiş dönüş 20 baz puan maliyet varsayımını içerir.
+
+| Ölçü | 2021–2024 | 2025–17 Aralık 2026 |
+|---|---:|---:|
+| Eşleşen düşüş seansı | 457 | 240 |
+| Pozitif sonuçlanan sepet, ana → risk ayarlı | %50,55 → %44,64 | %49,17 → %57,50 |
+| Risk ayarıyla pozitif olan / pozitifken sıfıra ya da eksiye düşen | 46 / 73 | 45 / 25 |
+| Pozitiflik farkının %95 blok aralığı, puan | −10,23 ile −1,38 | +1,65 ile +15,57 |
+| En az %3 kaybedenlerin günlük payı | %25,13 → %21,85 | %21,88 → %14,37 |
+| En az %3 kazananların günlük payı | %22,68 → %18,16 | %24,10 → %18,13 |
+| Sepetin günlük ortalama net getirisi | −%0,204 → −%0,284 | +%0,095 → +%0,295 |
+
+Ortalama net farkı üç parçaya ayırdık. Her gün önce aynı sepetin tüm üyeleri paydada tutuldu. Sadece ilgili gruba girenlerin getirisini topladık. Ardından günleri eşit ağırlıklandırdık. Aşağıdaki farklar risk ayarlı sepetten ana sepetin çıkarılmasıyla hesaplanan yüzde puanlardır.
+
+| Hisse getirisi | 2021–2024 katkısı | 2025–2026 katkısı |
+|---|---:|---:|
+| −%3 ve altı | +0,300 | +0,662 |
+| −%3 ile +%3 arası | −0,048 | +0,069 |
+| +%3 ve üzeri | −0,332 | −0,530 |
+| Toplam, yuvarlama öncesi | −0,080 | +0,200 |
+
+**Ana bulgu.** Son dönemde kayıplardan kaçınmak daha çok katkı sağladı. İki dönemde de büyük kazançlardan gelen katkı düştü. Aylık başarı modeli ile risk cezasını ayrıca ayırdık. Üç yöntemin de ölçülebildiği son 238 düşüş seansında ana sepet %49,16 oranında pozitifti. Aylık model ve risk ayarlı model aynı %57,14 oranına ulaştı. Aylık modele risk cezası eklenince ağır kayıp payı %18,28'den %14,36'ya, ortalama net getiri +%0,356'dan +%0,280'e düştü. Dolayısıyla tüm isabet farkını risk cezasına yazamayız. 457 eski düşüş seansında aynı sıralamayla oranlar %50,55, %46,39 ve %44,64 oldu.
+
+Aralıklar 4.000 tekrar ve beş seanslık hareketli bloklarla hesaplandı. Gerçekleşen piyasa yönü sonradan bilinir. Yön bazlı analizler için çoklu karşılaştırma düzeltmesi yapılmadı. Ana seçim yöntemi aynen kaldı.
+
+### İlk üç ve sanal hesapların tutarlılığı
+
+- Önceki deney kodu eşit puanda alfabetik sırayı kullanıyordu. Radar önce günlük endeks farkına bakıyordu. İki sıralama aynı 15 aday sınırında geriye dönük karşılaştırıldı. 991 eski günde 26 sıralama, 7 ilk üç üyeliği değişti. 490 yakın tarihli günde 16 sıralama, 9 üyelik değişti. Bu sayılar geçmişe dönük benzetimdir. 15–18 Aralık'ta arşivlenmiş dört ana listenin ilk üçü her iki kayıt defterinde de eşleşti.
+- Deneyler ve 103 sanal hesap bundan sonra yayımlanmış sırayı kullanıyor. Ana sepete dördüncü sıradan ikame yapılmıyor. Seçilen hissenin kapanış verisi eksikse ilgili sonuç eksik kalıyor. Gerekli risk veya hacim verisi yoksa sanal işlem açılmıyor. Yayımdan önce arşivdeki ilk üç ile iki defterin sırası karşılaştırılıyor.
+- Aynı hisse için 78 göstergeyi tekrar hesaplama kaldırıldı. 18 Aralık oturumuna ait yedi hisselik aynı girdiyle, ilk çalıştırmadan sonraki üç ölçümün medyanı 0,339 saniyeden 0,175 saniyeye indi. Eski ve yeni kod aynı girdiyle aynı 103 listeyi ve ara verileri üretti. Cumartesi yenilenen veri ile cuma günü dondurulan kopya arasında KLSYN gün içi yüksek fiyatında 0,01 TL fark vardı. İlk kopyayı değiştirmedik. Karşılaştırma her iki kod sürümüne de aynı yenilenmiş girdi verilerek yapıldı.
+
 ## Kapanıştan sonra yapılacaklar
 
 | Sıklık | İş ve kabul ölçüsü | Sorun olduğunda |

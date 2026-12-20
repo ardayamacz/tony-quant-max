@@ -41,17 +41,25 @@ def candle(d):
     if z.Close>z.Open and body>=.8*span:out.append("Boğa marubozu (yaklaşık)")
     return out
 
-def freeze(rad):
+def freeze(rad, *, indicator_flags=None):
     """Only real candidates actually published by this run, never archive replay."""
+    # The radar already resolves equal scores by daily excess, then symbol.
+    # Fix the original slots before checking indicator or order availability.
+    published=[r["symbol"] for r in rad.get("candidates",[])]
+    if len(published)!=len(set(published)):
+        raise ValueError("duplicate radar symbol")
     items=[]
     for r in rad.get("candidates",[]):
         rows=r.get("ohlcv")
         if not rows:continue
         f=pd.DataFrame(rows).set_index("day")
+        if not f.index.is_unique or not f.index.is_monotonic_increasing or str(f.index[-1])!=rad["session"]:
+            continue
+        if quote(f,rad["session"]) is None:
+            continue
         d=calculate(f);z=d.iloc[-1]
-        if str(d.index[-1])!=rad["session"]:continue
         a=num(z.get("ATR 14"));close=num(z.Close)
-        if a is None or not close or a<=0:continue
+        if not close or close<=0:continue
         diag=r.get("diagnostics",{});matrix=diag.get("matrix",{});beta=diag.get("risk",{}).get("60",{}).get("beta")
         def gt(x,y):
             x=num(x);y=num(y);return x is not None and y is not None and x>y
@@ -66,10 +74,13 @@ def freeze(rad):
           "LOW_BETA":num(beta) is not None and beta<.8 and r.get("relative_20",0)>0}
         items.append({"symbol":r["symbol"],"score":r["score"],"flags":flags,"patterns":patterns,
           "setup_high":float(z.High),"setup_low":float(z.Low),"setup_close":close,
-          "atr_pct":a/close,"median_volume":float(f.volume.tail(20).median()),"factor":float(f.adj_close.iloc[-1]/f.close.iloc[-1])})
-    items.sort(key=lambda r:(-r["score"],r["symbol"]))
+          "atr_pct":a/close if a and a>0 else None,"median_volume":num(f.volume.tail(20).median()),"factor":float(f.adj_close.iloc[-1]/f.close.iloc[-1])})
+        if indicator_flags is not None:
+            items[-1]["indicator_flags"]=indicator_flags(d)
+    strategies={k:[r["symbol"] for r in items if r["flags"][k]][:3] for k in RULES}
+    strategies["BASE"]=published[:3]
     return {"session":rad["session"],"published":rad["generated_utc"],"version":VERSION,"items":items,
-      "strategies":{k:[r["symbol"] for r in items if r["flags"][k]][:3] for k in RULES},"outcomes":{}}
+      "strategies":strategies,"outcomes":{}}
 
 def day_after(b,day):
     # Never advance a missed trade to the next available quote.
@@ -96,6 +107,8 @@ def outcome(cohort,key,b,load,asof):
     if quote(b,first,index=True) is None:
         return {"status":"INCOMPLETE","reason":"missing benchmark session","day":first}
     setup={x["symbol"]:x for x in cohort["items"]}
+    if not set(symbols)<=setup.keys():
+        return {"status":"INCOMPLETE","reason":"missing frozen setup","day":first}
     selected=list(symbols);conf=key.startswith("CANDLE")
     if conf:
         confirmed=[]

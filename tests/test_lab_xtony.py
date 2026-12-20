@@ -36,4 +36,19 @@ class TestLab(unittest.TestCase):
     def test_missing_bar_fails_closed(self):
         f=frame();result,error=simulate(initial(),cohort(),f,lambda s:f.iloc[:1],"2026-12-16")
         self.assertIsNone(result);self.assertTrue(error)
+
+
+
+class InvalidSizing(unittest.TestCase):
+    def test_prior_risk_is_finite_and_never_uses_todays_volume(self):
+        for k,v in [("atr_pct",None),("median_volume",float("nan")),("median_volume",float("inf"))]:
+            c=cohort()
+            c["items"][0][k]=v
+            (rec,orders),err=simulate(initial(),c,frame(),lambda _:frame(),"2026-12-16")
+            self.assertIsNone(err)
+            self.assertEqual(orders,[])
+            self.assertEqual(rec["starting_cash"],rec["equity"])
+            self.assertEqual(rec["skips"][0]["symbol"],"A")
+
+
 if __name__=="__main__":unittest.main()
