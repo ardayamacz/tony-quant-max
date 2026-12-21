@@ -5,6 +5,7 @@ Real Position-Based Replacement Hysteresis, and Independent Reference Ledger."""
 from __future__ import annotations
 
 from market_rules import PRODUCTION
+from collections import Counter
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -122,8 +123,11 @@ def run_integrated_execution(
     total_costs = 0.0
     total_tax = 0.0
     total_traded_notional = 0.0
-    blocked_sells = 0
-    blocked_buys = 0
+    blocked = Counter()
+    stale_marks = Counter()
+
+    def block(side, symbol, reason):
+        blocked[(side, int(symbol), reason)] += 1
     partial_fills = 0
     deferred_riskoff_sells = 0
     swaps_blocked_hyst = 0
@@ -161,6 +165,11 @@ def run_integrated_execution(
         if V_tl is not None and t > 0:
             v = V_tl[t-1]
             remaining = np.where(np.isfinite(v) & (v > 0), v * cfg.max_part_rate, 0.0)
+
+        def capacity_reason(symbol):
+            if not np.isfinite(v[symbol]) or v[symbol] < 0:
+                return "missing_volume"
+            return "zero_volume" if v[symbol] == 0 else "participation"
 
         def cap_qty(symbol, qty, px):
             if remaining is None:
@@ -254,7 +263,7 @@ def run_integrated_execution(
                     px_o = O[t, s_i]
                     c_prev = C[t - 1, s_i] if t >= 1 else np.nan
                     if not (np.isfinite(px_o) and px_o > 0):
-                        blocked_sells += 1
+                        block("SELL", s_i, 'missing_open')
                         if need_riskoff_trim:
                             deferred_riskoff_sells += 1
                         continue
@@ -264,7 +273,7 @@ def run_integrated_execution(
                     if sell_tl <= 0 or (tgt_tl > 0 and sell_tl <= max(1.0, 0.01 * nav_open)):
                         continue
                     if _open_blocked(px_o, c_prev, cfg.limit_pct, buy=False):
-                        blocked_sells += 1
+                        block("SELL", s_i, "limit_proxy" if np.isfinite(C[sig_t, s_i]) and C[sig_t, s_i]>0 else "missing_previous")
                         if need_riskoff_trim:
                             deferred_riskoff_sells += 1
                         continue
@@ -275,11 +284,11 @@ def run_integrated_execution(
                         continue
                     sell_lots = cap_qty(s_i, requested, px_o)
                     if sell_lots < requested:
-                        partial_fills += 1
+                        partial_fills += int(sell_lots > 0)
                         if need_riskoff_trim:
                             deferred_riskoff_sells += 1
                     if sell_lots <= 0:
-                        blocked_sells += 1
+                        block("SELL", s_i, capacity_reason(s_i))
                         continue
                     if remaining is not None:
                         remaining[s_i] -= sell_lots * px_o
@@ -304,19 +313,23 @@ def run_integrated_execution(
                 for s_i, tgt_tl in target_map.items():
                     px_o = O[t, s_i]
                     if not (np.isfinite(px_o) and px_o > 0):
+                        block("BUY", s_i, "missing_open")
                         continue
                     cur_tl = tr.lots.get(s_i, 0) * float(px_o)
                     need_tl = tgt_tl - cur_tl
                     if need_tl > (0 if cur_tl == 0 else max(1.0, 0.01 * nav_open)):
                         if _open_blocked(px_o, C[sig_t, s_i], cfg.limit_pct, buy=True):
-                            blocked_buys += 1
+                            block("BUY", s_i, "limit_proxy" if np.isfinite(C[sig_t, s_i]) and C[sig_t, s_i]>0 else "missing_previous")
                             continue
                         requested = int(need_tl / px_o) if cfg.lot_integer else need_tl / px_o
+                        if requested <= 0:
+                            block("BUY", s_i, "below_lot")
+                            continue
                         available = cap_qty(s_i, requested, px_o)
-                        if available < requested:
+                        if 0 < available < requested:
                             partial_fills += 1
                         if available <= 0:
-                            blocked_buys += 1
+                            block("BUY", s_i, capacity_reason(s_i))
                             continue
                         buy_needs.append((s_i, float(px_o), available))
                         total_buy_need += available * px_o * (1.0 + eff_cost_1w)
@@ -340,12 +353,12 @@ def run_integrated_execution(
                     room = tr.free_cash / (px_o * (1.0 + eff_cost_1w))
                     buy_lots = min(requested, int(room + 1e-10) if cfg.lot_integer else room)
                     if buy_lots <= 0:
-                        blocked_buys += 1
+                        block("BUY", s_i, 'cash')
                         continue
                     gross_cost = buy_lots * px_o
                     fee = gross_cost * eff_cost_1w
                     if gross_cost + fee > tr.free_cash + 1e-9:
-                        blocked_buys += 1
+                        block("BUY", s_i, 'cash')
                         continue
                     if remaining is not None:
                         remaining[s_i] -= buy_lots * px_o
@@ -372,6 +385,7 @@ def run_integrated_execution(
                 if np.isfinite(px_c) and px_c > 0:
                     tr.last_price[s_i] = float(px_c)
                 else:
+                    stale_marks[int(s_i)] += 1
                     px_c = tr.last_price.get(s_i, tr.avg_cost.get(s_i, 0.0))
                 eq_v += lot * float(px_c)
             tot_eq_val += eq_v
@@ -406,8 +420,11 @@ def run_integrated_execution(
         "turnover_ann_pct": round(turnover_ann_pct, 1),
         "total_costs_tl": round(total_costs, 2),
         "total_tax_tl": round(total_tax, 2),
-        "blocked_sells": blocked_sells,
-        "blocked_buys": blocked_buys,
+        "blocked_sells": sum(n for (side,_,_), n in blocked.items() if side == "SELL"),
+        "blocked_buys": sum(n for (side,_,_), n in blocked.items() if side == "BUY"),
+        "blocked_details": [dict(side=side, symbol_index=i, reason=reason, count=n)
+                            for (side,i,reason),n in sorted(blocked.items())],
+        "stale_marks": dict(stale_marks),
         "partial_fills": partial_fills,
         "deferred_riskoff_sells": deferred_riskoff_sells,
         "swaps_blocked_hyst": swaps_blocked_hyst,

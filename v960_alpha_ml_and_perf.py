@@ -60,8 +60,8 @@ FACTOR_COLS = [
 ]
 
 
-def load_panel() -> tuple[pd.DatetimeIndex, list[str], dict[str, np.ndarray], set[tuple[str, str]]]:
-    with closing(sqlite3.connect(f"file:{MARKET_DB}?mode=ro", uri=True)) as con, con:
+def load_panel(panel_path=None) -> tuple[pd.DatetimeIndex, list[str], dict[str, np.ndarray], set[tuple[str, str]]]:
+    with closing(sqlite3.connect(f"file:{panel_path or MARKET_DB}?mode=ro", uri=True)) as con, con:
         con.execute("BEGIN")
         df = pd.read_sql_query(
             "SELECT symbol, day, open, high, low, close, volume FROM bars WHERE day >= ? ORDER BY day, symbol",

@@ -137,3 +137,38 @@ class ForwardChecks(unittest.TestCase):
                 self.assertEqual(daily._settle(con,db)["newly_settled"],0)
                 self.assertAlmostEqual(con.execute("select net_return from settlement_costs").fetchone()[0],102.897/100.1-1)
                 self.assertAlmostEqual(con.execute("select net_ret_25bps from forward_settlements").fetchone()[0],.0275)
+
+class CapacityChecks(unittest.TestCase):
+    def test_prior_volume_is_not_relative_volume_or_a_confirmed_lock(self):
+        from liquidity import capacity
+        from market_rules import next_session
+        from datetime import date
+        days=["2026-06-01"]
+        for i in range(60):
+            days.append(next_session(date.fromisoformat(days[-1])))
+        bars=[dict(day=d,volume=1000000,close=20,high=21,low=19) for d in days]
+        bars[-1]["volume"]=250000
+        result=capacity(bars)
+        self.assertEqual((result["adv20"],result["adv60"],result["ratio"]),(20e6,20e6,.25))
+        self.assertAlmostEqual(result["normal"],.05)
+        self.assertAlmostEqual(result["stress"],.5)
+        self.assertIsNone(result["confirmed_halt"])
+        self.assertIsNone(capacity(bars[:-4]+bars[-3:])["share"])
+        bars[-1].update(close=22,high=22,low=22)
+        self.assertTrue(capacity(bars)["lock_proxy"])
+        bars[-1]["volume"]=0
+        self.assertEqual(capacity(bars)["status"],"Sıfır hacim")
+        self.assertEqual(capacity(bars,suspended=True)["status"],"İşlem durduruldu")
+        bars[-1]["volume"]=None
+        self.assertEqual(capacity(bars)["status"],"Eksik veri")
+
+    def test_block_and_missing_mark_preserve_wealth(self):
+        op=np.array([[100.],[100.],[90.],[np.nan]])
+        r=run_integrated_execution(np.ones_like(op),op,op,op,op,np.ones_like(op)*2e6,
+            np.array([0,1,0,0]),np.zeros(4),1,cfg=ExecutionConfig(top_k=1,n_tranches=1,
+                                        rebal_step=1,cost_one_way=0,use_ppf_sleeve=False))
+        self.assertEqual(r["n_orders"],1)
+        self.assertEqual(r["blocked_sells"],2)
+        self.assertEqual({b["reason"] for b in r["blocked_details"]},{"limit_proxy","missing_open"})
+        self.assertEqual(r["stale_marks"],{0:1})
+        np.testing.assert_allclose(r["daily_eq"],[100000,90000,90000])

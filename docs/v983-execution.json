@@ -1,0 +1,1897 @@
+{
+ "mode": "REUSED_HISTORICAL_BENCHMARK",
+ "champion_promoted": 0,
+ "days": 492,
+ "start": "2025-01-02",
+ "end": "2026-12-17",
+ "index_pct": 10.482348449591438,
+ "rf_proxy_pct": 93.28791457976745,
+ "strategies": {
+  "MOM20_BM100_PPF": {
+   "ret_pct": 418.33,
+   "mdd_pct": -30.33,
+   "sharpe_ppf": 1.597,
+   "total_costs_tl": 30513.77,
+   "avg_exposure_pct": 68.7,
+   "blocked_sells": 280,
+   "blocked_buys": 2508,
+   "partial_fills": 0,
+   "n_orders": 5702,
+   "final_nav_tl": 518328.31,
+   "side_bps": 12.5,
+   "max_diff_tl": 2.3283064365386963e-10,
+   "stale_marks": 0,
+   "unverified_carried_events": [
+    [
+     "2026-01-20",
+     "MANAS.IS",
+     1821
+    ]
+   ],
+   "stored_nav_difference": 0.0,
+   "SELL": {
+    "reasons": {
+     "limit_proxy": 280
+    },
+    "top": [
+     [
+      "ANELE.IS",
+      41
+     ],
+     [
+      "PASEU.IS",
+      40
+     ],
+     [
+      "SELEC.IS",
+      38
+     ],
+     [
+      "ISVEA.IS",
+      32
+     ],
+     [
+      "BIGEN.IS",
+      25
+     ]
+    ]
+   },
+   "BUY": {
+    "reasons": {
+     "cash": 2300,
+     "limit_proxy": 126,
+     "below_lot": 78,
+     "zero_volume": 4
+    },
+    "top": [
+     [
+      "DSTKF.IS",
+      71
+     ],
+     [
+      "HEDEF.IS",
+      65
+     ],
+     [
+      "OZATD.IS",
+      54
+     ],
+     [
+      "KLRHO.IS",
+      41
+     ],
+     [
+      "ODINE.IS",
+      41
+     ]
+    ]
+   }
+  },
+  "MOM42_BM100_PPF": {
+   "ret_pct": 154.13,
+   "mdd_pct": -36.61,
+   "sharpe_ppf": 0.613,
+   "total_costs_tl": 19419.22,
+   "avg_exposure_pct": 72.7,
+   "blocked_sells": 438,
+   "blocked_buys": 2317,
+   "partial_fills": 0,
+   "n_orders": 5712,
+   "final_nav_tl": 254126.63,
+   "side_bps": 12.5,
+   "max_diff_tl": 1.4551915228366852e-10,
+   "stale_marks": 0,
+   "unverified_carried_events": [
+    [
+     "2025-10-13",
+     "TEHOL.IS",
+     66
+    ],
+    [
+     "2025-12-24",
+     "DITAS.IS",
+     1
+    ],
+    [
+     "2026-01-20",
+     "MANAS.IS",
+     1602
+    ]
+   ],
+   "stored_nav_difference": 0.0,
+   "SELL": {
+    "reasons": {
+     "limit_proxy": 438
+    },
+    "top": [
+     [
+      "OZATD.IS",
+      98
+     ],
+     [
+      "SELEC.IS",
+      75
+     ],
+     [
+      "ANELE.IS",
+      74
+     ],
+     [
+      "PASEU.IS",
+      70
+     ],
+     [
+      "BIGEN.IS",
+      46
+     ]
+    ]
+   },
+   "BUY": {
+    "reasons": {
+     "cash": 2066,
+     "limit_proxy": 96,
+     "below_lot": 154,
+     "zero_volume": 1
+    },
+    "top": [
+     [
+      "OZATD.IS",
+      85
+     ],
+     [
+      "ODINE.IS",
+      76
+     ],
+     [
+      "DSTKF.IS",
+      71
+     ],
+     [
+      "HEDEF.IS",
+      55
+     ],
+     [
+      "INVES.IS",
+      47
+     ]
+    ]
+   }
+  },
+  "RISK_ADJ_MOM20_BM100_PPF": {
+   "ret_pct": 304.72,
+   "mdd_pct": -32.75,
+   "sharpe_ppf": 1.309,
+   "total_costs_tl": 29668.22,
+   "avg_exposure_pct": 69.0,
+   "blocked_sells": 453,
+   "blocked_buys": 2584,
+   "partial_fills": 0,
+   "n_orders": 5786,
+   "final_nav_tl": 404719.45,
+   "side_bps": 12.5,
+   "max_diff_tl": 3.4924596548080444e-10,
+   "stale_marks": 0,
+   "unverified_carried_events": [
+    [
+     "2025-10-13",
+     "TEHOL.IS",
+     428
+    ]
+   ],
+   "stored_nav_difference": 0.0,
+   "SELL": {
+    "reasons": {
+     "limit_proxy": 453
+    },
+    "top": [
+     [
+      "IEYHO.IS",
+      120
+     ],
+     [
+      "SELEC.IS",
+      88
+     ],
+     [
+      "ANELE.IS",
+      70
+     ],
+     [
+      "KARCL.IS",
+      37
+     ],
+     [
+      "PASEU.IS",
+      33
+     ]
+    ]
+   },
+   "BUY": {
+    "reasons": {
+     "cash": 2362,
+     "limit_proxy": 108,
+     "below_lot": 111,
+     "zero_volume": 3
+    },
+    "top": [
+     [
+      "DSTKF.IS",
+      85
+     ],
+     [
+      "OZATD.IS",
+      77
+     ],
+     [
+      "INVES.IS",
+      70
+     ],
+     [
+      "ODINE.IS",
+      65
+     ],
+     [
+      "VERUS.IS",
+      45
+     ]
+    ]
+   }
+  },
+  "RISK_ADJ_MOM20_HYST030_BM100_PPF": {
+   "ret_pct": 160.08,
+   "mdd_pct": -37.52,
+   "sharpe_ppf": 0.799,
+   "total_costs_tl": 15956.9,
+   "avg_exposure_pct": 74.9,
+   "blocked_sells": 508,
+   "blocked_buys": 1798,
+   "partial_fills": 0,
+   "n_orders": 6328,
+   "final_nav_tl": 260080.56,
+   "side_bps": 12.5,
+   "max_diff_tl": 1.7462298274040222e-10,
+   "stale_marks": 0,
+   "unverified_carried_events": [
+    [
+     "2026-01-20",
+     "MANAS.IS",
+     492
+    ]
+   ],
+   "stored_nav_difference": 0.0,
+   "SELL": {
+    "reasons": {
+     "limit_proxy": 508
+    },
+    "top": [
+     [
+      "IEYHO.IS",
+      171
+     ],
+     [
+      "ANELE.IS",
+      108
+     ],
+     [
+      "SELEC.IS",
+      66
+     ],
+     [
+      "PASEU.IS",
+      60
+     ],
+     [
+      "BIGEN.IS",
+      22
+     ]
+    ]
+   },
+   "BUY": {
+    "reasons": {
+     "limit_proxy": 84,
+     "cash": 1590,
+     "below_lot": 122,
+     "zero_volume": 2
+    },
+    "top": [
+     [
+      "DSTKF.IS",
+      87
+     ],
+     [
+      "HEDEF.IS",
+      67
+     ],
+     [
+      "INVES.IS",
+      59
+     ],
+     [
+      "ODINE.IS",
+      58
+     ],
+     [
+      "OZATD.IS",
+      58
+     ]
+    ]
+   }
+  },
+  "RISK_ADJ_MOM63_BM100_PPF": {
+   "ret_pct": 410.41,
+   "mdd_pct": -39.75,
+   "sharpe_ppf": 1.885,
+   "total_costs_tl": 22788.67,
+   "avg_exposure_pct": 75.5,
+   "blocked_sells": 750,
+   "blocked_buys": 1752,
+   "partial_fills": 0,
+   "n_orders": 6604,
+   "final_nav_tl": 510412.51,
+   "side_bps": 12.5,
+   "max_diff_tl": 4.0745362639427185e-10,
+   "stale_marks": 0,
+   "unverified_carried_events": [
+    [
+     "2026-01-20",
+     "MANAS.IS",
+     260
+    ]
+   ],
+   "stored_nav_difference": 0.0,
+   "SELL": {
+    "reasons": {
+     "limit_proxy": 750
+    },
+    "top": [
+     [
+      "IEYHO.IS",
+      193
+     ],
+     [
+      "ANELE.IS",
+      152
+     ],
+     [
+      "SELEC.IS",
+      121
+     ],
+     [
+      "BIGEN.IS",
+      76
+     ],
+     [
+      "OZATD.IS",
+      60
+     ]
+    ]
+   },
+   "BUY": {
+    "reasons": {
+     "limit_proxy": 68,
+     "cash": 1571,
+     "below_lot": 112,
+     "zero_volume": 1
+    },
+    "top": [
+     [
+      "ODINE.IS",
+      114
+     ],
+     [
+      "OZATD.IS",
+      98
+     ],
+     [
+      "DSTKF.IS",
+      88
+     ],
+     [
+      "HEDEF.IS",
+      60
+     ],
+     [
+      "INVES.IS",
+      51
+     ]
+    ]
+   }
+  },
+  "MOM20_DVOL20_BM100_PPF": {
+   "ret_pct": 202.66,
+   "mdd_pct": -31.12,
+   "sharpe_ppf": 0.959,
+   "total_costs_tl": 22833.8,
+   "avg_exposure_pct": 66.7,
+   "blocked_sells": 365,
+   "blocked_buys": 2554,
+   "partial_fills": 0,
+   "n_orders": 5797,
+   "final_nav_tl": 302656.97,
+   "side_bps": 12.5,
+   "max_diff_tl": 2.9103830456733704e-10,
+   "stale_marks": 0,
+   "unverified_carried_events": [
+    [
+     "2025-10-13",
+     "TEHOL.IS",
+     64
+    ]
+   ],
+   "stored_nav_difference": 0.0,
+   "SELL": {
+    "reasons": {
+     "limit_proxy": 365
+    },
+    "top": [
+     [
+      "IEYHO.IS",
+      145
+     ],
+     [
+      "ANELE.IS",
+      83
+     ],
+     [
+      "SELEC.IS",
+      25
+     ],
+     [
+      "KARCL.IS",
+      21
+     ],
+     [
+      "MARTI.IS",
+      10
+     ]
+    ]
+   },
+   "BUY": {
+    "reasons": {
+     "cash": 2255,
+     "limit_proxy": 105,
+     "below_lot": 184,
+     "zero_volume": 10
+    },
+    "top": [
+     [
+      "OZATD.IS",
+      76
+     ],
+     [
+      "DSTKF.IS",
+      72
+     ],
+     [
+      "IEYHO.IS",
+      59
+     ],
+     [
+      "ODINE.IS",
+      57
+     ],
+     [
+      "HEDEF.IS",
+      54
+     ]
+    ]
+   }
+  },
+  "MOM20_CRASH_PENALTY_BM100_PPF": {
+   "ret_pct": 488.45,
+   "mdd_pct": -23.88,
+   "sharpe_ppf": 1.74,
+   "total_costs_tl": 31976.45,
+   "avg_exposure_pct": 68.0,
+   "blocked_sells": 296,
+   "blocked_buys": 2576,
+   "partial_fills": 0,
+   "n_orders": 5625,
+   "final_nav_tl": 588453.1,
+   "side_bps": 12.5,
+   "max_diff_tl": 3.4924596548080444e-10,
+   "stale_marks": 0,
+   "unverified_carried_events": [
+    [
+     "2025-10-13",
+     "TEHOL.IS",
+     74
+    ],
+    [
+     "2026-01-20",
+     "MANAS.IS",
+     270
+    ]
+   ],
+   "stored_nav_difference": 0.0,
+   "SELL": {
+    "reasons": {
+     "limit_proxy": 296
+    },
+    "top": [
+     [
+      "ISVEA.IS",
+      41
+     ],
+     [
+      "ANELE.IS",
+      39
+     ],
+     [
+      "PASEU.IS",
+      39
+     ],
+     [
+      "SELEC.IS",
+      36
+     ],
+     [
+      "BIGEN.IS",
+      31
+     ]
+    ]
+   },
+   "BUY": {
+    "reasons": {
+     "cash": 2350,
+     "limit_proxy": 129,
+     "below_lot": 89,
+     "zero_volume": 8
+    },
+    "top": [
+     [
+      "DSTKF.IS",
+      68
+     ],
+     [
+      "HEDEF.IS",
+      61
+     ],
+     [
+      "OZATD.IS",
+      56
+     ],
+     [
+      "ODINE.IS",
+      44
+     ],
+     [
+      "BURVA.IS",
+      41
+     ]
+    ]
+   }
+  },
+  "EN_NO_CLIP_BM100_PPF": {
+   "ret_pct": 43.35,
+   "mdd_pct": -37.96,
+   "sharpe_ppf": -0.553,
+   "total_costs_tl": 12810.61,
+   "avg_exposure_pct": 67.0,
+   "blocked_sells": 264,
+   "blocked_buys": 2697,
+   "partial_fills": 0,
+   "n_orders": 5324,
+   "final_nav_tl": 143347.07,
+   "side_bps": 12.5,
+   "max_diff_tl": 1.1641532182693481e-10,
+   "stale_marks": 0,
+   "unverified_carried_events": [
+    [
+     "2025-10-27",
+     "ORCAY.IS",
+     550
+    ]
+   ],
+   "stored_nav_difference": 0.0,
+   "SELL": {
+    "reasons": {
+     "limit_proxy": 264
+    },
+    "top": [
+     [
+      "IEYHO.IS",
+      71
+     ],
+     [
+      "BIGEN.IS",
+      40
+     ],
+     [
+      "ANELE.IS",
+      39
+     ],
+     [
+      "OZATD.IS",
+      21
+     ],
+     [
+      "PASEU.IS",
+      21
+     ]
+    ]
+   },
+   "BUY": {
+    "reasons": {
+     "limit_proxy": 61,
+     "cash": 2368,
+     "below_lot": 262,
+     "zero_volume": 6
+    },
+    "top": [
+     [
+      "OZATD.IS",
+      94
+     ],
+     [
+      "GLBMD.IS",
+      85
+     ],
+     [
+      "SONME.IS",
+      66
+     ],
+     [
+      "OZRDN.IS",
+      65
+     ],
+     [
+      "SANEL.IS",
+      62
+     ]
+    ]
+   }
+  },
+  "EW_LIQ_UNIVERSE": {
+   "ret_pct": -3.67,
+   "mdd_pct": -33.59,
+   "sharpe_ppf": -2.603,
+   "total_costs_tl": 135.87,
+   "avg_exposure_pct": 54.7,
+   "blocked_sells": 194,
+   "blocked_buys": 102783,
+   "partial_fills": 0,
+   "n_orders": 5836,
+   "final_nav_tl": 96325.26,
+   "side_bps": 12.5,
+   "max_diff_tl": 1.1641532182693481e-10,
+   "stale_marks": 0,
+   "unverified_carried_events": [
+    [
+     "2025-01-20",
+     "GLRYH.IS",
+     40
+    ],
+    [
+     "2025-02-03",
+     "TUKAS.IS",
+     20
+    ],
+    [
+     "2025-02-18",
+     "BNTAS.IS",
+     10
+    ],
+    [
+     "2025-04-07",
+     "BJKAS.IS",
+     33
+    ],
+    [
+     "2025-04-14",
+     "KATMR.IS",
+     82
+    ],
+    [
+     "2025-04-29",
+     "DENGE.IS",
+     49
+    ],
+    [
+     "2025-05-07",
+     "DARDL.IS",
+     30
+    ],
+    [
+     "2025-05-07",
+     "FORMT.IS",
+     20
+    ],
+    [
+     "2025-05-15",
+     "RUZYE.IS",
+     20
+    ],
+    [
+     "2025-06-19",
+     "TSPOR.IS",
+     167
+    ],
+    [
+     "2025-07-14",
+     "KRGYO.IS",
+     20
+    ],
+    [
+     "2025-07-16",
+     "CELHA.IS",
+     10
+    ],
+    [
+     "2025-08-12",
+     "ETILR.IS",
+     22
+    ],
+    [
+     "2025-08-13",
+     "SKTAS.IS",
+     31
+    ],
+    [
+     "2025-08-26",
+     "ARZUM.IS",
+     40
+    ],
+    [
+     "2025-09-16",
+     "POLHO.IS",
+     72
+    ],
+    [
+     "2025-10-13",
+     "TEHOL.IS",
+     10
+    ],
+    [
+     "2025-10-22",
+     "SELVA.IS",
+     98
+    ],
+    [
+     "2025-10-27",
+     "ORCAY.IS",
+     20
+    ],
+    [
+     "2025-12-01",
+     "YKSLN.IS",
+     20
+    ],
+    [
+     "2025-12-09",
+     "IZFAS.IS",
+     10
+    ],
+    [
+     "2025-12-24",
+     "DITAS.IS",
+     10
+    ],
+    [
+     "2025-12-29",
+     "FENER.IS",
+     12
+    ],
+    [
+     "2026-01-20",
+     "MANAS.IS",
+     20
+    ],
+    [
+     "2026-02-10",
+     "MRGYO.IS",
+     105
+    ],
+    [
+     "2026-02-17",
+     "MARTI.IS",
+     50
+    ],
+    [
+     "2026-05-04",
+     "MERKO.IS",
+     10
+    ],
+    [
+     "2026-08-03",
+     "CVKMD.IS",
+     17
+    ]
+   ],
+   "stored_nav_difference": 0.0,
+   "SELL": {
+    "reasons": {
+     "limit_proxy": 169,
+     "zero_volume": 25
+    },
+    "top": [
+     [
+      "IEYHO.IS",
+      47
+     ],
+     [
+      "HEDEF.IS",
+      40
+     ],
+     [
+      "KLRHO.IS",
+      40
+     ],
+     [
+      "ANELE.IS",
+      21
+     ],
+     [
+      "RUZYE.IS",
+      15
+     ]
+    ]
+   },
+   "BUY": {
+    "reasons": {
+     "below_lot": 102481,
+     "limit_proxy": 298,
+     "zero_volume": 4
+    },
+    "top": [
+     [
+      "ACSEL.IS",
+      492
+     ],
+     [
+      "ADGYO.IS",
+      492
+     ],
+     [
+      "AGESA.IS",
+      492
+     ],
+     [
+      "AGHOL.IS",
+      492
+     ],
+     [
+      "AKBNK.IS",
+      492
+     ]
+    ]
+   }
+  },
+  "PURE_PPF_100PCT": {
+   "ret_pct": 87.73,
+   "mdd_pct": 0.0,
+   "sharpe_ppf": 0.0,
+   "total_costs_tl": 0.0,
+   "avg_exposure_pct": 0.0,
+   "blocked_sells": 0,
+   "blocked_buys": 0,
+   "partial_fills": 0,
+   "n_orders": 0,
+   "final_nav_tl": 187727.79,
+   "side_bps": 12.5,
+   "max_diff_tl": 5.820766091346741e-11,
+   "stale_marks": 0,
+   "unverified_carried_events": [],
+   "stored_nav_difference": 0.0,
+   "SELL": {
+    "reasons": {},
+    "top": []
+   },
+   "BUY": {
+    "reasons": {},
+    "top": []
+   }
+  },
+  "MOM20": {
+   "ret_pct": 514.58,
+   "mdd_pct": -28.47,
+   "sharpe_ppf": 1.894,
+   "total_costs_tl": 29279.52,
+   "avg_exposure_pct": 68.6,
+   "blocked_sells": 256,
+   "blocked_buys": 2522,
+   "partial_fills": 0,
+   "n_orders": 5856,
+   "final_nav_tl": 614579.94,
+   "side_bps": 10.0,
+   "max_diff_tl": 9.313225746154785e-10,
+   "stale_marks": 0,
+   "unverified_carried_events": [
+    [
+     "2025-10-13",
+     "TEHOL.IS",
+     201
+    ],
+    [
+     "2026-01-20",
+     "MANAS.IS",
+     495
+    ]
+   ],
+   "SELL": {
+    "reasons": {
+     "limit_proxy": 256
+    },
+    "top": [
+     [
+      "PASEU.IS",
+      41
+     ],
+     [
+      "ANELE.IS",
+      40
+     ],
+     [
+      "SELEC.IS",
+      37
+     ],
+     [
+      "BIGEN.IS",
+      27
+     ],
+     [
+      "ISVEA.IS",
+      26
+     ]
+    ]
+   },
+   "BUY": {
+    "reasons": {
+     "cash": 2319,
+     "limit_proxy": 132,
+     "below_lot": 67,
+     "zero_volume": 4
+    },
+    "top": [
+     [
+      "DSTKF.IS",
+      67
+     ],
+     [
+      "HEDEF.IS",
+      62
+     ],
+     [
+      "OZATD.IS",
+      57
+     ],
+     [
+      "BIGEN.IS",
+      39
+     ],
+     [
+      "ODINE.IS",
+      39
+     ]
+    ]
+   }
+  },
+  "LOWVOL20": {
+   "ret_pct": 49.65,
+   "mdd_pct": -14.66,
+   "sharpe_ppf": -0.689,
+   "total_costs_tl": 8345.57,
+   "avg_exposure_pct": 67.5,
+   "blocked_sells": 26,
+   "blocked_buys": 2803,
+   "partial_fills": 0,
+   "n_orders": 5297,
+   "final_nav_tl": 149650.62,
+   "side_bps": 10.0,
+   "max_diff_tl": 7.275957614183426e-11,
+   "stale_marks": 0,
+   "unverified_carried_events": []
+  },
+  "MOM20_CA_QUARANTINE": {
+   "ret_pct": 590.86,
+   "mdd_pct": -28.32,
+   "sharpe_ppf": 2.059,
+   "total_costs_tl": 33516.22,
+   "avg_exposure_pct": 68.8,
+   "blocked_sells": 281,
+   "blocked_buys": 2575,
+   "partial_fills": 0,
+   "n_orders": 5750,
+   "final_nav_tl": 690859.32,
+   "side_bps": 10.0,
+   "max_diff_tl": 6.984919309616089e-10,
+   "stale_marks": 0,
+   "unverified_carried_events": [
+    [
+     "2025-10-13",
+     "TEHOL.IS",
+     228
+    ],
+    [
+     "2026-01-20",
+     "MANAS.IS",
+     808
+    ]
+   ],
+   "SELL": {
+    "reasons": {
+     "limit_proxy": 281
+    },
+    "top": [
+     [
+      "PASEU.IS",
+      46
+     ],
+     [
+      "ANELE.IS",
+      43
+     ],
+     [
+      "SELEC.IS",
+      40
+     ],
+     [
+      "BIGEN.IS",
+      29
+     ],
+     [
+      "ISVEA.IS",
+      29
+     ]
+    ]
+   },
+   "BUY": {
+    "reasons": {
+     "cash": 2360,
+     "limit_proxy": 139,
+     "below_lot": 72,
+     "zero_volume": 4
+    },
+    "top": [
+     [
+      "DSTKF.IS",
+      68
+     ],
+     [
+      "HEDEF.IS",
+      66
+     ],
+     [
+      "OZATD.IS",
+      57
+     ],
+     [
+      "BIGEN.IS",
+      41
+     ],
+     [
+      "ODINE.IS",
+      39
+     ]
+    ]
+   }
+  },
+  "RANDOM0": {
+   "ret_pct": 2.62,
+   "mdd_pct": -19.12,
+   "sharpe_ppf": -1.821,
+   "total_costs_tl": 7580.08,
+   "avg_exposure_pct": 57.6,
+   "blocked_sells": 21,
+   "blocked_buys": 2670,
+   "partial_fills": 0,
+   "n_orders": 5845,
+   "final_nav_tl": 102616.0,
+   "side_bps": 10.0,
+   "max_diff_tl": 1.4551915228366852e-10,
+   "stale_marks": 0,
+   "unverified_carried_events": [
+    [
+     "2025-08-13",
+     "SKTAS.IS",
+     185
+    ],
+    [
+     "2025-12-09",
+     "IZFAS.IS",
+     50
+    ],
+    [
+     "2025-12-29",
+     "FENER.IS",
+     131
+    ],
+    [
+     "2026-08-03",
+     "CVKMD.IS",
+     13
+    ]
+   ]
+  },
+  "RANDOM1": {
+   "ret_pct": 0.66,
+   "mdd_pct": -25.15,
+   "sharpe_ppf": -1.785,
+   "total_costs_tl": 7912.27,
+   "avg_exposure_pct": 59.3,
+   "blocked_sells": 21,
+   "blocked_buys": 2689,
+   "partial_fills": 0,
+   "n_orders": 5894,
+   "final_nav_tl": 100662.03,
+   "side_bps": 10.0,
+   "max_diff_tl": 1.1641532182693481e-10,
+   "stale_marks": 0,
+   "unverified_carried_events": [
+    [
+     "2025-01-20",
+     "GLRYH.IS",
+     217
+    ],
+    [
+     "2025-04-29",
+     "DENGE.IS",
+     364
+    ],
+    [
+     "2025-06-23",
+     "FENER.IS",
+     5
+    ],
+    [
+     "2025-10-22",
+     "SELVA.IS",
+     295
+    ],
+    [
+     "2026-05-04",
+     "MERKO.IS",
+     68
+    ]
+   ]
+  },
+  "RANDOM2": {
+   "ret_pct": 20.87,
+   "mdd_pct": -15.11,
+   "sharpe_ppf": -1.316,
+   "total_costs_tl": 8137.65,
+   "avg_exposure_pct": 58.1,
+   "blocked_sells": 19,
+   "blocked_buys": 2661,
+   "partial_fills": 0,
+   "n_orders": 5882,
+   "final_nav_tl": 120871.8,
+   "side_bps": 10.0,
+   "max_diff_tl": 1.3096723705530167e-10,
+   "stale_marks": 0,
+   "unverified_carried_events": [
+    [
+     "2025-06-23",
+     "FENER.IS",
+     5
+    ]
+   ]
+  },
+  "RANDOM3": {
+   "ret_pct": 5.93,
+   "mdd_pct": -17.56,
+   "sharpe_ppf": -1.74,
+   "total_costs_tl": 7559.07,
+   "avg_exposure_pct": 58.2,
+   "blocked_sells": 40,
+   "blocked_buys": 2668,
+   "partial_fills": 0,
+   "n_orders": 5820,
+   "final_nav_tl": 105934.59,
+   "side_bps": 10.0,
+   "max_diff_tl": 1.3096723705530167e-10,
+   "stale_marks": 0,
+   "unverified_carried_events": [
+    [
+     "2025-10-22",
+     "SELVA.IS",
+     1735
+    ],
+    [
+     "2026-11-27",
+     "PKART.IS",
+     1
+    ]
+   ]
+  },
+  "RANDOM4": {
+   "ret_pct": 14.83,
+   "mdd_pct": -15.87,
+   "sharpe_ppf": -1.462,
+   "total_costs_tl": 7984.02,
+   "avg_exposure_pct": 58.2,
+   "blocked_sells": 21,
+   "blocked_buys": 2673,
+   "partial_fills": 0,
+   "n_orders": 5808,
+   "final_nav_tl": 114834.09,
+   "side_bps": 10.0,
+   "max_diff_tl": 1.0186340659856796e-10,
+   "stale_marks": 0,
+   "unverified_carried_events": [
+    [
+     "2025-06-19",
+     "TSPOR.IS",
+     1140
+    ],
+    [
+     "2025-06-23",
+     "FENER.IS",
+     4
+    ],
+    [
+     "2025-10-13",
+     "TEHOL.IS",
+     64
+    ]
+   ]
+  },
+  "RANDOM5": {
+   "ret_pct": 52.39,
+   "mdd_pct": -13.84,
+   "sharpe_ppf": -0.589,
+   "total_costs_tl": 8904.48,
+   "avg_exposure_pct": 58.4,
+   "blocked_sells": 25,
+   "blocked_buys": 2693,
+   "partial_fills": 0,
+   "n_orders": 5813,
+   "final_nav_tl": 152386.09,
+   "side_bps": 10.0,
+   "max_diff_tl": 2.0372681319713593e-10,
+   "stale_marks": 0,
+   "unverified_carried_events": [
+    [
+     "2025-12-01",
+     "YKSLN.IS",
+     220
+    ]
+   ]
+  },
+  "RANDOM6": {
+   "ret_pct": 9.6,
+   "mdd_pct": -13.59,
+   "sharpe_ppf": -1.652,
+   "total_costs_tl": 7040.57,
+   "avg_exposure_pct": 58.1,
+   "blocked_sells": 31,
+   "blocked_buys": 2669,
+   "partial_fills": 0,
+   "n_orders": 5808,
+   "final_nav_tl": 109596.26,
+   "side_bps": 10.0,
+   "max_diff_tl": 1.1641532182693481e-10,
+   "stale_marks": 0,
+   "unverified_carried_events": [
+    [
+     "2025-08-12",
+     "ETILR.IS",
+     1055
+    ],
+    [
+     "2025-08-13",
+     "SKTAS.IS",
+     215
+    ],
+    [
+     "2026-01-20",
+     "MANAS.IS",
+     33
+    ],
+    [
+     "2026-11-27",
+     "PKART.IS",
+     1
+    ]
+   ]
+  },
+  "RANDOM7": {
+   "ret_pct": 1.29,
+   "mdd_pct": -16.7,
+   "sharpe_ppf": -1.777,
+   "total_costs_tl": 7438.77,
+   "avg_exposure_pct": 58.4,
+   "blocked_sells": 19,
+   "blocked_buys": 2693,
+   "partial_fills": 0,
+   "n_orders": 5815,
+   "final_nav_tl": 101293.84,
+   "side_bps": 10.0,
+   "max_diff_tl": 2.0372681319713593e-10,
+   "stale_marks": 0,
+   "unverified_carried_events": []
+  },
+  "RANDOM8": {
+   "ret_pct": 6.11,
+   "mdd_pct": -17.45,
+   "sharpe_ppf": -1.619,
+   "total_costs_tl": 7902.67,
+   "avg_exposure_pct": 59.1,
+   "blocked_sells": 18,
+   "blocked_buys": 2625,
+   "partial_fills": 0,
+   "n_orders": 5866,
+   "final_nav_tl": 106114.23,
+   "side_bps": 10.0,
+   "max_diff_tl": 1.1641532182693481e-10,
+   "stale_marks": 0,
+   "unverified_carried_events": [
+    [
+     "2025-04-14",
+     "KATMR.IS",
+     4020
+    ],
+    [
+     "2025-06-19",
+     "TSPOR.IS",
+     247
+    ],
+    [
+     "2025-10-13",
+     "TEHOL.IS",
+     28
+    ],
+    [
+     "2025-12-01",
+     "YKSLN.IS",
+     186
+    ],
+    [
+     "2026-02-10",
+     "MRGYO.IS",
+     6735
+    ]
+   ]
+  },
+  "RANDOM9": {
+   "ret_pct": 11.47,
+   "mdd_pct": -21.67,
+   "sharpe_ppf": -1.534,
+   "total_costs_tl": 7781.11,
+   "avg_exposure_pct": 57.7,
+   "blocked_sells": 36,
+   "blocked_buys": 2690,
+   "partial_fills": 0,
+   "n_orders": 5879,
+   "final_nav_tl": 111473.1,
+   "side_bps": 10.0,
+   "max_diff_tl": 2.3283064365386963e-10,
+   "stale_marks": 0,
+   "unverified_carried_events": [
+    [
+     "2026-11-27",
+     "PKART.IS",
+     6
+    ]
+   ]
+  },
+  "ADV20": {
+   "ret_pct": 516.03,
+   "mdd_pct": -28.3,
+   "sharpe_ppf": 1.898,
+   "total_costs_tl": 29279.71,
+   "avg_exposure_pct": 68.6,
+   "blocked_sells": 255,
+   "blocked_buys": 2522,
+   "partial_fills": 1,
+   "n_orders": 5856,
+   "final_nav_tl": 616026.19,
+   "side_bps": 10.0,
+   "max_diff_tl": 9.313225746154785e-10,
+   "stale_marks": 0,
+   "unverified_carried_events": [
+    [
+     "2025-10-13",
+     "TEHOL.IS",
+     201
+    ],
+    [
+     "2026-01-20",
+     "MANAS.IS",
+     495
+    ]
+   ],
+   "SELL": {
+    "reasons": {
+     "limit_proxy": 255
+    },
+    "top": [
+     [
+      "PASEU.IS",
+      41
+     ],
+     [
+      "ANELE.IS",
+      40
+     ],
+     [
+      "SELEC.IS",
+      37
+     ],
+     [
+      "BIGEN.IS",
+      27
+     ],
+     [
+      "ISVEA.IS",
+      25
+     ]
+    ]
+   },
+   "BUY": {
+    "reasons": {
+     "cash": 2319,
+     "limit_proxy": 132,
+     "below_lot": 67,
+     "zero_volume": 4
+    },
+    "top": [
+     [
+      "DSTKF.IS",
+      67
+     ],
+     [
+      "HEDEF.IS",
+      62
+     ],
+     [
+      "OZATD.IS",
+      57
+     ],
+     [
+      "BIGEN.IS",
+      39
+     ],
+     [
+      "ODINE.IS",
+      39
+     ]
+    ]
+   }
+  },
+  "STRESS20": {
+   "ret_pct": 395.14,
+   "mdd_pct": -31.91,
+   "sharpe_ppf": 1.609,
+   "total_costs_tl": 26696.23,
+   "avg_exposure_pct": 69.2,
+   "blocked_sells": 259,
+   "blocked_buys": 2581,
+   "partial_fills": 90,
+   "n_orders": 5801,
+   "final_nav_tl": 495139.3,
+   "side_bps": 10.0,
+   "max_diff_tl": 8.149072527885437e-10,
+   "stale_marks": 0,
+   "unverified_carried_events": [
+    [
+     "2025-10-13",
+     "TEHOL.IS",
+     66
+    ],
+    [
+     "2026-01-20",
+     "MANAS.IS",
+     743
+    ]
+   ],
+   "SELL": {
+    "reasons": {
+     "participation": 8,
+     "limit_proxy": 251
+    },
+    "top": [
+     [
+      "PASEU.IS",
+      47
+     ],
+     [
+      "ANELE.IS",
+      39
+     ],
+     [
+      "SELEC.IS",
+      36
+     ],
+     [
+      "BIGEN.IS",
+      27
+     ],
+     [
+      "ISVEA.IS",
+      21
+     ]
+    ]
+   },
+   "BUY": {
+    "reasons": {
+     "cash": 2362,
+     "limit_proxy": 134,
+     "participation": 8,
+     "below_lot": 73,
+     "zero_volume": 4
+    },
+    "top": [
+     [
+      "DSTKF.IS",
+      64
+     ],
+     [
+      "HEDEF.IS",
+      60
+     ],
+     [
+      "OZATD.IS",
+      56
+     ],
+     [
+      "BIGEN.IS",
+      38
+     ],
+     [
+      "BURVA.IS",
+      38
+     ]
+    ]
+   }
+  },
+  "FILTER20": {
+   "ret_pct": 509.82,
+   "mdd_pct": -28.69,
+   "sharpe_ppf": 1.86,
+   "total_costs_tl": 30065.6,
+   "avg_exposure_pct": 68.4,
+   "blocked_sells": 272,
+   "blocked_buys": 2531,
+   "partial_fills": 0,
+   "n_orders": 5773,
+   "final_nav_tl": 609822.62,
+   "side_bps": 10.0,
+   "max_diff_tl": 1.1641532182693481e-09,
+   "stale_marks": 0,
+   "unverified_carried_events": [
+    [
+     "2025-10-13",
+     "TEHOL.IS",
+     201
+    ],
+    [
+     "2026-01-20",
+     "MANAS.IS",
+     660
+    ]
+   ],
+   "SELL": {
+    "reasons": {
+     "limit_proxy": 272
+    },
+    "top": [
+     [
+      "PASEU.IS",
+      47
+     ],
+     [
+      "ANELE.IS",
+      39
+     ],
+     [
+      "SELEC.IS",
+      36
+     ],
+     [
+      "ISVEA.IS",
+      31
+     ],
+     [
+      "BIGEN.IS",
+      25
+     ]
+    ]
+   },
+   "BUY": {
+    "reasons": {
+     "cash": 2329,
+     "limit_proxy": 137,
+     "below_lot": 65
+    },
+    "top": [
+     [
+      "DSTKF.IS",
+      67
+     ],
+     [
+      "HEDEF.IS",
+      61
+     ],
+     [
+      "OZATD.IS",
+      52
+     ],
+     [
+      "BIGEN.IS",
+      45
+     ],
+     [
+      "ODINE.IS",
+      40
+     ]
+    ]
+   }
+  },
+  "ADV60": {
+   "ret_pct": 427.64,
+   "mdd_pct": -29.68,
+   "sharpe_ppf": 1.68,
+   "total_costs_tl": 29719.82,
+   "avg_exposure_pct": 68.3,
+   "blocked_sells": 221,
+   "blocked_buys": 2615,
+   "partial_fills": 0,
+   "n_orders": 5664,
+   "final_nav_tl": 527635.94,
+   "side_bps": 10.0,
+   "max_diff_tl": 5.820766091346741e-10,
+   "stale_marks": 0,
+   "unverified_carried_events": [
+    [
+     "2025-10-13",
+     "TEHOL.IS",
+     201
+    ],
+    [
+     "2026-01-20",
+     "MANAS.IS",
+     691
+    ]
+   ],
+   "SELL": {
+    "reasons": {
+     "limit_proxy": 221
+    },
+    "top": [
+     [
+      "ANELE.IS",
+      44
+     ],
+     [
+      "PASEU.IS",
+      40
+     ],
+     [
+      "SELEC.IS",
+      40
+     ],
+     [
+      "BIGEN.IS",
+      25
+     ],
+     [
+      "MARTI.IS",
+      13
+     ]
+    ]
+   },
+   "BUY": {
+    "reasons": {
+     "cash": 2228,
+     "limit_proxy": 134,
+     "missing_volume": 180,
+     "below_lot": 69,
+     "zero_volume": 4
+    },
+    "top": [
+     [
+      "DSTKF.IS",
+      67
+     ],
+     [
+      "HEDEF.IS",
+      63
+     ],
+     [
+      "OZATD.IS",
+      53
+     ],
+     [
+      "BIGEN.IS",
+      44
+     ],
+     [
+      "ODINE.IS",
+      40
+     ]
+    ]
+   }
+  },
+  "STRESS60": {
+   "ret_pct": 485.63,
+   "mdd_pct": -37.62,
+   "sharpe_ppf": 1.836,
+   "total_costs_tl": 31861.1,
+   "avg_exposure_pct": 69.5,
+   "blocked_sells": 267,
+   "blocked_buys": 2686,
+   "partial_fills": 146,
+   "n_orders": 5829,
+   "final_nav_tl": 585626.08,
+   "side_bps": 10.0,
+   "max_diff_tl": 5.820766091346741e-10,
+   "stale_marks": 0,
+   "unverified_carried_events": [
+    [
+     "2025-10-13",
+     "TEHOL.IS",
+     161
+    ],
+    [
+     "2026-01-20",
+     "MANAS.IS",
+     1165
+    ]
+   ],
+   "SELL": {
+    "reasons": {
+     "participation": 30,
+     "limit_proxy": 237
+    },
+    "top": [
+     [
+      "PASEU.IS",
+      49
+     ],
+     [
+      "ANELE.IS",
+      42
+     ],
+     [
+      "SELEC.IS",
+      38
+     ],
+     [
+      "BIGEN.IS",
+      33
+     ],
+     [
+      "DOGUB.IS",
+      21
+     ]
+    ]
+   },
+   "BUY": {
+    "reasons": {
+     "cash": 2276,
+     "limit_proxy": 142,
+     "below_lot": 58,
+     "missing_volume": 180,
+     "participation": 26,
+     "zero_volume": 4
+    },
+    "top": [
+     [
+      "HEDEF.IS",
+      66
+     ],
+     [
+      "DSTKF.IS",
+      64
+     ],
+     [
+      "OZATD.IS",
+      53
+     ],
+     [
+      "ODINE.IS",
+      38
+     ],
+     [
+      "BURVA.IS",
+      37
+     ]
+    ]
+   }
+  },
+  "FILTER60": {
+   "ret_pct": 536.23,
+   "mdd_pct": -30.24,
+   "sharpe_ppf": 1.939,
+   "total_costs_tl": 32315.84,
+   "avg_exposure_pct": 68.6,
+   "blocked_sells": 242,
+   "blocked_buys": 2524,
+   "partial_fills": 0,
+   "n_orders": 5787,
+   "final_nav_tl": 636228.5,
+   "side_bps": 10.0,
+   "max_diff_tl": 4.656612873077393e-10,
+   "stale_marks": 0,
+   "unverified_carried_events": [
+    [
+     "2025-10-13",
+     "TEHOL.IS",
+     170
+    ],
+    [
+     "2026-01-20",
+     "MANAS.IS",
+     1258
+    ]
+   ],
+   "SELL": {
+    "reasons": {
+     "limit_proxy": 242
+    },
+    "top": [
+     [
+      "ANELE.IS",
+      47
+     ],
+     [
+      "SELEC.IS",
+      44
+     ],
+     [
+      "PASEU.IS",
+      41
+     ],
+     [
+      "BIGEN.IS",
+      34
+     ],
+     [
+      "MARTI.IS",
+      12
+     ]
+    ]
+   },
+   "BUY": {
+    "reasons": {
+     "cash": 2313,
+     "limit_proxy": 133,
+     "below_lot": 78
+    },
+    "top": [
+     [
+      "HEDEF.IS",
+      63
+     ],
+     [
+      "DSTKF.IS",
+      55
+     ],
+     [
+      "OZATD.IS",
+      52
+     ],
+     [
+      "BIGEN.IS",
+      40
+     ],
+     [
+      "KLRHO.IS",
+      35
+     ]
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,943 @@
+{
+ "mode": "REUSED_HISTORICAL_BENCHMARK",
+ "champion_promoted": 0,
+ "calendar_holes": [
+  "2023-12-25",
+  "2024-12-25",
+  "2025-12-25"
+ ],
+ "setups": 491,
+ "selections": 371,
+ "matched": 50,
+ "down": 19,
+ "windows": {
+  "5": {
+   "first": "2026-12-10",
+   "last": "2026-12-16",
+   "n": 4,
+   "mean": -0.0019455303768667262,
+   "excess": -0.006740728305252124
+  },
+  "10": {
+   "first": "2026-12-03",
+   "last": "2026-12-16",
+   "n": 8,
+   "mean": -0.0015647958578126754,
+   "excess": -0.003993828531346125
+  },
+  "20": {
+   "first": "2026-11-19",
+   "last": "2026-12-16",
+   "n": 17,
+   "mean": -0.0002293537415864311,
+   "excess": 0.0017104978838858203
+  }
+ },
+ "comparisons": {
+  "RADAR": {
+   "n": 50,
+   "mean_net": 0.011440071934176597,
+   "excess": 0.0049952847226708355,
+   "excess_ci95": [
+    -0.0001996955873799689,
+    0.009050590886467437
+   ],
+   "down_positive": 0.5789473684210527,
+   "dd": -0.03505838752753965,
+   "sharpe_intraday_cash0": 9.012198896009703
+  },
+  "mom": {
+   "n": 50,
+   "mean_net": 0.017866561640003137,
+   "excess": 0.011421774428497377,
+   "excess_ci95": [
+    0.002190449486741471,
+    0.017848553135997012
+   ],
+   "down_positive": 0.631578947368421,
+   "dd": -0.052926085816379476,
+   "sharpe_intraday_cash0": 9.067599272240885
+  },
+  "lv": {
+   "n": 50,
+   "mean_net": 0.0052875655046203795,
+   "excess": -0.001157221706885381,
+   "excess_ci95": [
+    -0.003969923537769248,
+    0.0007088608920240599
+   ],
+   "down_positive": 0.2631578947368421,
+   "dd": -0.02948243762353442,
+   "sharpe_intraday_cash0": 6.70537665026093
+  },
+  "BIST": {
+   "n": 50,
+   "mean_net": 0.00644478721150576,
+   "excess": 0.0,
+   "excess_ci95": [
+    0.0,
+    0.0
+   ],
+   "down_positive": 0.0,
+   "dd": -0.03232160012883545,
+   "sharpe_intraday_cash0": 5.814162395502651
+  },
+  "random_median": {
+   "mean_net": 0.005597017871516828,
+   "excess": -0.000847769339988933,
+   "down_positive": 0.2631578947368421,
+   "dd": -0.05584064449563653,
+   "sharpe_intraday_cash0": 4.789589149897439
+  }
+ },
+ "pairwise": {
+  "mom": {
+   "n": 110,
+   "radar": 0.006943794375741195,
+   "control": 0.01396432345525611,
+   "delta": -0.007020529079514915,
+   "ci95": [
+    -0.0110840987247623,
+    -0.003159063287896665
+   ]
+  },
+  "lv": {
+   "n": 216,
+   "radar": 0.004845073118448965,
+   "control": -0.0011998224444207473,
+   "delta": 0.006044895562869712,
+   "ci95": [
+    0.0036350657924729204,
+    0.008394280602406858
+   ]
+  },
+  "random0": {
+   "n": 190,
+   "radar": 0.005252597573263549,
+   "control": -0.00018597686299951158,
+   "delta": 0.005438574436263059,
+   "ci95": [
+    0.002526396617982681,
+    0.0082546393028403
+   ]
+  },
+  "random1": {
+   "n": 185,
+   "radar": 0.005699696659471603,
+   "control": -0.00022961644916387285,
+   "delta": 0.005929313108635477,
+   "ci95": [
+    0.0026556440196879214,
+    0.009172832460393498
+   ]
+  },
+  "random2": {
+   "n": 198,
+   "radar": 0.005583368817842058,
+   "control": -0.00029724370263205756,
+   "delta": 0.005880612520474116,
+   "ci95": [
+    0.0027563373053516096,
+    0.008845210510170835
+   ]
+  },
+  "random3": {
+   "n": 192,
+   "radar": 0.006003381491879013,
+   "control": -0.0006558306788163355,
+   "delta": 0.006659212170695349,
+   "ci95": [
+    0.003977111635791782,
+    0.009513953260995954
+   ]
+  },
+  "random4": {
+   "n": 194,
+   "radar": 0.005484800594571566,
+   "control": -0.0009442421561582609,
+   "delta": 0.006429042750729827,
+   "ci95": [
+    0.003627618215508078,
+    0.00913866570083455
+   ]
+  },
+  "random5": {
+   "n": 195,
+   "radar": 0.005589608878298183,
+   "control": 0.0003544596234357862,
+   "delta": 0.0052351492548623965,
+   "ci95": [
+    0.0025530384924233127,
+    0.008018815788993367
+   ]
+  },
+  "random6": {
+   "n": 196,
+   "radar": 0.005595227690528203,
+   "control": 0.00038532471791073513,
+   "delta": 0.005209902972617466,
+   "ci95": [
+    0.0025796817034643774,
+    0.007874674462888169
+   ]
+  },
+  "random7": {
+   "n": 192,
+   "radar": 0.005508136053565975,
+   "control": -0.0016555569492993413,
+   "delta": 0.007163693002865315,
+   "ci95": [
+    0.004405714892666877,
+    0.010026263229307983
+   ]
+  },
+  "random8": {
+   "n": 192,
+   "radar": 0.005534248030851151,
+   "control": -0.0010158471376343903,
+   "delta": 0.006550095168485541,
+   "ci95": [
+    0.00408439857497979,
+    0.009215865754310838
+   ]
+  },
+  "random9": {
+   "n": 198,
+   "radar": 0.005427670760687421,
+   "control": -0.00047677514460434,
+   "delta": 0.005904445905291761,
+   "ci95": [
+    0.0028662031880097873,
+    0.00879345136544928
+   ]
+  }
+ },
+ "horizons": {
+  "1": {
+   "complete": 229,
+   "missing_or_no_selection": 262,
+   "pending": 0,
+   "mean_net": 0.004781622930694656,
+   "benchmark": 0.00026235330897648264,
+   "cash_proxy": 0.0,
+   "excess": 0.004519269621718174
+  },
+  "3": {
+   "complete": 165,
+   "missing_or_no_selection": 324,
+   "pending": 2,
+   "mean_net": 0.012477357185447551,
+   "benchmark": 0.001620352678277246,
+   "cash_proxy": 0.0027737728526917825,
+   "excess": 0.010857004507170306
+  },
+  "5": {
+   "complete": 131,
+   "missing_or_no_selection": 356,
+   "pending": 4,
+   "mean_net": 0.014049713040281032,
+   "benchmark": -0.003981173166376199,
+   "cash_proxy": 0.005493118240968938,
+   "excess": 0.01803088620665723
+  },
+  "10": {
+   "complete": 93,
+   "missing_or_no_selection": 389,
+   "pending": 9,
+   "mean_net": 0.0163582972250564,
+   "benchmark": -0.005362859695813373,
+   "cash_proxy": 0.01213120944421106,
+   "excess": 0.021721156920869775
+  },
+  "20": {
+   "complete": 49,
+   "missing_or_no_selection": 423,
+   "pending": 19,
+   "mean_net": 0.001807365516036038,
+   "benchmark": -0.01746672687083879,
+   "cash_proxy": 0.024814639881563932,
+   "excess": 0.019274092386874827
+  }
+ },
+ "ic": {
+  "days": 224,
+  "mean": 0.06930671119940092,
+  "ci95": [
+   0.020654482356853396,
+   0.11359887398481652
+  ]
+ },
+ "down_radar_positive": 0.6050420168067226,
+ "losers": {
+  "n": 2153,
+  "median_volume": 1.0473449653448117,
+  "median_mom": 0.26083864779146104,
+  "median_turnover": 141747479.4214729,
+  "median_volatility": 0.03914687463196046
+ },
+ "winners": {
+  "n": 2465,
+  "median_volume": 0.9989848632765329,
+  "median_mom": 0.27847346146803287,
+  "median_turnover": 181181602.60492706,
+  "median_volatility": 0.03826730972388419
+ },
+ "missed": {
+  "n": 74402,
+  "median_volume": 0.8227540692000597,
+  "median_mom": -0.0026717747995105845,
+  "median_turnover": 72045698.5,
+  "median_volatility": 0.028861772027928497
+ },
+ "actual": {
+  "baskets": [
+   {
+    "signal": "2026-12-15",
+    "published": "2026-12-15T16:30:58.460930+00:00",
+    "members": [
+     {
+      "symbol": "HRKET.IS",
+      "score": 79.38,
+      "features": {
+       "daily_excess": 0.019727945366637023,
+       "relative_20": 0.4118390375436467,
+       "down_hit_rate": 0.6363636363636364,
+       "down_excess": 0.009800376323440083,
+       "volume_ratio": 0.6770415856900518
+      },
+      "largest_contribution": [
+       "relative_20",
+       "down_hit_rate"
+      ],
+      "net": {
+       "1": -0.023285322497835104,
+       "3": -0.003250169222948962,
+       "5": null,
+       "10": null,
+       "20": null
+      }
+     },
+     {
+      "symbol": "ENERY.IS",
+      "score": 63.12,
+      "features": {
+       "daily_excess": 0.007417577058370428,
+       "relative_20": 0.14429023636224003,
+       "down_hit_rate": 0.6060606060606061,
+       "down_excess": 0.011144706641389187,
+       "volume_ratio": 0.556862434041073
+      },
+      "largest_contribution": [
+       "down_hit_rate"
+      ],
+      "net": {
+       "1": 0.0035982806420495894,
+       "3": -0.06728780799795009,
+       "5": null,
+       "10": null,
+       "20": null
+      }
+     },
+     {
+      "symbol": "EGEGY.IS",
+      "score": 62.81,
+      "features": {
+       "daily_excess": 0.010669969585656247,
+       "relative_20": 0.1409983329364115,
+       "down_hit_rate": 0.45454545454545453,
+       "down_excess": 0.014771831423600888,
+       "volume_ratio": 1.402448667701168
+      },
+      "largest_contribution": [
+       "daily_excess"
+      ],
+      "net": {
+       "1": -0.02173250858082776,
+       "3": -0.12651330060897348,
+       "5": null,
+       "10": null,
+       "20": null
+      }
+     },
+     {
+      "symbol": "ENTRA.IS",
+      "score": 56.25,
+      "features": {
+       "daily_excess": 0.008071422301344944,
+       "relative_20": 0.08564462623923474,
+       "down_hit_rate": 0.5454545454545454,
+       "down_excess": 0.013744583481602948,
+       "volume_ratio": 1.0295988468274964
+      },
+      "largest_contribution": [
+       "daily_excess"
+      ],
+      "net": {
+       "1": -0.01296509829735737,
+       "3": 0.017742624914863336,
+       "5": null,
+       "10": null,
+       "20": null
+      }
+     },
+     {
+      "symbol": "HKTM.IS",
+      "score": 55.62,
+      "features": {
+       "daily_excess": 0.004634371380352054,
+       "relative_20": 0.14854285710432324,
+       "down_hit_rate": 0.5454545454545454,
+       "down_excess": 0.014337181428101614,
+       "volume_ratio": 0.7615048345069664
+      },
+      "largest_contribution": [
+       "relative_20"
+      ],
+      "net": {
+       "1": -0.0019980019980020414,
+       "3": 0.0010586626701984958,
+       "5": null,
+       "10": null,
+       "20": null
+      }
+     },
+     {
+      "symbol": "KGYO.IS",
+      "score": 47.81,
+      "features": {
+       "daily_excess": 0.041639063352076455,
+       "relative_20": 0.08412675147081283,
+       "down_hit_rate": 0.45454545454545453,
+       "down_excess": 0.005539294758312527,
+       "volume_ratio": 2.3529894124851065
+      },
+      "largest_contribution": [
+       "daily_excess"
+      ],
+      "net": {
+       "1": -0.05359336464318887,
+       "3": -0.14056845072341284,
+       "5": null,
+       "10": null,
+       "20": null
+      }
+     },
+     {
+      "symbol": "AHGAZ.IS",
+      "score": 44.38,
+      "features": {
+       "daily_excess": 0.005517543822932236,
+       "relative_20": 0.09641682886997183,
+       "down_hit_rate": 0.5757575757575758,
+       "down_excess": 0.010384874477034498,
+       "volume_ratio": 0.525224784453949
+      },
+      "largest_contribution": [
+       "down_hit_rate"
+      ],
+      "net": {
+       "1": 0.005468359938567646,
+       "3": -0.08827581271204876,
+       "5": null,
+       "10": null,
+       "20": null
+      }
+     },
+     {
+      "symbol": "CELHA.IS",
+      "score": 40.62,
+      "features": {
+       "daily_excess": 0.00606938539609958,
+       "relative_20": 0.05639211057091109,
+       "down_hit_rate": 0.5454545454545454,
+       "down_excess": 0.012651226084550765,
+       "volume_ratio": 0.8936509984746348
+      },
+      "largest_contribution": [
+       "down_hit_rate"
+      ],
+      "net": {
+       "1": -0.01059613557266037,
+       "3": -0.013052812103011124,
+       "5": null,
+       "10": null,
+       "20": null
+      }
+     }
+    ],
+    "horizon": {
+     "1": [
+      "OBSERVED",
+      -0.014387973876156784,
+      -0.01930738170227375
+     ],
+     "3": [
+      "OBSERVED",
+      -0.05251838322291043,
+      0.0083674056042915
+     ],
+     "5": [
+      "PENDING",
+      null,
+      null
+     ],
+     "10": [
+      "PENDING",
+      null,
+      null
+     ],
+     "20": [
+      "PENDING",
+      null,
+      null
+     ]
+    }
+   },
+   {
+    "signal": "2026-12-16",
+    "published": "2026-12-16T17:01:29.288831+00:00",
+    "members": [
+     {
+      "symbol": "ENERY.IS",
+      "score": 73.33,
+      "features": {
+       "daily_excess": 0.02418943671606355,
+       "relative_20": 0.1687608851548198,
+       "down_hit_rate": 0.6060606060606061,
+       "down_excess": 0.011144706641389187,
+       "volume_ratio": 0.9729177691329443
+      },
+      "largest_contribution": [
+       "down_hit_rate"
+      ],
+      "net": {
+       "1": 0.004177776557078294,
+       "3": null,
+       "5": null,
+       "10": null,
+       "20": null
+      }
+     },
+     {
+      "symbol": "OZYSR.IS",
+      "score": 70.83,
+      "features": {
+       "daily_excess": 0.028109045186888837,
+       "relative_20": 0.15558854198383532,
+       "down_hit_rate": 0.5151515151515151,
+       "down_excess": 0.0161794786744282,
+       "volume_ratio": 1.1754703004221618
+      },
+      "largest_contribution": [
+       "daily_excess"
+      ],
+      "net": {
+       "1": 0.0013065898711637214,
+       "3": null,
+       "5": null,
+       "10": null,
+       "20": null
+      }
+     },
+     {
+      "symbol": "HKTM.IS",
+      "score": 61.67,
+      "features": {
+       "daily_excess": 0.01809368547346346,
+       "relative_20": 0.2383549396256256,
+       "down_hit_rate": 0.5454545454545454,
+       "down_excess": 0.014337181428101614,
+       "volume_ratio": 0.8277692946863869
+      },
+      "largest_contribution": [
+       "relative_20"
+      ],
+      "net": {
+       "1": -0.018809694111421305,
+       "3": null,
+       "5": null,
+       "10": null,
+       "20": null
+      }
+     },
+     {
+      "symbol": "AHGAZ.IS",
+      "score": 59.17,
+      "features": {
+       "daily_excess": 0.025227614777886487,
+       "relative_20": 0.14104644268068245,
+       "down_hit_rate": 0.5757575757575758,
+       "down_excess": 0.010384874477034498,
+       "volume_ratio": 0.4031195650657077
+      },
+      "largest_contribution": [
+       "down_hit_rate"
+      ],
+      "net": {
+       "1": 0.001294372587509418,
+       "3": null,
+       "5": null,
+       "10": null,
+       "20": null
+      }
+     },
+     {
+      "symbol": "BAHKM.IS",
+      "score": 50.83,
+      "features": {
+       "daily_excess": 0.05279647389460029,
+       "relative_20": 0.03548676186080768,
+       "down_hit_rate": 0.5151515151515151,
+       "down_excess": 0.008976125196445191,
+       "volume_ratio": 1.108338641125347
+      },
+      "largest_contribution": [
+       "daily_excess"
+      ],
+      "net": {
+       "1": 0.019505874802478784,
+       "3": null,
+       "5": null,
+       "10": null,
+       "20": null
+      }
+     },
+     {
+      "symbol": "AKFIS.IS",
+      "score": 34.17,
+      "features": {
+       "daily_excess": 0.020198881978474414,
+       "relative_20": 0.046717810599106735,
+       "down_hit_rate": 0.5151515151515151,
+       "down_excess": 0.006728123654106486,
+       "volume_ratio": 0.9754500760563858
+      },
+      "largest_contribution": [
+       "daily_excess",
+       "relative_20",
+       "down_hit_rate"
+      ],
+      "net": {
+       "1": -0.03011070790330639,
+       "3": null,
+       "5": null,
+       "10": null,
+       "20": null
+      }
+     }
+    ],
+    "horizon": {
+     "1": [
+      "OBSERVED",
+      -0.0037726313660829125,
+      0.01074550723082579
+     ],
+     "3": [
+      "PENDING",
+      null,
+      null
+     ],
+     "5": [
+      "PENDING",
+      null,
+      null
+     ],
+     "10": [
+      "PENDING",
+      null,
+      null
+     ],
+     "20": [
+      "PENDING",
+      null,
+      null
+     ]
+    }
+   },
+   {
+    "signal": "2026-12-17",
+    "published": "2026-12-17T17:01:26.814756+00:00",
+    "members": [
+     {
+      "symbol": "ENTRA.IS",
+      "score": 80.83,
+      "features": {
+       "daily_excess": 0.009514643663488087,
+       "relative_20": 0.07586709323601293,
+       "down_hit_rate": 0.5151515151515151,
+       "down_excess": 0.012728505966267154,
+       "volume_ratio": 0.7823150762978274
+      },
+      "largest_contribution": [
+       "relative_20"
+      ],
+      "net": {
+       "1": 0.006680268149161117,
+       "3": null,
+       "5": null,
+       "10": null,
+       "20": null
+      }
+     },
+     {
+      "symbol": "BAHKM.IS",
+      "score": 62.5,
+      "features": {
+       "daily_excess": 0.004394930033022604,
+       "relative_20": 0.044617123171381334,
+       "down_hit_rate": 0.5151515151515151,
+       "down_excess": 0.009724792694216727,
+       "volume_ratio": 0.8520144239514066
+      },
+      "largest_contribution": [
+       "down_hit_rate"
+      ],
+      "net": {
+       "1": 0.06839823109583265,
+       "3": null,
+       "5": null,
+       "10": null,
+       "20": null
+      }
+     },
+     {
+      "symbol": "DMRGD.IS",
+      "score": 56.67,
+      "features": {
+       "daily_excess": 0.05977104062444649,
+       "relative_20": 0.014725783084712285,
+       "down_hit_rate": 0.48484848484848486,
+       "down_excess": 0.00560637576140199,
+       "volume_ratio": 1.2614580694486381
+      },
+      "largest_contribution": [
+       "daily_excess"
+      ],
+      "net": {
+       "1": 0.05810580356665107,
+       "3": null,
+       "5": null,
+       "10": null,
+       "20": null
+      }
+     }
+    ],
+    "horizon": {
+     "1": [
+      "OBSERVED",
+      0.04439476760388161,
+      0.009036417659955776
+     ],
+     "3": [
+      "PENDING",
+      null,
+      null
+     ],
+     "5": [
+      "PENDING",
+      null,
+      null
+     ],
+     "10": [
+      "PENDING",
+      null,
+      null
+     ],
+     "20": [
+      "PENDING",
+      null,
+      null
+     ]
+    }
+   },
+   {
+    "signal": "2026-12-18",
+    "published": "2026-12-18T16:56:51.824560+00:00",
+    "members": [
+     {
+      "symbol": "HRKET.IS",
+      "score": 77.86,
+      "features": {
+       "daily_excess": 0.04482656027642418,
+       "relative_20": 0.246925619074578,
+       "down_hit_rate": 0.6060606060606061,
+       "down_excess": 0.008047863089669531,
+       "volume_ratio": 0.8770493270123131
+      },
+      "largest_contribution": [
+       "relative_20",
+       "down_hit_rate"
+      ],
+      "net": {
+       "1": null,
+       "3": null,
+       "5": null,
+       "10": null,
+       "20": null
+      }
+     },
+     {
+      "symbol": "BAHKM.IS",
+      "score": 72.14,
+      "features": {
+       "daily_excess": 0.05618696127991041,
+       "relative_20": 0.06824266900700071,
+       "down_hit_rate": 0.5151515151515151,
+       "down_excess": 0.009724792694216727,
+       "volume_ratio": 1.0144523695777228
+      },
+      "largest_contribution": [
+       "daily_excess"
+      ],
+      "net": {
+       "1": null,
+       "3": null,
+       "5": null,
+       "10": null,
+       "20": null
+      }
+     },
+     {
+      "symbol": "DMRGD.IS",
+      "score": 61.43,
+      "features": {
+       "daily_excess": 0.04934776560788534,
+       "relative_20": 0.04364296910642185,
+       "down_hit_rate": 0.48484848484848486,
+       "down_excess": 0.00560637576140199,
+       "volume_ratio": 1.6756081079321252
+      },
+      "largest_contribution": [
+       "daily_excess"
+      ],
+      "net": {
+       "1": null,
+       "3": null,
+       "5": null,
+       "10": null,
+       "20": null
+      }
+     },
+     {
+      "symbol": "HKTM.IS",
+      "score": 54.29,
+      "features": {
+       "daily_excess": 0.009372870873014971,
+       "relative_20": 0.04320974825798174,
+       "down_hit_rate": 0.5454545454545454,
+       "down_excess": 0.014345609399248086,
+       "volume_ratio": 1.0811495516739278
+      },
+      "largest_contribution": [
+       "down_hit_rate"
+      ],
+      "net": {
+       "1": null,
+       "3": null,
+       "5": null,
+       "10": null,
+       "20": null
+      }
+     },
+     {
+      "symbol": "KLSYN.IS",
+      "score": 50.71,
+      "features": {
+       "daily_excess": 0.06386204701050668,
+       "relative_20": 0.04172517447063295,
+       "down_hit_rate": 0.45454545454545453,
+       "down_excess": 0.001848157395334639,
+       "volume_ratio": 1.5152706143057113
+      },
+      "largest_contribution": [
+       "daily_excess"
+      ],
+      "net": {
+       "1": null,
+       "3": null,
+       "5": null,
+       "10": null,
+       "20": null
+      }
+     },
+     {
+      "symbol": "KRGYO.IS",
+      "score": 42.14,
+      "features": {
+       "daily_excess": 0.018193371339392028,
+       "relative_20": 0.10349335701577778,
+       "down_hit_rate": 0.45454545454545453,
+       "down_excess": 0.0005314145303789607,
+       "volume_ratio": 0.8854163315138116
+      },
+      "largest_contribution": [
+       "relative_20"
+      ],
+      "net": {
+       "1": null,
+       "3": null,
+       "5": null,
+       "10": null,
+       "20": null
+      }
+     },
+     {
+      "symbol": "USHOL.IS",
+      "score": 41.43,
+      "features": {
+       "daily_excess": 0.018420506667606418,
+       "relative_20": 0.07856690808568867,
+       "down_hit_rate": 0.45454545454545453,
+       "down_excess": 0.0005345497074420884,
+       "volume_ratio": 0.5650482218457744
+      },
+      "largest_contribution": [
+       "relative_20"
+      ],
+      "net": {
+       "1": null,
+       "3": null,
+       "5": null,
+       "10": null,
+       "20": null
+      }
+     }
+    ],
+    "horizon": {
+     "1": [
+      "PENDING",
+      null,
+      null
+     ],
+     "3": [
+      "PENDING",
+      null,
+      null
+     ],
+     "5": [
+      "PENDING",
+      null,
+      null
+     ],
+     "10": [
+      "PENDING",
+      null,
+      null
+     ],
+     "20": [
+      "PENDING",
+      null,
+      null
+     ]
+    }
+   }
+  ],
+  "daily_ic": [
+   -0.261904761904762,
+   0.3714285714285715,
+   -0.5
+  ],
+  "n_days": 3,
+  "mean_ic": -0.13015873015873017
+ }
+}
