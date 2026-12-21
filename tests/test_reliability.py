@@ -79,3 +79,61 @@ class BookChecks(unittest.TestCase):
         rec["horizons"]["1"]["benchmark"]+=.0001
         self.assertEqual(reconcile(records, ROOT/"data"/"market.sqlite")[day]["status"],"MISMATCH")
         self.assertNotEqual(reconcile(self.records(), ROOT/"missing_db")[day]["status"],"MATCH")
+
+class ForwardChecks(unittest.TestCase):
+    def test_real_frozen_release_no_imputation_drift(self):
+        import run_daily_forward as daily
+        from v982_prediction_api import predict_universe
+        from tempfile import TemporaryDirectory
+        from v970_daily_divergence_and_indicators import compute_extra_indicators
+        from v968_core_and_research import build_prediction_matrix
+        frozen = daily.verify_frozen_manifest()
+        expected = {"V982_ELASTICNET_NO_CLIP":-.010332012549042702,
+                    "V982_EXTRA_TREES_TOP1":.0070743386722610015,
+                    "V982_EXTRA_TREES_TOP5":.037988241064704914,
+                    "V982_LOGREG_ABS_POS":.4218010902404785}
+        for e in frozen["artifacts"]:
+            if e["kind"]=="deterministic_strategy":
+                spec = json.loads((ROOT/e["relative_path"]).read_text())
+                self.assertEqual(spec["params"], e["params"])
+                self.assertEqual(spec["champion_promoted"],0)
+                continue
+            x = np.zeros((3,25))
+            x[1,::2] = np.nan
+            x[2,:] = np.inf
+            pred = predict_universe(daily.load_model(e), x, np.zeros(3,int),np.arange(3),"test",
+                                    mode="SYNTHETIC_TEST",is_classifier=e["kind"]=="ml_classifier")
+            np.testing.assert_allclose(pred.score, expected.pop(e["artifact_id"]), rtol=1e-6)
+        self.assertFalse(expected)
+        with TemporaryDirectory() as t:
+            path = Path(t)/"unreviewed.json"
+            frozen["artifacts"][0]["feature_schema"].reverse()
+            path.write_text(json.dumps(frozen))
+            with self.assertRaises(RuntimeError):
+                daily.verify_frozen_manifest(path)
+            frozen["champion_promoted"]=1
+            path.write_text(json.dumps(frozen))
+            with self.assertRaises(RuntimeError):
+                daily.verify_frozen_manifest(path)
+
+    def test_missing_schema_and_blocked_fills(self):
+        import run_daily_forward as daily
+        from tempfile import TemporaryDirectory
+        from contextlib import closing
+        import sqlite3
+        with TemporaryDirectory() as td:
+            path=Path(td)/"prices.sqlite"
+            self.assertFalse(daily.inspect_market(path)["parity_ok"])
+            self.assertFalse(path.exists())
+            with closing(sqlite3.connect(path)) as db, closing(daily._init_forward_db(Path(td)/"test.db")) as con:
+                db.execute("create table bars(symbol,day,open,close,low,high,volume,adj_close,source)")
+                db.executescript("""insert into bars values ('S','2025-06-05',100,100,99,100,10,100,'test');
+                    insert into bars values ('S','2025-06-10',100,103,98,105,0,103,'test');""")
+                con.execute("insert into forward_predictions values ('x','2025-06-05','m','hash','S',1,1,'BACKFILLED_HISTORICAL','PENDING_OUTCOME','u')")
+                self.assertIn("missing table: data_quality",daily.inspect_market(path)["errors"])
+                self.assertEqual(daily._settle(con,db)["newly_settled"],0)
+                db.execute("update bars set volume=10")
+                self.assertEqual(daily._settle(con,db)["newly_settled"],1)
+                self.assertEqual(daily._settle(con,db)["newly_settled"],0)
+                self.assertAlmostEqual(con.execute("select net_return from settlement_costs").fetchone()[0],102.897/100.1-1)
+                self.assertAlmostEqual(con.execute("select net_ret_25bps from forward_settlements").fetchone()[0],.0275)

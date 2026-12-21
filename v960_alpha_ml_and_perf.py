@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 import math
 import sqlite3
+from contextlib import closing
 import time
 from pathlib import Path
 
@@ -22,8 +23,6 @@ from sklearn.linear_model import Ridge, ElasticNet, LogisticRegression
 from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import Pipeline
-import lightgbm as lgb
-import xgboost as xgb
 
 REPO = Path(__file__).resolve().parent
 MARKET_DB = REPO / "data" / "market.sqlite"
@@ -62,14 +61,14 @@ FACTOR_COLS = [
 
 
 def load_panel() -> tuple[pd.DatetimeIndex, list[str], dict[str, np.ndarray], set[tuple[str, str]]]:
-    con = sqlite3.connect(f"file:{MARKET_DB}?mode=ro", uri=True)
-    df = pd.read_sql_query(
-        "SELECT symbol, day, open, high, low, close, volume FROM bars WHERE day >= ? ORDER BY day, symbol",
-        con,
-        params=(START_DATE,),
-    )
-    ca = con.execute("SELECT symbol, day FROM corporate_actions").fetchall()
-    con.close()
+    with closing(sqlite3.connect(f"file:{MARKET_DB}?mode=ro", uri=True)) as con, con:
+        con.execute("BEGIN")
+        df = pd.read_sql_query(
+            "SELECT symbol, day, open, high, low, close, volume FROM bars WHERE day >= ? ORDER BY day, symbol",
+            con,
+            params=(START_DATE,),
+        )
+        ca = con.execute("SELECT symbol, day FROM corporate_actions").fetchall()
     ca_set = {(str(s), str(d)) for s, d in ca}
 
     dates = pd.DatetimeIndex(sorted(df["day"].unique()))
@@ -415,6 +414,8 @@ def eval_portfolio(preds, dates, syms, arr, ca_set, oos_idx, weighting="EQUAL_WE
 
 
 def main():
+    import lightgbm as lgb
+    import xgboost as xgb
     t_start = time.perf_counter()
     dates, syms, arr, ca_set = load_panel()
     t_load = time.perf_counter() - t_start

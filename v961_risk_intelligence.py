@@ -20,7 +20,6 @@ from sklearn.metrics import roc_auc_score, average_precision_score
 from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import Pipeline
 from sklearn.linear_model import LogisticRegression
-import lightgbm as lgb
 
 from v960_alpha_ml_and_perf import (
     load_panel,
@@ -176,6 +175,7 @@ def compute_future_max_dd(O: np.ndarray, L: np.ndarray, C: np.ndarray, horizon: 
 
 
 def main() -> None:
+    import lightgbm as lgb
     t0 = time.perf_counter()
     dates, syms, arr, ca_set = load_panel()
     risk = compute_risk_components(dates, syms, arr, ca_set)

@@ -19,8 +19,6 @@ from sklearn.isotonic import IsotonicRegression
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import brier_score_loss, roc_auc_score
 
-import lightgbm as lgb
-import xgboost as xgb
 
 import v960_alpha_ml_and_perf as v60
 from v967_aligned_lab import bh_fdr, compute_aligned_labels, compute_rsi
@@ -108,6 +106,8 @@ def _ece(y_true: np.ndarray, y_prob: np.ndarray, n_bins: int = 10) -> float:
 
 
 def main() -> None:
+    import lightgbm as lgb
+    import xgboost as xgb
     t0 = time.time()
     dates_idx, syms, arr, ca_set = v60.load_panel()
     O, H, L, C, V = arr["O"], arr["H"], arr["L"], arr["C"], arr["V"]

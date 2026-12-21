@@ -1,0 +1,5 @@
+-r requirements-forward.txt
+# Used only to reproduce archived research and its integration tests.
+lightgbm==4.7.0
+xgboost-cpu==3.4.1
+PyYAML==6.0.5

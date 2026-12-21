@@ -22,10 +22,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-import lightgbm as lgb
 import numpy as np
 import pandas as pd
-import xgboost as xgb
 from scipy.stats import spearmanr
 from sklearn.ensemble import ExtraTreesClassifier, HistGradientBoostingClassifier, RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
@@ -218,6 +216,8 @@ def compute_rsi(C: np.ndarray, period: int) -> np.ndarray:
 
 
 def main() -> None:
+    import lightgbm as lgb
+    import xgboost as xgb
     t0 = time.time()
     dates_idx, syms, arr, ca_set = v60.load_panel()
     dates = [d.strftime("%Y-%m-%d") for d in dates_idx]
