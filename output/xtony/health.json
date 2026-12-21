@@ -1,18 +1,30 @@
 {
-  "as_of": "2026-12-18",
-  "checked_utc": "2026-12-19T17:08:40.227420+00:00",
-  "run_id": "50515038718",
+  "as_of": "2026-12-21",
+  "checked_utc": "2026-12-21T17:06:18.980079+00:00",
+  "run_id": "50853133885",
   "status": "PARTIAL",
   "warnings": [
+    "9 unavailable symbols",
     "sectors partial or failed",
-    "No dated external matches"
+    "No dated external matches",
+    "Partial macro data"
   ],
-  "fresh": 575,
-  "unavailable": [],
+  "fresh": 566,
+  "unavailable": [
+    "IHAAS.IS",
+    "GZNMI.IS",
+    "KAPLM.IS",
+    "BANVT.IS",
+    "ISATR.IS",
+    "ADEL.IS",
+    "ISVEA.IS",
+    "OZYSR.IS",
+    "LILAK.IS"
+  ],
   "requested": 575,
   "reference": {
     "status": "NO_USABLE_REFERENCE",
-    "day": "2026-12-18",
+    "day": "2026-12-21",
     "matched": 0,
     "mismatched": 0,
     "missing": 576,
@@ -21,10 +33,10 @@
   },
   "blocked": [],
   "accounts": 103,
-  "trades": 709,
-  "reference_trades": 9,
-  "radar_generated": "2026-12-19T17:08:11.162962+00:00",
-  "eligible": 7,
-  "coverage_ratio": 1.0,
+  "trades": 981,
+  "reference_trades": 12,
+  "radar_generated": "2026-12-21T17:05:46.143485+00:00",
+  "eligible": 6,
+  "coverage_ratio": 0.9843478260869565,
   "confirmed_sources": []
 }

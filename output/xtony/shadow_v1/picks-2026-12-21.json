@@ -1,0 +1,203 @@
+{
+  "version": "selection-v1",
+  "kind": "FORWARD_SHADOW",
+  "session": "2026-12-21",
+  "target": "2026-12-22",
+  "source_utc": "2026-12-21T17:05:46.143485+00:00",
+  "created": "2026-12-21T17:06:18.308665+00:00",
+  "inputs": [
+    {
+      "day": "2026-12-21",
+      "symbol": "ENERY.IS",
+      "BASE": 83.75,
+      "daily_excess": 0.04600729409615423,
+      "market": 0.007992733878292357,
+      "resilience": 52.61,
+      "relative": 70.01,
+      "trend": 67.7,
+      "risk": 66.32,
+      "liquidity": 74.83,
+      "volume": 83.61
+    },
+    {
+      "day": "2026-12-21",
+      "symbol": "HRKET.IS",
+      "BASE": 73.75,
+      "daily_excess": 0.02215799099205995,
+      "market": 0.007992733878292357,
+      "resilience": 49.59,
+      "relative": 84.39,
+      "trend": 81.14,
+      "risk": 52.3,
+      "liquidity": 65.58,
+      "volume": 25.06
+    },
+    {
+      "day": "2026-12-21",
+      "symbol": "AHGAZ.IS",
+      "BASE": 69.17,
+      "daily_excess": 0.05297178752731435,
+      "market": 0.007992733878292357,
+      "resilience": 49.38,
+      "relative": 69.04,
+      "trend": 39.75,
+      "risk": 67.19,
+      "liquidity": 58.39,
+      "volume": 60.88
+    },
+    {
+      "day": "2026-12-21",
+      "symbol": "DMRGD.IS",
+      "BASE": 58.33,
+      "daily_excess": 0.031637346319164816,
+      "market": 0.007992733878292357,
+      "resilience": 35.41,
+      "relative": 68.26,
+      "trend": 91.57,
+      "risk": 41.38,
+      "liquidity": 62.55,
+      "volume": 58.36
+    },
+    {
+      "day": "2026-12-21",
+      "symbol": "KLSYN.IS",
+      "BASE": 33.33,
+      "daily_excess": 0.006610884791785621,
+      "market": 0.007992733878292357,
+      "resilience": 31.69,
+      "relative": 29.63,
+      "trend": 68.4,
+      "risk": 66.68,
+      "liquidity": 2.08,
+      "volume": 100.0
+    },
+    {
+      "day": "2026-12-21",
+      "symbol": "KRGYO.IS",
+      "BASE": 31.67,
+      "daily_excess": 0.0033066904957377297,
+      "market": 0.007992733878292357,
+      "resilience": 33.29,
+      "relative": 37.19,
+      "trend": 67.03,
+      "risk": 53.64,
+      "liquidity": 31.03,
+      "volume": 13.52
+    }
+  ],
+  "model_hash": "f8086761bae00561b90faf1c78e507282f64588d9cc9b54f8ea41d65090ace7e",
+  "votes": {
+    "accounts": 103,
+    "active": 96,
+    "distinct": 16,
+    "by_symbol": {
+      "ENERY.IS": {
+        "raw": 66,
+        "distinct": 9
+      },
+      "HRKET.IS": {
+        "raw": 82,
+        "distinct": 8
+      },
+      "AHGAZ.IS": {
+        "raw": 52,
+        "distinct": 6
+      },
+      "DMRGD.IS": {
+        "raw": 42,
+        "distinct": 7
+      },
+      "KLSYN.IS": {
+        "raw": 24,
+        "distinct": 5
+      },
+      "KRGYO.IS": {
+        "raw": 7,
+        "distinct": 3
+      }
+    }
+  },
+  "context": {
+    "count": 6,
+    "matched": 0,
+    "mismatched": 0,
+    "missing": 6,
+    "rows": [],
+    "sectors": {}
+  },
+  "picks": {
+    "BASE": [
+      "ENERY.IS",
+      "HRKET.IS",
+      "AHGAZ.IS"
+    ],
+    "CONTEXT": [
+      "ENERY.IS",
+      "HRKET.IS",
+      "DMRGD.IS"
+    ],
+    "ADAPT": [
+      "ENERY.IS",
+      "HRKET.IS",
+      "AHGAZ.IS"
+    ],
+    "TAIL": [
+      "ENERY.IS",
+      "HRKET.IS",
+      "AHGAZ.IS"
+    ],
+    "SELECTIVE": [],
+    "DISTINCT": [
+      "ENERY.IS",
+      "HRKET.IS",
+      "DMRGD.IS"
+    ]
+  },
+  "forecasts": [
+    {
+      "symbol": "ENERY.IS",
+      "prob": 0.458099811101917,
+      "tail": 0.24138530006681028,
+      "prior": 0.4663615560640732,
+      "tail_prior": 0.18993135011441648
+    },
+    {
+      "symbol": "HRKET.IS",
+      "prob": 0.4405362705360752,
+      "tail": 0.2653794200322841,
+      "prior": 0.4663615560640732,
+      "tail_prior": 0.18993135011441648
+    },
+    {
+      "symbol": "AHGAZ.IS",
+      "prob": 0.38771980452437027,
+      "tail": 0.22633204281511934,
+      "prior": 0.4663615560640732,
+      "tail_prior": 0.18993135011441648
+    },
+    {
+      "symbol": "DMRGD.IS",
+      "prob": 0.38498948261355637,
+      "tail": 0.3620113713815007,
+      "prior": 0.4663615560640732,
+      "tail_prior": 0.18993135011441648
+    },
+    {
+      "symbol": "KLSYN.IS",
+      "prob": 0.2882103017021992,
+      "tail": 0.301751619072324,
+      "prior": 0.4663615560640732,
+      "tail_prior": 0.18993135011441648
+    },
+    {
+      "symbol": "KRGYO.IS",
+      "prob": 0.30957518889359503,
+      "tail": 0.25714770258886144,
+      "prior": 0.4663615560640732,
+      "tail_prior": 0.18993135011441648
+    }
+  ],
+  "regime": "UP",
+  "champion_promoted": 0,
+  "record_hash": "5032c4bace5303a3cbdfd6add6cd808b648cc2a117eca049bb25547b60c99df2"
+}

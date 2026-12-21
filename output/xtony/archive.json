@@ -2546,6 +2546,1267 @@
       ],
       "origin": "FIRST_VALID_REPORT",
       "evidence_complete": true
+    },
+    "2026-12-21": {
+      "eligible_count": 6,
+      "selection_audit": {
+        "weights": {
+          "daily_excess": 0.25,
+          "relative_20": 0.25,
+          "down_hit_rate": 0.25,
+          "down_excess": 0.15,
+          "volume_ratio": 0.1
+        },
+        "rejected": {
+          "down_hit_rate": 43,
+          "daily_excess": 71,
+          "relative_20": 127,
+          "not_positive_today": 309,
+          "not_fresh": 9,
+          "liquidity": 8,
+          "corporate_action_or_anomaly": 2
+        },
+        "single_gate": [
+          {
+            "symbol": "BIMAS.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.018565941101152283,
+            "daily_excess": 0.010573207222859926,
+            "relative_20": 0.08168002627550286,
+            "down_hit_rate": 0.09375,
+            "down_excess": 0.001016661029158747,
+            "volume_ratio": 0.6517518162671814
+          },
+          {
+            "symbol": "TUPRS.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.010071942446043147,
+            "daily_excess": 0.00207920856775079,
+            "relative_20": 0.08390971660481572,
+            "down_hit_rate": 0.25,
+            "down_excess": 0.0001230873632493551,
+            "volume_ratio": 0.8812316964309744
+          },
+          {
+            "symbol": "ENKAI.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.024265566059153754,
+            "daily_excess": 0.016272832180861396,
+            "relative_20": 0.03275141671022652,
+            "down_hit_rate": 0.15625,
+            "down_excess": 0.00043615022067361453,
+            "volume_ratio": 0.8683117267699254
+          },
+          {
+            "symbol": "PGSUS.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.02025020416242329,
+            "daily_excess": 0.012257470284130934,
+            "relative_20": 0.12459219634369956,
+            "down_hit_rate": 0.25,
+            "down_excess": 0.00764601363747382,
+            "volume_ratio": 1.1076246588378638
+          },
+          {
+            "symbol": "TOASO.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.01388888888888884,
+            "daily_excess": 0.005896155010596482,
+            "relative_20": 0.1604572174323564,
+            "down_hit_rate": 0.21875,
+            "down_excess": 0.00026500955574539076,
+            "volume_ratio": 0.7157463712210507
+          },
+          {
+            "symbol": "DOHOL.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.01920904734082196,
+            "daily_excess": 0.011216313462529603,
+            "relative_20": 0.15255601873160285,
+            "down_hit_rate": 0.1875,
+            "down_excess": 0.001361148235999813,
+            "volume_ratio": 1.6550924137844576
+          },
+          {
+            "symbol": "AGESA.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.019483682126354207,
+            "daily_excess": 0.01149094824806185,
+            "relative_20": 0.01659581556156886,
+            "down_hit_rate": 0.34375,
+            "down_excess": 0.004253226631168703,
+            "volume_ratio": 0.8007399951596128
+          },
+          {
+            "symbol": "LOGO.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.03923278221210946,
+            "daily_excess": 0.031240048333817105,
+            "relative_20": 0.05451094168367265,
+            "down_hit_rate": 0.28125,
+            "down_excess": 0.0016983769678163736,
+            "volume_ratio": 0.9632635622247403
+          },
+          {
+            "symbol": "NUHCM.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.013747776508086895,
+            "daily_excess": 0.005755042629794538,
+            "relative_20": 0.05073121982575879,
+            "down_hit_rate": 0.25,
+            "down_excess": 0.006139267607148485,
+            "volume_ratio": 0.8161855394130563
+          },
+          {
+            "symbol": "AVPGY.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.02689808502190938,
+            "daily_excess": 0.018905351143617022,
+            "relative_20": 0.04514832659376733,
+            "down_hit_rate": 0.3125,
+            "down_excess": 0.004292167036681914,
+            "volume_ratio": 0.5891835894498493
+          },
+          {
+            "symbol": "CLEBI.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.02986279257465707,
+            "daily_excess": 0.021870058696364714,
+            "relative_20": 0.020560396061250596,
+            "down_hit_rate": 0.28125,
+            "down_excess": 0.0025787438680969707,
+            "volume_ratio": 2.193035348928297
+          },
+          {
+            "symbol": "DOCO.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.01822280668795795,
+            "daily_excess": 0.010230072809665591,
+            "relative_20": 0.0811186480242736,
+            "down_hit_rate": 0.375,
+            "down_excess": 0.01568805355785117,
+            "volume_ratio": 0.8837602892530194
+          },
+          {
+            "symbol": "MOBTL.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.04357799344086444,
+            "daily_excess": 0.03558525956257208,
+            "relative_20": 0.046553461544358576,
+            "down_hit_rate": 0.4375,
+            "down_excess": 0.0031668969956840896,
+            "volume_ratio": 1.1586198473471212
+          },
+          {
+            "symbol": "CITAS.IS",
+            "gate": "relative_20",
+            "daily_return": 0.039895045162811726,
+            "daily_excess": 0.03190231128451937,
+            "relative_20": -0.07717034257105948,
+            "down_hit_rate": 0.53125,
+            "down_excess": 0.016629188980641613,
+            "volume_ratio": 0.7350137600650393
+          },
+          {
+            "symbol": "KRONT.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.057338250366344434,
+            "daily_excess": 0.04934551648805208,
+            "relative_20": 0.2743406875554806,
+            "down_hit_rate": 0.21875,
+            "down_excess": 0.0006206827969982738,
+            "volume_ratio": 1.3455451567993713
+          },
+          {
+            "symbol": "FRIGO.IS",
+            "gate": "relative_20",
+            "daily_return": 0.021052674507501035,
+            "daily_excess": 0.013059940629208677,
+            "relative_20": -0.1410165081414082,
+            "down_hit_rate": 0.5625,
+            "down_excess": 0.013205618146150584,
+            "volume_ratio": 0.8058691804145627
+          },
+          {
+            "symbol": "TATGD.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.029160727964138156,
+            "daily_excess": 0.021167994085845798,
+            "relative_20": 0.06454696129767679,
+            "down_hit_rate": 0.21875,
+            "down_excess": 0.0001690183842387727,
+            "volume_ratio": 1.7288266076101502
+          },
+          {
+            "symbol": "SSAAT.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.026601031321296542,
+            "daily_excess": 0.018608297443004185,
+            "relative_20": 0.02818976823113606,
+            "down_hit_rate": 0.3125,
+            "down_excess": 0.0021335242245630014,
+            "volume_ratio": 0.5675571541765856
+          },
+          {
+            "symbol": "AKENR.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.017699097617354553,
+            "daily_excess": 0.009706363739062196,
+            "relative_20": 0.15442254938512168,
+            "down_hit_rate": 0.25,
+            "down_excess": 0.004729949488516596,
+            "volume_ratio": 0.5305566433527591
+          },
+          {
+            "symbol": "EGEGY.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.0898332470460721,
+            "daily_excess": 0.08184051316777974,
+            "relative_20": 0.12801105233268384,
+            "down_hit_rate": 0.4375,
+            "down_excess": 0.012793816733876383,
+            "volume_ratio": 0.6828695310150289
+          },
+          {
+            "symbol": "AAGYO.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.03813559093729224,
+            "daily_excess": 0.030142857058999883,
+            "relative_20": 0.01576977235876087,
+            "down_hit_rate": 0.21875,
+            "down_excess": 0.0022672339940077862,
+            "volume_ratio": 1.9396244437672014
+          },
+          {
+            "symbol": "PCILT.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.033547416536480856,
+            "daily_excess": 0.0255546826581885,
+            "relative_20": 0.08522051274544706,
+            "down_hit_rate": 0.3125,
+            "down_excess": 0.0026334645108977567,
+            "volume_ratio": 0.9768007896690473
+          },
+          {
+            "symbol": "RUZYE.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.098739446973106,
+            "daily_excess": 0.09074671309481364,
+            "relative_20": 0.4779775345234225,
+            "down_hit_rate": 0.34375,
+            "down_excess": 0.006531441634441713,
+            "volume_ratio": 1.4005666365933755
+          },
+          {
+            "symbol": "SANFM.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.011254047270509604,
+            "daily_excess": 0.0032613133922172466,
+            "relative_20": 0.2339097321877297,
+            "down_hit_rate": 0.375,
+            "down_excess": 0.0016236230272883984,
+            "volume_ratio": 1.1776479545548877
+          },
+          {
+            "symbol": "RTALB.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.09663855865357229,
+            "daily_excess": 0.08864582477527994,
+            "relative_20": 0.4113871191955236,
+            "down_hit_rate": 0.40625,
+            "down_excess": 0.010943537948724599,
+            "volume_ratio": 0.6473239475284768
+          },
+          {
+            "symbol": "KRPLS.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.03493454837273591,
+            "daily_excess": 0.02694181449444355,
+            "relative_20": 0.1738437034599738,
+            "down_hit_rate": 0.375,
+            "down_excess": 0.001069584049147039,
+            "volume_ratio": 1.08745988424244
+          },
+          {
+            "symbol": "FLAP.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.037037001061669184,
+            "daily_excess": 0.029044267183376826,
+            "relative_20": 0.09861560079104104,
+            "down_hit_rate": 0.25,
+            "down_excess": 0.004597377709757346,
+            "volume_ratio": 3.1334438115132937
+          },
+          {
+            "symbol": "MHRGY.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.042056032596943016,
+            "daily_excess": 0.03406329871865066,
+            "relative_20": 0.31234106357952496,
+            "down_hit_rate": 0.4375,
+            "down_excess": 0.009848631115818116,
+            "volume_ratio": 0.7681569664005287
+          },
+          {
+            "symbol": "ANGEN.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.09859156926515067,
+            "daily_excess": 0.09059883538685831,
+            "relative_20": 0.25414782978512584,
+            "down_hit_rate": 0.28125,
+            "down_excess": 0.0013270798745098865,
+            "volume_ratio": 0.3255771634173801
+          },
+          {
+            "symbol": "PSDTC.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.0165184391780564,
+            "daily_excess": 0.008525705299764041,
+            "relative_20": 0.00765743391415552,
+            "down_hit_rate": 0.375,
+            "down_excess": 0.004303772401173526,
+            "volume_ratio": 1.3959890914655475
+          }
+        ],
+        "below_cap": []
+      },
+      "session": "2026-12-21",
+      "generated_utc": "2026-12-21T17:05:46.143485+00:00",
+      "status": "CANDIDATES",
+      "regime": "UP",
+      "market_return": 0.007992733878292357,
+      "fresh_equities": 566,
+      "requested": 575,
+      "rules": {
+        "min_daily_return": 0.0,
+        "min_relative_20": 0.0,
+        "min_median_turnover_try": 10000000,
+        "min_down_sessions": 10,
+        "min_down_hit_rate": 0.45,
+        "lookback": 60,
+        "max_candidates": 15,
+        "max_abs_adjusted_move": 0.25,
+        "round_trip_cost_bps": 20
+      },
+      "candidates": [
+        {
+          "daily_return": 0.054000027974446585,
+          "daily_excess": 0.04600729409615423,
+          "relative_20": 0.10771929050227724,
+          "momentum_20": 0.10714290723079478,
+          "down_hit_rate": 0.59375,
+          "down_sessions": 32,
+          "down_excess": 0.009009715762684913,
+          "median_turnover_try": 313796586.5291381,
+          "volume_ratio": 1.7541627700232425,
+          "close_try": 15.8100004196167,
+          "bars_available": 62,
+          "symbol": "ENERY.IS",
+          "reference_matched": false,
+          "score_points": {
+            "daily_excess": 20.833333,
+            "relative_20": 16.666667,
+            "down_hit_rate": 22.916667,
+            "down_excess": 15.0,
+            "volume_ratio": 8.333333
+          },
+          "score": 83.75,
+          "reasons": [
+            "Pozitif günlük getiri",
+            "Günlük ve 20 seans göreli güç",
+            "Geçmiş düşüş seanslarında dayanıklılık",
+            "Medyan işlem cirosu eşiği"
+          ],
+          "diagnostics": {
+            "as_of": "2026-12-21",
+            "matrix": {
+              "families": [
+                {
+                  "family": "Trend",
+                  "vote": 1,
+                  "checks": {
+                    "Fiyat / SMA50": 1,
+                    "EMA20 / EMA50": 1,
+                    "Supertrend": -1
+                  },
+                  "available": 3
+                },
+                {
+                  "family": "Momentum",
+                  "vote": 1,
+                  "checks": {
+                    "RSI14 / 50": 1,
+                    "MACD histogram": -1,
+                    "ROC10": 1
+                  },
+                  "available": 3
+                },
+                {
+                  "family": "Hacim / akış",
+                  "vote": 1,
+                  "checks": {
+                    "CMF20": 1,
+                    "OBV 5 bar eğimi": -1,
+                    "MFI14 / 50": 1
+                  },
+                  "available": 3
+                },
+                {
+                  "family": "Fiyat yapısı",
+                  "vote": 1,
+                  "checks": {
+                    "20 günlük orta bant": 1,
+                    "Ichimoku Tenkan / Kijun": 1
+                  },
+                  "available": 2
+                }
+              ],
+              "positive": 4,
+              "negative": 0,
+              "neutral": 0,
+              "available": 4,
+              "agreement": 1.0,
+              "note": "Equal group votes, not independent statistical evidence. Correlated indicators are grouped; price structure and trend may still overlap."
+            },
+            "levels": {
+              "support": [
+                {
+                  "price": 14.849999904632568,
+                  "touches": 2,
+                  "distance_pct": -6.07210935803002
+                },
+                {
+                  "price": 14.529999732971191,
+                  "touches": 1,
+                  "distance_pct": -8.09614581070669
+                },
+                {
+                  "price": 14.289999961853027,
+                  "touches": 2,
+                  "distance_pct": -9.614170888178396
+                }
+              ],
+              "resistance": [],
+              "atr": 0.42970406470389944,
+              "note": "Confirmed pivot clusters within 0.5 ATR, adjusted price; not stop/target recommendations."
+            },
+            "patterns": [
+              "Inside bar",
+              "Çift dip, boyun çizgisi üstünde"
+            ],
+            "risk": {
+              "20": {
+                "observations": 20,
+                "beta": 0.25624637313422893,
+                "correlation": 0.152913136787444,
+                "down_beta": null,
+                "annual_vol": 0.37624184032605856,
+                "down_observations": 9
+              },
+              "60": {
+                "observations": 60,
+                "beta": 0.8246089081759498,
+                "correlation": 0.49434564236754625,
+                "down_beta": 1.2289234189555727,
+                "annual_vol": 0.4404703464155713,
+                "down_observations": 32
+              },
+              "120": {
+                "observations": 120,
+                "beta": 0.6599062334523903,
+                "correlation": 0.3515362932574095,
+                "down_beta": 0.8593707301940139,
+                "annual_vol": 0.4589713942961023,
+                "down_observations": 65
+              }
+            },
+            "summary": [
+              "4/4 ölçülebilen gösterge ailesi pozitif; 0 negatif.",
+              "Tespit edilen geometriler: Inside bar, Çift dip, boyun çizgisi üstünde.",
+              "En yakın geçmiş destek kümesi 14.85.",
+              "60 seans beta 0.82; bu geçmiş duyarlılık ölçüsüdür."
+            ],
+            "method": "Rule-based descriptive summary; no LLM, probability, target or order. Does not affect XTONY ranking."
+          }
+        },
+        {
+          "daily_return": 0.030150724870352308,
+          "daily_excess": 0.02215799099205995,
+          "relative_20": 0.23924707073670115,
+          "momentum_20": 0.2386706874652187,
+          "down_hit_rate": 0.59375,
+          "down_sessions": 32,
+          "down_excess": 0.00685082313777665,
+          "median_turnover_try": 204973378.5,
+          "volume_ratio": 0.8758499383269267,
+          "close_try": 8.199999809265137,
+          "bars_available": 62,
+          "symbol": "HRKET.IS",
+          "reference_matched": false,
+          "score_points": {
+            "daily_excess": 12.5,
+            "relative_20": 25.0,
+            "down_hit_rate": 22.916667,
+            "down_excess": 10.0,
+            "volume_ratio": 3.333333
+          },
+          "score": 73.75,
+          "reasons": [
+            "Pozitif günlük getiri",
+            "Günlük ve 20 seans göreli güç",
+            "Geçmiş düşüş seanslarında dayanıklılık",
+            "Medyan işlem cirosu eşiği"
+          ],
+          "diagnostics": {
+            "as_of": "2026-12-21",
+            "matrix": {
+              "families": [
+                {
+                  "family": "Trend",
+                  "vote": 1,
+                  "checks": {
+                    "Fiyat / SMA50": 1,
+                    "EMA20 / EMA50": 1,
+                    "Supertrend": 1
+                  },
+                  "available": 3
+                },
+                {
+                  "family": "Momentum",
+                  "vote": 1,
+                  "checks": {
+                    "RSI14 / 50": 1,
+                    "MACD histogram": 1,
+                    "ROC10": 1
+                  },
+                  "available": 3
+                },
+                {
+                  "family": "Hacim / akış",
+                  "vote": 1,
+                  "checks": {
+                    "CMF20": 1,
+                    "OBV 5 bar eğimi": 1,
+                    "MFI14 / 50": 1
+                  },
+                  "available": 3
+                },
+                {
+                  "family": "Fiyat yapısı",
+                  "vote": 1,
+                  "checks": {
+                    "20 günlük orta bant": 1,
+                    "Ichimoku Tenkan / Kijun": 1
+                  },
+                  "available": 2
+                }
+              ],
+              "positive": 4,
+              "negative": 0,
+              "neutral": 0,
+              "available": 4,
+              "agreement": 1.0,
+              "note": "Equal group votes, not independent statistical evidence. Correlated indicators are grouped; price structure and trend may still overlap."
+            },
+            "levels": {
+              "support": [
+                {
+                  "price": 8.079999923706055,
+                  "touches": 1,
+                  "distance_pct": -1.4634132725648952
+                },
+                {
+                  "price": 7.754999876022339,
+                  "touches": 2,
+                  "distance_pct": -5.426828580410392
+                },
+                {
+                  "price": 7.409047444661458,
+                  "touches": 3,
+                  "distance_pct": -9.645760768311062
+                }
+              ],
+              "resistance": [
+                {
+                  "price": 8.494999885559082,
+                  "touches": 2,
+                  "distance_pct": 3.5975619897042677
+                },
+                {
+                  "price": 10.430000305175781,
+                  "touches": 1,
+                  "distance_pct": 27.195128631478482
+                }
+              ],
+              "atr": 0.5397217034502897,
+              "note": "Confirmed pivot clusters within 0.5 ATR, adjusted price; not stop/target recommendations."
+            },
+            "patterns": [
+              "20 seans zirve kırılımı"
+            ],
+            "risk": {
+              "20": {
+                "observations": 20,
+                "beta": -0.11451234472243343,
+                "correlation": -0.0374835750380462,
+                "down_beta": null,
+                "annual_vol": 0.6859073582499742,
+                "down_observations": 9
+              },
+              "60": {
+                "observations": 60,
+                "beta": 0.7058502771600224,
+                "correlation": 0.2249259436226019,
+                "down_beta": 0.775286695987429,
+                "annual_vol": 0.8286524189479496,
+                "down_observations": 32
+              },
+              "120": {
+                "observations": 120,
+                "beta": 0.4933915521714895,
+                "correlation": 0.16535898709363775,
+                "down_beta": 0.34282760012789726,
+                "annual_vol": 0.7295204370708509,
+                "down_observations": 65
+              }
+            },
+            "summary": [
+              "4/4 ölçülebilen gösterge ailesi pozitif; 0 negatif.",
+              "Tespit edilen geometriler: 20 seans zirve kırılımı.",
+              "En yakın geçmiş destek kümesi 8.08.",
+              "En yakın geçmiş direnç kümesi 8.49.",
+              "60 seans beta 0.71; bu geçmiş duyarlılık ölçüsüdür."
+            ],
+            "method": "Rule-based descriptive summary; no LLM, probability, target or order. Does not affect XTONY ranking."
+          }
+        },
+        {
+          "daily_return": 0.06096452140560671,
+          "daily_excess": 0.05297178752731435,
+          "relative_20": 0.10474299161289924,
+          "momentum_20": 0.10416660834141678,
+          "down_hit_rate": 0.5625,
+          "down_sessions": 32,
+          "down_excess": 0.008483702963554385,
+          "median_turnover_try": 147141286.7735405,
+          "volume_ratio": 1.4132148472570156,
+          "close_try": 46.63999938964844,
+          "bars_available": 62,
+          "symbol": "AHGAZ.IS",
+          "reference_matched": false,
+          "score_points": {
+            "daily_excess": 25.0,
+            "relative_20": 8.333333,
+            "down_hit_rate": 16.666667,
+            "down_excess": 12.5,
+            "volume_ratio": 6.666667
+          },
+          "score": 69.17,
+          "reasons": [
+            "Pozitif günlük getiri",
+            "Günlük ve 20 seans göreli güç",
+            "Geçmiş düşüş seanslarında dayanıklılık",
+            "Medyan işlem cirosu eşiği"
+          ],
+          "diagnostics": {
+            "as_of": "2026-12-21",
+            "matrix": {
+              "families": [
+                {
+                  "family": "Trend",
+                  "vote": 1,
+                  "checks": {
+                    "Fiyat / SMA50": 1,
+                    "EMA20 / EMA50": 1,
+                    "Supertrend": -1
+                  },
+                  "available": 3
+                },
+                {
+                  "family": "Momentum",
+                  "vote": 1,
+                  "checks": {
+                    "RSI14 / 50": 1,
+                    "MACD histogram": -1,
+                    "ROC10": 1
+                  },
+                  "available": 3
+                },
+                {
+                  "family": "Hacim / akış",
+                  "vote": -1,
+                  "checks": {
+                    "CMF20": -1,
+                    "OBV 5 bar eğimi": -1,
+                    "MFI14 / 50": 1
+                  },
+                  "available": 3
+                },
+                {
+                  "family": "Fiyat yapısı",
+                  "vote": 1,
+                  "checks": {
+                    "20 günlük orta bant": 1,
+                    "Ichimoku Tenkan / Kijun": 1
+                  },
+                  "available": 2
+                }
+              ],
+              "positive": 3,
+              "negative": 1,
+              "neutral": 0,
+              "available": 4,
+              "agreement": 0.5,
+              "note": "Equal group votes, not independent statistical evidence. Correlated indicators are grouped; price structure and trend may still overlap."
+            },
+            "levels": {
+              "support": [
+                {
+                  "price": 45.540000915527344,
+                  "touches": 1,
+                  "distance_pct": -2.358487325291936
+                },
+                {
+                  "price": 44.709999084472656,
+                  "touches": 2,
+                  "distance_pct": -4.138079610704581
+                },
+                {
+                  "price": 42.439998626708984,
+                  "touches": 1,
+                  "distance_pct": -9.00514755124895
+                }
+              ],
+              "resistance": [
+                {
+                  "price": 46.864999771118164,
+                  "touches": 4,
+                  "distance_pct": 0.48241934908701545
+                },
+                {
+                  "price": 48.04999923706055,
+                  "touches": 2,
+                  "distance_pct": 3.0231558015951787
+                },
+                {
+                  "price": 49.060001373291016,
+                  "touches": 1,
+                  "distance_pct": 5.188683566277419
+                }
+              ],
+              "atr": 1.5586719203246135,
+              "note": "Confirmed pivot clusters within 0.5 ATR, adjusted price; not stop/target recommendations."
+            },
+            "patterns": [
+              "Inside bar"
+            ],
+            "risk": {
+              "20": {
+                "observations": 20,
+                "beta": 0.20680136929825044,
+                "correlation": 0.09848135582460392,
+                "down_beta": null,
+                "annual_vol": 0.4714694438401114,
+                "down_observations": 9
+              },
+              "60": {
+                "observations": 60,
+                "beta": 0.6223262647015794,
+                "correlation": 0.37459009205960686,
+                "down_beta": 0.739856625813559,
+                "annual_vol": 0.43869350877038904,
+                "down_observations": 32
+              },
+              "120": {
+                "observations": 120,
+                "beta": 0.5723482747103136,
+                "correlation": 0.34101735914688386,
+                "down_beta": 0.773493561219519,
+                "annual_vol": 0.4103528444184597,
+                "down_observations": 65
+              }
+            },
+            "summary": [
+              "3/4 ölçülebilen gösterge ailesi pozitif; 1 negatif.",
+              "Tespit edilen geometriler: Inside bar.",
+              "En yakın geçmiş destek kümesi 45.54.",
+              "En yakın geçmiş direnç kümesi 46.86.",
+              "60 seans beta 0.62; bu geçmiş duyarlılık ölçüsüdür."
+            ],
+            "method": "Rule-based descriptive summary; no LLM, probability, target or order. Does not affect XTONY ranking."
+          }
+        },
+        {
+          "daily_return": 0.039630080197457174,
+          "daily_excess": 0.031637346319164816,
+          "relative_20": 0.12486208120849418,
+          "momentum_20": 0.12428569793701172,
+          "down_hit_rate": 0.46875,
+          "down_sessions": 32,
+          "down_excess": 0.0038619221007226354,
+          "median_turnover_try": 178210474.4166155,
+          "volume_ratio": 1.3753642321473327,
+          "close_try": 7.869999885559082,
+          "bars_available": 62,
+          "symbol": "DMRGD.IS",
+          "reference_matched": false,
+          "score_points": {
+            "daily_excess": 16.666667,
+            "relative_20": 20.833333,
+            "down_hit_rate": 8.333333,
+            "down_excess": 7.5,
+            "volume_ratio": 5.0
+          },
+          "score": 58.33,
+          "reasons": [
+            "Pozitif günlük getiri",
+            "Günlük ve 20 seans göreli güç",
+            "Geçmiş düşüş seanslarında dayanıklılık",
+            "Medyan işlem cirosu eşiği"
+          ],
+          "diagnostics": {
+            "as_of": "2026-12-21",
+            "matrix": {
+              "families": [
+                {
+                  "family": "Trend",
+                  "vote": 1,
+                  "checks": {
+                    "Fiyat / SMA50": 1,
+                    "EMA20 / EMA50": -1,
+                    "Supertrend": 1
+                  },
+                  "available": 3
+                },
+                {
+                  "family": "Momentum",
+                  "vote": 1,
+                  "checks": {
+                    "RSI14 / 50": 1,
+                    "MACD histogram": 1,
+                    "ROC10": 1
+                  },
+                  "available": 3
+                },
+                {
+                  "family": "Hacim / akış",
+                  "vote": 1,
+                  "checks": {
+                    "CMF20": 1,
+                    "OBV 5 bar eğimi": 1,
+                    "MFI14 / 50": 1
+                  },
+                  "available": 3
+                },
+                {
+                  "family": "Fiyat yapısı",
+                  "vote": 1,
+                  "checks": {
+                    "20 günlük orta bant": 1,
+                    "Ichimoku Tenkan / Kijun": 1
+                  },
+                  "available": 2
+                }
+              ],
+              "positive": 4,
+              "negative": 0,
+              "neutral": 0,
+              "available": 4,
+              "agreement": 1.0,
+              "note": "Equal group votes, not independent statistical evidence. Correlated indicators are grouped; price structure and trend may still overlap."
+            },
+            "levels": {
+              "support": [
+                {
+                  "price": 7.453333377838135,
+                  "touches": 3,
+                  "distance_pct": -5.29436485107836
+                },
+                {
+                  "price": 6.879999955495198,
+                  "touches": 3,
+                  "distance_pct": -12.57941479618655
+                },
+                {
+                  "price": 6.435000061988831,
+                  "touches": 4,
+                  "distance_pct": -18.23379726095523
+                }
+              ],
+              "resistance": [
+                {
+                  "price": 7.945000052452087,
+                  "touches": 4,
+                  "distance_pct": 0.9529881573521415
+                },
+                {
+                  "price": 8.949999809265137,
+                  "touches": 1,
+                  "distance_pct": 13.722997959476224
+                },
+                {
+                  "price": 10.0,
+                  "touches": 1,
+                  "distance_pct": 27.064804897257044
+                }
+              ],
+              "atr": 0.5442118781849663,
+              "note": "Confirmed pivot clusters within 0.5 ATR, adjusted price; not stop/target recommendations."
+            },
+            "patterns": [
+              "20 seans zirve kırılımı"
+            ],
+            "risk": {
+              "20": {
+                "observations": 20,
+                "beta": 1.6045608792233563,
+                "correlation": 0.42969511788257164,
+                "down_beta": null,
+                "annual_vol": 0.8383974337017348,
+                "down_observations": 9
+              },
+              "60": {
+                "observations": 60,
+                "beta": 0.7757908138348147,
+                "correlation": 0.22852725480965805,
+                "down_beta": 0.9633851630768314,
+                "annual_vol": 0.8964085580754451,
+                "down_observations": 32
+              },
+              "120": {
+                "observations": 120,
+                "beta": 0.7053149421515935,
+                "correlation": 0.22987265101949514,
+                "down_beta": 0.3506625272865006,
+                "annual_vol": 0.7501866599584432,
+                "down_observations": 65
+              }
+            },
+            "summary": [
+              "4/4 ölçülebilen gösterge ailesi pozitif; 0 negatif.",
+              "Tespit edilen geometriler: 20 seans zirve kırılımı.",
+              "En yakın geçmiş destek kümesi 7.45.",
+              "En yakın geçmiş direnç kümesi 7.95.",
+              "60 seans beta 0.78; bu geçmiş duyarlılık ölçüsüdür."
+            ],
+            "method": "Rule-based descriptive summary; no LLM, probability, target or order. Does not affect XTONY ranking."
+          }
+        },
+        {
+          "daily_return": 0.014603618670077978,
+          "daily_excess": 0.006610884791785621,
+          "relative_20": 0.073370482047175,
+          "momentum_20": 0.07279409877569254,
+          "down_hit_rate": 0.46875,
+          "down_sessions": 32,
+          "down_excess": 0.001203958701450375,
+          "median_turnover_try": 11004607.035457611,
+          "volume_ratio": 2.8159124897732113,
+          "close_try": 14.59000015258789,
+          "bars_available": 62,
+          "symbol": "KLSYN.IS",
+          "reference_matched": false,
+          "score_points": {
+            "daily_excess": 8.333333,
+            "relative_20": 4.166667,
+            "down_hit_rate": 8.333333,
+            "down_excess": 2.5,
+            "volume_ratio": 10.0
+          },
+          "score": 33.33,
+          "reasons": [
+            "Pozitif günlük getiri",
+            "Günlük ve 20 seans göreli güç",
+            "Geçmiş düşüş seanslarında dayanıklılık",
+            "Medyan işlem cirosu eşiği"
+          ],
+          "diagnostics": {
+            "as_of": "2026-12-21",
+            "matrix": {
+              "families": [
+                {
+                  "family": "Trend",
+                  "vote": 1,
+                  "checks": {
+                    "Fiyat / SMA50": 1,
+                    "EMA20 / EMA50": -1,
+                    "Supertrend": 1
+                  },
+                  "available": 3
+                },
+                {
+                  "family": "Momentum",
+                  "vote": 1,
+                  "checks": {
+                    "RSI14 / 50": 1,
+                    "MACD histogram": 1,
+                    "ROC10": 1
+                  },
+                  "available": 3
+                },
+                {
+                  "family": "Hacim / akış",
+                  "vote": 1,
+                  "checks": {
+                    "CMF20": -1,
+                    "OBV 5 bar eğimi": 1,
+                    "MFI14 / 50": 1
+                  },
+                  "available": 3
+                },
+                {
+                  "family": "Fiyat yapısı",
+                  "vote": 0,
+                  "checks": {
+                    "20 günlük orta bant": 1,
+                    "Ichimoku Tenkan / Kijun": -1
+                  },
+                  "available": 2
+                }
+              ],
+              "positive": 3,
+              "negative": 0,
+              "neutral": 1,
+              "available": 4,
+              "agreement": 0.75,
+              "note": "Equal group votes, not independent statistical evidence. Correlated indicators are grouped; price structure and trend may still overlap."
+            },
+            "levels": {
+              "support": [
+                {
+                  "price": 13.795000076293945,
+                  "touches": 2,
+                  "distance_pct": -5.448938094444999
+                },
+                {
+                  "price": 13.460000038146973,
+                  "touches": 4,
+                  "distance_pct": -7.745031546421776
+                },
+                {
+                  "price": 12.913999938964844,
+                  "touches": 5,
+                  "distance_pct": -11.487321426283659
+                }
+              ],
+              "resistance": [
+                {
+                  "price": 14.913333415985107,
+                  "touches": 6,
+                  "distance_pct": 2.216129266728384
+                },
+                {
+                  "price": 15.390000343322754,
+                  "touches": 1,
+                  "distance_pct": 5.4832089264438055
+                },
+                {
+                  "price": 15.944999694824219,
+                  "touches": 2,
+                  "distance_pct": 9.28717976741067
+                }
+              ],
+              "atr": 0.571113831474039,
+              "note": "Confirmed pivot clusters within 0.5 ATR, adjusted price; not stop/target recommendations."
+            },
+            "patterns": [
+              "Doji"
+            ],
+            "risk": {
+              "20": {
+                "observations": 20,
+                "beta": 0.5759972679806902,
+                "correlation": 0.3942836554211256,
+                "down_beta": null,
+                "annual_vol": 0.32799393216749284,
+                "down_observations": 9
+              },
+              "60": {
+                "observations": 60,
+                "beta": 0.9016289831772989,
+                "correlation": 0.47283595049268645,
+                "down_beta": -0.19003443593503455,
+                "annual_vol": 0.503520015075231,
+                "down_observations": 32
+              },
+              "120": {
+                "observations": 120,
+                "beta": 0.8478666362466923,
+                "correlation": 0.40124314272345496,
+                "down_beta": 0.8594374041510169,
+                "annual_vol": 0.5166464857729797,
+                "down_observations": 65
+              }
+            },
+            "summary": [
+              "3/4 ölçülebilen gösterge ailesi pozitif; 0 negatif.",
+              "Tespit edilen geometriler: Doji.",
+              "En yakın geçmiş destek kümesi 13.80.",
+              "En yakın geçmiş direnç kümesi 14.91.",
+              "60 seans beta 0.90; bu geçmiş duyarlılık ölçüsüdür."
+            ],
+            "method": "Rule-based descriptive summary; no LLM, probability, target or order. Does not affect XTONY ranking."
+          }
+        },
+        {
+          "daily_return": 0.011299424374030087,
+          "daily_excess": 0.0033066904957377297,
+          "relative_20": 0.10551462807658818,
+          "momentum_20": 0.10493824480510572,
+          "down_hit_rate": 0.46875,
+          "down_sessions": 32,
+          "down_excess": 0.0023501698867523617,
+          "median_turnover_try": 41742518.76505661,
+          "volume_ratio": 0.7028489393565551,
+          "close_try": 3.5799999237060547,
+          "bars_available": 62,
+          "symbol": "KRGYO.IS",
+          "reference_matched": false,
+          "score_points": {
+            "daily_excess": 4.166667,
+            "relative_20": 12.5,
+            "down_hit_rate": 8.333333,
+            "down_excess": 5.0,
+            "volume_ratio": 1.666667
+          },
+          "score": 31.67,
+          "reasons": [
+            "Pozitif günlük getiri",
+            "Günlük ve 20 seans göreli güç",
+            "Geçmiş düşüş seanslarında dayanıklılık",
+            "Medyan işlem cirosu eşiği"
+          ],
+          "diagnostics": {
+            "as_of": "2026-12-21",
+            "matrix": {
+              "families": [
+                {
+                  "family": "Trend",
+                  "vote": 1,
+                  "checks": {
+                    "Fiyat / SMA50": 1,
+                    "EMA20 / EMA50": 1,
+                    "Supertrend": -1
+                  },
+                  "available": 3
+                },
+                {
+                  "family": "Momentum",
+                  "vote": 1,
+                  "checks": {
+                    "RSI14 / 50": 1,
+                    "MACD histogram": 1,
+                    "ROC10": 1
+                  },
+                  "available": 3
+                },
+                {
+                  "family": "Hacim / akış",
+                  "vote": 1,
+                  "checks": {
+                    "CMF20": 1,
+                    "OBV 5 bar eğimi": 1,
+                    "MFI14 / 50": 1
+                  },
+                  "available": 3
+                },
+                {
+                  "family": "Fiyat yapısı",
+                  "vote": 0,
+                  "checks": {
+                    "20 günlük orta bant": 1,
+                    "Ichimoku Tenkan / Kijun": -1
+                  },
+                  "available": 2
+                }
+              ],
+              "positive": 3,
+              "negative": 0,
+              "neutral": 1,
+              "available": 4,
+              "agreement": 0.75,
+              "note": "Equal group votes, not independent statistical evidence. Correlated indicators are grouped; price structure and trend may still overlap."
+            },
+            "levels": {
+              "support": [
+                {
+                  "price": 3.509999990463257,
+                  "touches": 1,
+                  "distance_pct": -1.955305439513333
+                },
+                {
+                  "price": 3.4100000858306885,
+                  "touches": 1,
+                  "distance_pct": -4.748598924532388
+                },
+                {
+                  "price": 3.272499978542328,
+                  "touches": 4,
+                  "distance_pct": -8.589384126170586
+                }
+              ],
+              "resistance": [
+                {
+                  "price": 3.5999999046325684,
+                  "touches": 1,
+                  "distance_pct": 0.5586586970037999
+                },
+                {
+                  "price": 3.787499964237213,
+                  "touches": 4,
+                  "distance_pct": 5.796090641151519
+                },
+                {
+                  "price": 4.0,
+                  "touches": 1,
+                  "distance_pct": 11.731845956554011
+                }
+              ],
+              "atr": 0.17878352596624725,
+              "note": "Confirmed pivot clusters within 0.5 ATR, adjusted price; not stop/target recommendations."
+            },
+            "patterns": [
+              "Çift dip, boyun çizgisi üstünde"
+            ],
+            "risk": {
+              "20": {
+                "observations": 20,
+                "beta": 0.7743628398346478,
+                "correlation": 0.46096555494287045,
+                "down_beta": null,
+                "annual_vol": 0.37716396223684434,
+                "down_observations": 9
+              },
+              "60": {
+                "observations": 60,
+                "beta": 1.2285790408609167,
+                "correlation": 0.47159500717675273,
+                "down_beta": 0.8891715706497499,
+                "annual_vol": 0.6879126054378324,
+                "down_observations": 32
+              },
+              "120": {
+                "observations": 120,
+                "beta": 0.8811000155654612,
+                "correlation": 0.3286979650954019,
+                "down_beta": 0.9512181566321182,
+                "annual_vol": 0.6553929274476362,
+                "down_observations": 65
+              }
+            },
+            "summary": [
+              "3/4 ölçülebilen gösterge ailesi pozitif; 0 negatif.",
+              "Tespit edilen geometriler: Çift dip, boyun çizgisi üstünde.",
+              "En yakın geçmiş destek kümesi 3.51.",
+              "En yakın geçmiş direnç kümesi 3.60.",
+              "60 seans beta 1.23; bu geçmiş duyarlılık ölçüsüdür."
+            ],
+            "method": "Rule-based descriptive summary; no LLM, probability, target or order. Does not affect XTONY ranking."
+          }
+        }
+      ],
+      "origin": "FIRST_VALID_REPORT",
+      "evidence_complete": true
     }
   },
   "replay": {
@@ -3306,8 +4567,381 @@
       "evidence_complete": true
     },
     "2026-12-14": {
+      "eligible_count": 4,
+      "selection_audit": {
+        "weights": {
+          "daily_excess": 0.25,
+          "relative_20": 0.25,
+          "down_hit_rate": 0.25,
+          "down_excess": 0.15,
+          "volume_ratio": 0.1
+        },
+        "rejected": {
+          "down_hit_rate": 70,
+          "relative_20": 255,
+          "not_positive_today": 127,
+          "daily_excess": 96,
+          "liquidity": 19,
+          "invalid_liquidity": 2,
+          "down_excess": 1,
+          "corporate_action_or_anomaly": 1
+        },
+        "single_gate": [
+          {
+            "symbol": "BIMAS.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.03260144263950138,
+            "daily_excess": 0.022180154156993925,
+            "relative_20": 0.06404334041384818,
+            "down_hit_rate": 0.11764705882352941,
+            "down_excess": 0.002027013224220726,
+            "volume_ratio": 1.3093979061353576
+          },
+          {
+            "symbol": "CCOLA.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.047989684187589754,
+            "daily_excess": 0.0375683957050823,
+            "relative_20": 0.0898889986563588,
+            "down_hit_rate": 0.29411764705882354,
+            "down_excess": 0.006257753252851965,
+            "volume_ratio": 1.7241666436906273
+          },
+          {
+            "symbol": "MPARK.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.01819215463331436,
+            "daily_excess": 0.00777086615080691,
+            "relative_20": 0.04810494386972297,
+            "down_hit_rate": 0.2647058823529412,
+            "down_excess": 0.006287176372443075,
+            "volume_ratio": 1.2961973052989741
+          },
+          {
+            "symbol": "AEFES.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.013797636955493076,
+            "daily_excess": 0.003376348472985624,
+            "relative_20": 0.01567138837573523,
+            "down_hit_rate": 0.14705882352941177,
+            "down_excess": 0.000504968152717268,
+            "volume_ratio": 1.1006113992978193
+          },
+          {
+            "symbol": "INVES.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.08096590909090917,
+            "daily_excess": 0.07054462060840172,
+            "relative_20": 0.13017502714251117,
+            "down_hit_rate": 0.35294117647058826,
+            "down_excess": 0.00709443675756418,
+            "volume_ratio": 1.1660119838509677
+          },
+          {
+            "symbol": "ENERY.IS",
+            "gate": "daily_excess",
+            "daily_return": 0.009523785303509502,
+            "daily_excess": -0.0008975031789979493,
+            "relative_20": 0.15921726757977084,
+            "down_hit_rate": 0.6176470588235294,
+            "down_excess": 0.011749041238512607,
+            "volume_ratio": 0.8891914868932399
+          },
+          {
+            "symbol": "BRSAN.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.023773006134969243,
+            "daily_excess": 0.013351717652461792,
+            "relative_20": 0.1106124473213107,
+            "down_hit_rate": 0.23529411764705882,
+            "down_excess": 0.0021327940122244696,
+            "volume_ratio": 0.9583691350061716
+          },
+          {
+            "symbol": "ALARK.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.018905487819690592,
+            "daily_excess": 0.00848419933718314,
+            "relative_20": 0.03307800845782427,
+            "down_hit_rate": 0.20588235294117646,
+            "down_excess": 0.0026322295590055665,
+            "volume_ratio": 1.181584784958049
+          },
+          {
+            "symbol": "CIMSA.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.02133062797877905,
+            "daily_excess": 0.010909339496271597,
+            "relative_20": 0.042260684814876326,
+            "down_hit_rate": 0.2647058823529412,
+            "down_excess": 0.004498975887123371,
+            "volume_ratio": 1.1397940924364822
+          },
+          {
+            "symbol": "RYSAS.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.05281693658476949,
+            "daily_excess": 0.04239564810226204,
+            "relative_20": 0.018559073406912097,
+            "down_hit_rate": 0.38235294117647056,
+            "down_excess": 0.0069814250389877335,
+            "volume_ratio": 1.7280600156403492
+          },
+          {
+            "symbol": "GMTAS.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.018867876242905535,
+            "daily_excess": 0.008446587760398083,
+            "relative_20": 0.09301982293957434,
+            "down_hit_rate": 0.4411764705882353,
+            "down_excess": 0.018069999868629956,
+            "volume_ratio": 0.8767149679563779
+          },
+          {
+            "symbol": "TRGYO.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.036872237375922934,
+            "daily_excess": 0.026450948893415482,
+            "relative_20": 0.024932182381487866,
+            "down_hit_rate": 0.2647058823529412,
+            "down_excess": 0.004401425496756173,
+            "volume_ratio": 1.6635522834016172
+          },
+          {
+            "symbol": "AKFIS.IS",
+            "gate": "daily_excess",
+            "daily_return": 0.006185577416363275,
+            "daily_excess": -0.004235711066144177,
+            "relative_20": 0.09087186125556268,
+            "down_hit_rate": 0.5294117647058824,
+            "down_excess": 0.009951583097166724,
+            "volume_ratio": 0.5360720830859957
+          },
+          {
+            "symbol": "TUKAS.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.02234641447752228,
+            "daily_excess": 0.01192512599501483,
+            "relative_20": 0.028706431231158236,
+            "down_hit_rate": 0.2647058823529412,
+            "down_excess": 0.003793005298097347,
+            "volume_ratio": 0.8174613364906403
+          },
+          {
+            "symbol": "VERUS.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.07210031347962387,
+            "daily_excess": 0.061679024997116416,
+            "relative_20": 0.008187124168139492,
+            "down_hit_rate": 0.4117647058823529,
+            "down_excess": 0.004456197098290851,
+            "volume_ratio": 2.5683771593906903
+          },
+          {
+            "symbol": "POLHO.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.08010895274089114,
+            "daily_excess": 0.06968766425838369,
+            "relative_20": 0.4559535746939333,
+            "down_hit_rate": 0.4117647058823529,
+            "down_excess": 0.010440452198210623,
+            "volume_ratio": 2.1183830053517867
+          },
+          {
+            "symbol": "EGGUB.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.014666646321614518,
+            "daily_excess": 0.004245357839107067,
+            "relative_20": 0.014835402002209452,
+            "down_hit_rate": 0.2647058823529412,
+            "down_excess": 0.0029134183187995303,
+            "volume_ratio": 0.19869519910744923
+          },
+          {
+            "symbol": "CELHA.IS",
+            "gate": "daily_excess",
+            "daily_return": 0.003738403498018128,
+            "daily_excess": -0.0066828849844893234,
+            "relative_20": 0.12934804290828483,
+            "down_hit_rate": 0.5294117647058824,
+            "down_excess": 0.011005135046321704,
+            "volume_ratio": 2.6432285872320143
+          },
+          {
+            "symbol": "QUICK.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.031157885099712068,
+            "daily_excess": 0.020736596617204617,
+            "relative_20": 0.1338531782176714,
+            "down_hit_rate": 0.35294117647058826,
+            "down_excess": 0.0025279740843526964,
+            "volume_ratio": 1.3593109739648617
+          },
+          {
+            "symbol": "METEN.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.01528278946688788,
+            "daily_excess": 0.004861500984380429,
+            "relative_20": 0.040539126667292646,
+            "down_hit_rate": 0.3235294117647059,
+            "down_excess": 0.010199030370831004,
+            "volume_ratio": 1.1493014923596516
+          },
+          {
+            "symbol": "ISGSY.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.01536982226295458,
+            "daily_excess": 0.0049485337804471285,
+            "relative_20": 0.03277204676194656,
+            "down_hit_rate": 0.29411764705882354,
+            "down_excess": 0.0003738945407891345,
+            "volume_ratio": 0.5987436073571508
+          },
+          {
+            "symbol": "OZYSR.IS",
+            "gate": "daily_excess",
+            "daily_return": 0.0006738698638149021,
+            "daily_excess": -0.00974741861869255,
+            "relative_20": 0.16604617418729883,
+            "down_hit_rate": 0.5294117647058824,
+            "down_excess": 0.01670936527609788,
+            "volume_ratio": 0.6831520645457131
+          },
+          {
+            "symbol": "TATGD.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.01084009789505469,
+            "daily_excess": 0.0004188094125472386,
+            "relative_20": 0.12974628202268879,
+            "down_hit_rate": 0.23529411764705882,
+            "down_excess": 0.0025214702981729924,
+            "volume_ratio": 1.2616865585604407
+          },
+          {
+            "symbol": "EGEGY.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.05633807276228331,
+            "daily_excess": 0.04591678427977586,
+            "relative_20": 0.23946019840303145,
+            "down_hit_rate": 0.4411764705882353,
+            "down_excess": 0.011891766914487541,
+            "volume_ratio": 1.1645154314406954
+          },
+          {
+            "symbol": "PCILT.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.07741422886677074,
+            "daily_excess": 0.06699294038426329,
+            "relative_20": 0.07389732701883045,
+            "down_hit_rate": 0.35294117647058826,
+            "down_excess": 0.004358449830534624,
+            "volume_ratio": 1.0820509408047503
+          },
+          {
+            "symbol": "ALCAR.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.012630014858840966,
+            "daily_excess": 0.002208726376333514,
+            "relative_20": 0.1977329694828166,
+            "down_hit_rate": 0.35294117647058826,
+            "down_excess": 0.010282654982545991,
+            "volume_ratio": 1.4346125843472517
+          },
+          {
+            "symbol": "IHLGM.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.09677419664956521,
+            "daily_excess": 0.08635290816705776,
+            "relative_20": 0.31688347729954447,
+            "down_hit_rate": 0.29411764705882354,
+            "down_excess": 0.011160000171233874,
+            "volume_ratio": 0.23681986165702884
+          },
+          {
+            "symbol": "RUZYE.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.09935205761922927,
+            "daily_excess": 0.08893076913672182,
+            "relative_20": 0.3129653781053995,
+            "down_hit_rate": 0.29411764705882354,
+            "down_excess": 0.001331990657076467,
+            "volume_ratio": 1.5592088264734394
+          },
+          {
+            "symbol": "ULUFA.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.014492739851898806,
+            "daily_excess": 0.0040714513693913545,
+            "relative_20": 0.007672162675841032,
+            "down_hit_rate": 0.2647058823529412,
+            "down_excess": 0.009574980194090685,
+            "volume_ratio": 0.44629281938167126
+          },
+          {
+            "symbol": "RTALB.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.0989583032593746,
+            "daily_excess": 0.08853701477686715,
+            "relative_20": 0.1302710512993811,
+            "down_hit_rate": 0.35294117647058826,
+            "down_excess": 0.004282274543227722,
+            "volume_ratio": 0.5298770201149426
+          },
+          {
+            "symbol": "KZGYO.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.012939063323741395,
+            "daily_excess": 0.002517774841233944,
+            "relative_20": 0.09345891805245954,
+            "down_hit_rate": 0.29411764705882354,
+            "down_excess": 0.002341359400971573,
+            "volume_ratio": 1.0281245591496313
+          },
+          {
+            "symbol": "FLAP.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.07468872279171723,
+            "daily_excess": 0.06426743430920978,
+            "relative_20": 0.09714056565638896,
+            "down_hit_rate": 0.29411764705882354,
+            "down_excess": 0.00883232516413514,
+            "volume_ratio": 0.9776476936060415
+          },
+          {
+            "symbol": "DZGYO.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.03178804835166549,
+            "daily_excess": 0.021366759869158036,
+            "relative_20": 0.1839192916961473,
+            "down_hit_rate": 0.35294117647058826,
+            "down_excess": 0.005399497140779932,
+            "volume_ratio": 0.7039732652338104
+          },
+          {
+            "symbol": "KRGYO.IS",
+            "gate": "down_excess",
+            "daily_return": 0.011869496032629767,
+            "daily_excess": 0.0014482075501223157,
+            "relative_20": 0.007150296025303149,
+            "down_hit_rate": 0.47058823529411764,
+            "down_excess": -0.0007318880625041987,
+            "volume_ratio": 0.43085202488013014
+          },
+          {
+            "symbol": "ARTMS.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.01484371699625675,
+            "daily_excess": 0.004422428513749299,
+            "relative_20": 0.049199938168465684,
+            "down_hit_rate": 0.38235294117647056,
+            "down_excess": 0.0009244945787730601,
+            "volume_ratio": 0.8589194029776388
+          }
+        ],
+        "below_cap": []
+      },
       "session": "2026-12-14",
-      "generated_utc": "2026-12-19T17:08:11.162962+00:00",
+      "generated_utc": "2026-12-21T17:05:46.143485+00:00",
       "status": "CANDIDATES",
       "regime": "UP",
       "market_return": 0.010421288482507451,
@@ -3339,6 +4973,13 @@
           "bars_available": 62,
           "symbol": "HRKET.IS",
           "reference_matched": false,
+          "score_points": {
+            "daily_excess": 6.25,
+            "relative_20": 25.0,
+            "down_hit_rate": 25.0,
+            "down_excess": 7.5,
+            "volume_ratio": 7.5
+          },
           "score": 71.25,
           "reasons": [
             "Pozitif günlük getiri",
@@ -3361,6 +5002,13 @@
           "bars_available": 62,
           "symbol": "DMRGD.IS",
           "reference_matched": false,
+          "score_points": {
+            "daily_excess": 25.0,
+            "relative_20": 18.75,
+            "down_hit_rate": 6.25,
+            "down_excess": 3.75,
+            "volume_ratio": 10.0
+          },
           "score": 63.75,
           "reasons": [
             "Pozitif günlük getiri",
@@ -3383,6 +5031,13 @@
           "bars_available": 62,
           "symbol": "AHGAZ.IS",
           "reference_matched": false,
+          "score_points": {
+            "daily_excess": 12.5,
+            "relative_20": 12.5,
+            "down_hit_rate": 18.75,
+            "down_excess": 11.25,
+            "volume_ratio": 5.0
+          },
           "score": 60.0,
           "reasons": [
             "Pozitif günlük getiri",
@@ -3405,6 +5060,13 @@
           "bars_available": 62,
           "symbol": "CITAS.IS",
           "reference_matched": false,
+          "score_points": {
+            "daily_excess": 18.75,
+            "relative_20": 6.25,
+            "down_hit_rate": 12.5,
+            "down_excess": 15.0,
+            "volume_ratio": 2.5
+          },
           "score": 55.0,
           "reasons": [
             "Pozitif günlük getiri",
