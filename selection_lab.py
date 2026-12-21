@@ -1,4 +1,5 @@
 """Fixed, research-only next-session trials. No order or production-score API."""
+from market_rules import PRODUCTION
 from datetime import date
 from hashlib import sha256
 import json
@@ -176,7 +177,7 @@ def outcomes(pred,actual,key,days,bps):
     basket=pick(pred,key).copy()
     r=actual.loc[basket.index, "net1"]
     fee=bps/20000
-    basket["ret"]=r if bps == 20 else (1+r)*(1+.001)/(1-.001)*(1-fee)/(1+fee)-1
+    basket["ret"]=r if bps == PRODUCTION.round_trip_bps else (1+r)*(1+PRODUCTION.side)/(1-PRODUCTION.side)*(1-fee)/(1+fee)-1
     basket["bm"]=actual.loc[basket.index,"benchmark"]
     basket["joint"]=basket.ret.gt(basket.bm.clip(lower=0)).astype(float)
     basket["severe"] = basket.ret.le(-.03).astype(float)

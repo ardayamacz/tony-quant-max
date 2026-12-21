@@ -6,7 +6,7 @@ from zoneinfo import ZoneInfo
 import numpy as np
 
 HORIZONS = (1, 2, 3, 5, 10, 15, 20)
-from market_rules import net_return, next_session
+from market_rules import net_return, next_session, PRODUCTION
 
 
 def finite_positive(x):
@@ -123,6 +123,8 @@ def evaluate_cohort(rec, benchmark, load, as_of):
             "entry": str(start),
             "end": str(end),
             "net_proxy": float(np.mean(rr)),
+            "cost_version": PRODUCTION.version, "fee_each_side": PRODUCTION.side,
+            "index_open": float(a.open), "index_close": float(z.close),
             "benchmark": bm,
             "excess": float(np.mean(rr) - bm),
             "positive_fraction": float(np.mean(np.array(rr) > 0)),
@@ -214,7 +216,7 @@ def summary(history):
         "observed_sessions": len(curve),
         "stats": stats,
         "curve": curve,
-        "method": "Equal-weight basket from next session open to close, 20 bps round-trip; compounded only on observed common sessions, missing days excluded. Multi-day cohorts overlap, not independent or compounded into index. No executable fills, no validated strategy. 60 observed sessions required before preliminary evaluation.",
+        "method": f"Equal-weight basket from next session open to close, {PRODUCTION.round_trip_bps:g} bps round-trip; compounded only on observed common sessions, missing days excluded. Multi-day cohorts overlap, not independent or compounded into index. No executable fills, no validated strategy. 60 observed sessions required before preliminary evaluation.",
     }
 
 

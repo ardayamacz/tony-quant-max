@@ -7,7 +7,7 @@ from zoneinfo import ZoneInfo
 import pandas as pd
 import streamlit as st
 
-from market_rules import completed_session, intraday_open
+from market_rules import completed_session, intraday_open, PRODUCTION, FROZEN_982
 from ui_kit_v982 import inject_theme, render_kpi_strip
 from ui_kit_xtony import number, pct, short_date
 from terminal_home import candidate_brief, dashboard, header, portfolio_summary, stock_grid, verified_report
@@ -392,7 +392,7 @@ def show_selection_study():
                           "Net pozitif": sum(r>0 for r,_ in picks), "Endeks üstü":sum(r>bm for r,bm in picks)})
         st.dataframe(stats, width="stretch", hide_index=True)
         st.caption(f"{len(observed)} tamamlanmış seans · {sum(bm < 0 for _,_,bm in observed)} düşüş günü · "
-                   "Sonraki açılıştan kapanışa, toplam %0,20 işlem maliyetiyle. Bekleyenler hesaba girmez.")
+                   f"Sonraki açılıştan kapanışa, toplam {PRODUCTION.label} işlem maliyetiyle. Bekleyenler hesaba girmez.")
     else:
         st.caption("İlk sonuç bekleniyor.")
     pairs, skipped = paired_monitor(history, read)
@@ -960,6 +960,7 @@ def _render_v941_live_panel() -> None:
 
 def render_execution_research():
     st.subheader("V9.8.2 · İşlem simülasyonu")
+    st.caption(f"Arşiv deneyi · Gidiş dönüş {FROZEN_982.label} · Günlük radar {PRODUCTION.label}")
     path = ROOT / "v982_recomputed_vs_v981.csv"
     if not path.is_file():
         st.info("Doğrulanmış simülasyon tablosu bulunamadı.")

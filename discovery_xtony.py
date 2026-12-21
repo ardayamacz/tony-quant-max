@@ -1,5 +1,6 @@
 """XTONY discovery v1: exhaustive 1-3 indicator AND rules + fixed larger sample.
 Full fresh universe calculation, separate forward experiment; no production changes."""
+from market_rules import PRODUCTION, net_return
 import hashlib,itertools,json,math,random
 from pathlib import Path
 from datetime import datetime
@@ -12,7 +13,7 @@ from lab_xtony import quote
 VERSION="discovery-v1"
 NAMES=tuple(CATALOG)
 SAMPLE=4096
-COST=.001
+COST=PRODUCTION.side
 WEIGHT=.10
 MIN_COVERAGE=.90
 
@@ -99,7 +100,7 @@ def settle(snap,core,db,b,asof):
         q=quote(core.load(db,row["symbol"]),day)
         if q is None or q["high"]==q["low"] or abs(q["adj_close"]/q["close"]/row["factor"]-1)>.001:
             returns.append(None);continue
-        ret=q["close"]*(1-COST)/(q["open"]*(1+COST))-1
+        ret=net_return(q["open"],q["close"],COST)
         returns.append(float(ret) if math.isfinite(ret) else None)
     # The first outcome is frozen, including explicitly unavailable symbols.
     return {"day":day,"market_return":market,"returns":returns,"benchmark_open_close":bm["close"]/bm["open"]-1}

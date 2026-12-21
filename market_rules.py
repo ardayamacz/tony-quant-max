@@ -4,7 +4,36 @@ from datetime import timedelta
 from zoneinfo import ZoneInfo
 
 TZ = ZoneInfo("Europe/Istanbul")
-FEE = 0.001
+from dataclasses import dataclass
+from math import isfinite
+
+
+@dataclass(frozen=True)
+class TradingCosts:
+    version: str
+    side_bps: float
+
+    def __post_init__(self):
+        if not isfinite(self.side_bps) or not 0 <= self.side_bps < 10000:
+            raise ValueError("Invalid one-way cost")
+
+    @property
+    def side(self):
+        return self.side_bps / 10000
+
+    @property
+    def round_trip_bps(self):
+        return 2 * self.side_bps
+
+    @property
+    def label(self):
+        return ("%" + f"{self.round_trip_bps / 100:.2f}").replace(".", ",")
+
+
+# Notional costs are charged once on each fill. Fee-inclusive entry is the return denominator.
+PRODUCTION = TradingCosts("paper-v1", 10)
+FROZEN_982 = TradingCosts("research-v982", 12.5)
+FEE = PRODUCTION.side
 # https://borsaistanbul.com/files/pay-piyasasi-2026-yili-tatil-tablosu.pdf
 # 2027 is a provisional public-holiday calendar pending the exchange notice.
 # https://borsaistanbul.com/files/pay-piyasasi-2025-yili-tatil-tablosu.pdf
@@ -81,6 +110,8 @@ def intraday_open(now):
 
 
 def net_return(entry, exit_price, fee=FEE):
+    if not isfinite(fee) or not 0 <= fee < 1:
+        raise ValueError("Invalid fee")
     return exit_price * (1 - fee) / (entry * (1 + fee)) - 1
 
 

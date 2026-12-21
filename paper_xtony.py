@@ -1,4 +1,5 @@
 """Forward-only experimental cash portfolio, daily round trips, never real orders."""
+from market_rules import PRODUCTION
 import json,math
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -6,13 +7,15 @@ from pathlib import Path
 from lab_xtony import quote,day_after,num
 
 CAPITAL=100000.
-RULES={"max_positions":3,"max_weight":.10,"risk_per_trade":.005,"weekly_loss_limit":.03,"drawdown_limit":.10,"fee_each_side":.001,"atr_stop_multiple":2.,"max_prior_volume_fraction":.01,"strategy":"BASE"}
+RULES={"max_positions":3,"max_weight":.10,"risk_per_trade":.005,"weekly_loss_limit":.03,"drawdown_limit":.10,"fee_each_side":PRODUCTION.side,"atr_stop_multiple":2.,"max_prior_volume_fraction":.01,"strategy":"BASE"}
 def initial():
-    return {"version":"paper-v1","start":"2026-12-15","initial_cash":CAPITAL,"cash":CAPITAL,"equity":CAPITAL,"peak":CAPITAL,"positions":[],"sessions":[],"orders":[],"status":"ACTIVE_EXPERIMENTAL","rules":RULES,"pending":[],"broker_connected":False,"note":"Only hypothetical next-open entries, same-day stop or close exits. 10 bps each side. Daily OHLC cannot verify liquidity, auction fills, order queues or price limits. No overnight positions. No real orders. No approved strategy."}
+    return {"version":"paper-v1","start":"2026-12-15","initial_cash":CAPITAL,"cash":CAPITAL,"equity":CAPITAL,"peak":CAPITAL,"positions":[],"sessions":[],"orders":[],"status":"ACTIVE_EXPERIMENTAL","rules":RULES,"pending":[],"broker_connected":False,"note":f"Only hypothetical next-open entries, same-day stop or close exits. {PRODUCTION.side_bps:g} bps each side. Daily OHLC cannot verify liquidity, auction fills, order queues or price limits. No overnight positions. No real orders. No approved strategy."}
 def iso_week(day):
     d=datetime.fromisoformat(day).isocalendar();return (d.year,d.week)
 def simulate(state,cohort,b,load,day):
     # Entire session evaluated atomically after close. Entry sizing uses frozen pre-session data and opening price.
+    if state.get("rules", RULES).get("fee_each_side") != PRODUCTION.side:
+        raise ValueError("Incompatible account cost version")
     qbm=quote(b,day,index=True)
     if qbm is None:return None,"benchmark missing"
     items={x["symbol"]:x for x in cohort["items"]}

@@ -1,4 +1,5 @@
 """Presentation only. Read the archived snapshots, never recompute a live selection."""
+from market_rules import PRODUCTION
 import logging
 import math
 import sqlite3
@@ -112,7 +113,7 @@ def result_card(row):
         <div class="qh-numbers"><span class="qh-num {tone(net)}">{pct(net)}</span>
         <small>{day} · Açılış → kapanış</small></div>
         <div class="qh-facts">{facts}</div>
-        <small>Eşit ağırlıklı sepet · %0,20 işlem maliyeti dahil</small></div>"""
+        <small>Eşit ağırlıklı sepet · {PRODUCTION.label} işlem maliyeti dahil</small></div>"""
 
 
 def stock_grid(rows, *, intraday=False):

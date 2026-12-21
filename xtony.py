@@ -1,13 +1,13 @@
 """XTONY daily resistance radar; research only, not an approved trading strategy."""
 import math
 from datetime import date
-from market_rules import next_session
+from market_rules import next_session, PRODUCTION
 import numpy as np
 import pandas as pd
 
 RULES={"min_daily_return":0.0,"min_relative_20":0.0,"min_median_turnover_try":10000000,
        "min_down_sessions":10,"min_down_hit_rate":0.45,"lookback":60,"max_candidates":15,
-       "max_abs_adjusted_move":0.25,"round_trip_cost_bps":20}
+       "max_abs_adjusted_move":0.25,"round_trip_cost_bps":PRODUCTION.round_trip_bps}
 WEIGHTS={"daily_excess":.25,"relative_20":.25,"down_hit_rate":.25,"down_excess":.15,"volume_ratio":.10}
 
 def measure(f,b,rules=RULES, *, trace=None):

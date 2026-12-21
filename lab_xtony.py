@@ -9,7 +9,7 @@ from indicators_xtony import calculate
 
 VERSION="lab-v1"
 START="2026-12-15"
-from market_rules import net_return, next_session
+from market_rules import net_return, next_session, PRODUCTION
 RULES={
  "BASE":"Original XTONY score, top 3",
  "TREND":"Price above SMA50 and EMA20 above EMA50",
@@ -195,6 +195,6 @@ def update(db,core,rad,path):
     d["pattern_stats"]=[stats(p,rr) for p,rr in sorted(pattern_results.items())]
     d["symbol_stats"]=[dict(stats(s,rr),strategy=k) for (k,s),rr in sorted(symbol_results.items())]
     d["rules"]=RULES
-    d["policy"]="10 fixed variants on published XTONY shortlist, top 3 each; daily forward observations, 20 bps cost; candle confirmation requires next completed close above pattern high, no low breach, then following open. No lookahead or retrospective performance. Different strategies may trade different days; comparisons descriptive, not proof. No automatic promotion. At least 60 observed sessions and 20 down sessions plus common-day validation required."
+    d["policy"]=f"10 fixed variants on published XTONY shortlist, top 3 each; daily forward observations, {PRODUCTION.round_trip_bps:g} bps cost; candle confirmation requires next completed close above pattern high, no low breach, then following open. No lookahead or retrospective performance. Different strategies may trade different days; comparisons descriptive, not proof. No automatic promotion. At least 60 observed sessions and 20 down sessions plus common-day validation required."
     path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(d,ensure_ascii=False,indent=2,allow_nan=False))
     return d

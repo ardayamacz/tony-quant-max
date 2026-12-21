@@ -11,6 +11,7 @@ Key V8.4 upgrades:
 """
 from __future__ import annotations
 
+from market_rules import PRODUCTION, net_return
 import itertools
 import math
 from typing import Any, Callable, Sequence
@@ -291,7 +292,7 @@ def evaluate_combo_walk_forward_v83(
     min_folds: int = 2,
     min_oos_sessions: int = 20,
     already_net: bool = True,
-    round_trip_cost_bps: float = 20.0,
+    round_trip_cost_bps: float = PRODUCTION.round_trip_bps,
 ) -> dict[str, Any]:
     """Single-strategy non-overlapping purged walk-forward evaluator (backward-compatible)."""
     r = np.asarray(list(session_returns), dtype=float)
@@ -302,8 +303,8 @@ def evaluate_combo_walk_forward_v83(
     valid_mask = np.isfinite(r[:n]) & np.isfinite(m[:n])
     r_v, m_v = r[:n][valid_mask], m[:n][valid_mask]
     if not already_net:
-        cost = round_trip_cost_bps / 10000.0
-        r_v = r_v - np.where(r_v != 0.0, cost, 0.0)
+        # Gross observations represent executed trades, including a flat exit.
+        r_v = net_return(1., 1. + r_v, round_trip_cost_bps / 20000.)
     folds = build_purged_folds(len(r_v), train_size=train_size, test_size=test_size, purge=purge, step=test_size)
     if len(folds) < min_folds:
         return {"indicators": list(combo_indicators), "status": "INSUFFICIENT_DATA", "folds_tested": len(folds)}
@@ -483,7 +484,7 @@ def run_adaptive_research_cycle(
             "decision_rule": rule_mode,
             "data_version": data_version,
             "holding_period": 1,
-            "cost_bps": 20.0,
+            "cost_bps": PRODUCTION.round_trip_bps,
         }
         exp_id = make_experiment_id(spec)
         if registry.exists(exp_id):

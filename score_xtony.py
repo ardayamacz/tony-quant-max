@@ -9,7 +9,7 @@ from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
 from xtony import WEIGHTS as OLD_WEIGHTS
-from market_rules import tradable_paths, net_return, next_session
+from market_rules import tradable_paths, net_return, next_session, PRODUCTION
 
 VERSION="score-v1.1"
 CHALLENGERS=("DOWNSIDE","CAPPED","BREADTH","RVOL10_2","STOCH_RSI")
@@ -23,7 +23,7 @@ PERIODS=(10,20,50,100)
 RSI_PERIODS=(7,14,21)
 ATR_PERIODS=(7,14,21)
 EXITS=((0.,0.),(1.,2.),(1.5,3.),(2.,3.),(2.,4.))
-COST=.001
+COST=PRODUCTION.side
 def clip(x):return x.clip(0,1)
 def rsi(c,n):
     delta=c.diff();g=delta.clip(lower=0).ewm(alpha=1/n,adjust=False,min_periods=n).mean()

@@ -1,6 +1,7 @@
 """Dated BIST overview. Never mix the intraday tape into the close report."""
 from __future__ import annotations
 
+from market_rules import PRODUCTION
 import logging
 import sqlite3
 from contextlib import closing
@@ -240,7 +241,7 @@ def track(history):
         st.caption(f'BIST düşerken pozitif sepet oranı {pct(down.get("positive_in_down_market_fraction"))} '
                    f'· {down["down_market_observations"]} düşüş seansı')
     with st.expander("Performans nasıl hesaplanıyor?"):
-        st.write("Sepet eşit ağırlıklıdır. Sonraki açılıştan itibaren varsayımsal getiriye toplam %0,20 işlem maliyeti uygulanır. "
+        st.write(f"Sepet eşit ağırlıklıdır. Sonraki açılıştan itibaren varsayımsal getiriye toplam {PRODUCTION.label} işlem maliyeti uygulanır. "
                  "Grafik yalnızca ortak ve ölçülebilir seansları içerir. Çok günlük sonuçlar örtüşebilir.")
 
 

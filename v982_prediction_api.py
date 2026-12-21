@@ -6,6 +6,7 @@ Outcome masking happens strictly downstream inside `evaluate_predictions()`.
 """
 from __future__ import annotations
 
+from market_rules import PRODUCTION, net_return
 from dataclasses import dataclass
 from typing import Any
 
@@ -45,7 +46,7 @@ def predict_universe(
         raw = model.predict_proba(X_clean)[:, 1].astype(np.float64)
     else:
         raw = np.asarray(model.predict(X_clean), dtype=np.float64)
-    if len(raw) != n_rows:
+    if raw.shape != (n_rows,) or not np.isfinite(raw).all():
         raise RuntimeError("Model returned mismatched prediction count.")
     rank_pct = pd.Series(raw).groupby(t_idx).rank(pct=True).values - 0.5
     return PredictionFrame(
@@ -64,7 +65,7 @@ def select_topk(pred: PredictionFrame, k: int = 10) -> dict[int, list[int]]:
     df = pd.DataFrame({"t": pred.t_idx, "s": pred.s_idx, "sc": pred.score})
     out: dict[int, list[int]] = {}
     for t_val, g in df.groupby("t", sort=True):
-        top = g.sort_values("sc", ascending=False).iloc[:k]["s"].astype(int).tolist()
+        top = g.sort_values("sc", ascending=False, kind="stable").iloc[:k]["s"].astype(int).tolist()
         out[int(t_val)] = top
     return out
 
@@ -73,7 +74,7 @@ def evaluate_predictions(
     pred: PredictionFrame,
     outcome_gross_mat: np.ndarray,
     bm_ret_vec: np.ndarray,
-    cost_rt: float = 0.0025,
+    cost_rt: float = PRODUCTION.round_trip_bps / 10000,
 ) -> dict[str, Any]:
     """Attaches future outcomes strictly AFTER prediction & ranking are frozen."""
     y_g = outcome_gross_mat[pred.t_idx, pred.s_idx]
@@ -84,39 +85,31 @@ def evaluate_predictions(
     n_missing = n_total - n_valid
     coverage = n_valid / max(1, n_total)
 
-    df = pd.DataFrame({
-        "t": pred.t_idx[valid_mask],
-        "s": pred.s_idx[valid_mask],
-        "sc": pred.score[valid_mask],
-        "yg": y_g[valid_mask],
-        "yn": y_g[valid_mask] - cost_rt,
-        "bm": bm[valid_mask],
-    })
-    top1_np, top3_np, top5_np, top10_np = [], [], [], []
-    dn_top5_np = []
-    daily_ic = []
+    df = pd.DataFrame({"t": pred.t_idx, "sc": pred.score, "bm": bm,
+                       "yn": np.where(valid_mask, net_return(1., 1. + y_g, cost_rt / 2), np.nan)})
+    top = {k: [] for k in (1, 3, 5, 10)}
+    down, daily_ic = [], []
     for _, g in df.groupby("t", sort=True):
-        if len(g) < 10:
-            continue
-        if g["sc"].std() > 1e-12 and g["yn"].std() > 1e-12:
-            daily_ic.append(float(g["sc"].corr(g["yn"], method="spearman")))
-        gs = g.sort_values("sc", ascending=False)
-        bm_v = float(gs["bm"].iloc[0])
-        top1_np.append(float((gs.iloc[:1]["yn"] > 0).mean()))
-        top3_np.append(float((gs.iloc[:3]["yn"] > 0).mean()))
-        top5_np.append(float((gs.iloc[:5]["yn"] > 0).mean()))
-        top10_np.append(float((gs.iloc[:10]["yn"] > 0).mean()))
-        if bm_v < 0:
-            dn_top5_np.append(float((gs.iloc[:5]["yn"] > 0).mean()))
+        # Freeze slots before checking settlement. Never substitute the next symbol.
+        ranked = g.sort_values("sc", ascending=False, kind="stable")
+        for k, rates in top.items():
+            slots = ranked["yn"].iloc[:k]
+            if len(slots) == k and slots.notna().all():
+                rates.append(float((slots > 0).mean()))
+                if k == 5 and ranked["bm"].iloc[0] < 0:
+                    down.append(rates[-1])
+        valid = g.dropna()
+        if len(valid) >= 10 and valid.sc.std() > 1e-12 and valid.yn.std() > 1e-12:
+            daily_ic.append(float(valid.sc.corr(valid.yn, method="spearman")))
+
+    def rate(values):
+        return round(float(np.mean(values)) * 100., 2) if values else None
+
     return {
-        "prediction_count": n_total,
-        "settled_count": n_valid,
-        "missing_outcome_count": n_missing,
-        "outcome_coverage_pct": round(coverage * 100.0, 2),
-        "mean_spearman_ic": round(float(np.mean(daily_ic)) if daily_ic else 0.0, 4),
-        "top1_net_pos_pct": round(float(np.mean(top1_np) * 100.0) if top1_np else 0.0, 2),
-        "top3_net_pos_pct": round(float(np.mean(top3_np) * 100.0) if top3_np else 0.0, 2),
-        "top5_net_pos_pct": round(float(np.mean(top5_np) * 100.0) if top5_np else 0.0, 2),
-        "top10_net_pos_pct": round(float(np.mean(top10_np) * 100.0) if top10_np else 0.0, 2),
-        "down_top5_net_pos_pct": round(float(np.mean(dn_top5_np) * 100.0) if dn_top5_np else 0.0, 2),
+        "prediction_count": n_total, "settled_count": n_valid,
+        "missing_outcome_count": n_missing, "outcome_coverage_pct": round(coverage * 100., 2),
+        "mean_spearman_ic": round(float(np.mean(daily_ic)), 4) if daily_ic else None,
+        **{f"top{k}_net_pos_pct": rate(v) for k, v in top.items()},
+        "complete_days": {k: len(v) for k,v in top.items()},
+        "down_top5_net_pos_pct": rate(down),
     }

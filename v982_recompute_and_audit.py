@@ -13,6 +13,7 @@
 """
 from __future__ import annotations
 
+from market_rules import FROZEN_982
 import json
 import time
 import warnings
@@ -111,15 +112,17 @@ def evaluate_predictions_downstream(
         }
     ic = float(np.corrcoef(sc_ok, y_ok)[0, 1]) if n_eval > 5 and np.std(sc_ok) > 1e-12 else 0.0
     # Daily top-5 net return mean
-    df = pd.DataFrame({"t": t_ok, "sc": sc_ok, "y": y_ok})
-    top5 = df.sort_values(["t", "sc"], ascending=[True, False]).groupby("t").head(5)
-    t5_mean = float(top5["y"].mean() * 100.0) if len(top5) else 0.0
+    df = pd.DataFrame({"t": pred_frame.t_idx, "sc": pred_frame.score, "y": y_future})
+    top5 = df.sort_values("sc", ascending=False, kind="stable").groupby("t").head(5)
+    days = top5.groupby("t")["y"].agg(["count", "mean"])
+    complete = days.loc[days["count"] == 5, "mean"]
+    t5_mean = float(complete.mean() * 100.0) if len(complete) else None
     return {
         "n_predicted": n_total,
         "n_evaluated": n_eval,
         "n_unsettled_or_nan": n_unsettled,
         "oos_ic": round(ic, 5),
-        "oos_top5_daily_net_pct": round(t5_mean, 4),
+        "oos_top5_daily_net_pct": round(t5_mean, 4) if t5_mean is not None else None,
     }
 
 
@@ -127,7 +130,7 @@ def top_k_indices_per_day(pred_frame, k: int = 5) -> dict[int, list[int]]:
     df = pd.DataFrame({"t": pred_frame.t_idx, "s": pred_frame.s_idx, "sc": pred_frame.score})
     out: dict[int, list[int]] = {}
     for t_v, grp in df.groupby("t"):
-        out[int(t_v)] = grp.sort_values("sc", ascending=False)["s"].head(k).astype(int).tolist()
+        out[int(t_v)] = grp.sort_values("sc", ascending=False, kind="stable")["s"].head(k).astype(int).tolist()
     return out
 
 
@@ -171,13 +174,13 @@ def main() -> None:
     lbl1 = compute_aligned_labels(O, C, bm_O, bm_C, horizon=1)
     ok_tr = np.isfinite(lbl1["st_ret"][t_tr, s_tr])
     X_tr1, t_tr1 = X_tr[ok_tr], t_tr[ok_tr]
-    y_tr_n = lbl1["st_ret"][t_tr[ok_tr], s_tr[ok_tr]] - 0.0025
+    y_tr_n = lbl1["st_ret"][t_tr[ok_tr], s_tr[ok_tr]] - FROZEN_982.round_trip_bps / 10000
 
     def top_q(y: np.ndarray, t_a: np.ndarray, q: float) -> np.ndarray:
         thr = pd.Series(y).groupby(t_a).transform(lambda s: np.quantile(s, q)).values
         return (y >= thr).astype(np.int8)
 
-    y_oo_n_raw = lbl1["st_ret"][t_oo, s_oo] - 0.0025
+    y_oo_n_raw = lbl1["st_ret"][t_oo, s_oo] - FROZEN_982.round_trip_bps / 10000
     y_oo_valid_bm = np.isfinite(lbl1["excess"][t_oo, s_oo]) & np.isfinite(lbl1["st_ret"][t_oo, s_oo])
     y_oo_n_for_q = np.where(y_oo_valid_bm, y_oo_n_raw, np.nan)
     y_bin_oo_top1 = np.full(len(t_oo), np.nan)
@@ -303,7 +306,7 @@ def main() -> None:
             top_k=N if name == "EW_LIQ_UNIVERSE" else 10,
             rebal_step=10,
             n_tranches=10,
-            cost_one_way=0.00125,
+            cost_one_way=FROZEN_982.side,
             slippage_one_way=0.0,
             max_part_rate=0.10,
             equity_settlement_lag=1,
@@ -365,7 +368,7 @@ def main() -> None:
     # Independent reference ledger verification (equity + cash conservation, use_ppf_sleeve=False)
     cfg_eq = ExecutionConfig(
         initial_capital=100_000.0, top_k=10, rebal_step=10, n_tranches=10,
-        cost_one_way=0.00125, max_part_rate=0.10, equity_settlement_lag=1,
+        cost_one_way=FROZEN_982.side, max_part_rate=0.10, equity_settlement_lag=1,
         use_ppf_sleeve=False, lot_integer=True,
     )
     res_eq = run_integrated_execution(

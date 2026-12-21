@@ -8,6 +8,7 @@
 """
 from __future__ import annotations
 
+from market_rules import FROZEN_982
 import hashlib
 import json
 import platform
@@ -96,7 +97,7 @@ def main() -> None:
     lbl1 = compute_aligned_labels(O, C, bm_O, bm_C, horizon=1)
     ok_tr = np.isfinite(lbl1["st_ret"][t_tr, s_tr])
     X_tr1, t_tr1 = X_tr[ok_tr], t_tr[ok_tr]
-    y_tr_n = lbl1["st_ret"][t_tr[ok_tr], s_tr[ok_tr]] - 0.0025
+    y_tr_n = lbl1["st_ret"][t_tr[ok_tr], s_tr[ok_tr]] - FROZEN_982.round_trip_bps / 10000
 
     def top_q(y: np.ndarray, t_a: np.ndarray, q: float) -> np.ndarray:
         thr = pd.Series(y).groupby(t_a).transform(lambda s: np.quantile(s, q)).values

@@ -5,6 +5,7 @@ fold's prior training window.
 Current-universe/revised history, no claim of historical published signals.
 """
 
+from market_rules import PRODUCTION, net_return
 from datetime import datetime, timezone
 import json
 import math
@@ -181,7 +182,7 @@ def run(db, core, rad, report, path):
                     and q["high"] != q["low"]
                     and abs(q["adj_close"] / q["close"] / factor - 1) <= 0.001
                 ):
-                    v = q["close"] * 0.999 / (q["open"] * 1.001) - 1
+                    v = net_return(q["open"], q["close"])
                     if math.isfinite(v):
                         ret = float(v)
                 byday[dt].append(
@@ -283,7 +284,7 @@ def run(db, core, rad, report, path):
             all_mkt,
             total_trials=len(RULES),
             already_net=True,
-            round_trip_cost_bps=20.0,
+            round_trip_cost_bps=PRODUCTION.round_trip_bps,
         )
         # V8.4 record uses STRICTLY post-purge OOS slice (no train overlap)
         wf_v84 = evaluate_combo_walk_forward_v83(
@@ -296,7 +297,7 @@ def run(db, core, rad, report, path):
             min_oos_sessions=max(10, min(20, len(oos_r) - 10)),
             total_trials=len(RULES),
             already_net=True,
-            round_trip_cost_bps=20.0,
+            round_trip_cost_bps=PRODUCTION.round_trip_bps,
         )
         wf_v84["rule_id"] = int(i)
         wf_v84["evaluation_scope"] = "STRICT_POST_PURGE_OOS_SLICE"
@@ -312,7 +313,7 @@ def run(db, core, rad, report, path):
                 "daily_dates": all_dates,
                 "daily_returns": daily_r,
                 "daily_market_returns": [round(x, 6) for x in all_mkt],
-                "cost_bps": 20.0,
+                "cost_bps": PRODUCTION.round_trip_bps,
             }
         )
 

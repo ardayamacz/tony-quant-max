@@ -4,6 +4,7 @@ Liquidity Participation Caps, Lot-Based Realized-Gain Tax (no negative clipping!
 Real Position-Based Replacement Hysteresis, and Independent Reference Ledger."""
 from __future__ import annotations
 
+from market_rules import PRODUCTION
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -41,7 +42,7 @@ class ExecutionConfig:
     top_k: int = 10
     rebal_step: int = 10
     n_tranches: int = 10
-    cost_one_way: float = 0.00125
+    cost_one_way: float = PRODUCTION.side
     slippage_one_way: float = 0.0
     max_part_rate: float = 0.10
     equity_settlement_lag: int = 1  # T+1/T+2 configurable
@@ -94,6 +95,11 @@ def run_integrated_execution(
         raise ValueError("Invalid session range or participation rate")
     n_days = end_idx - start_idx + 1
     eff_cost_1w = cfg.cost_one_way + cfg.slippage_one_way
+
+    if not (0 <= cfg.cost_one_way <= eff_cost_1w < 1):
+        raise ValueError("Invalid commission or slippage")
+    if min(cfg.n_tranches, cfg.rebal_step, cfg.top_k, cfg.initial_capital) <= 0 or cfg.equity_settlement_lag < 0:
+        raise ValueError("Invalid execution parameters")
 
     # Cross-sectional ranks computed strictly per day t from provided causal scores
     rk_mat = pd.DataFrame(scores).rank(axis=1, pct=True).values
@@ -391,6 +397,7 @@ def run_integrated_execution(
     turnover_ann_pct = (total_traded_notional / max(1.0, avg_nav)) / years * 100.0
 
     return {
+        "effective_side_bps": eff_cost_1w * 10000,
         "ret_pct": round(tot_ret, 2),
         "mdd_pct": round(mdd, 2),
         "sharpe_rf0": round(sh_rf0, 3),
