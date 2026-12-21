@@ -1,0 +1,3174 @@
+{
+ "head": "b565088e6299fced28495dbaac297d6107716c3d",
+ "version": "9.8.2",
+ "cloud_python": "3.11.18",
+ "cloud_observed": [
+  "app.py main",
+  "uv + rich / certifi pip",
+  "Crumb HTTP 429",
+  "0.20% / +4.44% / +0.45%"
+ ],
+ "local_python": "3.12.16",
+ "hardware": "9 CPU görünür, RAM 9967 MiB, disk 20 GiB başlangıçta 19 GiB boş",
+ "baseline_ms": [
+  {
+   "startup": 619.727,
+   "warm": 81.481,
+   "Hisse Radar": 138.164,
+   "Araştırma": 83.632,
+   "Portföyler": 78.395,
+   "Sistem": 68.483,
+   "Genel Bakış": 79.418,
+   "connections": [],
+   "json": 6.855,
+   "sqlite": 6.369
+  },
+  {
+   "startup": 615.719,
+   "warm": 66.393,
+   "Hisse Radar": 85.737,
+   "Araştırma": 77.156,
+   "Portföyler": 70.636,
+   "Sistem": 67.208,
+   "Genel Bakış": 77.99,
+   "connections": [],
+   "json": 6.603,
+   "sqlite": 6.183
+  },
+  {
+   "startup": 624.967,
+   "warm": 72.767,
+   "Hisse Radar": 99.409,
+   "Araştırma": 75.143,
+   "Portföyler": 66.063,
+   "Sistem": 63.532,
+   "Genel Bakış": 65.969,
+   "connections": [],
+   "json": 6.672,
+   "sqlite": 6.456
+  }
+ ],
+ "test_results": {
+  "github_tree": [
+   180,
+   180
+  ],
+  "archive_code_archive_workflow_and_replay": [
+   464,
+   464
+  ],
+  "cross_fixture": [
+   455,
+   464
+  ]
+ },
+ "sources": [
+  "Yahoo Finance",
+  "XU100.IS",
+  "reference/closes.csv",
+  "reference/selection_sectors.csv",
+  "FRED",
+  "TCMB",
+  "Frankfurter",
+  "PPF proxy"
+ ],
+ "files": {
+  "data/market.sqlite": "322cebd1e35412acaeaab1d6c4a1cb7ca2ddc11b3e200b6fa75c69e1cc5fad0e",
+  "data/v970_immutable_task_manifest.json": "c0582ca2865ad63968e223956aba6e6eecd0291c6aebab8cad973deec079c3a4",
+  "data/v970_immutable_task_manifest.sha256": "d15f249fb5fed34b38fd28ddf40059e09ac7a296d081d172cd8271cb36c6734f",
+  "models/v982_frozen/V982_ELASTICNET_NO_CLIP.joblib": "323e2e850b58ebe031c4138b6dd6d5ef9ef4f68d5d4e19ee0397c3d8c8e325e2",
+  "models/v982_frozen/V982_EXTRA_TREES_TOP1.joblib": "f2877e4e3c5f5629ed006991557451baf22c7e24d8b9c031bb4ff6608a930cb7",
+  "models/v982_frozen/V982_EXTRA_TREES_TOP5.joblib": "694cb2c08275c1a5350b32501b964ae87a250dd7a063c8b21910397a73dc8077",
+  "models/v982_frozen/V982_LOGREG_ABS_POS.joblib": "91df36e6d70df77a279a8c9e8caecb8f67900097b6a4af15ab170e6a41245778",
+  "models/v982_frozen/V982_MOM20_BM100_PPF.json": "a4072199301f3528ab593d965f16485a337af2fc2fa7e023a0008b9f3d507306",
+  "models/v982_frozen/V982_MOM20_DVOL20_BM100_PPF.json": "6240838dbc07d131b74b0c67a3767202135c020642992ab01c69c2465cf88f4a",
+  "models/v982_frozen/V982_RISK_ADJ_MOM20_BM100_PPF.json": "9ed99d366adf173d0d1eaba2c8327b1cc046fcdb048fcdf5f432fb7784f374d2",
+  "models/v982_frozen/manifest.json": "bdafe6a3427de93eb99d2900386a104023c2495c2c5e30909ebf89fbba44139a",
+  "output/xtony/README.md": "eea7bd71c12a40927239889ef738898f312888e9fe05a81c8252b567a571d6ea",
+  "output/xtony/archive.json": "6f9b167b616de0ffb1dd3260dd58831c38dcf7e488cdd64b8f6d10c1a27eaf93",
+  "output/xtony/combo_replay.json": "7735c019cb6bffbc559a0722231694ba611978d84a597b971b35b8415b38c81d",
+  "output/xtony/discovery/outcome-2026-12-15.json": "ec2a742c2af9636af1c7c89c6cca0e84ec6e8f2cfa876f67b48b23d0be67248c",
+  "output/xtony/discovery/outcome-2026-12-16.json": "ae551d03ad2cba917bd766e3c606ae866650abfa9e1bf465ebc72e25bbf4f69c",
+  "output/xtony/discovery/outcome-2026-12-17.json": "f56b1b59488fa1152d93058f75031c0b2f13530b6be00bf73ba76a339821ba2c",
+  "output/xtony/discovery/signal-2026-12-15.json": "2d439ba2c94bfcd9a124e622f16fa79d7eaf768b091ad5a2cd5c0a4dbd51200c",
+  "output/xtony/discovery/signal-2026-12-16.json": "9c351f8bf89fa85c0cab90fef70a6222675d6bd4380a59e69f777a3e927f9844",
+  "output/xtony/discovery/signal-2026-12-17.json": "fc5b7d79a33552c0683a9c90595a4383e7f464ad0562407d58f5ba532b1ed175",
+  "output/xtony/discovery/signal-2026-12-18.json": "5a88b2377ab7f45fed16373dda74bba7a13fac9a7db264be57f03e9b4d909bd5",
+  "output/xtony/discovery_summary.json": "947fbfa7c75d87ca0dc0f5890e7bcb2d9a6e5350ad01eb1661c6c969244a02cb",
+  "output/xtony/health.json": "be4f5dff9a54298a7ba92409950f0ca3df3b1ef2d3e433a7402e67b7c99e16e8",
+  "output/xtony/history.json": "cfd84923f51858c563d772012276623ada2fdc7a8b5390b196297e483a1af54b",
+  "output/xtony/intelligence.json": "654139a38c1c2ec1b7c4ddda3baae240a2b9d17465e5fe8a5871b667df2a94c1",
+  "output/xtony/intraday.json": "609e3e5fa0b802b62f9e9321e0e8536676b3932a824bbb8cc10d9e9212b3c596",
+  "output/xtony/intraday_baseline.json": "c1963f9e4d2ff05b3f4c8cf7214d9ff67ca028263070f6fd6b0a265a5e9beb5d",
+  "output/xtony/intraday_events.json": "bad559fc68a4d046230976d3d9bac19f286ef3ad4875291da13b043e12a596ea",
+  "output/xtony/lab.json": "06f50ac21215a425bfd6e8f748f8fe7232f23262441e8fc428dbf1f6e465cdc6",
+  "output/xtony/latest.json": "79e63a8e0bc8c9eb7bd235c1ca7cea226d79d01adb66090a888c811a5fde5de8",
+  "output/xtony/league.json": "2727d00af9cb500cbb918fefe8f5b99a2009b2a4f660dca6c4f7886eaed5b0bd",
+  "output/xtony/league_summary.json": "0c50b2cf584fd6dd50e15b2a8b9d8c66939b1307059c0ee04da969b1da5cebd1",
+  "output/xtony/paper_experimental.json": "eb967d2a1a6a8d1ac5689bc66adbae00f8bce9809d6bb566b3a684f8b620a412",
+  "output/xtony/radar_evidence.json": "9ba5e7872a927c67d76840c63e060be1b1c9854ca4283a2a991f9e541a5ab252",
+  "output/xtony/score_research.json": "b3913477e2cd95b88276485f2795252fd9c19539fa900d9f8d92c2138ebaf693",
+  "output/xtony/score_research/result-2026-12-15.json": "0fb1e73793dea9b9dd33441d0b6dc08782b8cb93a4a94f7ead94a3dd7d6b27d8",
+  "output/xtony/score_research/result-2026-12-16.json": "092b70e4932590ab5bada3a745c792fec258cf62d9247cf97300ebf14325e8e1",
+  "output/xtony/score_research/result-2026-12-17.json": "3d61e34447f74945ad7dfa5e0462c71accb0683ce84214ff53c5d3d9eb672847",
+  "output/xtony/score_research/score-2026-12-15.json": "41c352eb9102cfe349b319fb7f32b66329c3e26ad7cba1ad5eb9b34e7a40611f",
+  "output/xtony/score_research/score-2026-12-16.json": "5fdfe1be9a817bfa1b18f7bd749b70a89369e679c9d30b88f66fa61b50f7b294",
+  "output/xtony/score_research/score-2026-12-17.json": "bff8e5f87bcb3120cffbdb1ffaaf06f0f077a96e43f2f36a5886e58ab94656b6",
+  "output/xtony/score_research/score-2026-12-18.json": "c64e8b37d5243444989da8d539aefaeb2880647dd0ac206d1646f13927a43968",
+  "output/xtony/selection_preview.json": "ceac8270aa96658a11956743ac4941dd95b23aa0c547bdd2adf71cfd623e7f8a",
+  "output/xtony/selection_study.json": "66f7fb58d7339ba258371984fccc52366618ed28f82fe4da1f95c58d6681722e",
+  "output/xtony/studies/intraday-2026-12-15.json": "a25dc120cef9a4ffcb4746fffdb0e4fc6489105b6b2b8839a19c7bc906ae8853",
+  "output/xtony/studies/v7.0.2-2026-12-15.json": "92b55f178dc0c4a5c03fa29311d0f30106b487712347649c35f0ea6ce8d4c085",
+  "output/xtony/studies/v7.0.2-2026-12-18.json": "437d8a5271c15c477ca0b99904a47413ac1c51b181b3638e3e78b5d4d6901d2e",
+  "output/xtony/usage.json": "77bca39b2877ed70af4bc44f6a2881a55480a562e624b13b69cefc76940e80bc",
+  "output/xtony/v982_canonical_registry_audit.json": "7052950756d17d3f756b752c3d6d8da31660de99d0392b308021c7c6feecb653",
+  "output/xtony/v982_p01_mutation_proof.json": "de7e129d6e316d950dd7adba4201e81456ea80f2adb782be76d3973cf5bc2c49",
+  "output/xtony/v982_p04_freeze_audit.json": "bdafe6a3427de93eb99d2900386a104023c2495c2c5e30909ebf89fbba44139a",
+  "output/xtony/v982_recomputed_vs_v981.csv": "ea636976d4f5fd1a0fde5e38c08915da82ed7955387febd7274b2ebea3873d69",
+  "output/xtony/v982_ref_ledger_check.json": "ce25449b2f4bb529bc1c68082b24c5277fbb6736db934fca183d5443951e7b0e",
+  "reference/README.md": "719cf01843fd5d046915f1085233d3cbcbc343fa88be7020a9d8eb3c53e9ff4e",
+  "reference/closes.csv": "d9362030a784767e9d0bdc8edfbd2b4eca5a44875be4fee1029422fd581acbfa",
+  "reference/selection_sectors.csv": "cca9c44df422b576fbaff96eab65fa7bb4a8f64a763a32570029590182cd8681"
+ },
+ "research_ledger_sha256": {
+  "champion_challenger_v92.sqlite": "f7e4d9ed4a9030f1d1ac80f584a4fa1a9cd352611356a5a7dc5c69f1944461fa",
+  "live_champion_challenger_v942.sqlite": "a2f43bf0be2afa37bfd8d9613e2e6adc1b937cbb3e7d7dc7ab06ec4b5e6580e3",
+  "replay_champion_challenger_v941.sqlite": "ef4430608dd3f0eea2c337c0c13683e92f76c5be1d62397f9e4a1932ef80171d",
+  "forward_archive_v94.sqlite": "99ad4bfebcd5037f13a58fbe99f7bd86fcd0016d8c23fb1e505283e01153a79a",
+  "replay_champion_challenger_v942.sqlite": "08e9affddaa271e8caf7c0859a03aeaff5d4d87f77f6eebb1e5ec31c82a30a91",
+  "v957_challengers_forward.sqlite": "e16681a96cc1978226c921dc08a0bf677cf1dd227e0268dde12957648e359621",
+  "champion_challenger_v91.sqlite": "102ab2d9cd8f5ce3c5a95fb1d54adb083450b9a5f2d147fe1fff9545f558320a",
+  "forward_archive.sqlite": "f344c151565429a813cd84c47f7c170592c28520f277d903738d73fa6511c432",
+  "replay_forward_archive_v942.sqlite": "a3279ce5acdd8e132b1d3896e036216292b4e99f961bd97243dc9c0a710b0543",
+  "v979_challenger_registry.sqlite": "44dedd8c272f326716298c59cc25129473f3563ecaa3bd07f0c2848e16e282f2",
+  "live_champion_challenger_v941.sqlite": "345ab0ed8c09515c3657e68f1dac0cdbcaf6fc94e833b2113743501280de4abb",
+  "replay_forward_archive_v941.sqlite": "aadaeaf034f47a2a22d6c7f7910403c984fbfe434057dc4d78f81256ddbb0fc2",
+  "replay_v952_forward_archive.sqlite": "7c56c3b967f1cb8407a8e483a2d5e4d7c3e0d43a1a314d8af207eadf9e2eadac",
+  "v982_forward_pipeline.sqlite": "8b0fcaf068d7af982eeeb958fdee6f4d8b61a1e0173182b36b88d838fcee38b8",
+  "live_forward_archive_v941.sqlite": "9721c4a3cfa73a1ae2e3a062ca5640ddfc57ef2d5633073a5cd6c28167feef10",
+  "live_forward_archive_v942.sqlite": "1afbeadf206ff6a92daf8b0222edeb11361dcf4adc15779624c5cd0378dae6e5",
+  "replay_v952_champion_challenger.sqlite": "8eb8d06335ec5d85568ac0a194dfe0245d5c3d56d9632bce38c29552bfd6ed2f",
+  "champion_challenger_v94.sqlite": "4dc94d5af7a6265f4354e6b84789b1d40aecd644d5217c6ed1e120494d294192"
+ },
+ "scope": {
+  "ui": [
+   "app",
+   "chart_xtony",
+   "company_xtony",
+   "discovery_view_xtony",
+   "index_intel_xtony",
+   "indicators_xtony",
+   "intel_view_xtony",
+   "kap_xtony",
+   "lab_view_xtony",
+   "league_view_xtony",
+   "market_rules",
+   "overview_xtony",
+   "performance_xtony",
+   "portfolio_analytics_xtony",
+   "radar_review",
+   "radar_review_view",
+   "score_view_xtony",
+   "selection_watch_view",
+   "stats_reliability_xtony",
+   "study_view",
+   "terminal_home",
+   "timeframe_xtony",
+   "ui_kit_v982",
+   "ui_kit_xtony",
+   "walk_forward_xtony",
+   "xtony"
+  ],
+  "jobs": [
+   "archive_xtony",
+   "combo_replay_xtony",
+   "combo_search_v2",
+   "diagnostics_xtony",
+   "discovery_xtony",
+   "experiment_registry_v84",
+   "indicator_experiments",
+   "indicators_xtony",
+   "intraday_xtony",
+   "lab_xtony",
+   "league_xtony",
+   "macro_v23",
+   "market_rules",
+   "measure_xtony",
+   "ml_v23",
+   "model_xtony",
+   "ops_xtony",
+   "paper_xtony",
+   "performance_xtony",
+   "quality_v22",
+   "radar_research",
+   "radar_review",
+   "research_features",
+   "research_v21",
+   "score_xtony",
+   "sector_xtony",
+   "selection_lab",
+   "selection_watch",
+   "stats_reliability_xtony",
+   "study_accounts",
+   "study_combos",
+   "study_data",
+   "study_followup",
+   "study_models",
+   "study_scores",
+   "telegram_xtony",
+   "terminal_v23",
+   "tony",
+   "usage_xtony",
+   "walk_forward_xtony",
+   "weekly_study",
+   "xtony"
+  ],
+  "frozen": [
+   "market_rules",
+   "run_daily_forward",
+   "v960_alpha_ml_and_perf",
+   "v961_risk_intelligence",
+   "v965_core_engines",
+   "v967_aligned_lab",
+   "v968_core_and_research",
+   "v969_full_coverage_and_exec",
+   "v970_daily_divergence_and_indicators",
+   "v982_prediction_api"
+  ],
+  "other": [
+   "adaptive_executor_v86",
+   "bist_feed_xtony",
+   "bist_secondary_xtony",
+   "forward_archive_v84",
+   "intraday_study",
+   "paper_v23",
+   "param_opt_xtony",
+   "research_v82_runner",
+   "v88_research_engine",
+   "v89_portfolio_ledger",
+   "v89_research_engine",
+   "v90_canonical_portfolio",
+   "v90_research_engine",
+   "v91_canonical_portfolio",
+   "v91_registry_audit",
+   "v91_research_engine",
+   "v92_champion_challenger",
+   "v92_research_engine",
+   "v92_strategy_executor",
+   "v93_research_and_launch",
+   "v941_live_core",
+   "v941_production",
+   "v942_production",
+   "v942_temporal_core",
+   "v94_production_core",
+   "v94_production_pipeline",
+   "v951_challengers_live",
+   "v951_sentiment_engine",
+   "v951_stp_hstp_engine",
+   "v951_temporal_alpha",
+   "v951_validation_engine",
+   "v952_challenger_replay",
+   "v952_robust_research",
+   "v953_forensic_audit",
+   "v953_independent_ledger",
+   "v954_data_layer",
+   "v954_pit_alpha_reset",
+   "v955_clean_research",
+   "v955_prediction_feedback_and_audit",
+   "v956_indicator_and_portfolio_opt",
+   "v956_prediction_and_daily_learner",
+   "v956_rsi_and_forensic_research",
+   "v957_challengers_live",
+   "v957_daily_learning_runner",
+   "v957_forensic_deep_audit",
+   "v958_execution_engine",
+   "v958_general_learning_engine",
+   "v958_timing_and_ca_audit",
+   "v959_fresh_daily_audit",
+   "v959_full_indicator_and_combo_research",
+   "v959_learning_alternatives",
+   "v959_multi_horizon_hypotheses",
+   "v959_new_combo_expansion",
+   "v95_research_engine",
+   "v961_research_suite",
+   "v962_forensic_audit_and_validation",
+   "v963_event_driven_engine",
+   "v963_reference_sim",
+   "v963_rerun_all_and_ensemble",
+   "v964_execution_and_reconcile",
+   "v964_run_all",
+   "v965_run_all",
+   "v966_audit_and_lab",
+   "v968_daily_production",
+   "v970_manifest_and_audit",
+   "v970_portfolio_sim_and_ops",
+   "v971_alpha_and_efficiency",
+   "v971_live_settlement_and_forensics",
+   "v972_packet1_fixes",
+   "v972_packet2_alpha_lab",
+   "v972_packet3_ml_and_packet4_prod",
+   "v973_combo_to_portfolio_econ",
+   "v973_multi_horizon_ml_and_live",
+   "v974_daily_workflow",
+   "v974_packet1_forward_learning",
+   "v974_packet2_score_and_portfolios",
+   "v974_packet3_4_specialists_conf_topk",
+   "v974_packet5_ddb_forensics",
+   "v975_packet1_audits",
+   "v975_packet2_3_4_core_research",
+   "v976_dual_engine_backtest_and_regimes",
+   "v976_winner_and_crash_engines",
+   "v977_forensics_and_engines",
+   "v978_packet1_2_elasticnet_and_staggered",
+   "v978_packet3_ltr_quantile_and_ensemble",
+   "v979_deep_diagnostics",
+   "v979_forensic_audit_suite",
+   "v979_freeze_challengers",
+   "v979_multi_horizon_and_soft_staggered",
+   "v980_packet1_mom20_forensic_and_ref_ledger",
+   "v980_packet2_momentum_intelligence",
+   "v980_packet3_label_engine_and_loss_research",
+   "v980_packet4_factor_combo_ml_winner_attack",
+   "v980_packet5_registry_hypotheses_and_tests",
+   "v981_completion_and_ops",
+   "v981_ml_attack_360",
+   "v982_canonical_registry",
+   "v982_execution_engine",
+   "v982_model_freeze",
+   "v982_recompute_and_audit",
+   "walkforward_xtony",
+   "wide_sources"
+  ],
+  "cycles": [
+   "league_xtony",
+   "ops_xtony",
+   "radar_research",
+   "score_xtony",
+   "selection_lab",
+   "selection_watch",
+   "study_accounts",
+   "study_data",
+   "study_followup",
+   "study_models",
+   "study_scores",
+   "tony",
+   "weekly_study"
+  ]
+ },
+ "imports": {
+  "adaptive_executor_v86": [
+   "combo_search_v2",
+   "experiment_registry_v84",
+   "indicators_xtony",
+   "portfolio_analytics_xtony",
+   "research_features",
+   "stats_reliability_xtony"
+  ],
+  "app": [
+   "chart_xtony",
+   "company_xtony",
+   "discovery_view_xtony",
+   "intel_view_xtony",
+   "kap_xtony",
+   "lab_view_xtony",
+   "league_view_xtony",
+   "market_rules",
+   "overview_xtony",
+   "radar_review",
+   "radar_review_view",
+   "score_view_xtony",
+   "selection_watch_view",
+   "stats_reliability_xtony",
+   "study_view",
+   "terminal_home",
+   "timeframe_xtony",
+   "ui_kit_v982",
+   "ui_kit_xtony"
+  ],
+  "archive_xtony": [
+   "xtony"
+  ],
+  "bist_feed_xtony": [],
+  "bist_secondary_xtony": [],
+  "chart_xtony": [
+   "indicators_xtony",
+   "market_rules"
+  ],
+  "combo_replay_xtony": [
+   "combo_search_v2",
+   "discovery_xtony",
+   "indicators_xtony",
+   "lab_xtony",
+   "research_features",
+   "stats_reliability_xtony",
+   "walk_forward_xtony"
+  ],
+  "combo_search_v2": [
+   "experiment_registry_v84",
+   "indicator_experiments",
+   "stats_reliability_xtony"
+  ],
+  "company_xtony": [],
+  "diagnostics_xtony": [
+   "indicators_xtony"
+  ],
+  "discovery_view_xtony": [],
+  "discovery_xtony": [
+   "indicator_experiments",
+   "indicators_xtony",
+   "lab_xtony"
+  ],
+  "experiment_registry_v84": [],
+  "forward_archive_v84": [],
+  "index_intel_xtony": [
+   "indicators_xtony"
+  ],
+  "indicator_experiments": [
+   "indicators_xtony",
+   "lab_xtony"
+  ],
+  "indicators_xtony": [],
+  "intel_view_xtony": [],
+  "intraday_study": [
+   "intraday_xtony",
+   "market_rules",
+   "tony"
+  ],
+  "intraday_xtony": [
+   "market_rules"
+  ],
+  "kap_xtony": [],
+  "lab_view_xtony": [],
+  "lab_xtony": [
+   "indicators_xtony",
+   "market_rules"
+  ],
+  "league_view_xtony": [
+   "portfolio_analytics_xtony",
+   "stats_reliability_xtony",
+   "walk_forward_xtony"
+  ],
+  "league_xtony": [
+   "indicator_experiments",
+   "lab_xtony",
+   "ops_xtony",
+   "paper_xtony",
+   "walk_forward_xtony"
+  ],
+  "macro_v23": [],
+  "market_rules": [],
+  "measure_xtony": [],
+  "ml_v23": [],
+  "model_xtony": [
+   "market_rules",
+   "score_xtony"
+  ],
+  "ops_xtony": [
+   "discovery_xtony",
+   "league_xtony",
+   "market_rules",
+   "weekly_study"
+  ],
+  "overview_xtony": [
+   "chart_xtony",
+   "index_intel_xtony",
+   "market_rules",
+   "ui_kit_xtony"
+  ],
+  "paper_v23": [],
+  "paper_xtony": [
+   "lab_xtony"
+  ],
+  "param_opt_xtony": [
+   "indicators_xtony",
+   "stats_reliability_xtony"
+  ],
+  "performance_xtony": [
+   "market_rules"
+  ],
+  "portfolio_analytics_xtony": [],
+  "quality_v22": [],
+  "radar_research": [
+   "market_rules",
+   "score_xtony",
+   "xtony"
+  ],
+  "radar_review": [
+   "market_rules",
+   "xtony"
+  ],
+  "radar_review_view": [
+   "radar_review",
+   "ui_kit_xtony"
+  ],
+  "research_features": [
+   "indicator_experiments",
+   "indicators_xtony"
+  ],
+  "research_v21": [
+   "quality_v22"
+  ],
+  "research_v82_runner": [
+   "adaptive_executor_v86",
+   "combo_search_v2",
+   "experiment_registry_v84",
+   "forward_archive_v84",
+   "index_intel_xtony",
+   "portfolio_analytics_xtony",
+   "stats_reliability_xtony"
+  ],
+  "run_daily_forward": [
+   "market_rules",
+   "v960_alpha_ml_and_perf",
+   "v968_core_and_research",
+   "v970_daily_divergence_and_indicators",
+   "v982_prediction_api"
+  ],
+  "score_view_xtony": [],
+  "score_xtony": [
+   "indicators_xtony",
+   "lab_xtony",
+   "market_rules",
+   "research_features",
+   "selection_lab",
+   "selection_watch",
+   "walk_forward_xtony",
+   "xtony"
+  ],
+  "sector_xtony": [],
+  "selection_lab": [
+   "market_rules",
+   "radar_research",
+   "score_xtony"
+  ],
+  "selection_watch": [
+   "market_rules",
+   "quality_v22",
+   "radar_review",
+   "selection_lab"
+  ],
+  "selection_watch_view": [
+   "radar_review",
+   "radar_review_view",
+   "ui_kit_xtony"
+  ],
+  "stats_reliability_xtony": [],
+  "study_accounts": [
+   "ops_xtony",
+   "paper_xtony",
+   "study_scores",
+   "tony"
+  ],
+  "study_combos": [
+   "discovery_xtony",
+   "indicator_experiments"
+  ],
+  "study_data": [
+   "indicators_xtony",
+   "market_rules",
+   "research_features",
+   "score_xtony",
+   "tony"
+  ],
+  "study_followup": [
+   "study_combos",
+   "study_data",
+   "study_scores"
+  ],
+  "study_models": [
+   "study_scores"
+  ],
+  "study_scores": [
+   "score_xtony",
+   "study_data"
+  ],
+  "study_view": [],
+  "telegram_xtony": [],
+  "terminal_home": [
+   "overview_xtony",
+   "radar_review",
+   "radar_review_view",
+   "ui_kit_v982",
+   "ui_kit_xtony"
+  ],
+  "terminal_v23": [],
+  "timeframe_xtony": [
+   "chart_xtony",
+   "market_rules"
+  ],
+  "tony": [
+   "archive_xtony",
+   "combo_replay_xtony",
+   "diagnostics_xtony",
+   "discovery_xtony",
+   "intraday_xtony",
+   "lab_xtony",
+   "league_xtony",
+   "macro_v23",
+   "market_rules",
+   "ml_v23",
+   "model_xtony",
+   "paper_xtony",
+   "performance_xtony",
+   "quality_v22",
+   "research_v21",
+   "score_xtony",
+   "sector_xtony",
+   "selection_watch",
+   "xtony"
+  ],
+  "ui_kit_v982": [],
+  "ui_kit_xtony": [],
+  "usage_xtony": [],
+  "v88_research_engine": [
+   "combo_search_v2",
+   "experiment_registry_v84",
+   "stats_reliability_xtony"
+  ],
+  "v89_portfolio_ledger": [],
+  "v89_research_engine": [
+   "combo_search_v2",
+   "experiment_registry_v84",
+   "stats_reliability_xtony",
+   "v89_portfolio_ledger"
+  ],
+  "v90_canonical_portfolio": [],
+  "v90_research_engine": [
+   "combo_search_v2",
+   "experiment_registry_v84",
+   "stats_reliability_xtony",
+   "v89_research_engine",
+   "v90_canonical_portfolio"
+  ],
+  "v91_canonical_portfolio": [],
+  "v91_registry_audit": [],
+  "v91_research_engine": [
+   "stats_reliability_xtony",
+   "v89_research_engine",
+   "v90_research_engine",
+   "v91_canonical_portfolio",
+   "v91_registry_audit"
+  ],
+  "v92_champion_challenger": [],
+  "v92_research_engine": [
+   "stats_reliability_xtony",
+   "v89_research_engine",
+   "v90_research_engine",
+   "v91_canonical_portfolio",
+   "v91_registry_audit",
+   "v92_champion_challenger",
+   "v92_strategy_executor"
+  ],
+  "v92_strategy_executor": [],
+  "v93_research_and_launch": [
+   "stats_reliability_xtony",
+   "v89_research_engine",
+   "v90_research_engine",
+   "v91_canonical_portfolio",
+   "v92_strategy_executor"
+  ],
+  "v941_live_core": [
+   "market_rules",
+   "v91_canonical_portfolio",
+   "v94_production_core"
+  ],
+  "v941_production": [
+   "stats_reliability_xtony",
+   "v89_research_engine",
+   "v90_research_engine",
+   "v92_strategy_executor",
+   "v93_research_and_launch",
+   "v941_live_core",
+   "v94_production_pipeline"
+  ],
+  "v942_production": [
+   "stats_reliability_xtony",
+   "v89_research_engine",
+   "v90_research_engine",
+   "v92_strategy_executor",
+   "v93_research_and_launch",
+   "v941_live_core",
+   "v942_temporal_core",
+   "v94_production_pipeline"
+  ],
+  "v942_temporal_core": [
+   "market_rules",
+   "v91_canonical_portfolio",
+   "v941_live_core"
+  ],
+  "v94_production_core": [
+   "v91_canonical_portfolio",
+   "v92_strategy_executor"
+  ],
+  "v94_production_pipeline": [
+   "stats_reliability_xtony",
+   "v89_research_engine",
+   "v90_research_engine",
+   "v92_strategy_executor",
+   "v93_research_and_launch",
+   "v94_production_core"
+  ],
+  "v951_challengers_live": [
+   "v89_research_engine",
+   "v90_research_engine",
+   "v92_strategy_executor",
+   "v941_live_core",
+   "v942_temporal_core",
+   "v95_research_engine"
+  ],
+  "v951_sentiment_engine": [],
+  "v951_stp_hstp_engine": [
+   "v90_research_engine"
+  ],
+  "v951_temporal_alpha": [
+   "market_rules",
+   "v90_research_engine"
+  ],
+  "v951_validation_engine": [
+   "v89_research_engine",
+   "v90_research_engine",
+   "v91_canonical_portfolio",
+   "v951_temporal_alpha",
+   "v95_research_engine"
+  ],
+  "v952_challenger_replay": [
+   "v89_research_engine",
+   "v90_research_engine",
+   "v92_strategy_executor",
+   "v941_live_core",
+   "v942_temporal_core",
+   "v95_research_engine"
+  ],
+  "v952_robust_research": [
+   "v89_research_engine",
+   "v90_research_engine",
+   "v91_canonical_portfolio",
+   "v951_temporal_alpha",
+   "v951_validation_engine",
+   "v95_research_engine"
+  ],
+  "v953_forensic_audit": [
+   "v89_research_engine",
+   "v90_research_engine",
+   "v91_canonical_portfolio",
+   "v951_temporal_alpha",
+   "v951_validation_engine",
+   "v952_robust_research",
+   "v953_independent_ledger",
+   "v95_research_engine"
+  ],
+  "v953_independent_ledger": [],
+  "v954_data_layer": [],
+  "v954_pit_alpha_reset": [
+   "v89_research_engine",
+   "v90_research_engine",
+   "v91_canonical_portfolio",
+   "v951_temporal_alpha",
+   "v951_validation_engine",
+   "v952_robust_research",
+   "v953_independent_ledger",
+   "v95_research_engine"
+  ],
+  "v955_clean_research": [
+   "v89_research_engine",
+   "v90_research_engine",
+   "v91_canonical_portfolio",
+   "v951_temporal_alpha",
+   "v951_validation_engine",
+   "v952_robust_research",
+   "v953_independent_ledger",
+   "v954_pit_alpha_reset",
+   "v95_research_engine"
+  ],
+  "v955_prediction_feedback_and_audit": [
+   "v90_research_engine"
+  ],
+  "v956_indicator_and_portfolio_opt": [
+   "v89_research_engine",
+   "v90_research_engine",
+   "v951_temporal_alpha",
+   "v951_validation_engine",
+   "v952_robust_research",
+   "v954_pit_alpha_reset",
+   "v955_clean_research",
+   "v95_research_engine"
+  ],
+  "v956_prediction_and_daily_learner": [
+   "v89_research_engine",
+   "v90_research_engine",
+   "v954_pit_alpha_reset"
+  ],
+  "v956_rsi_and_forensic_research": [
+   "v89_research_engine",
+   "v90_research_engine",
+   "v91_canonical_portfolio",
+   "v954_pit_alpha_reset",
+   "v955_clean_research"
+  ],
+  "v957_challengers_live": [
+   "market_rules",
+   "v89_research_engine",
+   "v90_research_engine",
+   "v954_pit_alpha_reset",
+   "v955_clean_research",
+   "v956_rsi_and_forensic_research",
+   "v958_execution_engine",
+   "v959_learning_alternatives"
+  ],
+  "v957_daily_learning_runner": [
+   "v89_research_engine",
+   "v90_research_engine",
+   "v954_pit_alpha_reset",
+   "v956_rsi_and_forensic_research",
+   "v957_forensic_deep_audit"
+  ],
+  "v957_forensic_deep_audit": [
+   "v89_research_engine",
+   "v90_research_engine",
+   "v951_temporal_alpha",
+   "v951_validation_engine",
+   "v952_robust_research",
+   "v954_pit_alpha_reset",
+   "v955_clean_research",
+   "v956_rsi_and_forensic_research",
+   "v95_research_engine"
+  ],
+  "v958_execution_engine": [],
+  "v958_general_learning_engine": [
+   "v89_research_engine",
+   "v90_research_engine",
+   "v954_pit_alpha_reset",
+   "v956_rsi_and_forensic_research",
+   "v958_execution_engine"
+  ],
+  "v958_timing_and_ca_audit": [
+   "v89_research_engine",
+   "v90_research_engine",
+   "v954_pit_alpha_reset",
+   "v955_clean_research",
+   "v956_rsi_and_forensic_research",
+   "v958_execution_engine"
+  ],
+  "v959_fresh_daily_audit": [
+   "v89_research_engine",
+   "v90_research_engine",
+   "v954_pit_alpha_reset",
+   "v955_clean_research",
+   "v956_rsi_and_forensic_research",
+   "v958_execution_engine"
+  ],
+  "v959_full_indicator_and_combo_research": [
+   "v89_research_engine",
+   "v90_research_engine",
+   "v951_stp_hstp_engine",
+   "v951_temporal_alpha",
+   "v951_validation_engine",
+   "v952_robust_research",
+   "v954_pit_alpha_reset",
+   "v955_clean_research",
+   "v956_rsi_and_forensic_research",
+   "v958_execution_engine",
+   "v95_research_engine"
+  ],
+  "v959_learning_alternatives": [
+   "v89_research_engine",
+   "v90_research_engine",
+   "v954_pit_alpha_reset",
+   "v955_clean_research",
+   "v958_execution_engine"
+  ],
+  "v959_multi_horizon_hypotheses": [],
+  "v959_new_combo_expansion": [
+   "v90_research_engine",
+   "v954_pit_alpha_reset",
+   "v958_execution_engine",
+   "v959_full_indicator_and_combo_research"
+  ],
+  "v95_research_engine": [
+   "v89_research_engine",
+   "v90_research_engine",
+   "v91_canonical_portfolio"
+  ],
+  "v960_alpha_ml_and_perf": [],
+  "v961_research_suite": [
+   "v960_alpha_ml_and_perf",
+   "v961_risk_intelligence"
+  ],
+  "v961_risk_intelligence": [
+   "v960_alpha_ml_and_perf"
+  ],
+  "v962_forensic_audit_and_validation": [
+   "v960_alpha_ml_and_perf",
+   "v961_risk_intelligence"
+  ],
+  "v963_event_driven_engine": [],
+  "v963_reference_sim": [],
+  "v963_rerun_all_and_ensemble": [
+   "v960_alpha_ml_and_perf",
+   "v961_risk_intelligence",
+   "v962_forensic_audit_and_validation",
+   "v963_event_driven_engine",
+   "v963_reference_sim"
+  ],
+  "v964_execution_and_reconcile": [],
+  "v964_run_all": [
+   "v960_alpha_ml_and_perf",
+   "v961_risk_intelligence",
+   "v962_forensic_audit_and_validation",
+   "v964_execution_and_reconcile"
+  ],
+  "v965_core_engines": [],
+  "v965_run_all": [
+   "v960_alpha_ml_and_perf",
+   "v961_risk_intelligence",
+   "v965_core_engines"
+  ],
+  "v966_audit_and_lab": [
+   "v960_alpha_ml_and_perf",
+   "v961_risk_intelligence",
+   "v965_core_engines"
+  ],
+  "v967_aligned_lab": [
+   "v960_alpha_ml_and_perf",
+   "v961_risk_intelligence",
+   "v965_core_engines"
+  ],
+  "v968_core_and_research": [
+   "v960_alpha_ml_and_perf",
+   "v967_aligned_lab"
+  ],
+  "v968_daily_production": [
+   "v960_alpha_ml_and_perf",
+   "v967_aligned_lab",
+   "v968_core_and_research"
+  ],
+  "v969_full_coverage_and_exec": [
+   "v960_alpha_ml_and_perf",
+   "v967_aligned_lab",
+   "v968_core_and_research"
+  ],
+  "v970_daily_divergence_and_indicators": [
+   "v960_alpha_ml_and_perf",
+   "v967_aligned_lab",
+   "v968_core_and_research",
+   "v969_full_coverage_and_exec"
+  ],
+  "v970_manifest_and_audit": [
+   "v960_alpha_ml_and_perf",
+   "v967_aligned_lab",
+   "v969_full_coverage_and_exec"
+  ],
+  "v970_portfolio_sim_and_ops": [
+   "v960_alpha_ml_and_perf",
+   "v965_core_engines",
+   "v967_aligned_lab",
+   "v969_full_coverage_and_exec",
+   "v970_daily_divergence_and_indicators"
+  ],
+  "v971_alpha_and_efficiency": [
+   "v960_alpha_ml_and_perf",
+   "v965_core_engines",
+   "v967_aligned_lab",
+   "v968_core_and_research",
+   "v969_full_coverage_and_exec",
+   "v970_daily_divergence_and_indicators"
+  ],
+  "v971_live_settlement_and_forensics": [
+   "v960_alpha_ml_and_perf",
+   "v965_core_engines",
+   "v967_aligned_lab",
+   "v969_full_coverage_and_exec",
+   "v970_daily_divergence_and_indicators"
+  ],
+  "v972_packet1_fixes": [
+   "v960_alpha_ml_and_perf",
+   "v965_core_engines",
+   "v967_aligned_lab",
+   "v968_core_and_research",
+   "v969_full_coverage_and_exec",
+   "v970_daily_divergence_and_indicators"
+  ],
+  "v972_packet2_alpha_lab": [
+   "v960_alpha_ml_and_perf",
+   "v967_aligned_lab",
+   "v968_core_and_research"
+  ],
+  "v972_packet3_ml_and_packet4_prod": [
+   "v960_alpha_ml_and_perf",
+   "v967_aligned_lab",
+   "v968_core_and_research",
+   "v970_daily_divergence_and_indicators"
+  ],
+  "v973_combo_to_portfolio_econ": [
+   "v960_alpha_ml_and_perf",
+   "v965_core_engines",
+   "v967_aligned_lab",
+   "v972_packet2_alpha_lab"
+  ],
+  "v973_multi_horizon_ml_and_live": [
+   "v960_alpha_ml_and_perf",
+   "v967_aligned_lab",
+   "v968_core_and_research",
+   "v970_daily_divergence_and_indicators",
+   "v971_live_settlement_and_forensics",
+   "v972_packet3_ml_and_packet4_prod"
+  ],
+  "v974_daily_workflow": [
+   "v972_packet3_ml_and_packet4_prod"
+  ],
+  "v974_packet1_forward_learning": [
+   "v960_alpha_ml_and_perf",
+   "v967_aligned_lab",
+   "v970_daily_divergence_and_indicators"
+  ],
+  "v974_packet2_score_and_portfolios": [
+   "v960_alpha_ml_and_perf",
+   "v965_core_engines",
+   "v967_aligned_lab",
+   "v970_daily_divergence_and_indicators",
+   "v972_packet2_alpha_lab"
+  ],
+  "v974_packet3_4_specialists_conf_topk": [
+   "v960_alpha_ml_and_perf",
+   "v965_core_engines",
+   "v967_aligned_lab",
+   "v968_core_and_research",
+   "v970_daily_divergence_and_indicators"
+  ],
+  "v974_packet5_ddb_forensics": [
+   "v960_alpha_ml_and_perf",
+   "v965_core_engines",
+   "v967_aligned_lab",
+   "v972_packet2_alpha_lab"
+  ],
+  "v975_packet1_audits": [
+   "v960_alpha_ml_and_perf",
+   "v965_core_engines",
+   "v967_aligned_lab",
+   "v970_daily_divergence_and_indicators",
+   "v972_packet2_alpha_lab"
+  ],
+  "v975_packet2_3_4_core_research": [
+   "v960_alpha_ml_and_perf",
+   "v965_core_engines",
+   "v967_aligned_lab",
+   "v968_core_and_research",
+   "v970_daily_divergence_and_indicators"
+  ],
+  "v976_dual_engine_backtest_and_regimes": [
+   "v960_alpha_ml_and_perf",
+   "v965_core_engines"
+  ],
+  "v976_winner_and_crash_engines": [
+   "v960_alpha_ml_and_perf",
+   "v967_aligned_lab",
+   "v968_core_and_research",
+   "v970_daily_divergence_and_indicators"
+  ],
+  "v977_forensics_and_engines": [
+   "v960_alpha_ml_and_perf",
+   "v965_core_engines",
+   "v967_aligned_lab",
+   "v968_core_and_research",
+   "v970_daily_divergence_and_indicators"
+  ],
+  "v978_packet1_2_elasticnet_and_staggered": [
+   "v960_alpha_ml_and_perf",
+   "v965_core_engines",
+   "v967_aligned_lab",
+   "v968_core_and_research",
+   "v970_daily_divergence_and_indicators"
+  ],
+  "v978_packet3_ltr_quantile_and_ensemble": [
+   "v960_alpha_ml_and_perf",
+   "v965_core_engines",
+   "v967_aligned_lab",
+   "v968_core_and_research",
+   "v970_daily_divergence_and_indicators"
+  ],
+  "v979_deep_diagnostics": [
+   "v960_alpha_ml_and_perf",
+   "v965_core_engines",
+   "v967_aligned_lab",
+   "v968_core_and_research",
+   "v970_daily_divergence_and_indicators"
+  ],
+  "v979_forensic_audit_suite": [
+   "v960_alpha_ml_and_perf",
+   "v965_core_engines",
+   "v967_aligned_lab",
+   "v968_core_and_research",
+   "v970_daily_divergence_and_indicators"
+  ],
+  "v979_freeze_challengers": [],
+  "v979_multi_horizon_and_soft_staggered": [
+   "v960_alpha_ml_and_perf",
+   "v965_core_engines",
+   "v967_aligned_lab",
+   "v968_core_and_research",
+   "v970_daily_divergence_and_indicators",
+   "v978_packet1_2_elasticnet_and_staggered"
+  ],
+  "v980_packet1_mom20_forensic_and_ref_ledger": [
+   "v960_alpha_ml_and_perf",
+   "v965_core_engines",
+   "v967_aligned_lab",
+   "v968_core_and_research",
+   "v970_daily_divergence_and_indicators",
+   "v979_forensic_audit_suite"
+  ],
+  "v980_packet2_momentum_intelligence": [
+   "v960_alpha_ml_and_perf",
+   "v965_core_engines",
+   "v967_aligned_lab",
+   "v968_core_and_research",
+   "v970_daily_divergence_and_indicators",
+   "v979_forensic_audit_suite"
+  ],
+  "v980_packet3_label_engine_and_loss_research": [
+   "v960_alpha_ml_and_perf",
+   "v965_core_engines",
+   "v967_aligned_lab",
+   "v968_core_and_research",
+   "v970_daily_divergence_and_indicators",
+   "v979_forensic_audit_suite"
+  ],
+  "v980_packet4_factor_combo_ml_winner_attack": [
+   "v960_alpha_ml_and_perf",
+   "v965_core_engines",
+   "v967_aligned_lab",
+   "v968_core_and_research",
+   "v970_daily_divergence_and_indicators",
+   "v979_forensic_audit_suite"
+  ],
+  "v980_packet5_registry_hypotheses_and_tests": [
+   "v960_alpha_ml_and_perf",
+   "v965_core_engines",
+   "v979_forensic_audit_suite"
+  ],
+  "v981_completion_and_ops": [
+   "v960_alpha_ml_and_perf",
+   "v965_core_engines",
+   "v979_forensic_audit_suite"
+  ],
+  "v981_ml_attack_360": [
+   "v960_alpha_ml_and_perf",
+   "v967_aligned_lab",
+   "v968_core_and_research",
+   "v970_daily_divergence_and_indicators"
+  ],
+  "v982_canonical_registry": [],
+  "v982_execution_engine": [],
+  "v982_model_freeze": [
+   "v960_alpha_ml_and_perf",
+   "v967_aligned_lab",
+   "v968_core_and_research",
+   "v970_daily_divergence_and_indicators"
+  ],
+  "v982_prediction_api": [],
+  "v982_recompute_and_audit": [
+   "v960_alpha_ml_and_perf",
+   "v965_core_engines",
+   "v967_aligned_lab",
+   "v968_core_and_research",
+   "v970_daily_divergence_and_indicators",
+   "v979_forensic_audit_suite",
+   "v982_execution_engine",
+   "v982_prediction_api"
+  ],
+  "walk_forward_xtony": [],
+  "walkforward_xtony": [],
+  "weekly_study": [
+   "score_xtony",
+   "study_accounts",
+   "study_combos",
+   "study_data",
+   "study_followup",
+   "study_models",
+   "study_scores"
+  ],
+  "wide_sources": [
+   "macro_v23",
+   "tony"
+  ],
+  "xtony": [
+   "market_rules",
+   "performance_xtony"
+  ]
+ },
+ "cost_scan": {
+  "adaptive_executor_v86": [
+   17,
+   45,
+   295,
+   338,
+   382,
+   385,
+   428,
+   429,
+   430,
+   431,
+   447,
+   475,
+   493,
+   558
+  ],
+  "app": [
+   536,
+   762,
+   862
+  ],
+  "combo_replay_xtony": [
+   182,
+   184,
+   286,
+   299,
+   315
+  ],
+  "combo_search_v2": [
+   38,
+   109,
+   119,
+   157,
+   245,
+   294,
+   305,
+   338,
+   343,
+   486
+  ],
+  "diagnostics_xtony": [
+   48,
+   49,
+   51,
+   52,
+   53
+  ],
+  "discovery_xtony": [
+   216
+  ],
+  "experiment_registry_v84": [
+   50,
+   96,
+   231,
+   251,
+   365,
+   394
+  ],
+  "forward_archive_v84": [
+   62,
+   122,
+   145,
+   153,
+   158,
+   329,
+   368
+  ],
+  "index_intel_xtony": [
+   508,
+   509,
+   510
+  ],
+  "intraday_study": [
+   36,
+   111
+  ],
+  "intraday_xtony": [
+   53
+  ],
+  "kap_xtony": [
+   1
+  ],
+  "lab_xtony": [
+   132,
+   198
+  ],
+  "macro_v23": [
+   42,
+   118,
+   120,
+   128,
+   130
+  ],
+  "market_rules": [
+   7,
+   83,
+   84
+  ],
+  "model_xtony": [
+   30
+  ],
+  "ops_xtony": [
+   54,
+   62,
+   63,
+   64
+  ],
+  "paper_v23": [
+   14,
+   27,
+   28,
+   29,
+   41
+  ],
+  "paper_xtony": [
+   9,
+   11,
+   38,
+   48,
+   56
+  ],
+  "param_opt_xtony": [
+   189,
+   202,
+   317,
+   319
+  ],
+  "performance_xtony": [
+   85,
+   95,
+   217
+  ],
+  "portfolio_analytics_xtony": [
+   226,
+   252,
+   255,
+   256
+  ],
+  "radar_research": [
+   109,
+   119,
+   120,
+   194
+  ],
+  "radar_review": [
+   106
+  ],
+  "research_v21": [
+   64,
+   71,
+   78,
+   79
+  ],
+  "research_v82_runner": [
+   388,
+   402,
+   429,
+   430
+  ],
+  "run_daily_forward": [
+   329
+  ],
+  "score_xtony": [
+   102,
+   119,
+   251
+  ],
+  "selection_lab": [
+   174,
+   178,
+   179,
+   278,
+   279,
+   281,
+   290,
+   291
+  ],
+  "stats_reliability_xtony": [
+   722
+  ],
+  "study_combos": [
+   227
+  ],
+  "study_data": [
+   66,
+   69,
+   70,
+   110
+  ],
+  "study_scores": [
+   269
+  ],
+  "tony": [
+   87,
+   91,
+   129,
+   132,
+   134,
+   135
+  ],
+  "v88_research_engine": [
+   13,
+   44,
+   386,
+   442,
+   444,
+   458,
+   540,
+   545,
+   682,
+   688,
+   728,
+   769,
+   895,
+   905,
+   906,
+   916,
+   917,
+   918,
+   936,
+   1028,
+   1057,
+   1122,
+   1247,
+   1292
+  ],
+  "v89_portfolio_ledger": [
+   6,
+   27,
+   43,
+   52,
+   92,
+   93,
+   143,
+   144,
+   145,
+   146,
+   150,
+   157,
+   175,
+   176,
+   177,
+   178,
+   188,
+   223,
+   224,
+   225,
+   233,
+   247,
+   248,
+   249,
+   250,
+   256,
+   295,
+   314
+  ],
+  "v89_research_engine": [
+   48,
+   118,
+   366,
+   422,
+   424,
+   430,
+   816,
+   911,
+   928,
+   943,
+   951,
+   953,
+   954,
+   956,
+   962,
+   1054,
+   1083
+  ],
+  "v90_canonical_portfolio": [
+   33,
+   50,
+   61,
+   117,
+   118,
+   119,
+   120,
+   157,
+   158,
+   216,
+   217,
+   220,
+   222,
+   223,
+   225,
+   233,
+   281,
+   282,
+   283,
+   284,
+   288,
+   296,
+   351,
+   372
+  ],
+  "v90_research_engine": [
+   11,
+   51,
+   90,
+   130,
+   222,
+   223,
+   226,
+   256,
+   341,
+   342,
+   382,
+   456
+  ],
+  "v91_canonical_portfolio": [
+   33,
+   51,
+   64,
+   134,
+   135,
+   136,
+   137,
+   157,
+   170,
+   188,
+   202,
+   237,
+   238,
+   297,
+   298,
+   301,
+   303,
+   304,
+   306,
+   317,
+   369,
+   370,
+   371,
+   372,
+   376,
+   387,
+   500,
+   525
+  ],
+  "v91_registry_audit": [
+   47,
+   51,
+   253,
+   311
+  ],
+  "v91_research_engine": [
+   12,
+   74,
+   97,
+   177,
+   191,
+   234,
+   242,
+   246,
+   247,
+   261,
+   267,
+   273,
+   280,
+   288,
+   290,
+   421,
+   490,
+   609,
+   622,
+   636,
+   637,
+   638,
+   639,
+   645,
+   659,
+   665,
+   724,
+   769,
+   788,
+   818,
+   821,
+   863,
+   1079,
+   1097,
+   1213
+  ],
+  "v92_champion_challenger": [
+   3,
+   42,
+   44,
+   64,
+   117,
+   134,
+   135,
+   142,
+   164,
+   169,
+   173,
+   175,
+   182,
+   206,
+   207,
+   209,
+   210,
+   213,
+   228,
+   229,
+   230,
+   231,
+   246,
+   253,
+   256,
+   257
+  ],
+  "v92_research_engine": [
+   109,
+   250,
+   312,
+   464,
+   466,
+   493,
+   533,
+   559,
+   582,
+   666
+  ],
+  "v92_strategy_executor": [
+   150,
+   161
+  ],
+  "v93_research_and_launch": [
+   105,
+   144,
+   145,
+   160,
+   161,
+   162,
+   163,
+   226,
+   239,
+   259,
+   377
+  ],
+  "v941_live_core": [
+   405,
+   479,
+   486,
+   497,
+   503
+  ],
+  "v942_temporal_core": [
+   541,
+   633,
+   640,
+   651,
+   657
+  ],
+  "v94_production_core": [
+   184,
+   709,
+   766,
+   776,
+   786,
+   793
+  ],
+  "v94_production_pipeline": [
+   189
+  ],
+  "v951_stp_hstp_engine": [
+   54,
+   63,
+   69,
+   104,
+   107,
+   109,
+   115,
+   119
+  ],
+  "v951_temporal_alpha": [
+   53,
+   58,
+   59,
+   144,
+   145,
+   168,
+   175,
+   176,
+   177,
+   178,
+   179,
+   180,
+   204,
+   205,
+   206,
+   207,
+   208
+  ],
+  "v951_validation_engine": [
+   83,
+   90,
+   289
+  ],
+  "v952_robust_research": [
+   201,
+   207,
+   432
+  ],
+  "v953_forensic_audit": [
+   81,
+   84,
+   85,
+   90,
+   92,
+   103,
+   104,
+   110,
+   121,
+   122,
+   128,
+   135,
+   139,
+   140,
+   144,
+   156,
+   157,
+   169,
+   182,
+   195,
+   196,
+   200,
+   203,
+   208,
+   223,
+   238,
+   239,
+   256,
+   270,
+   384,
+   387,
+   468
+  ],
+  "v953_independent_ledger": [
+   9,
+   35,
+   44,
+   59,
+   96,
+   154,
+   165,
+   189,
+   191,
+   205,
+   219
+  ],
+  "v954_pit_alpha_reset": [
+   136,
+   143,
+   146,
+   413,
+   423,
+   424,
+   425,
+   476
+  ],
+  "v955_clean_research": [
+   98,
+   113,
+   121,
+   342,
+   358,
+   374,
+   377,
+   378,
+   381,
+   387,
+   399,
+   416,
+   422,
+   455
+  ],
+  "v955_prediction_feedback_and_audit": [
+   1,
+   425
+  ],
+  "v956_indicator_and_portfolio_opt": [
+   197,
+   200,
+   259,
+   263
+  ],
+  "v956_rsi_and_forensic_research": [
+   187,
+   190,
+   220,
+   282,
+   321,
+   324,
+   330,
+   339,
+   342,
+   346,
+   354
+  ],
+  "v957_challengers_live": [
+   12,
+   43,
+   170,
+   231,
+   276
+  ],
+  "v957_daily_learning_runner": [
+   97
+  ],
+  "v957_forensic_deep_audit": [
+   63,
+   82,
+   101,
+   102,
+   104,
+   105,
+   118,
+   125,
+   162,
+   165,
+   166,
+   168,
+   176,
+   325
+  ],
+  "v958_execution_engine": [
+   10,
+   43,
+   127,
+   128,
+   165,
+   166,
+   202,
+   203,
+   263,
+   265,
+   275,
+   292,
+   344,
+   347,
+   348,
+   350,
+   361
+  ],
+  "v958_general_learning_engine": [
+   4,
+   79,
+   80,
+   184
+  ],
+  "v958_timing_and_ca_audit": [
+   101,
+   110,
+   120,
+   130,
+   135,
+   138,
+   143
+  ],
+  "v959_fresh_daily_audit": [
+   242,
+   243
+  ],
+  "v959_full_indicator_and_combo_research": [
+   245,
+   533
+  ],
+  "v959_learning_alternatives": [
+   134
+  ],
+  "v959_new_combo_expansion": [
+   88,
+   149,
+   180
+  ],
+  "v95_research_engine": [
+   9,
+   200,
+   208,
+   232,
+   539,
+   547,
+   548,
+   549,
+   550,
+   581,
+   593,
+   598
+  ],
+  "v960_alpha_ml_and_perf": [
+   37,
+   354
+  ],
+  "v961_research_suite": [
+   50,
+   115,
+   300,
+   301,
+   302
+  ],
+  "v962_forensic_audit_and_validation": [
+   78,
+   111,
+   114,
+   115,
+   173,
+   174,
+   176
+  ],
+  "v963_event_driven_engine": [
+   65,
+   88,
+   109,
+   110,
+   112,
+   120,
+   144,
+   145,
+   149,
+   182,
+   183,
+   185,
+   193,
+   296
+  ],
+  "v963_reference_sim": [
+   23,
+   54,
+   73,
+   100
+  ],
+  "v963_rerun_all_and_ensemble": [
+   194
+  ],
+  "v964_execution_and_reconcile": [
+   7,
+   29,
+   67,
+   73,
+   93,
+   118,
+   132,
+   147,
+   148,
+   149,
+   150,
+   161,
+   162,
+   196,
+   197,
+   201,
+   202,
+   204,
+   205,
+   212,
+   213,
+   220,
+   224,
+   254,
+   255,
+   256,
+   257,
+   268,
+   269,
+   288,
+   367
+  ],
+  "v965_core_engines": [
+   249,
+   302,
+   342,
+   382,
+   430,
+   431,
+   432,
+   433,
+   446,
+   447,
+   482,
+   484,
+   488,
+   489,
+   491,
+   492,
+   499,
+   500,
+   504,
+   534,
+   535,
+   546,
+   628
+  ],
+  "v965_run_all": [
+   393
+  ],
+  "v966_audit_and_lab": [
+   214
+  ],
+  "v967_aligned_lab": [
+   54,
+   82
+  ],
+  "v969_full_coverage_and_exec": [
+   11,
+   216,
+   217,
+   218,
+   219,
+   220,
+   221,
+   246
+  ],
+  "v970_daily_divergence_and_indicators": [
+   147,
+   163,
+   166
+  ],
+  "v970_manifest_and_audit": [
+   162,
+   179,
+   181,
+   183,
+   186,
+   188,
+   190,
+   210
+  ],
+  "v970_portfolio_sim_and_ops": [
+   112,
+   128,
+   204,
+   219,
+   234,
+   244,
+   248,
+   252,
+   257,
+   261,
+   265,
+   310
+  ],
+  "v971_alpha_and_efficiency": [
+   102,
+   122,
+   128,
+   134,
+   142,
+   149,
+   155,
+   161,
+   168
+  ],
+  "v971_live_settlement_and_forensics": [
+   96,
+   116,
+   153,
+   247,
+   250,
+   275
+  ],
+  "v972_packet1_fixes": [
+   64,
+   74,
+   184
+  ],
+  "v973_combo_to_portfolio_econ": [
+   6,
+   85,
+   106,
+   117,
+   122,
+   131,
+   160,
+   166,
+   167,
+   172,
+   176,
+   181,
+   184,
+   186
+  ],
+  "v973_multi_horizon_ml_and_live": [
+   77,
+   100,
+   138
+  ],
+  "v974_packet2_score_and_portfolios": [
+   248,
+   253,
+   258,
+   269,
+   338,
+   339,
+   347
+  ],
+  "v974_packet3_4_specialists_conf_topk": [
+   143,
+   163
+  ],
+  "v974_packet5_ddb_forensics": [
+   93,
+   100,
+   116
+  ],
+  "v975_packet1_audits": [
+   228,
+   229,
+   230,
+   231
+  ],
+  "v975_packet2_3_4_core_research": [
+   141,
+   148,
+   181
+  ],
+  "v976_dual_engine_backtest_and_regimes": [
+   71,
+   81,
+   87,
+   133,
+   137,
+   141,
+   143,
+   146
+  ],
+  "v976_winner_and_crash_engines": [
+   110,
+   117,
+   161,
+   164,
+   233
+  ],
+  "v977_forensics_and_engines": [
+   61,
+   91,
+   93,
+   105,
+   192,
+   231,
+   236,
+   247,
+   252
+  ],
+  "v978_packet1_2_elasticnet_and_staggered": [
+   45,
+   50,
+   56,
+   61,
+   83,
+   107,
+   123,
+   124,
+   125,
+   139,
+   208,
+   229
+  ],
+  "v978_packet3_ltr_quantile_and_ensemble": [
+   53,
+   65,
+   66,
+   90,
+   132,
+   166,
+   171
+  ],
+  "v979_deep_diagnostics": [
+   5,
+   13,
+   53,
+   73,
+   202,
+   224,
+   318,
+   319,
+   320,
+   323,
+   324,
+   325,
+   326,
+   334,
+   335,
+   342
+  ],
+  "v979_forensic_audit_suite": [
+   5,
+   43,
+   50,
+   51,
+   60,
+   75,
+   95,
+   96,
+   98,
+   102,
+   103,
+   105,
+   141,
+   188,
+   198,
+   245,
+   261,
+   301,
+   332,
+   337,
+   340,
+   341,
+   424,
+   442,
+   443,
+   464
+  ],
+  "v979_multi_horizon_and_soft_staggered": [
+   57,
+   80,
+   92,
+   114,
+   131,
+   153,
+   188,
+   200
+  ],
+  "v980_packet1_mom20_forensic_and_ref_ledger": [
+   40,
+   46,
+   53,
+   65,
+   66,
+   71,
+   72,
+   89,
+   135,
+   136,
+   137,
+   149,
+   152,
+   153,
+   154,
+   155,
+   156,
+   157,
+   158,
+   159,
+   189,
+   198
+  ],
+  "v980_packet2_momentum_intelligence": [
+   56,
+   64,
+   160,
+   245
+  ],
+  "v980_packet3_label_engine_and_loss_research": [
+   65,
+   70,
+   81
+  ],
+  "v980_packet4_factor_combo_ml_winner_attack": [
+   202,
+   203,
+   281
+  ],
+  "v980_packet5_registry_hypotheses_and_tests": [
+   70,
+   71,
+   72,
+   74,
+   76,
+   84,
+   86,
+   87,
+   93,
+   94
+  ],
+  "v981_completion_and_ops": [
+   116,
+   119,
+   144,
+   146,
+   158,
+   160
+  ],
+  "v981_ml_attack_360": [
+   39,
+   41,
+   115,
+   116,
+   117,
+   177
+  ],
+  "v982_canonical_registry": [
+   26
+  ],
+  "v982_execution_engine": [
+   16,
+   18,
+   23,
+   31,
+   34,
+   44,
+   45,
+   96,
+   116,
+   133,
+   173,
+   281,
+   282,
+   285,
+   287,
+   293,
+   316,
+   320,
+   323,
+   324,
+   327,
+   334,
+   339,
+   340,
+   341,
+   347,
+   349,
+   350,
+   351,
+   352,
+   353,
+   369,
+   378,
+   400,
+   458,
+   460,
+   465
+  ],
+  "v982_model_freeze": [
+   99
+  ],
+  "v982_prediction_api": [
+   76,
+   92
+  ],
+  "v982_recompute_and_audit": [
+   144,
+   174,
+   180,
+   306,
+   307,
+   344,
+   368
+  ],
+  "walk_forward_xtony": [
+   4,
+   11
+  ],
+  "walkforward_xtony": [
+   10,
+   28
+  ],
+  "wide_sources": [
+   70,
+   188
+  ],
+  "xtony": [
+   10
+  ]
+ },
+ "broad_exception_lines": {
+  "adaptive_executor_v86": [
+   598,
+   239
+  ],
+  "app": [
+   648,
+   708,
+   814,
+   864,
+   889,
+   925,
+   957,
+   1003,
+   1022,
+   727,
+   740,
+   767,
+   782,
+   222
+  ],
+  "chart_xtony": [
+   35
+  ],
+  "combo_replay_xtony": [
+   196
+  ],
+  "company_xtony": [
+   45,
+   54,
+   52
+  ],
+  "diagnostics_xtony": [
+   103
+  ],
+  "discovery_xtony": [
+   82
+  ],
+  "intraday_study": [
+   82
+  ],
+  "intraday_xtony": [
+   100
+  ],
+  "macro_v23": [
+   56,
+   119,
+   129,
+   51
+  ],
+  "overview_xtony": [
+   130
+  ],
+  "run_daily_forward": [
+   174,
+   277
+  ],
+  "score_xtony": [
+   382,
+   421
+  ],
+  "sector_xtony": [
+   55,
+   65,
+   74
+  ],
+  "telegram_xtony": [
+   27
+  ],
+  "timeframe_xtony": [
+   68
+  ],
+  "tony": [
+   63,
+   235,
+   266,
+   255,
+   275
+  ],
+  "usage_xtony": [
+   62
+  ],
+  "v88_research_engine": [
+   56
+  ],
+  "v89_research_engine": [
+   64
+  ],
+  "v90_research_engine": [
+   66
+  ],
+  "v91_research_engine": [
+   45,
+   49,
+   86,
+   331
+  ],
+  "v92_research_engine": [
+   74,
+   159
+  ],
+  "v93_research_and_launch": [
+   37,
+   41
+  ],
+  "v941_live_core": [
+   30,
+   35,
+   81,
+   750,
+   760
+  ],
+  "v942_temporal_core": [
+   57,
+   313
+  ],
+  "v94_production_core": [
+   32,
+   37,
+   343,
+   365
+  ],
+  "v94_production_pipeline": [
+   81,
+   96,
+   120,
+   247
+  ],
+  "v951_sentiment_engine": [
+   163
+  ],
+  "v95_research_engine": [
+   30,
+   35,
+   40
+  ],
+  "v970_manifest_and_audit": [
+   249,
+   262
+  ],
+  "v971_live_settlement_and_forensics": [
+   58
+  ],
+  "v981_completion_and_ops": [
+   177
+  ],
+  "wide_sources": [
+   102,
+   239,
+   228
+  ]
+ },
+ "tests": [
+  "research_checks/test_v982_p0_gates.py",
+  "tests/audit_selection_stability.py",
+  "tests/test_app_e2e.py",
+  "tests/test_audit.py",
+  "tests/test_bist_and_walkforward.py",
+  "tests/test_deploy_982.py",
+  "tests/test_discovery_xtony.py",
+  "tests/test_intelligence_xtony.py",
+  "tests/test_intraday_xtony.py",
+  "tests/test_lab_xtony.py",
+  "tests/test_league_xtony.py",
+  "tests/test_publish.py",
+  "tests/test_quant_upgrade.py",
+  "tests/test_radar_review.py",
+  "tests/test_release.py",
+  "tests/test_score_xtony.py",
+  "tests/test_selection_watch.py",
+  "tests/test_studies.py",
+  "tests/test_terminal_home.py",
+  "tests/test_tony.py",
+  "tests/test_xtony.py",
+  "tests/test_xtony_pro.py"
+ ],
+ "workflows": [
+  "research.yml",
+  "verify-xtony.yml",
+  "xtony-intraday.yml",
+  "xtony-telegram.yml"
+ ],
+ "benchmark": [
+  [
+   "2026-12-15",
+   -0.014387973876156784
+  ],
+  [
+   "2026-12-16",
+   -0.0037726313660829125
+  ],
+  [
+   "2026-12-17",
+   0.04439476760388161
+  ],
+  [
+   "2026-12-18",
+   null
+  ]
+ ],
+ "accounts": {
+  "BASE": 100246.57270528175,
+  "TREND": 100014.19291271306,
+  "RSI": 100154.26586788989,
+  "MACD": 100060.28652922774,
+  "FLOW": 99921.86282256412,
+  "BREAKOUT": 100139.68419631576,
+  "CONSENSUS": 100057.2967053733,
+  "CANDLE": 99136.13916977242,
+  "CANDLE_TREND": 99136.13916977242,
+  "LOW_BETA": 99868.37286553049,
+  "IND:SMA 5": 100053.46271339276,
+  "IND:SMA 10": 100057.2967053733,
+  "IND:SMA 20": 100057.2967053733,
+  "IND:SMA 50": 100246.57270528175,
+  "IND:SMA 100": 100053.46271339276,
+  "IND:SMA 200": 100045.15982341337,
+  "IND:EMA 5": 100246.57270528175,
+  "IND:EMA 9": 100057.2967053733,
+  "IND:EMA 12": 100057.2967053733,
+  "IND:EMA 20": 100057.2967053733,
+  "IND:EMA 26": 100246.57270528175,
+  "IND:EMA 50": 100053.46271339276,
+  "IND:EMA 100": 100053.46271339276,
+  "IND:EMA 200": 100045.15982341337,
+  "IND:WMA 20": 100057.2967053733,
+  "IND:HMA 20": 100154.45853958561,
+  "IND:DEMA 20": 100148.84138552619,
+  "IND:TEMA 20": 100148.84138552619,
+  "IND:Supertrend 10/3": 100057.2967053733,
+  "IND:Parabolic SAR": 99992.45470530463,
+  "IND:ADX 14": 100193.52528219412,
+  "IND:+DI 14": 99799.34471341563,
+  "IND:-DI 14": 99799.34471341563,
+  "IND:Aroon Up 25": 100256.65760269832,
+  "IND:Aroon Down 25": 99988.62071332408,
+  "IND:RSI 14": 100154.26586788989,
+  "IND:RSI 7": 99952.61041801119,
+  "IND:MACD": 100060.28652922774,
+  "IND:MACD Signal": 100060.28652922774,
+  "IND:MACD Hist": 100060.28652922774,
+  "IND:Stoch K": 99785.54031972599,
+  "IND:Stoch D": 99880.36968609618,
+  "IND:Stoch RSI": 99815.61996591376,
+  "IND:CCI 20": 99864.1867134843,
+  "IND:ROC 10": 100057.2967053733,
+  "IND:ROC 20": 99864.1867134843,
+  "IND:Momentum 10": 100057.2967053733,
+  "IND:Williams %R": 99806.19957983588,
+  "IND:TSI": 100053.46271339276,
+  "IND:MFI 14": 99768.92081220006,
+  "IND:Ultimate Osc": 99931.73621605919,
+  "IND:TRIX 15": 100014.19291271306,
+  "IND:ATR 14": 99864.1867134843,
+  "IND:ATR %": 99864.1867134843,
+  "IND:Bollinger Upper": 99985.83923685455,
+  "IND:Bollinger Mid": 100057.2967053733,
+  "IND:Bollinger Lower": 100246.57270528175,
+  "IND:Bollinger Width %": 99902.08278848317,
+  "IND:Bollinger %B": 100048.99381539391,
+  "IND:Keltner Upper": 99962.6020522194,
+  "IND:Keltner Mid": 100057.2967053733,
+  "IND:Keltner Lower": 100246.57270528175,
+  "IND:Donchian Upper": 100139.68419631576,
+  "IND:Donchian Lower": 100246.57270528175,
+  "IND:Historical Vol 20": 99864.1867134843,
+  "IND:Volume": 99889.52647367667,
+  "IND:Volume SMA 20": 100269.78280379772,
+  "IND:RVOL 20": 99847.54924881457,
+  "IND:OBV": 100246.57270528175,
+  "IND:CMF 20": 100181.73070521308,
+  "IND:AD Line": 100181.73070521308,
+  "IND:Chaikin Osc": 99992.45470530463,
+  "IND:PVT": 100246.57270528175,
+  "IND:Rolling VWAP 20": 100057.2967053733,
+  "IND:Pivot": 100246.57270528175,
+  "IND:R1": 100031.70649197485,
+  "IND:S1": 100246.57270528175,
+  "IND:R2": 100106.7912355423,
+  "IND:S2": 100246.57270528175,
+  "IND:Ichimoku Tenkan": 100057.2967053733,
+  "IND:Ichimoku Kijun": 100057.2967053733,
+  "IND:Ichimoku Span A (unshifted)": 100057.2967053733,
+  "IND:Ichimoku Span B (unshifted)": 100128.45113080216,
+  "IND:Fib 23.6": 99874.27161090088,
+  "IND:Fib 38.2": 99874.27161090088,
+  "IND:Fib 50": 100014.19291271306,
+  "IND:Fib 61.8": 100053.46271339276,
+  "IND:Fib 78.6": 100246.57270528175,
+  "PAIR_TREND_RSI": 100154.26586788989,
+  "PAIR_EMA_MACD": 100060.28652922774,
+  "PAIR_TREND_FLOW": 99992.45470530463,
+  "PAIR_ADX_DI": 100000.0,
+  "PAIR_BB_VOL": 99798.07193417834,
+  "PAIR_BREAK_VOL": 100000.0,
+  "PAIR_OBV_ROC": 99864.1867134843,
+  "PAIR_MFI_STOCH": 99785.54031972599,
+  "PAIR_VWAP_CMF": 99992.45470530463,
+  "PAIR_ICHI_TSI": 99864.1867134843,
+  "PAIR_PIVOT_MACD": 100060.28652922774,
+  "PAIR_ATR_TREND": 99864.1867134843,
+  "REGIME_DOWN": 99933.11242852878,
+  "REGIME_UP": 100064.99579987908,
+  "REGIME_FLAT": 99755.2903603611
+ },
+ "simulated": {
+  "MOM20_BM100_PPF": [
+   "418.33",
+   "-30.33",
+   "280"
+  ],
+  "MOM42_BM100_PPF": [
+   "154.13",
+   "-36.61",
+   "438"
+  ],
+  "RISK_ADJ_MOM20_BM100_PPF": [
+   "304.72",
+   "-32.75",
+   "453"
+  ],
+  "RISK_ADJ_MOM20_HYST030_BM100_PPF": [
+   "160.08",
+   "-37.52",
+   "508"
+  ],
+  "RISK_ADJ_MOM63_BM100_PPF": [
+   "410.41",
+   "-39.75",
+   "750"
+  ],
+  "MOM20_DVOL20_BM100_PPF": [
+   "202.66",
+   "-31.12",
+   "365"
+  ],
+  "MOM20_CRASH_PENALTY_BM100_PPF": [
+   "488.45",
+   "-23.88",
+   "296"
+  ],
+  "EN_NO_CLIP_BM100_PPF": [
+   "43.35",
+   "-37.96",
+   "264"
+  ],
+  "EW_LIQ_UNIVERSE": [
+   "-3.67",
+   "-33.59",
+   "194"
+  ],
+  "PURE_PPF_100PCT": [
+   "87.73",
+   "0.0",
+   "0"
+  ]
+ },
+ "baseline_ms_clean": [
+  {
+   "startup": 466.835,
+   "warm": 76.43,
+   "Hisse Radar": 78.486,
+   "Araştırma": 77.863,
+   "Portföyler": 69.424,
+   "Sistem": 66.114,
+   "Genel Bakış": 73.652,
+   "connections": [],
+   "json": 7.393,
+   "sqlite": 6.541
+  },
+  {
+   "startup": 494.581,
+   "warm": 68.713,
+   "Hisse Radar": 85.945,
+   "Araştırma": 77.119,
+   "Portföyler": 67.803,
+   "Sistem": 69.143,
+   "Genel Bakış": 63.47,
+   "connections": [],
+   "json": 6.857,
+   "sqlite": 6.698
+  },
+  {
+   "startup": 478.844,
+   "warm": 81.508,
+   "Hisse Radar": 91.88,
+   "Araştırma": 77.129,
+   "Portföyler": 78.048,
+   "Sistem": 66.553,
+   "Genel Bakış": 80.079,
+   "connections": [],
+   "json": 6.162,
+   "sqlite": 6.082
+  }
+ ],
+ "workflow_evidence": {
+  "last_green": 50664039143,
+  "failure": 50548763388,
+  "job": 155972828493,
+  "error": "test_metrics_corr_pareto_stress 14 != 9",
+  "main_tree": "26e7ee4bd60e0ce7942ed0d11106d08ee9912101"
+ },
+ "cloud_dependencies": {
+  "numpy": "2.4.6",
+  "pandas": "3.1.2",
+  "scipy": "1.17.1",
+  "statsmodels": "0.15.0",
+  "streamlit": "1.68.0",
+  "yfinance": "1.9.0",
+  "plotly": "6.9.0"
+ },
+ "clean_reproduction": {
+  "tests": "180/180 OK in 12.171s",
+  "version_pins": [
+   "numpy==2.1.3",
+   "pandas==2.2.3",
+   "scipy==1.17.1",
+   "statsmodels==0.15.0",
+   "yfinance==1.9.0",
+   "streamlit==1.68.0",
+   "plotly==6.9.0",
+   "scikit-learn==1.9.1",
+   "joblib==1.6.0"
+  ],
+  "status": "OperationalError: no such table: data_quality",
+  "preopen": "ModuleNotFoundError: lightgbm",
+  "phase": "candidate dependency set, unchanged main source",
+  "test_reliability_before": "2/3 failed: 12.5 vs 10 bps, missing Top1 incorrectly scored as win"
+ },
+ "tables": {
+  "market.sqlite/bars": [
+   199095,
+   "4283b44230dfddf61495cd01a6ddb690ef6d5f8d2d6c7a88b809a57d62414236"
+  ],
+  "forward_archive.sqlite/signals": [
+   8,
+   "b3bc1f9d207b789ba2da18211f8435312cacb639730dd84daedccf92607d4f3c"
+  ],
+  "forward_archive.sqlite/outcomes": [
+   8,
+   "d226007ae0ce4b8daaeacf09c810806669787b515c556b4a6ac7c62a4ed4c46d"
+  ],
+  "forward_archive.sqlite/unexecutable_outcomes": [
+   0,
+   "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "forward_archive_v94.sqlite/predictions": [
+   545,
+   "f787d942d30507c21f3cf863906f4fa0fb64df6c330f63d277f8ff161b64803c"
+  ],
+  "forward_archive_v94.sqlite/forecast_outcomes": [
+   2150,
+   "5f2ac105b6a1c731eac3515cbc7c7fb7135a21acf4d1ef43ae1c3f2f158b0cbb"
+  ],
+  "live_forward_archive_v941.sqlite/predictions": [
+   45,
+   "2dd6032cddd82ac7407ee61315bcbffd34cb5b1e43840da8f1cc8385dccfd853"
+  ],
+  "live_forward_archive_v941.sqlite/forecast_outcomes": [
+   0,
+   "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "live_forward_archive_v942.sqlite/prediction_groups": [
+   33,
+   "8b3bcd35d6fab3b97fdb183962c1dda14e267e12044b321e5ba71378e250d858"
+  ],
+  "live_forward_archive_v942.sqlite/predictions": [
+   165,
+   "c416fc2c61353ed2381fe5b1519f83f63415cb6b443ed2ec879f962f25fa803b"
+  ],
+  "live_forward_archive_v942.sqlite/forecast_outcomes": [
+   0,
+   "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "replay_forward_archive_v941.sqlite/predictions": [
+   900,
+   "0255a190883ef052b90d32d80483331cb22cbb76a9df468083254cf00bb92264"
+  ],
+  "replay_forward_archive_v941.sqlite/forecast_outcomes": [
+   3870,
+   "ff6945674532c5c04bc0d4e341eb82edd557306749ea0f484a363fcc586c8648"
+  ],
+  "replay_forward_archive_v942.sqlite/prediction_groups": [
+   180,
+   "e4638665d78c9ab7cb545425cbc4925bf09109ec7ad2e80c4e5a7252a6b300da"
+  ],
+  "replay_forward_archive_v942.sqlite/predictions": [
+   900,
+   "398bd03828e0b6315b957064b15e163449a88e2fc136b2e3200c4a99b88ec642"
+  ],
+  "replay_forward_archive_v942.sqlite/forecast_outcomes": [
+   3870,
+   "4e699c020657ca74ebaae8faa5e7cf07e84aa56d50437b981fbf8f7a45c69521"
+  ],
+  "replay_v952_forward_archive.sqlite/prediction_groups": [
+   180,
+   "f7309010d8b953c6421d2df8d2956eeb15b3091d86746a2e8b53a612d3eded1e"
+  ],
+  "replay_v952_forward_archive.sqlite/predictions": [
+   900,
+   "827af7fb15a5b72d26d8b8b5d5514df622f648efd0e1e198c0c14f7f62e9b74e"
+  ],
+  "replay_v952_forward_archive.sqlite/forecast_outcomes": [
+   4680,
+   "10ae43f379b9ca94f0d560a468562aa97b47991ce4c4e6b6990b41a6c58a58e6"
+  ],
+  "v957_challengers_forward.sqlite/challenger_forecasts": [
+   40,
+   "5d1fedbc0496021989236366560527291423d5ce4447d83f98a1435c7f711a0e"
+  ],
+  "v957_challengers_forward.sqlite/challenger_horizon_outcomes": [
+   0,
+   "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "v957_challengers_forward.sqlite/v971_true_forward_h1_settlements": [
+   40,
+   "163125a263971d4279eebad643ab2e68d2905201e142343482ae7e661de00ad7"
+  ],
+  "v982_forward_pipeline.sqlite/forward_predictions": [
+   108,
+   "94136b1b57d320fbd9c759069402409f43de2944a62099a49de9ed5c7be45b8a"
+  ],
+  "v982_forward_pipeline.sqlite/forward_settlements": [
+   0,
+   "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ]
+ },
+ "inventory": [
+  ".devcontainer/devcontainer.json",
+  ".github/workflows/research.yml",
+  ".github/workflows/verify-xtony.yml",
+  ".github/workflows/xtony-intraday.yml",
+  ".github/workflows/xtony-telegram.yml",
+  ".gitignore",
+  ".streamlit/config.toml",
+  "AUDIT_V7.md",
+  "README.md",
+  "TEST_RESULTS.txt",
+  "V982_DEPLOYMENT.md",
+  "adaptive_executor_v86.py",
+  "app.py",
+  "archive_xtony.py",
+  "bist_feed_xtony.py",
+  "bist_secondary_xtony.py",
+  "chart_xtony.py",
+  "combo_replay_xtony.py",
+  "combo_search_v2.py",
+  "company_xtony.py",
+  "config.json",
+  "data/market.sqlite",
+  "data/v970_immutable_task_manifest.json",
+  "data/v970_immutable_task_manifest.sha256",
+  "diagnostics_xtony.py",
+  "discovery_view_xtony.py",
+  "discovery_xtony.py",
+  "docs/secim-plani.md",
+  "experiment_registry_v84.py",
+  "forward_archive_v84.py",
+  "index_intel_xtony.py",
+  "indicator_experiments.py",
+  "indicators_xtony.py",
+  "intel_view_xtony.py",
+  "intraday_study.py",
+  "intraday_xtony.py",
+  "kap_xtony.py",
+  "lab_view_xtony.py",
+  "lab_xtony.py",
+  "league_view_xtony.py",
+  "league_xtony.py",
+  "macro_v23.py",
+  "market_rules.py",
+  "measure_xtony.py",
+  "ml_v23.py",
+  "model_xtony.py",
+  "models/v982_frozen/V982_ELASTICNET_NO_CLIP.joblib",
+  "models/v982_frozen/V982_EXTRA_TREES_TOP1.joblib",
+  "models/v982_frozen/V982_EXTRA_TREES_TOP5.joblib",
+  "models/v982_frozen/V982_LOGREG_ABS_POS.joblib",
+  "models/v982_frozen/V982_MOM20_BM100_PPF.json",
+  "models/v982_frozen/V982_MOM20_DVOL20_BM100_PPF.json",
+  "models/v982_frozen/V982_RISK_ADJ_MOM20_BM100_PPF.json",
+  "models/v982_frozen/manifest.json",
+  "ops_xtony.py",
+  "output/all/report.json",
+  "output/all/scan.csv",
+  "output/market/report.json",
+  "output/market/scan.csv",
+  "output/xtony/README.md",
+  "output/xtony/archive.json",
+  "output/xtony/combo_replay.json",
+  "output/xtony/discovery/outcome-2026-12-15.json",
+  "output/xtony/discovery/outcome-2026-12-16.json",
+  "output/xtony/discovery/outcome-2026-12-17.json",
+  "output/xtony/discovery/signal-2026-12-15.json",
+  "output/xtony/discovery/signal-2026-12-16.json",
+  "output/xtony/discovery/signal-2026-12-17.json",
+  "output/xtony/discovery/signal-2026-12-18.json",
+  "output/xtony/discovery_summary.json",
+  "output/xtony/health.json",
+  "output/xtony/history.json",
+  "output/xtony/intelligence.json",
+  "output/xtony/intraday.json",
+  "output/xtony/intraday_baseline.json",
+  "output/xtony/intraday_events.json",
+  "output/xtony/lab.json",
+  "output/xtony/latest.json",
+  "output/xtony/league.json",
+  "output/xtony/league_summary.json",
+  "output/xtony/paper_experimental.json",
+  "output/xtony/radar_evidence.json",
+  "output/xtony/score_research.json",
+  "output/xtony/score_research/result-2026-12-15.json",
+  "output/xtony/score_research/result-2026-12-16.json",
+  "output/xtony/score_research/result-2026-12-17.json",
+  "output/xtony/score_research/score-2026-12-15.json",
+  "output/xtony/score_research/score-2026-12-16.json",
+  "output/xtony/score_research/score-2026-12-17.json",
+  "output/xtony/score_research/score-2026-12-18.json",
+  "output/xtony/selection_preview.json",
+  "output/xtony/selection_study.json",
+  "output/xtony/studies/intraday-2026-12-15.json",
+  "output/xtony/studies/v7.0.2-2026-12-15.json",
+  "output/xtony/studies/v7.0.2-2026-12-18.json",
+  "output/xtony/usage.json",
+  "output/xtony/v982_canonical_registry_audit.json",
+  "output/xtony/v982_p01_mutation_proof.json",
+  "output/xtony/v982_p04_freeze_audit.json",
+  "output/xtony/v982_recomputed_vs_v981.csv",
+  "output/xtony/v982_ref_ledger_check.json",
+  "overview_xtony.py",
+  "paper_v23.py",
+  "paper_xtony.py",
+  "param_opt_xtony.py",
+  "performance_xtony.py",
+  "portfolio_analytics_xtony.py",
+  "quality_v22.py",
+  "radar_index_references.csv",
+  "radar_research.py",
+  "radar_review.py",
+  "radar_review_view.py",
+  "reference/README.md",
+  "reference/closes.csv",
+  "reference/selection_sectors.csv",
+  "requirements-forward.txt",
+  "requirements.txt",
+  "research_checks/test_v982_p0_gates.py",
+  "research_features.py",
+  "research_v21.py",
+  "research_v82_runner.py",
+  "run_daily_forward.py",
+  "score_view_xtony.py",
+  "score_xtony.py",
+  "scripts/expand_bist_universe_v93.py",
+  "scripts/publish-reports.sh",
+  "sector_xtony.py",
+  "selection_lab.py",
+  "selection_watch.py",
+  "selection_watch_view.py",
+  "stats_reliability_xtony.py",
+  "study_accounts.py",
+  "study_combos.py",
+  "study_data.py",
+  "study_followup.py",
+  "study_models.py",
+  "study_scores.py",
+  "study_view.py",
+  "telegram_xtony.py",
+  "terminal_home.css",
+  "terminal_home.py",
+  "terminal_v23.py",
+  "terminal_xtony.css",
+  "tests/audit_selection_stability.py",
+  "tests/test_app_e2e.py",
+  "tests/test_audit.py",
+  "tests/test_bist_and_walkforward.py",
+  "tests/test_deploy_982.py",
+  "tests/test_discovery_xtony.py",
+  "tests/test_intelligence_xtony.py",
+  "tests/test_intraday_xtony.py",
+  "tests/test_lab_xtony.py",
+  "tests/test_league_xtony.py",
+  "tests/test_publish.py",
+  "tests/test_quant_upgrade.py",
+  "tests/test_radar_review.py",
+  "tests/test_release.py",
+  "tests/test_score_xtony.py",
+  "tests/test_selection_watch.py",
+  "tests/test_studies.py",
+  "tests/test_terminal_home.py",
+  "tests/test_tony.py",
+  "tests/test_xtony.py",
+  "tests/test_xtony_pro.py",
+  "timeframe_xtony.py",
+  "tony.py",
+  "ui_kit_v982.py",
+  "ui_kit_xtony.py",
+  "universe_all.json",
+  "usage_xtony.py",
+  "v88_research_engine.py",
+  "v89_portfolio_ledger.py",
+  "v89_research_engine.py",
+  "v90_canonical_portfolio.py",
+  "v90_research_engine.py",
+  "v91_canonical_portfolio.py",
+  "v91_registry_audit.py",
+  "v91_research_engine.py",
+  "v92_champion_challenger.py",
+  "v92_research_engine.py",
+  "v92_strategy_executor.py",
+  "v93_research_and_launch.py",
+  "v941_live_core.py",
+  "v941_production.py",
+  "v942_production.py",
+  "v942_temporal_core.py",
+  "v94_production_core.py",
+  "v94_production_pipeline.py",
+  "v951_challengers_live.py",
+  "v951_sentiment_engine.py",
+  "v951_stp_hstp_engine.py",
+  "v951_temporal_alpha.py",
+  "v951_validation_engine.py",
+  "v952_challenger_replay.py",
+  "v952_robust_research.py",
+  "v953_forensic_audit.py",
+  "v953_independent_ledger.py",
+  "v954_data_layer.py",
+  "v954_pit_alpha_reset.py",
+  "v955_clean_research.py",
+  "v955_prediction_feedback_and_audit.py",
+  "v956_indicator_and_portfolio_opt.py",
+  "v956_prediction_and_daily_learner.py",
+  "v956_rsi_and_forensic_research.py",
+  "v957_challengers_live.py",
+  "v957_daily_learning_runner.py",
+  "v957_forensic_deep_audit.py",
+  "v958_execution_engine.py",
+  "v958_general_learning_engine.py",
+  "v958_timing_and_ca_audit.py",
+  "v959_fresh_daily_audit.py",
+  "v959_full_indicator_and_combo_research.py",
+  "v959_learning_alternatives.py",
+  "v959_multi_horizon_hypotheses.py",
+  "v959_new_combo_expansion.py",
+  "v95_research_engine.py",
+  "v960_alpha_ml_and_perf.py",
+  "v961_research_suite.py",
+  "v961_risk_intelligence.py",
+  "v962_forensic_audit_and_validation.py",
+  "v963_event_driven_engine.py",
+  "v963_reference_sim.py",
+  "v963_rerun_all_and_ensemble.py",
+  "v964_execution_and_reconcile.py",
+  "v964_run_all.py",
+  "v965_core_engines.py",
+  "v965_run_all.py",
+  "v966_audit_and_lab.py",
+  "v967_aligned_lab.py",
+  "v968_core_and_research.py",
+  "v968_daily_production.py",
+  "v969_full_coverage_and_exec.py",
+  "v970_daily_divergence_and_indicators.py",
+  "v970_manifest_and_audit.py",
+  "v970_portfolio_sim_and_ops.py",
+  "v971_alpha_and_efficiency.py",
+  "v971_live_settlement_and_forensics.py",
+  "v972_packet1_fixes.py",
+  "v972_packet2_alpha_lab.py",
+  "v972_packet3_ml_and_packet4_prod.py",
+  "v973_combo_to_portfolio_econ.py",
+  "v973_multi_horizon_ml_and_live.py",
+  "v974_daily_workflow.py",
+  "v974_packet1_forward_learning.py",
+  "v974_packet2_score_and_portfolios.py",
+  "v974_packet3_4_specialists_conf_topk.py",
+  "v974_packet5_ddb_forensics.py",
+  "v975_packet1_audits.py",
+  "v975_packet2_3_4_core_research.py",
+  "v976_dual_engine_backtest_and_regimes.py",
+  "v976_winner_and_crash_engines.py",
+  "v977_forensics_and_engines.py",
+  "v978_packet1_2_elasticnet_and_staggered.py",
+  "v978_packet3_ltr_quantile_and_ensemble.py",
+  "v979_deep_diagnostics.py",
+  "v979_forensic_audit_suite.py",
+  "v979_freeze_challengers.py",
+  "v979_multi_horizon_and_soft_staggered.py",
+  "v980_packet1_mom20_forensic_and_ref_ledger.py",
+  "v980_packet2_momentum_intelligence.py",
+  "v980_packet3_label_engine_and_loss_research.py",
+  "v980_packet4_factor_combo_ml_winner_attack.py",
+  "v980_packet5_registry_hypotheses_and_tests.py",
+  "v981_completion_and_ops.py",
+  "v981_ml_attack_360.py",
+  "v982_canonical_registry.py",
+  "v982_execution_engine.py",
+  "v982_model_freeze.py",
+  "v982_prediction_api.py",
+  "v982_recompute_and_audit.py",
+  "walk_forward_xtony.py",
+  "walkforward_xtony.py",
+  "weekly_study.py",
+  "wide_sources.py",
+  "xtony.py"
+ ]
+}
