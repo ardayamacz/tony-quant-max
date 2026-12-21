@@ -1,5 +1,6 @@
 """Frozen daily cohorts and forward-only benchmark comparison, not an investable index."""
 
+from snapshots import atomic_json
 import json, math
 from datetime import date, datetime
 from zoneinfo import ZoneInfo
@@ -268,8 +269,5 @@ def update(db, core, rad, path):
     history["performance"] = summary(history)
     history["limitations"] = history["performance"]["method"]
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(
-        json.dumps(history, ensure_ascii=False, indent=2, allow_nan=False),
-        encoding="utf-8",
-    )
+    atomic_json(path, history)
     return history

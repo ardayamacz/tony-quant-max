@@ -1,4 +1,5 @@
 """TONY v2: reproducible exploratory research, never a live trading system."""
+from snapshots import atomic_json
 import argparse, hashlib, json, sqlite3, math, time
 from pathlib import Path
 from datetime import datetime, timezone, date, timedelta
@@ -14,7 +15,7 @@ def utc(): return datetime.now(timezone.utc).isoformat()
 def digest(x): return hashlib.sha256(x.encode()).hexdigest()
 def connect(path):
     path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
-    db=sqlite3.connect(path)
+    db=sqlite3.connect(path, timeout=15)
     db.executescript('''CREATE TABLE IF NOT EXISTS bars(symbol TEXT, day TEXT, open REAL, high REAL, low REAL, close REAL, volume REAL, adj_close REAL, source TEXT, fetched TEXT, PRIMARY KEY(symbol,day));
     CREATE TABLE IF NOT EXISTS trials(id TEXT PRIMARY KEY, created TEXT, record TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS fetch_log(created TEXT, symbol TEXT, status TEXT, detail TEXT);''')
@@ -47,7 +48,7 @@ def reuse_prices(conn,sym,expected,since):
     return frame[["open","high","low","close","volume","adj_close"]]
 
 def ingest(db,expected,cache=None,since=None):
-    import yfinance as yf
+    import provider
     end=(date.fromisoformat(expected)+timedelta(days=1)).isoformat()
     successful=0; started=time.monotonic()
     for sym in [CFG['benchmark']]+CFG['symbols']:
@@ -57,10 +58,15 @@ def ingest(db,expected,cache=None,since=None):
             f=reuse_prices(cache,sym,expected,since)
             cached=f is not None
             if not cached:
-                f=normalize(yf.Ticker(sym).history(start=CFG['start'],end=end,auto_adjust=False,actions=False,timeout=15)).loc[:expected]
+                f=normalize(provider.ticker(sym).history(start=CFG['start'],end=end,auto_adjust=False,actions=False,timeout=15,raise_errors=True)).loc[:expected]
             if f.empty: raise ValueError('empty data')
             store(db,sym,f,'Yahoo Finance via yfinance (unofficial)'); successful+=1; status,detail='ok',('cache ' if cached else '')+f'{len(f)} bars; last {f.index[-1]}'
-        except Exception as e: status,detail='error',str(e)[:500]
+        except Exception as e:
+            status,detail='error',type(e).__name__
+            try:
+                provider.YAHOO.observe(e)
+            except provider.RateLimited:
+                detail="HTTP 429"
         db.execute('INSERT INTO fetch_log VALUES (?,?,?,?)',(utc(),sym,status,detail));db.commit();print(sym,status,detail)
 
     return successful
@@ -151,7 +157,12 @@ def main():
         snapshot=json.loads((ROOT/'universe_all.json').read_text());symbols=snapshot.pop('symbols')
         if not symbols or len(set(symbols))!=len(symbols) or not set(CFG['symbols']).issubset(symbols):raise SystemExit('Invalid dated universe snapshot')
         CFG.update(symbols=symbols,universe=snapshot,start=(datetime.now(TZ).date()-timedelta(days=400)).isoformat(),max_ingest_seconds=480)
-    dbpath=a.db or str(ROOT/'data'/('demo.sqlite' if a.mode=='demo' else 'market.sqlite'));out=Path(a.out or ROOT/'output'/('demo' if a.mode=='demo' else 'market'));out.mkdir(parents=True,exist_ok=True);db=connect(dbpath);__import__('atexit').register(lambda _d=db: _d.close())
+    dbpath=a.db or str(ROOT/'data'/('demo.sqlite' if a.mode=='demo' else 'market.sqlite'));out=Path(a.out or ROOT/'output'/('demo' if a.mode=='demo' else 'market'));out.mkdir(parents=True,exist_ok=True)
+    with contextlib.closing(connect(dbpath)) as db:
+        return run_job(a, out, db)
+
+
+def run_job(a, out, db):
     fetched=None; run_start=utc()
     if a.mode=='demo':
         if db.execute("SELECT COUNT(*) FROM bars WHERE source NOT LIKE 'SYNTHETIC%'").fetchone()[0]:raise SystemExit('Refusing to mix demo and live data')
@@ -197,6 +208,9 @@ def main():
     else:scanrows=[r for r in scanrows if r['symbol'] not in bad]
     report['scan']=scanrows
     if 'quality' in report:report['quality']['scan_eligible_equities']=len(scanrows)
+    if a.mode=='live' and (not report['quality']['benchmark_fresh'] or (len((ok & set(CFG['symbols']))-bad) < .9*len(CFG['symbols']))):
+        # Fail before producing a new dated snapshot or advancing any forward ledger.
+        raise SystemExit(f"STALE_OR_PARTIAL: expected {expected}, benchmark {benchmark_day}, fresh {len(ok)}")
     if a.universe!='all':
         import research_v21
         report['walk_forward']=research_v21.LAST_WALK_FORWARD
@@ -213,9 +227,6 @@ def main():
             c=x.adj_close;vol=c.pct_change().tail(20).std()*np.sqrt(252)
             report['short_history_scan'].append({'symbol':sym,'last_bar':day,'bars':len(x),'momentum_20':float(c.iloc[-1]/c.iloc[-21]-1),'relative_20':float(c.iloc[-1]/c.iloc[-21]-bench.adj_close.iloc[-1]/bench.adj_close.iloc[-21]),'volatility_20':float(vol),'above_ma100':None,'status':'SHORT_HISTORY_NOT_APPROVED'})
         report['short_history_scan'].sort(key=lambda r:r['momentum_20'],reverse=True)
-    if a.mode=='live' and (not report['quality']['benchmark_fresh'] or (len(ok-set(bad)-{CFG['benchmark']}) < .9*len(CFG['symbols']))):
-        # Fail before producing a new dated snapshot or advancing any forward ledger.
-        raise SystemExit(f"STALE_OR_PARTIAL: expected {expected}, benchmark {benchmark_day}, fresh {len(ok)}")
     if a.universe!='all' and a.mode=='live':
         import macro_v23,ml_v23
         report['macro']=macro_v23.collect(db)
@@ -233,11 +244,11 @@ def main():
         for key,fn in [('model',model_xtony.run),('sectors',sector_xtony.collect)]:
             try:intelligence[key]=fn(db,__import__('sys').modules[__name__],radar)
             except Exception as e:intelligence[key]={'status':'ERROR','error':str(e)[:200]}
-        (xtony_dir/'intelligence.json').write_text(json.dumps(intelligence,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf-8')
-        (xtony_dir/'latest.json').write_text(json.dumps(radar,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf-8')
+        atomic_json(xtony_dir / 'intelligence.json', intelligence)
+        atomic_json(xtony_dir / 'latest.json', radar)
         (xtony_dir/'README.md').write_text(xtony.markdown(radar),encoding='utf-8')
         base=intraday_xtony.baseline(db,__import__('sys').modules[__name__],report)
-        (xtony_dir/'intraday_baseline.json').write_text(json.dumps(base,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf-8')
+        atomic_json(xtony_dir / 'intraday_baseline.json', base)
         archive_xtony.update(db,__import__('sys').modules[__name__],radar,xtony_dir/'archive.json',xtony_dir/'history.json')
         if report.get('quality',{}).get('benchmark_fresh'):
             performance_xtony.update(db,__import__('sys').modules[__name__],radar,xtony_dir/'history.json')
@@ -253,7 +264,7 @@ def main():
                     marker=xtony_dir/'score_research_error.json'
                     if marker.exists() and json.loads(marker.read_text())['session']==radar['session']:marker.unlink()
                 except Exception as e:
-                    (xtony_dir/'score_research_error.json').write_text(json.dumps({'session':radar['session'],'error':str(e)[:200]}))
+                    atomic_json(xtony_dir / 'score_research_error.json', {'session': radar['session'], 'error': str(e)[:200]})
                     print('::warning::OPTIONAL SCORE RESEARCH ERROR:',str(e)[:200])
             marker=xtony_dir/'shadow_error.json'
             try:
@@ -264,7 +275,7 @@ def main():
                     print('::warning::Shadow observations incomplete:',shadow['forward']['incomplete'][-5:])
                 marker.unlink(missing_ok=True)
             except Exception as e:
-                marker.write_text(json.dumps({'session':radar['session'],'error':str(e)[:180]}))
+                atomic_json(marker, {'session': radar['session'], 'error': str(e)[:180]})
                 print('::warning::SHADOW RESEARCH ERROR:',str(e)[:180])
             replay_path=xtony_dir/'combo_replay.json'
             if radar['status'] in ('CANDIDATES','NO_QUALIFYING_CANDIDATES') and (not replay_path.exists() or __import__('datetime').datetime.now(__import__('zoneinfo').ZoneInfo('Europe/Istanbul')).weekday()==5):
@@ -273,10 +284,9 @@ def main():
                     marker=xtony_dir/'combo_replay_error.json'
                     if new_replay and not new_replay['errors'] and marker.exists() and json.loads(marker.read_text())['session']==radar['session']:marker.unlink()
                 except Exception as e:
-                    (xtony_dir/'combo_replay_error.json').write_text(json.dumps({'session':radar['session'],'error':str(e)[:200]}))
+                    atomic_json(xtony_dir / 'combo_replay_error.json', {'session': radar['session'], 'error': str(e)[:200]})
                     print('::warning::OPTIONAL COMBINATION REPLAY ERROR:',str(e)[:200])
         print('XTONY:',radar['status'],len(radar['candidates']))
-    (out/'report.json').write_text(json.dumps(report,indent=2,ensure_ascii=False,allow_nan=False));pd.DataFrame(scanrows).to_csv(out/'scan.csv',index=False);print(json.dumps({k:report[k] for k in ['mode','last_bar','coverage_symbols_including_benchmark','stored_bars']},ensure_ascii=False));print(f'{len(trials)} exploratory tests, 0 approved. {out}')
-    db.close()
+    atomic_json(out / 'report.json', report);pd.DataFrame(scanrows).to_csv(out/'scan.csv',index=False);print(json.dumps({k:report[k] for k in ['mode','last_bar','coverage_symbols_including_benchmark','stored_bars']},ensure_ascii=False));print(f'{len(trials)} exploratory tests, 0 approved. {out}')
     if a.mode=='live' and not fetched: raise SystemExit('No successful market downloads; stale data if any, no current confirmation')
 if __name__=='__main__':main()

@@ -1,5 +1,6 @@
 """Fail closed on missing outputs and accounting mismatches. Never repairs history in place."""
 
+from snapshots import atomic_json
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -409,7 +410,5 @@ if __name__ == "__main__":
         data = audit(root, day, strict="baseline" not in sys.argv)
         for warn in data["warnings"]:
             print("::warning::" + warn)
-        (root / "health.json").write_text(
-            json.dumps(data, allow_nan=False, ensure_ascii=False, indent=2)
-        )
+        atomic_json(root / 'health.json', data)
         print(data["status"], day, data["fresh"], data["accounts"], data["trades"])

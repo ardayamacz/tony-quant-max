@@ -172,3 +172,71 @@ class CapacityChecks(unittest.TestCase):
         self.assertEqual({b["reason"] for b in r["blocked_details"]},{"limit_proxy","missing_open"})
         self.assertEqual(r["stale_marks"],{0:1})
         np.testing.assert_allclose(r["daily_eq"],[100000,90000,90000])
+
+class SnapshotChecks(unittest.TestCase):
+    def test_rate_limit_blocks_other_symbols_and_preserves_last_success(self):
+        import pandas as pd
+        from datetime import datetime, timezone, timedelta
+        from tempfile import TemporaryDirectory
+        from company_xtony import fetch, TABLES
+        from provider import Breaker
+        from snapshots import atomic_json
+        class Stub:
+            def get_info(self):
+                return {"marketCap":100}
+            def get_income_stmt(self,freq):
+                return pd.DataFrame({"2026-09-30":{fields[0]:5 for fields in TABLES.values()}})
+            get_balance_sheet=get_cashflow=get_income_stmt
+            def get_news(self,count):return []
+        clock=[0.]
+        calls=[]
+        def limited(sym):
+            calls.append(sym)
+            raise RuntimeError("Crumb fetch rate-limited HTTP 429")
+        with TemporaryDirectory() as d:
+            opts=dict(directory=d,breaker=Breaker(lambda:clock[0]))
+            latest=fetch("A",factory=lambda _:Stub(),**opts)
+            self.assertFalse(latest["stale"])
+            self.assertFalse(fetch("A",factory=limited,**opts)["stale"])
+            path=next(Path(d).glob("*.json"))
+            stored=json.loads(path.read_text())
+            stored["fetched_utc"]=(datetime.now(timezone.utc)-timedelta(hours=2)).isoformat()
+            atomic_json(path,stored)
+            for sym in ("A","B","A"):
+                out=fetch(sym,factory=limited,refresh=True,**opts)
+                self.assertTrue(out["stale"])
+                self.assertIn("429",out["errors"][0])
+            self.assertEqual(out["metrics"],latest["metrics"])
+            self.assertEqual(calls,["A"])
+            with self.assertRaises(ValueError):
+                atomic_json(path,{"x":float('nan')})
+            self.assertEqual(json.loads(path.read_text()),stored)
+            clock[0]=301
+            self.assertFalse(fetch("A",factory=lambda _:Stub(),**opts)["stale"])
+            path.write_text("{")
+            self.assertIsNone(fetch("A",factory=limited,**opts)["fetched_utc"])
+
+    def test_real_http_429_stops_transport_before_second_hit(self):
+        from http.server import HTTPServer, BaseHTTPRequestHandler
+        from threading import Thread
+        from unittest.mock import patch
+        import provider
+        class Reject(BaseHTTPRequestHandler):
+            def do_GET(self):
+                self.server.hits+=1
+                self.send_response(429)
+                self.send_header("Retry-After","500")
+                self.end_headers()
+        with HTTPServer(("127.0.0.1",0),Reject) as server, patch.object(provider,"YAHOO",provider.Breaker(lambda:10)):
+            server.hits=0
+            thread=Thread(target=server.serve_forever,daemon=True)
+            thread.start()
+            try:
+                for _ in range(2):
+                    with self.assertRaises(provider.RateLimited):
+                        provider.session().get(f"http://127.0.0.1:{server.server_port}/")
+                self.assertEqual(server.hits,1)
+                self.assertEqual(provider.YAHOO.until,510)
+            finally:
+                server.shutdown()
+                thread.join(2)

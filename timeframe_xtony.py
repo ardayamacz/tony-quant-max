@@ -53,8 +53,8 @@ def view(item,session,archived=False):
             rows=item.get("ohlcv");f=pd.DataFrame(rows).set_index("day") if rows else candidate_history(item["symbol"],session)
             d=weekly(f,session)
         else:
-            import yfinance as yf
-            f=yf.Ticker(item["symbol"]).history(period="60d",interval="60m",auto_adjust=False,actions=False,timeout=12,raise_errors=True)
+            import provider
+            f=provider.ticker(item["symbol"]).history(period="60d",interval="60m",auto_adjust=False,actions=False,timeout=12,raise_errors=True)
             d=hourly(f,datetime.now(TZ))
             if mode.startswith("4"):d=four_hour(d)
         if d.empty:st.info("Tamamlanmış uygun bar yok.");return

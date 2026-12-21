@@ -1,4 +1,5 @@
 """Forward-only experimental cash portfolio, daily round trips, never real orders."""
+from snapshots import atomic_json
 from market_rules import PRODUCTION
 import json,math
 from datetime import datetime
@@ -88,5 +89,5 @@ def update(db,core,rad,lab,path):
         state["cash"]=rec["equity"];state["equity"]=rec["equity"];state["peak"]=max(state["peak"],rec["equity"]);used.add(day)
     state["status"]="BLOCKED_MISSING_DATA" if state["blocked"] else "ACTIVE_EXPERIMENTAL"
     state["as_of"]=rad["session"]
-    path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(state,ensure_ascii=False,indent=2,allow_nan=False))
+    path.parent.mkdir(parents=True,exist_ok=True);atomic_json(path, state)
     return state

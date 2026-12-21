@@ -1,6 +1,7 @@
 """XTONY scoring challenger. Absolute 0–100 quality, not probability.
 Historical comparisons use current universe/revised data, next-session execution proxies.
 Never replaces production or rewrites archived signals."""
+from snapshots import atomic_json
 import math,json
 from pathlib import Path
 from datetime import date, datetime
@@ -335,7 +336,7 @@ def forward(root,db,core,b,day):
     return {"frozen":len(snapshots),"observed":len(records),"scores":scores,"note":"Actual frozen selections, 1-day next-open close proxy, 30% maximum exposure. Not historical simulation. No automatic promotion."}
 
 def save(path,value):
-    tmp=path.with_suffix(".tmp");tmp.write_text(json.dumps(value,ensure_ascii=False,allow_nan=False,separators=(",",":")),encoding="utf-8");tmp.replace(path)
+    atomic_json(path, value, compact=True)
 def experimental_weight_diagnostics(p, day):
     from walk_forward_xtony import suggest_regularized_weights
     valid=p.loc[(p.day<day)&p.net1.notna()].copy()

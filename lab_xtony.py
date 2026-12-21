@@ -1,5 +1,6 @@
 """XTONY experimental laboratory. Fixed candidate cohorts, forward only.
 No strategy approval, no broker connection. Candlestick confirmation is our own rule."""
+from snapshots import atomic_json
 import json,math
 from datetime import datetime, date
 from zoneinfo import ZoneInfo
@@ -196,5 +197,5 @@ def update(db,core,rad,path):
     d["symbol_stats"]=[dict(stats(s,rr),strategy=k) for (k,s),rr in sorted(symbol_results.items())]
     d["rules"]=RULES
     d["policy"]=f"10 fixed variants on published XTONY shortlist, top 3 each; daily forward observations, {PRODUCTION.round_trip_bps:g} bps cost; candle confirmation requires next completed close above pattern high, no low breach, then following open. No lookahead or retrospective performance. Different strategies may trade different days; comparisons descriptive, not proof. No automatic promotion. At least 60 observed sessions and 20 down sessions plus common-day validation required."
-    path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(d,ensure_ascii=False,indent=2,allow_nan=False))
+    path.parent.mkdir(parents=True,exist_ok=True);atomic_json(path, d)
     return d

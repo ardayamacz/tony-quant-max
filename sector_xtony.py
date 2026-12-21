@@ -39,7 +39,7 @@ def aligned(frame,b,session):
 
 
 def collect(db,core,rad):
-    import yfinance as yf
+    import provider
     out={"session":rad.get("session"),"rows":[],"errors":[],"retried":[],
          "official_codes":"https://borsaistanbul.com/endeksler/bist-pay/sektor",
          "price_source":"Yahoo Finance, same-provider retries, date aligned",
@@ -51,7 +51,7 @@ def collect(db,core,rad):
     options=dict(start=(pd.Timestamp(session)-pd.Timedelta(days=100)).date().isoformat(),
                  end=(pd.Timestamp(session)+pd.Timedelta(days=1)).date().isoformat(),auto_adjust=False)
     try:
-        data=yf.download(list(SECTORS),**options,group_by="ticker",threads=4,timeout=10,progress=False)
+        data=provider.download(list(SECTORS),**options,group_by="ticker",threads=4,timeout=10,progress=False)
     except Exception as e:
         if "rate limit" in str(e).lower() or "429" in str(e):
             out["errors"].append({"error":"bulk rate limit"})
@@ -68,7 +68,7 @@ def collect(db,core,rad):
                 continue
             try:
                 out["retried"].append(sym)
-                df=yf.Ticker(sym).history(**options,timeout=5,actions=False,raise_errors=True)
+                df=provider.ticker(sym).history(**options,timeout=5,actions=False,raise_errors=True)
                 result=aligned(df,b,session)
                 via="same_provider_retry"
             except Exception as e:

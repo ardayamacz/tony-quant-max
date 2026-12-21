@@ -1,4 +1,5 @@
 """Frozen first valid daily snapshots plus explicitly separate historical replays."""
+from snapshots import atomic_json
 import json
 from datetime import date,timedelta
 
@@ -27,7 +28,7 @@ def update(db,core,rad,path,history_path):
             actual[day].setdefault("later_selection",dict(snapshot(rad),origin="LATER_ACTUAL_REPORT",evidence_complete=True))
     b=core.load(db,core.CFG["benchmark"])
     if not day or rad.get("status") not in ("CANDIDATES","NO_QUALIFYING_CANDIDATES") or b.empty:
-        path.write_text(json.dumps(archive,ensure_ascii=False,indent=2,allow_nan=False),encoding="utf-8");return archive
+        atomic_json(path, archive);return archive
     # Retrospective model replay, never written into actual or forward performance history.
     days=b.index[(b.index>=str(date.fromisoformat(day)-timedelta(days=7)))&(b.index<day)]
     cache={s:core.load(db,s) for s in [core.CFG["benchmark"]]+core.CFG["symbols"]}
@@ -48,5 +49,5 @@ def update(db,core,rad,path,history_path):
         replay[dt]=dict(snapshot(result),origin="RETROSPECTIVE_REPLAY",evidence_complete=True)
     archive["limitations"]=["Actual archive contains recorded selections only. Retrospective replay uses today's revised adjusted history and today's universe, not historical membership or as-published quotes.","Replays are not historical recommendations or forward-performance evidence. Missing dates are not fabricated.","A no-candidate session is distinct from missing data or non-trading dates."]
     path.parent.mkdir(parents=True,exist_ok=True)
-    path.write_text(json.dumps(archive,ensure_ascii=False,indent=2,allow_nan=False),encoding="utf-8")
+    atomic_json(path, archive)
     return archive

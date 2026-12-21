@@ -7,3 +7,4 @@ streamlit==1.68.0
 plotly==6.9.0
 scikit-learn==1.9.1
 joblib==1.6.0
+curl_cffi==0.17.1

@@ -142,12 +142,6 @@ def table(rows, intraday=False):
         st.download_button("CSV indir", view_df.to_csv(index=False).encode("utf-8"), "xtony_candidates.csv", key="download-candidates")
 
 
-@st.cache_data(ttl=1800, show_spinner=False)
-def company(symbol):
-    from company_xtony import fetch
-    return fetch(symbol)
-
-
 def company_view(symbol):
     st.subheader("Şirket · bilanço · haber")
     st.link_button("KAP resmi bildirimleri ve finansal raporlar", "https://kap.org.tr/tr/bildirim-sorgu")
@@ -160,8 +154,14 @@ def company_view(symbol):
     st.caption("KAP'tan şirket kodunu arat. Aşağıdaki ikincil veriler resmi KAP akışı değildir.")
     if not st.toggle("Şirket finansal verilerini ve haberlerini yükle", key="company-" + symbol):
         return
+    from company_xtony import fetch
+    refresh = st.button("Şirket verilerini yenile",key="refresh-"+symbol)
     with st.spinner("İkincil kaynak sorgulanıyor..."):
-        d = company(symbol)
+        d = fetch(symbol, refresh=refresh)
+    if d["errors"]:
+        st.warning(d["cache"]+" · "+" ".join(d["errors"]))
+    if not d.get("fetched_utc"):
+        return
     st.caption(f"Kaynak: {d['source']} · Alınma: {local_time(d['fetched_utc'])} · Para birimi: {d.get('currency') or 'Belirtilmemiş'}")
     st.dataframe(pd.DataFrame([{"Gösterge": k, "Değer": v} for k, v in d["metrics"].items()]), hide_index=True, width="stretch")
     for label, periods in d["tables"].items():

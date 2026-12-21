@@ -1,5 +1,6 @@
 """XTONY discovery v1: exhaustive 1-3 indicator AND rules + fixed larger sample.
 Full fresh universe calculation, separate forward experiment; no production changes."""
+from snapshots import atomic_json
 from market_rules import PRODUCTION, net_return
 import hashlib,itertools,json,math,random
 from pathlib import Path
@@ -186,7 +187,7 @@ def validation_rounds(root,sessions,top,day):
     return {k:v[k] for k in ("round","registered_session","registered_utc","status","observed_sessions","down_sessions","eligible_count","results","sample_results") if k in v}|{"rules_count":len(v["rules"]),"adaptive_count":len(v["rules"])-len(v["parent_ids"]),"rounds":len(rounds),"note":"Finalists and new combinations are frozen before future testing. Rounds do not reuse previous validation sessions for their own evaluation. Selection remains exploratory; no automatic promotion."}
 
 def save(path,value):
-    tmp=path.with_suffix(".tmp");tmp.write_text(json.dumps(value,ensure_ascii=False,separators=(",",":"),allow_nan=False),encoding="utf-8");tmp.replace(path)
+    atomic_json(path, value, compact=True)
 
 def update(db,core,rad,report,root):
     root=Path(root);root.mkdir(parents=True,exist_ok=True)

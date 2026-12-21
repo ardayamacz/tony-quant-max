@@ -1,5 +1,6 @@
 """XTONY delayed intraday radar, using only completed 15-minute bars.
 Prior-close filter is fixed from last completed session. No live trade signal."""
+from snapshots import atomic_json
 import json,math
 from datetime import datetime
 from pathlib import Path
@@ -82,7 +83,7 @@ def scan_snapshot(base,frames,now):
     return out
 
 def main():
-    import yfinance as yf
+    import provider
     p=ROOT/"output"/"xtony"/"intraday_baseline.json"
     base=json.loads(p.read_text()) if p.exists() else {}
     now=datetime.now(TZ);frames={};errors=[]
@@ -92,12 +93,17 @@ def main():
         for i in range(0,len(tickers),25):
             batch=tickers[i:i+25]
             try:
-                data=yf.download(batch,period="5d",interval="15m",auto_adjust=False,group_by="ticker",threads=4,progress=False,timeout=12,ignore_tz=False)
+                data=provider.download(batch,period="5d",interval="15m",auto_adjust=False,group_by="ticker",threads=4,progress=False,timeout=12,ignore_tz=False)
                 if data is None or data.empty:raise ValueError("Empty batch")
                 for s in batch:
                     if isinstance(data.columns,pd.MultiIndex) and s in data.columns.get_level_values(0):frames[s]=data[s].dropna(how="all")
                     elif len(batch)==1 and not isinstance(data.columns,pd.MultiIndex):frames[s]=data.dropna(how="all")
-            except Exception as e:errors.append(str(e)[:200])
+            except Exception as e:
+                errors.append(type(e).__name__)
+                try:
+                    provider.YAHOO.observe(e)
+                except provider.RateLimited:
+                    break
     r=scan_snapshot(base,frames,datetime.now(TZ));r["errors"]=errors
     p.parent.mkdir(parents=True,exist_ok=True)
     events_path=p.parent/"intraday_events.json"
@@ -111,7 +117,7 @@ def main():
             events["events"].append({"session":r["session"],"symbol":item["symbol"],"first_seen_utc":r["generated_utc"],"bar_end":r["bar_end"],"score":item["score"],"regime":r["regime"],"daily_return":item["daily_return"],"daily_excess":item["daily_excess"]})
             seen.add(key)
     # Preserve the first confirmed event across reruns and calendar years.
-    events_path.write_text(json.dumps(events,ensure_ascii=False,indent=2,allow_nan=False))
-    (p.parent/"intraday.json").write_text(json.dumps(r,ensure_ascii=False,indent=2,allow_nan=False))
+    atomic_json(events_path, events)
+    atomic_json(p.parent / 'intraday.json', r)
     print(r["status"],r["fresh_equities"],len(r["candidates"]))
 if __name__=="__main__":main()

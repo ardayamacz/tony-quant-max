@@ -134,6 +134,7 @@ def repair_tail(f, short, calendar):
 
 def snapshot(out, db):
     import yfinance as yf
+    import provider
 
     spec = json.loads(Path("universe_all.json").read_text())
     syms = spec["symbols"]
@@ -175,7 +176,7 @@ def snapshot(out, db):
                     r["source"] = "yfinance"
                     if time.monotonic() - begin > 530:
                         raise TimeoutError("Snapshot time budget exceeded")
-                    raw = yf.Ticker(symbol).history(
+                    raw = provider.ticker(symbol).history(
                         start=tony.CFG["start"],
                         end=(date.fromisoformat(end) + timedelta(days=2)).isoformat(),
                         auto_adjust=False,
@@ -205,7 +206,7 @@ def snapshot(out, db):
                         r["short_check"] = True
                         try:
                             short = tony.normalize(
-                                yf.Ticker(symbol).history(
+                                provider.ticker(symbol).history(
                                     start=(
                                         date.fromisoformat(end) - timedelta(days=399)
                                     ).isoformat(),
@@ -219,7 +220,7 @@ def snapshot(out, db):
                             ).loc[:end]
                             f = repair_tail(f, short, idx.index)
                             if f.index[-1] != end and time.monotonic() - begin < 480:
-                                recent = tony.normalize(yf.Ticker(symbol).history(
+                                recent = tony.normalize(provider.ticker(symbol).history(
                                     period="1mo", auto_adjust=False, actions=False, timeout=8
                                 )).loc[:end]
                                 f = repair_tail(f, recent, idx.index)

@@ -9,10 +9,10 @@ from indicators_xtony import calculate,GROUPS,OVERLAYS,ema,rsi,wma
 
 @st.cache_data(ttl=900,show_spinner=False)
 def candidate_history(symbol,session):
-    import yfinance as yf
+    import provider
     end=(pd.Timestamp(session)+pd.Timedelta(days=1)).date().isoformat()
     start=(pd.Timestamp(session)-pd.Timedelta(days=550)).date().isoformat()
-    f=yf.Ticker(symbol).history(start=start,end=end,auto_adjust=False,actions=False,timeout=10)
+    f=provider.ticker(symbol).history(start=start,end=end,auto_adjust=False,actions=False,timeout=10)
     if f is None or f.empty:
         return pd.DataFrame(columns=["open","high","low","close","adj_close","volume"])
     f=f.rename(columns={"Open":"open","High":"high","Low":"low","Close":"close","Adj Close":"adj_close","Volume":"volume"})
