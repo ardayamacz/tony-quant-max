@@ -234,6 +234,13 @@ def audit(root, day, strict=True):
         if a.get("blocked"):
             blocked.append(key)
     check_account(paper)
+    from reconciliation import reconcile
+    checks = reconcile(dict(paper_experimental=paper, league=league, archive={"actual":published},
+                            history=get("history"), lab=get("lab")), root.parents[1]/"data"/"market.sqlite")
+    for signal, item in checks.items():
+        require(item["status"] != "MISMATCH", f"{signal} reconciliation: {item.get('reason')}")
+        if item["status"] == "INCOMPLETE":
+            warnings.append(f"{signal} · Eksik mutabakat · {item.get('reason','fiyat eksik')}")
     if strict:
         require(paper.get("as_of") == day, "Reference not updated")
     if paper.get("blocked"):
@@ -300,6 +307,7 @@ def audit(root, day, strict=True):
         "reference": reference,
         "blocked": blocked,
         "accounts": len(league["accounts"]),
+        "reconciliation": {d:x["status"] for d,x in checks.items()},
         "trades": sum(len(a["orders"]) for a in league["accounts"].values()),
         "reference_trades": len(paper["orders"]),
         "radar_generated": rad["generated_utc"],

@@ -39,3 +39,43 @@ class MoneyTests(unittest.TestCase):
         from market_rules import net_return
         for price in (50.,100.,127.5):
             self.assertAlmostEqual(net_return(100.,price),(price-price/1000-100-.1)/100.1)
+
+class BookChecks(unittest.TestCase):
+    @staticmethod
+    def records():
+        return {k:json.loads((ROOT/"output"/"xtony"/(k+".json")).read_text())
+                for k in ("history","archive","paper_experimental","league","lab")}
+
+    def test_frozen_cash_reference_and_one_cent_mutation(self):
+        from reconciliation import reconcile
+        records = self.records()
+        def check():
+            return reconcile(records, ROOT/"data"/"market.sqlite")["2026-12-17"]
+        result = check()
+        self.assertEqual(result["status"], "MATCH")
+        # Independent raw lots and prices, including both commissions.
+        fills = [(2108,4.599999904632568,4.639999866485596),
+                 (15,184.3000030517578,197.3000030517578),
+                 (465,7.139999866485596,7.570000171661377)]
+        cash = 99799.34471341563
+        for n,b,s in fills:
+            cash += n * (s-b) - (n*s+n*b)/1000
+        self.assertAlmostEqual(cash, result["end"])
+        self.assertAlmostEqual(result["net"],.04439476760388161)
+        self.assertAlmostEqual(result["paper"],.004481271827489364)
+        self.assertAlmostEqual(result["cash_weight"] + sum(r["weight"] for r in result["rows"]),1)
+        self.assertEqual(result["ppf_weight"],0)
+        self.assertAlmostEqual(sum(result["bridge"].values()), result["paper"]-result["net"])
+        order = next(x for x in records["league"]["accounts"]["BASE"]["orders"]
+                     if x["signal_day"]=="2026-12-17")
+        order["credit"] += .01
+        self.assertEqual(check()["status"],"MISMATCH")
+
+    def test_unknown_price_and_corrupt_benchmark(self):
+        from reconciliation import reconcile
+        records = self.records()
+        day = "2026-12-17"
+        rec = next(x for x in records["history"]["baskets"] if x["session"]==day)
+        rec["horizons"]["1"]["benchmark"]+=.0001
+        self.assertEqual(reconcile(records, ROOT/"data"/"market.sqlite")[day]["status"],"MISMATCH")
+        self.assertNotEqual(reconcile(self.records(), ROOT/"missing_db")[day]["status"],"MATCH")
