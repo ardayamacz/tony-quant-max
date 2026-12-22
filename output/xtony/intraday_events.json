@@ -299,6 +299,76 @@
       "regime": "UP",
       "daily_return": 0.04227208554395423,
       "daily_excess": 0.031102197374108576
+    },
+    {
+      "session": "2026-12-22",
+      "symbol": "ENERY.IS",
+      "first_seen_utc": "2026-12-22T08:29:13.833282+00:00",
+      "bar_end": "2026-12-22T11:15:00+03:00",
+      "score": 78.57,
+      "regime": "DOWN",
+      "daily_return": 0.017077767041318026,
+      "daily_excess": 0.025132339796544167
+    },
+    {
+      "session": "2026-12-22",
+      "symbol": "DMRGD.IS",
+      "first_seen_utc": "2026-12-22T08:29:13.833282+00:00",
+      "bar_end": "2026-12-22T11:15:00+03:00",
+      "score": 68.57,
+      "regime": "DOWN",
+      "daily_return": 0.01778911630985469,
+      "daily_excess": 0.025843689065080833
+    },
+    {
+      "session": "2026-12-22",
+      "symbol": "AHGAZ.IS",
+      "first_seen_utc": "2026-12-22T08:29:13.833282+00:00",
+      "bar_end": "2026-12-22T11:15:00+03:00",
+      "score": 64.29,
+      "regime": "DOWN",
+      "daily_return": 0.016295071744772516,
+      "daily_excess": 0.024349644499998657
+    },
+    {
+      "session": "2026-12-22",
+      "symbol": "USHOL.IS",
+      "first_seen_utc": "2026-12-22T08:29:13.833282+00:00",
+      "bar_end": "2026-12-22T11:15:00+03:00",
+      "score": 57.14,
+      "regime": "DOWN",
+      "daily_return": 0.021568597531786082,
+      "daily_excess": 0.029623170287012224
+    },
+    {
+      "session": "2026-12-22",
+      "symbol": "BAHKM.IS",
+      "first_seen_utc": "2026-12-22T08:29:13.833282+00:00",
+      "bar_end": "2026-12-22T11:15:00+03:00",
+      "score": 55.0,
+      "regime": "DOWN",
+      "daily_return": 0.014586692918487687,
+      "daily_excess": 0.02264126567371383
+    },
+    {
+      "session": "2026-12-22",
+      "symbol": "KLSYN.IS",
+      "first_seen_utc": "2026-12-22T08:29:13.833282+00:00",
+      "bar_end": "2026-12-22T11:15:00+03:00",
+      "score": 40.71,
+      "regime": "DOWN",
+      "daily_return": 0.012337238059853872,
+      "daily_excess": 0.020391810815080014
+    },
+    {
+      "session": "2026-12-22",
+      "symbol": "ENTRA.IS",
+      "first_seen_utc": "2026-12-22T08:29:13.833282+00:00",
+      "bar_end": "2026-12-22T11:15:00+03:00",
+      "score": 35.71,
+      "regime": "DOWN",
+      "daily_return": 0.004385960784535126,
+      "daily_excess": 0.012440533539761267
     }
   ]
 }
