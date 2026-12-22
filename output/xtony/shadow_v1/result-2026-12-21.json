@@ -1,0 +1,58 @@
+{
+  "record_hash": "5032c4bace5303a3cbdfd6add6cd808b648cc2a117eca049bb25547b60c99df2",
+  "target": "2026-12-22",
+  "benchmark": -0.014472380500186177,
+  "net": {
+    "ENERY.IS": 0.02132869279650418,
+    "HRKET.IS": -0.04708471360766919,
+    "AHGAZ.IS": 0.025344491704937466,
+    "DMRGD.IS": 0.037313439254572645,
+    "KLSYN.IS": -0.004051485784109077,
+    "KRGYO.IS": -0.03249247921850851
+  },
+  "rules": {
+    "BASE": {
+      "net": -0.00013717636874251612,
+      "active": true,
+      "joint": false,
+      "loss": 1,
+      "n": 3
+    },
+    "CONTEXT": {
+      "net": 0.00385247281446921,
+      "active": true,
+      "joint": true,
+      "loss": 1,
+      "n": 3
+    },
+    "ADAPT": {
+      "net": -0.00013717636874251612,
+      "active": true,
+      "joint": false,
+      "loss": 1,
+      "n": 3
+    },
+    "TAIL": {
+      "net": -0.00013717636874251612,
+      "active": true,
+      "joint": false,
+      "loss": 1,
+      "n": 3
+    },
+    "SELECTIVE": {
+      "net": 0.0,
+      "active": false,
+      "joint": false,
+      "loss": 0,
+      "n": 0
+    },
+    "DISTINCT": {
+      "net": 0.00385247281446921,
+      "active": true,
+      "joint": true,
+      "loss": 1,
+      "n": 3
+    }
+  },
+  "version": "selection-v1"
+}

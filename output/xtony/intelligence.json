@@ -1,6 +1,6 @@
 {
-  "session": "2026-12-21",
-  "generated_utc": "2026-12-21T17:05:48.446079+00:00",
+  "session": "2026-12-22",
+  "generated_utc": "2026-12-22T17:09:31.681644+00:00",
   "model": {
     "status": "EXPLORATORY",
     "horizons": {
@@ -15,7 +15,7 @@
             "train_rows": 801,
             "test_rows": 438,
             "days": 18,
-            "model_mae": 0.033719106901887584,
+            "model_mae": 0.033719106777879516,
             "zero_mae": 0.03438849921548149,
             "mean_model": 0.012959398998585482,
             "mean_baseline": 0.01177867580708415
@@ -28,7 +28,7 @@
             "train_rows": 1240,
             "test_rows": 437,
             "days": 20,
-            "model_mae": 0.03180945592727193,
+            "model_mae": 0.0318094558553415,
             "zero_mae": 0.0324618849598619,
             "mean_model": 0.011755625595606162,
             "mean_baseline": 0.005647325613775697
@@ -41,7 +41,7 @@
             "train_rows": 1676,
             "test_rows": 420,
             "days": 18,
-            "model_mae": 0.029662873442180653,
+            "model_mae": 0.029662873481030846,
             "zero_mae": 0.030713544017186806,
             "mean_model": 0.016038230731770377,
             "mean_baseline": 0.01270384013222599
@@ -54,7 +54,7 @@
             "train_rows": 2088,
             "test_rows": 417,
             "days": 20,
-            "model_mae": 0.029564105810933473,
+            "model_mae": 0.029564105822075634,
             "zero_mae": 0.030054354707318875,
             "mean_model": 0.0037980283905902023,
             "mean_baseline": -0.001950261829097747
@@ -67,7 +67,7 @@
             "train_rows": 2514,
             "test_rows": 210,
             "days": 19,
-            "model_mae": 0.03004532933238762,
+            "model_mae": 0.03004532931799334,
             "zero_mae": 0.030054666175674153,
             "mean_model": 0.0013552846460810624,
             "mean_baseline": 0.0012437842513717738
@@ -80,7 +80,7 @@
             "train_rows": 2731,
             "test_rows": 108,
             "days": 20,
-            "model_mae": 0.026637855288119613,
+            "model_mae": 0.026637855306516998,
             "zero_mae": 0.026410743536284215,
             "mean_model": -0.007133174244448278,
             "mean_baseline": -0.008472170406668351
@@ -93,7 +93,7 @@
             "train_rows": 2847,
             "test_rows": 85,
             "days": 19,
-            "model_mae": 0.026475934490928582,
+            "model_mae": 0.02647593445671886,
             "zero_mae": 0.025888754692949417,
             "mean_model": 0.002601517748186191,
             "mean_baseline": 0.0032078641163144784
@@ -103,15 +103,16 @@
         "mean_model_net": 0.005713031160242126,
         "mean_baseline_net": 0.0032071975630881583,
         "mean_model_excess": 0.007135299626214184,
-        "mae": 0.03068236500934609,
+        "mae": 0.030682364976849886,
         "zero_mae": 0.03122682984951392,
         "estimates": {
-          "ENERY.IS": -0.0017727418675526727,
-          "AHGAZ.IS": -0.0011813911366842396,
-          "DMRGD.IS": -0.0056567107961168995,
-          "HRKET.IS": -0.0006135398688984365,
-          "KLSYN.IS": -0.014678012698165765,
-          "KRGYO.IS": -0.006599025771561417
+          "ENERY.IS": -0.00036111036976104946,
+          "AHGAZ.IS": -0.001171260024536609,
+          "DMRGD.IS": -0.004753693433714127,
+          "ENTRA.IS": -0.0006549788788555119,
+          "BAHKM.IS": 0.0008349212954260378,
+          "OZYSR.IS": -0.008819980882555872,
+          "USHOL.IS": -0.0053462204543789525
         }
       },
       "5": {
@@ -125,7 +126,7 @@
             "train_rows": 682,
             "test_rows": 419,
             "days": 9,
-            "model_mae": 0.08439762247675402,
+            "model_mae": 0.08439762285470354,
             "zero_mae": 0.08381997255005372,
             "mean_model": 0.015996221798845,
             "mean_baseline": 0.0755586259107706
@@ -138,7 +139,7 @@
             "train_rows": 1107,
             "test_rows": 428,
             "days": 16,
-            "model_mae": 0.0738837591277495,
+            "model_mae": 0.07388375950131891,
             "zero_mae": 0.07774186913300064,
             "mean_model": 0.056200840547260954,
             "mean_baseline": 0.04302023064555939
@@ -151,7 +152,7 @@
             "train_rows": 1530,
             "test_rows": 412,
             "days": 10,
-            "model_mae": 0.06726594128631112,
+            "model_mae": 0.06726594133410074,
             "zero_mae": 0.0721204172821303,
             "mean_model": 0.029744274718866176,
             "mean_baseline": 0.03420635003748776
@@ -164,7 +165,7 @@
             "train_rows": 1934,
             "test_rows": 390,
             "days": 8,
-            "model_mae": 0.07764905360410695,
+            "model_mae": 0.07764905372488197,
             "zero_mae": 0.08176466756603,
             "mean_model": 0.04305032719456678,
             "mean_baseline": 0.025534400144615752
@@ -177,7 +178,7 @@
             "train_rows": 2367,
             "test_rows": 185,
             "days": 14,
-            "model_mae": 0.06584935301096614,
+            "model_mae": 0.06584935303870103,
             "zero_mae": 0.06445808292484051,
             "mean_model": -0.0060349403762929394,
             "mean_baseline": -0.006393853586742305
@@ -190,7 +191,7 @@
             "train_rows": 2570,
             "test_rows": 108,
             "days": 20,
-            "model_mae": 0.06181679172427874,
+            "model_mae": 0.06181679180957442,
             "zero_mae": 0.062338208332925506,
             "mean_model": -0.027272768761698808,
             "mean_baseline": -0.03869045565795123
@@ -203,7 +204,7 @@
             "train_rows": 2712,
             "test_rows": 85,
             "days": 19,
-            "model_mae": 0.06350142832272491,
+            "model_mae": 0.06350142796823231,
             "zero_mae": 0.06047510296414207,
             "mean_model": -0.006811804175401093,
             "mean_baseline": -0.00022071190169511897
@@ -213,13 +214,13 @@
         "mean_model_net": 0.009642249894336232,
         "mean_baseline_net": 0.010908056620334007,
         "mean_model_excess": 0.019727951996203422,
-        "mae": 0.07362482321691222,
+        "mae": 0.07362482339907854,
         "zero_mae": 0.07587250930014292,
         "estimates": {}
       }
     },
     "method": "Fixed ridge, causal features, purged expanding chronological folds; compares top five by model to top five by original XTONY score among available historical candidates. Current universe/revised data bias; both top-five baskets selected before checking labels, incomplete pairs excluded; overlapping 5-day cohorts; not validated forecasts. No production ranking change. A separate nested optimization chooses alpha from 10/100/500 on purged inner training validation; outer folds remain untouched.",
-    "rows": 3028,
+    "rows": 3036,
     "optimization": {
       "1": {
         "status": "EXPLORATORY_GUARD_PASSED",
@@ -232,7 +233,7 @@
             "train_rows": 801,
             "test_rows": 438,
             "days": 18,
-            "model_mae": 0.033663573797459954,
+            "model_mae": 0.0336635736545214,
             "zero_mae": 0.03438849921548149,
             "mean_model": 0.011248159322208455,
             "mean_baseline": 0.01177867580708415
@@ -245,7 +246,7 @@
             "train_rows": 1240,
             "test_rows": 437,
             "days": 20,
-            "model_mae": 0.03180945592727193,
+            "model_mae": 0.0318094558553415,
             "zero_mae": 0.0324618849598619,
             "mean_model": 0.011755625595606162,
             "mean_baseline": 0.005647325613775697
@@ -258,7 +259,7 @@
             "train_rows": 1676,
             "test_rows": 420,
             "days": 18,
-            "model_mae": 0.029662873442180653,
+            "model_mae": 0.029662873481030846,
             "zero_mae": 0.030713544017186806,
             "mean_model": 0.016038230731770377,
             "mean_baseline": 0.01270384013222599
@@ -271,7 +272,7 @@
             "train_rows": 2088,
             "test_rows": 417,
             "days": 20,
-            "model_mae": 0.029586787261254684,
+            "model_mae": 0.029586787273503966,
             "zero_mae": 0.030054354707318875,
             "mean_model": 0.0042443491509204494,
             "mean_baseline": -0.001950261829097747
@@ -284,7 +285,7 @@
             "train_rows": 2514,
             "test_rows": 210,
             "days": 19,
-            "model_mae": 0.029976844070244816,
+            "model_mae": 0.02997684406878988,
             "zero_mae": 0.030054666175674153,
             "mean_model": 0.0004004994828611706,
             "mean_baseline": 0.0012437842513717738
@@ -297,7 +298,7 @@
             "train_rows": 2731,
             "test_rows": 108,
             "days": 20,
-            "model_mae": 0.026588410779289435,
+            "model_mae": 0.02658841079292673,
             "zero_mae": 0.026410743536284215,
             "mean_model": -0.007114482268159658,
             "mean_baseline": -0.008472170406668351
@@ -310,7 +311,7 @@
             "train_rows": 2847,
             "test_rows": 85,
             "days": 19,
-            "model_mae": 0.026369376213174877,
+            "model_mae": 0.026369376183700294,
             "zero_mae": 0.025888754692949417,
             "mean_model": 0.0016149040678511445,
             "mean_baseline": 0.0032078641163144784
@@ -320,7 +321,7 @@
         "mean_model_net": 0.00527729505972009,
         "mean_baseline_net": 0.0032071975630881583,
         "mean_model_excess": 0.006699563525692148,
-        "mae": 0.03066172921711532,
+        "mae": 0.03066172918214903,
         "zero_mae": 0.03122682984951392
       },
       "5": {
@@ -334,7 +335,7 @@
             "train_rows": 682,
             "test_rows": 419,
             "days": 9,
-            "model_mae": 0.08392149483939278,
+            "model_mae": 0.08392149510989805,
             "zero_mae": 0.08381997255005372,
             "mean_model": 0.01812407611974212,
             "mean_baseline": 0.0755586259107706
@@ -347,7 +348,7 @@
             "train_rows": 1107,
             "test_rows": 428,
             "days": 16,
-            "model_mae": 0.0740318392407394,
+            "model_mae": 0.0740318394925327,
             "zero_mae": 0.07774186913300064,
             "mean_model": 0.06287522602991255,
             "mean_baseline": 0.04302023064555939
@@ -360,7 +361,7 @@
             "train_rows": 1530,
             "test_rows": 412,
             "days": 10,
-            "model_mae": 0.067673655237426,
+            "model_mae": 0.06767365530472051,
             "zero_mae": 0.0721204172821303,
             "mean_model": 0.03156499571897603,
             "mean_baseline": 0.03420635003748776
@@ -373,7 +374,7 @@
             "train_rows": 1934,
             "test_rows": 390,
             "days": 8,
-            "model_mae": 0.07758391196254952,
+            "model_mae": 0.07758391210244035,
             "zero_mae": 0.08176466756603,
             "mean_model": 0.04305032719456678,
             "mean_baseline": 0.025534400144615752
@@ -386,7 +387,7 @@
             "train_rows": 2367,
             "test_rows": 185,
             "days": 14,
-            "model_mae": 0.06584935301096614,
+            "model_mae": 0.06584935303870103,
             "zero_mae": 0.06445808292484051,
             "mean_model": -0.0060349403762929394,
             "mean_baseline": -0.006393853586742305
@@ -399,7 +400,7 @@
             "train_rows": 2570,
             "test_rows": 108,
             "days": 20,
-            "model_mae": 0.062236911293194704,
+            "model_mae": 0.06223691139606486,
             "zero_mae": 0.062338208332925506,
             "mean_model": -0.02812511225065283,
             "mean_baseline": -0.03869045565795123
@@ -412,7 +413,7 @@
             "train_rows": 2712,
             "test_rows": 85,
             "days": 19,
-            "model_mae": 0.06388034372875066,
+            "model_mae": 0.06388034333366865,
             "zero_mae": 0.06047510296414207,
             "mean_model": -0.006811804175401093,
             "mean_baseline": -0.00022071190169511897
@@ -422,29 +423,29 @@
         "mean_model_net": 0.010966220694674957,
         "mean_baseline_net": 0.010908056620334007,
         "mean_model_excess": 0.02105192279654215,
-        "mae": 0.07366628075954287,
+        "mae": 0.07366628090066324,
         "zero_mae": 0.07587250930014292
       }
     }
   },
   "sectors": {
-    "session": "2026-12-21",
+    "session": "2026-12-22",
     "rows": [
       {
-        "daily": -0.003654759286178755,
-        "daily_relative": -0.011647493164471112,
-        "return20": -0.0070732744653272395,
-        "relative20": -0.006496891193844778,
+        "daily": -0.018785706599316332,
+        "daily_relative": -0.0036108862488026805,
+        "return20": -0.013779853082232618,
+        "relative20": -0.010468629600206225,
         "price_field": "Adj Close",
         "code": "XUSIN.IS",
         "sector": "Sınai",
         "via": "bulk"
       },
       {
-        "daily": 0.02349933468961951,
-        "daily_relative": 0.015506600811327154,
-        "return20": -0.10028959684145922,
-        "relative20": -0.09971321356997676,
+        "daily": -0.012470979646771907,
+        "daily_relative": 0.0027038407037417445,
+        "return20": -0.09226109070486632,
+        "relative20": -0.08894986722283993,
         "price_field": "Adj Close",
         "code": "XBANK.IS",
         "sector": "Banka",

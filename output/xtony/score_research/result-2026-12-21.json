@@ -1,0 +1,162 @@
+{
+  "day": "2026-12-22",
+  "direction_basis": "OPEN_TO_CLOSE",
+  "returns": {
+    "BASE": {
+      "net": -4.1152910622754836e-05,
+      "active": true,
+      "down": true
+    },
+    "BALANCED": {
+      "net": -4.1152910622754836e-05,
+      "active": true,
+      "down": true
+    },
+    "DEFENSIVE": {
+      "net": -4.1152910622754836e-05,
+      "active": true,
+      "down": true
+    },
+    "MOMENTUM": {
+      "net": 0.001155741844340763,
+      "active": true,
+      "down": true
+    },
+    "FLOW": {
+      "net": 0.001155741844340763,
+      "active": true,
+      "down": true
+    },
+    "REGIME": {
+      "net": 0.001155741844340763,
+      "active": true,
+      "down": true
+    },
+    "DOWNSIDE": {
+      "net": 0.001155741844340763,
+      "active": true,
+      "down": true
+    },
+    "CAPPED": {
+      "net": -4.1152910622754836e-05,
+      "active": true,
+      "down": true
+    },
+    "BREADTH": {
+      "net": 0.001155741844340763,
+      "active": true,
+      "down": true
+    },
+    "RVOL10_2": {
+      "net": -0.0004051485784109077,
+      "active": true,
+      "down": true
+    },
+    "STOCH_RSI": {
+      "net": 0.0,
+      "active": false,
+      "down": true
+    },
+    "MACRO": {
+      "net": -4.1152910622754836e-05,
+      "active": true,
+      "down": true
+    }
+  },
+  "market": -0.014472380500186177,
+  "macro_context": {
+    "source_report_generated": "2026-12-21T17:04:22.241433+00:00",
+    "observations": [
+      {
+        "series": "DGS10",
+        "label": "US Treasury 10Y (%)",
+        "day": "2026-12-17",
+        "value": 4.99,
+        "previous_day": "2026-12-16",
+        "previous_value": 4.9,
+        "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=2026-06-24",
+        "age_days": 4
+      },
+      {
+        "series": "DCOILBRENTEU",
+        "label": "Brent (USD/barrel)",
+        "day": "2026-12-15",
+        "value": 83.33,
+        "previous_day": "2026-12-14",
+        "previous_value": 84.28,
+        "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILBRENTEU&cosd=2026-06-24",
+        "age_days": 6
+      },
+      {
+        "series": "FEDFUNDS",
+        "label": "Effective federal funds rate (%)",
+        "day": "2026-11-01",
+        "value": 3.88,
+        "previous_day": "2026-10-01",
+        "previous_value": 3.88,
+        "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=FEDFUNDS&cosd=2026-06-24",
+        "age_days": 50
+      },
+      {
+        "series": "USDTRY",
+        "day": "2026-12-21",
+        "buy": 51.3481,
+        "sell": 51.4406,
+        "unit": "TRY per currency unit",
+        "source": "https://www.tcmb.gov.tr/kurlar/today.xml",
+        "age_days": 0
+      },
+      {
+        "series": "EURTRY",
+        "day": "2026-12-21",
+        "buy": 54.901,
+        "sell": 54.9999,
+        "unit": "TRY per currency unit",
+        "source": "https://www.tcmb.gov.tr/kurlar/today.xml",
+        "age_days": 0
+      },
+      {
+        "series": "GBPTRY",
+        "day": "2026-12-21",
+        "buy": 65.5057,
+        "sell": 65.8472,
+        "unit": "TRY per currency unit",
+        "source": "https://www.tcmb.gov.tr/kurlar/today.xml",
+        "age_days": 0
+      }
+    ],
+    "variant": "BALANCED",
+    "vix": null,
+    "note": "Fixed forward-only VIX overlay: >=25 defensive, <=15 momentum, else balanced; missing/stale fallback balanced. Not used in retrospective tests or production. Provider revisions possible."
+  },
+  "evidence": {
+    "snapshot": "b3b2199c7bd915b7db48b1342865c6a8926b743e3369974a5e8c6e815ba7e67d",
+    "index": [
+      11090.08984375,
+      10929.58984375
+    ],
+    "members": {
+      "ENERY.IS": [
+        15.829999923706055,
+        16.200000762939453
+      ],
+      "HRKET.IS": [
+        8.1899995803833,
+        7.820000171661377
+      ],
+      "AHGAZ.IS": [
+        46.720001220703125,
+        48.0
+      ],
+      "DMRGD.IS": [
+        7.869999885559082,
+        8.180000305175781
+      ],
+      "KLSYN.IS": [
+        14.579999923706055,
+        14.550000190734863
+      ]
+    }
+  },
+  "measured_on": "2026-12-22"
+}
