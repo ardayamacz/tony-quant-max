@@ -1,26 +1,29 @@
 {
-  "as_of": "2026-12-22",
-  "checked_utc": "2026-12-22T17:10:09.624392+00:00",
-  "run_id": "51118260237",
+  "as_of": "2026-12-23",
+  "checked_utc": "2026-12-23T17:08:44.935496+00:00",
+  "run_id": "51389796697",
   "status": "PARTIAL",
   "warnings": [
-    "6 unavailable symbols",
+    "9 unavailable symbols",
     "sectors partial or failed",
     "No dated external matches"
   ],
-  "fresh": 569,
+  "fresh": 566,
   "unavailable": [
-    "HURGZ.IS",
-    "BIENY.IS",
+    "OTTO.IS",
+    "MAKTK.IS",
+    "RAYSG.IS",
+    "SURGY.IS",
+    "IZFAS.IS",
+    "MERIT.IS",
+    "CRDFA.IS",
     "ISATR.IS",
-    "ALKLC.IS",
-    "POLHO.IS",
-    "AKFIS.IS"
+    "ADEL.IS"
   ],
   "requested": 575,
   "reference": {
     "status": "NO_USABLE_REFERENCE",
-    "day": "2026-12-22",
+    "day": "2026-12-23",
     "matched": 0,
     "mismatched": 0,
     "missing": 576,
@@ -29,10 +32,10 @@
   },
   "blocked": [],
   "accounts": 103,
-  "trades": 1249,
-  "reference_trades": 15,
-  "radar_generated": "2026-12-22T17:09:28.562934+00:00",
-  "eligible": 7,
-  "coverage_ratio": 0.9895652173913043,
+  "trades": 1530,
+  "reference_trades": 18,
+  "radar_generated": "2026-12-23T17:08:08.936371+00:00",
+  "eligible": 6,
+  "coverage_ratio": 0.9843478260869565,
   "confirmed_sources": []
 }
