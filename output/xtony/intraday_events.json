@@ -409,6 +409,26 @@
       "regime": "UP",
       "daily_return": 0.006550264259409522,
       "daily_excess": 0.0011648515948932125
+    },
+    {
+      "session": "2026-12-23",
+      "symbol": "DMRGD.IS",
+      "first_seen_utc": "2026-12-23T13:39:08.841027+00:00",
+      "bar_end": "2026-12-23T16:30:00+03:00",
+      "score": 64.0,
+      "regime": "UP",
+      "daily_return": 0.023227331698640885,
+      "daily_excess": 0.016292048145356786
+    },
+    {
+      "session": "2026-12-23",
+      "symbol": "KLSYN.IS",
+      "first_seen_utc": "2026-12-23T13:39:08.841027+00:00",
+      "bar_end": "2026-12-23T16:30:00+03:00",
+      "score": 39.0,
+      "regime": "UP",
+      "daily_return": 0.0192439676495324,
+      "daily_excess": 0.012308684096248301
     }
   ]
 }
