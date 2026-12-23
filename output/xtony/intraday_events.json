@@ -369,6 +369,36 @@
       "regime": "DOWN",
       "daily_return": 0.004385960784535126,
       "daily_excess": 0.012440533539761267
+    },
+    {
+      "session": "2026-12-23",
+      "symbol": "ENERY.IS",
+      "first_seen_utc": "2026-12-23T08:31:02.008889+00:00",
+      "bar_end": "2026-12-23T11:15:00+03:00",
+      "score": 83.33,
+      "regime": "UP",
+      "daily_return": 0.012345607788387003,
+      "daily_excess": 0.007785524156474599
+    },
+    {
+      "session": "2026-12-23",
+      "symbol": "AHGAZ.IS",
+      "first_seen_utc": "2026-12-23T08:31:02.008889+00:00",
+      "bar_end": "2026-12-23T11:15:00+03:00",
+      "score": 73.33,
+      "regime": "UP",
+      "daily_return": 0.013333320617675781,
+      "daily_excess": 0.008773236985763377
+    },
+    {
+      "session": "2026-12-23",
+      "symbol": "BAHKM.IS",
+      "first_seen_utc": "2026-12-23T08:31:02.008889+00:00",
+      "bar_end": "2026-12-23T11:15:00+03:00",
+      "score": 43.33,
+      "regime": "UP",
+      "daily_return": 0.01176468956279253,
+      "daily_excess": 0.007204605930880126
     }
   ]
 }
