@@ -489,6 +489,26 @@
       "regime": "UP",
       "daily_return": 0.024498917399055964,
       "daily_excess": 0.009256970579622603
+    },
+    {
+      "session": "2026-12-24",
+      "symbol": "USHOL.IS",
+      "first_seen_utc": "2026-12-24T09:26:53.947223+00:00",
+      "bar_end": "2026-12-24T12:15:00+03:00",
+      "score": 49.06,
+      "regime": "UP",
+      "daily_return": 0.024000015258789142,
+      "daily_excess": 0.00904855517275438
+    },
+    {
+      "session": "2026-12-24",
+      "symbol": "KLSYN.IS",
+      "first_seen_utc": "2026-12-24T09:26:53.947223+00:00",
+      "bar_end": "2026-12-24T12:15:00+03:00",
+      "score": 39.38,
+      "regime": "UP",
+      "daily_return": 0.01844258864464443,
+      "daily_excess": 0.0034911285586096685
     }
   ]
 }
