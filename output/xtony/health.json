@@ -1,29 +1,28 @@
 {
-  "as_of": "2026-12-23",
-  "checked_utc": "2026-12-23T17:08:44.935496+00:00",
-  "run_id": "51389796697",
+  "as_of": "2026-12-24",
+  "checked_utc": "2026-12-24T17:07:59.537159+00:00",
+  "run_id": "51630526717",
   "status": "PARTIAL",
   "warnings": [
-    "9 unavailable symbols",
+    "8 unavailable symbols",
     "sectors partial or failed",
     "No dated external matches"
   ],
-  "fresh": 566,
+  "fresh": 567,
   "unavailable": [
-    "OTTO.IS",
+    "OBASE.IS",
+    "IZINV.IS",
     "MAKTK.IS",
-    "RAYSG.IS",
-    "SURGY.IS",
-    "IZFAS.IS",
-    "MERIT.IS",
-    "CRDFA.IS",
     "ISATR.IS",
-    "ADEL.IS"
+    "KARTN.IS",
+    "ZRGYO.IS",
+    "ODINE.IS",
+    "KRDMB.IS"
   ],
   "requested": 575,
   "reference": {
     "status": "NO_USABLE_REFERENCE",
-    "day": "2026-12-23",
+    "day": "2026-12-24",
     "matched": 0,
     "mismatched": 0,
     "missing": 576,
@@ -32,10 +31,10 @@
   },
   "blocked": [],
   "accounts": 103,
-  "trades": 1530,
-  "reference_trades": 18,
-  "radar_generated": "2026-12-23T17:08:08.936371+00:00",
-  "eligible": 6,
-  "coverage_ratio": 0.9843478260869565,
+  "trades": 1807,
+  "reference_trades": 21,
+  "radar_generated": "2026-12-24T17:07:12.514451+00:00",
+  "eligible": 9,
+  "coverage_ratio": 0.9860869565217392,
   "confirmed_sources": []
 }

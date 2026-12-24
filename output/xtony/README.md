@@ -1,18 +1,21 @@
 # XTONY | Günlük direnç radarı
 
-**Seans:** 2026-12-23 · **Rapor:** 2026-12-23T17:08:08.936371+00:00 UTC
-**Piyasa:** UP · **BIST 100:** %0.18
-**Verisi alınan:** 566/575 · **Kriterleri geçen:** 6 · **Gösterilen:** 6
+**Seans:** 2026-12-24 · **Rapor:** 2026-12-24T17:07:12.514451+00:00 UTC
+**Piyasa:** UP · **BIST 100:** %1.32
+**Verisi alınan:** 567/575 · **Kriterleri geçen:** 9 · **Gösterilen:** 9
 
 Sadece teknik araştırma adayları. Canlı fiyat veya onaylı alım sinyali değildir. Veri kaynağı bağımsız olarak tam doğrulanmamıştır.
 
 | Hisse | XTONY puanı | Günlük | BIST farkı | 20g göreli | Düşüş günü pozitif oranı | Medyan ciro |
 |---|---:|---:|---:|---:|---:|---:|
-| MHRGY | 81.2 | %6.52 | +6.34 yp | +38.86 yp | %47 | 14.0 mn TL |
-| ENERY | 70.8 | %1.85 | +1.67 yp | +15.61 yp | %62 | 320.6 mn TL |
-| DMRGD | 60.8 | %5.99 | +5.81 yp | +18.84 yp | %50 | 214.9 mn TL |
-| AHGAZ | 54.2 | %1.67 | +1.49 yp | +12.88 yp | %59 | 154.7 mn TL |
-| BAHKM | 53.3 | %4.39 | +4.20 yp | +8.28 yp | %53 | 258.4 mn TL |
-| KLSYN | 29.6 | %0.62 | +0.44 yp | +9.17 yp | %47 | 10.3 mn TL |
+| DMRGD | 76.4 | %9.92 | +8.59 yp | +30.02 yp | %52 | 173.1 mn TL |
+| RTALB | 67.2 | %9.84 | +8.52 yp | +94.44 yp | %45 | 73.4 mn TL |
+| MHRGY | 64.4 | %7.35 | +6.02 yp | +48.75 yp | %45 | 14.4 mn TL |
+| EFOR | 56.1 | %5.30 | +3.98 yp | +22.17 yp | %45 | 514.7 mn TL |
+| BAHKM | 52.8 | %5.02 | +3.70 yp | +3.56 yp | %55 | 258.4 mn TL |
+| DGNMO | 51.7 | %9.85 | +8.52 yp | +1.25 yp | %45 | 16.5 mn TL |
+| USHOL | 49.2 | %4.80 | +3.48 yp | +12.15 yp | %52 | 33.8 mn TL |
+| KLSYN | 42.2 | %3.48 | +2.16 yp | +13.27 yp | %48 | 10.3 mn TL |
+| KRGYO | 40.0 | %6.23 | +4.91 yp | +9.68 yp | %45 | 41.7 mn TL |
 
 Kriterler: günlük pozitif getiri, günlük ve 20 seans göreli güç, 20 seans medyan ciro ≥10 mn TL, önceki 60 seansın en az 10 düşüş gününde gözlem, düşüş günlerinin en az %45'inde pozitif getiri ve ortalama pozitif göreli getiri. En fazla 15 aday. Puan, adaylar arasındaki göreli sıralamadır; başarı olasılığı değildir.

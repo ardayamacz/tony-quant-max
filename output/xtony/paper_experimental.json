@@ -2,9 +2,9 @@
   "version": "paper-v1",
   "start": "2026-12-15",
   "initial_cash": 100000.0,
-  "cash": 100259.75646058805,
-  "equity": 100259.75646058805,
-  "peak": 100535.00723128514,
+  "cash": 101127.7297155059,
+  "equity": 101127.7297155059,
+  "peak": 101127.7297155059,
   "positions": [],
   "sessions": [
     {
@@ -69,6 +69,17 @@
       "equity": 100259.75646058805,
       "net_return": -0.0027378599582120744,
       "benchmark_open_close": -0.000719143943313405,
+      "orders": 3,
+      "risk_pause": false,
+      "skips": []
+    },
+    {
+      "day": "2026-12-24",
+      "signal_day": "2026-12-23",
+      "starting_cash": 100259.75646058805,
+      "equity": 101127.7297155059,
+      "net_return": 0.008657244796510755,
+      "benchmark_open_close": 0.0070785414758012255,
       "orders": 3,
       "risk_pause": false,
       "skips": []
@@ -344,6 +355,51 @@
       "exit_reason": "CLOSE_PROXY",
       "planned_risk": 500.5948240786896,
       "status": "HYPOTHETICAL_CLOSED"
+    },
+    {
+      "signal_day": "2026-12-23",
+      "day": "2026-12-24",
+      "symbol": "MHRGY.IS",
+      "quantity": 1665,
+      "entry": 2.450000047683716,
+      "exit": 2.630000114440918,
+      "stop": 2.1535526511370016,
+      "debit": 4083.3293294727796,
+      "credit": 4374.5712403535845,
+      "pnl": 291.2419108808049,
+      "exit_reason": "CLOSE_PROXY",
+      "planned_risk": 501.2498304938152,
+      "status": "HYPOTHETICAL_CLOSED"
+    },
+    {
+      "signal_day": "2026-12-23",
+      "day": "2026-12-24",
+      "symbol": "ENERY.IS",
+      "quantity": 566,
+      "entry": 16.530000686645508,
+      "exit": 16.700000762939453,
+      "stop": 15.67671742967868,
+      "debit": 9365.336369029998,
+      "credit": 9442.748231391906,
+      "pnl": 77.41186236190879,
+      "exit_reason": "CLOSE_PROXY",
+      "planned_risk": 501.18732589706286,
+      "status": "HYPOTHETICAL_CLOSED"
+    },
+    {
+      "signal_day": "2026-12-23",
+      "day": "2026-12-24",
+      "symbol": "DMRGD.IS",
+      "quantity": 449,
+      "entry": 8.399999618530273,
+      "exit": 9.529999732971191,
+      "stop": 7.299438082322779,
+      "debit": 3775.371428548812,
+      "credit": 4274.690910223961,
+      "pnl": 499.3194816751484,
+      "exit_reason": "CLOSE_PROXY",
+      "planned_risk": 501.2011772848476,
+      "status": "HYPOTHETICAL_CLOSED"
     }
   ],
   "status": "ACTIVE_EXPERIMENTAL",
@@ -360,12 +416,12 @@
   },
   "pending": [
     {
-      "signal_day": "2026-12-23",
-      "published": "2026-12-23T17:08:08.936371+00:00",
+      "signal_day": "2026-12-24",
+      "published": "2026-12-24T17:07:12.514451+00:00",
       "symbols": [
-        "MHRGY.IS",
-        "ENERY.IS",
-        "DMRGD.IS"
+        "DMRGD.IS",
+        "RTALB.IS",
+        "MHRGY.IS"
       ],
       "status": "WAITING_NEXT_SESSION"
     }
@@ -373,5 +429,5 @@
   "broker_connected": false,
   "note": "Only hypothetical next-open entries, same-day stop or close exits. 10 bps each side. Daily OHLC cannot verify liquidity, auction fills, order queues or price limits. No overnight positions. No real orders. No approved strategy.",
   "blocked": null,
-  "as_of": "2026-12-23"
+  "as_of": "2026-12-24"
 }

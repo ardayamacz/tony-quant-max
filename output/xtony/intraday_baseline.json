@@ -1,152 +1,142 @@
 {
-  "session": "2026-12-23",
-  "generated_utc": "2026-12-23T17:08:08.936371+00:00",
+  "session": "2026-12-24",
+  "generated_utc": "2026-12-24T17:07:12.514451+00:00",
   "benchmark": "XU100.IS",
   "requested": 575,
   "rows": [
     {
       "symbol": "ENERY.IS",
-      "prior_close": 16.5,
-      "prior19_factor": 1.1727079145616244,
-      "relative_20": 0.15607874486557338,
-      "down_hit_rate": 0.6129032258064516,
-      "down_excess": 0.010013599313040352,
-      "median_turnover_try": 320640715.2064996,
-      "down_sessions": 31
+      "prior_close": 16.700000762939453,
+      "prior19_factor": 1.1629527271732303,
+      "relative_20": 0.15421875066614743,
+      "down_hit_rate": 0.6,
+      "down_excess": 0.009059243452456962,
+      "median_turnover_try": 329471295.05456924,
+      "down_sessions": 30
     },
     {
       "symbol": "AHGAZ.IS",
-      "prior_close": 48.79999923706055,
-      "prior19_factor": 1.1563980652795933,
-      "relative_20": 0.12883258513247786,
-      "down_hit_rate": 0.5806451612903226,
-      "down_excess": 0.010097325029827717,
-      "median_turnover_try": 155685555.54049683,
-      "down_sessions": 31
+      "prior_close": 49.31999969482422,
+      "prior19_factor": 1.168166704614862,
+      "relative_20": 0.13601649127715798,
+      "down_hit_rate": 0.5666666666666667,
+      "down_excess": 0.008649864834741701,
+      "median_turnover_try": 154692862.4031067,
+      "down_sessions": 30
     },
     {
       "symbol": "EFOR.IS",
-      "prior_close": 13.579999923706055,
-      "prior19_factor": 1.1912281033441678,
-      "relative_20": 0.17954562418231168,
-      "down_hit_rate": 0.45161290322580644,
-      "down_excess": 0.012599136765678405,
+      "prior_close": 14.300000190734863,
+      "prior19_factor": 1.217021292828499,
+      "relative_20": 0.22168216410934005,
+      "down_hit_rate": 0.4666666666666667,
+      "down_excess": 0.013155360352362148,
       "median_turnover_try": 514699511.19522095,
-      "down_sessions": 31
+      "down_sessions": 30
     },
     {
       "symbol": "DMRGD.IS",
-      "prior_close": 8.670000076293945,
-      "prior19_factor": 1.2125874070842795,
-      "relative_20": 0.18842329083957088,
-      "down_hit_rate": 0.5161290322580645,
-      "down_excess": 0.010611413685613576,
-      "median_turnover_try": 173105212.44413614,
-      "down_sessions": 31
+      "prior_close": 9.529999732971191,
+      "prior19_factor": 1.3001364027508495,
+      "relative_20": 0.3001632182338727,
+      "down_hit_rate": 0.5333333333333333,
+      "down_excess": 0.013351110402415838,
+      "median_turnover_try": 214884313.46333933,
+      "down_sessions": 30
     },
     {
       "symbol": "ENTRA.IS",
-      "prior_close": 4.570000171661377,
-      "prior19_factor": 1.022371451043276,
-      "relative_20": -0.002901773292057541,
-      "down_hit_rate": 0.5161290322580645,
-      "down_excess": 0.01205553543391592,
+      "prior_close": 4.619999885559082,
+      "prior19_factor": 1.0043478220306856,
+      "relative_20": 0.0008532103812732839,
+      "down_hit_rate": 0.5333333333333333,
+      "down_excess": 0.011689422324889228,
       "median_turnover_try": 23450531.40794921,
-      "down_sessions": 31
+      "down_sessions": 30
     },
     {
       "symbol": "BAHKM.IS",
-      "prior_close": 195.1999969482422,
-      "prior19_factor": 1.0171964729375547,
-      "relative_20": 0.08278715671133074,
-      "down_hit_rate": 0.5483870967741935,
-      "down_excess": 0.013749045525303613,
+      "prior_close": 205.0,
+      "prior19_factor": 0.9841574507757552,
+      "relative_20": 0.03556089567722509,
+      "down_hit_rate": 0.5666666666666667,
+      "down_excess": 0.016591966004679982,
       "median_turnover_try": 258424586.91555786,
-      "down_sessions": 31
-    },
-    {
-      "symbol": "MOBTL.IS",
-      "prior_close": 8.979999542236328,
-      "prior19_factor": 1.0454015579418754,
-      "relative_20": 0.058286883235298514,
-      "down_hit_rate": 0.45161290322580644,
-      "down_excess": 0.005438774297413341,
-      "median_turnover_try": 16208671.354709625,
-      "down_sessions": 31
+      "down_sessions": 30
     },
     {
       "symbol": "OZYSR.IS",
-      "prior_close": 16.399999618530273,
-      "prior19_factor": 1.154929566113775,
-      "relative_20": 0.1455389658854218,
-      "down_hit_rate": 0.5483870967741935,
-      "down_excess": 0.018243242607580073,
-      "median_turnover_try": 22792692.63855934,
-      "down_sessions": 31
+      "prior_close": 16.479999542236328,
+      "prior19_factor": 1.1428571050654126,
+      "relative_20": 0.12785950412488067,
+      "down_hit_rate": 0.5666666666666667,
+      "down_excess": 0.018587259074303208,
+      "median_turnover_try": 24356780.95044136,
+      "down_sessions": 30
     },
     {
       "symbol": "KLSYN.IS",
-      "prior_close": 14.640000343322754,
-      "prior19_factor": 1.1261538725632887,
-      "relative_20": 0.09170060767520716,
-      "down_hit_rate": 0.4838709677419355,
-      "down_excess": 0.0016575492390033155,
+      "prior_close": 15.149999618530273,
+      "prior19_factor": 1.1451247273414038,
+      "relative_20": 0.13268072653213414,
+      "down_hit_rate": 0.4666666666666667,
+      "down_excess": 0.0005671519725191976,
       "median_turnover_try": 10346647.503976822,
-      "down_sessions": 31
+      "down_sessions": 30
     },
     {
       "symbol": "USHOL.IS",
-      "prior_close": 50.0,
-      "prior19_factor": 1.1013215488880326,
-      "relative_20": 0.108798156216521,
-      "down_hit_rate": 0.5161290322580645,
-      "down_excess": 0.006223797546556198,
+      "prior_close": 52.400001525878906,
+      "prior19_factor": 1.1087601224480736,
+      "relative_20": 0.12148115733566844,
+      "down_hit_rate": 0.5333333333333333,
+      "down_excess": 0.008833228676965602,
       "median_turnover_try": 33807951.7463398,
-      "down_sessions": 31
-    },
-    {
-      "symbol": "HKTM.IS",
-      "prior_close": 12.09000015258789,
-      "prior19_factor": 0.984527721130713,
-      "relative_20": -0.015002617711924682,
-      "down_hit_rate": 0.5806451612903226,
-      "down_excess": 0.016976052120239882,
-      "median_turnover_try": 30889650.228566647,
-      "down_sessions": 31
+      "down_sessions": 30
     },
     {
       "symbol": "RTALB.IS",
-      "prior_close": 3.1500000953674316,
-      "prior19_factor": 1.8000000544956751,
-      "relative_20": 0.7622073110097227,
-      "down_hit_rate": 0.45161290322580644,
-      "down_excess": 0.015575093401739924,
+      "prior_close": 3.4600000381469727,
+      "prior19_factor": 1.9885057581512091,
+      "relative_20": 0.944439019432471,
+      "down_hit_rate": 0.4666666666666667,
+      "down_excess": 0.015340205147501432,
       "median_turnover_try": 73387127.16377372,
-      "down_sessions": 31
+      "down_sessions": 30
     },
     {
       "symbol": "KRGYO.IS",
-      "prior_close": 3.5299999713897705,
-      "prior19_factor": 1.0632530248101106,
-      "relative_20": 0.055256600133978484,
-      "down_hit_rate": 0.45161290322580644,
-      "down_excess": 0.0011679710633534163,
+      "prior_close": 3.75,
+      "prior19_factor": 1.1061946560340892,
+      "relative_20": 0.09681423549238843,
+      "down_hit_rate": 0.4666666666666667,
+      "down_excess": 0.002789202051875639,
       "median_turnover_try": 41742518.76505661,
-      "down_sessions": 31
+      "down_sessions": 30
     },
     {
       "symbol": "MHRGY.IS",
-      "prior_close": 2.450000047683716,
-      "prior19_factor": 1.4161849830474744,
-      "relative_20": 0.38861950290035896,
-      "down_hit_rate": 0.45161290322580644,
-      "down_excess": 0.011346811064387372,
-      "median_turnover_try": 14372268.693205118,
-      "down_sessions": 31
+      "prior_close": 2.630000114440918,
+      "prior19_factor": 1.4216216651604412,
+      "relative_20": 0.48752740375423853,
+      "down_hit_rate": 0.4666666666666667,
+      "down_excess": 0.011735293967508768,
+      "median_turnover_try": 16484913.031276703,
+      "down_sessions": 30
+    },
+    {
+      "symbol": "ARFYE.IS",
+      "prior_close": 13.15999984741211,
+      "prior19_factor": 1.1238257732315593,
+      "relative_20": 0.12067037567127814,
+      "down_hit_rate": 0.4666666666666667,
+      "down_excess": 0.0008087832699361049,
+      "median_turnover_try": 21716561.2896266,
+      "down_sessions": 30
     }
   ],
   "status": "READY",
-  "benchmark_close": 10949.4296875,
-  "benchmark_20": 0.027565480147115462,
-  "benchmark_prior19_factor": 1.0192058237964159
+  "benchmark_close": 11094.4404296875,
+  "benchmark_20": 0.032703859508656175,
+  "benchmark_prior19_factor": 1.0106987728602987
 }

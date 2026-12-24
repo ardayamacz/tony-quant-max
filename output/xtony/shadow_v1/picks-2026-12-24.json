@@ -1,0 +1,275 @@
+{
+  "version": "selection-v1",
+  "kind": "FORWARD_SHADOW",
+  "session": "2026-12-24",
+  "target": "2026-12-25",
+  "source_utc": "2026-12-24T17:07:12.514451+00:00",
+  "created": "2026-12-24T17:07:58.846853+00:00",
+  "inputs": [
+    {
+      "day": "2026-12-24",
+      "symbol": "DMRGD.IS",
+      "BASE": 76.39,
+      "daily_excess": 0.08594618672704724,
+      "market": 0.0132463910249081,
+      "resilience": 48.63,
+      "relative": 100.0,
+      "trend": 100.0,
+      "risk": 47.13,
+      "liquidity": 61.92,
+      "volume": 30.52
+    },
+    {
+      "day": "2026-12-24",
+      "symbol": "RTALB.IS",
+      "BASE": 67.22,
+      "daily_excess": 0.08516628624308442,
+      "market": 0.0132463910249081,
+      "resilience": 50.48,
+      "relative": 100.0,
+      "trend": 100.0,
+      "risk": 46.33,
+      "liquidity": 43.28,
+      "volume": 0.0
+    },
+    {
+      "day": "2026-12-24",
+      "symbol": "MHRGY.IS",
+      "BASE": 64.44,
+      "daily_excess": 0.06022302254811529,
+      "market": 0.0132463910249081,
+      "resilience": 44.56,
+      "relative": 100.0,
+      "trend": 100.0,
+      "risk": 44.82,
+      "liquidity": 7.88,
+      "volume": 83.37
+    },
+    {
+      "day": "2026-12-24",
+      "symbol": "EFOR.IS",
+      "BASE": 56.11,
+      "daily_excess": 0.03977277473899843,
+      "market": 0.0132463910249081,
+      "resilience": 46.32,
+      "relative": 99.8,
+      "trend": 88.45,
+      "risk": 58.04,
+      "liquidity": 85.58,
+      "volume": 100.0
+    },
+    {
+      "day": "2026-12-24",
+      "symbol": "BAHKM.IS",
+      "BASE": 52.78,
+      "daily_excess": 0.03695854342678828,
+      "market": 0.0132463910249081,
+      "resilience": 55.57,
+      "relative": 43.9,
+      "trend": 82.03,
+      "risk": 46.19,
+      "liquidity": 70.62,
+      "volume": 0.0
+    },
+    {
+      "day": "2026-12-24",
+      "symbol": "DGNMO.IS",
+      "BASE": 51.67,
+      "daily_excess": 0.08522558467177821,
+      "market": 0.0132463910249081,
+      "resilience": 57.77,
+      "relative": 39.07,
+      "trend": 100.0,
+      "risk": 39.9,
+      "liquidity": 10.91,
+      "volume": 10.43
+    },
+    {
+      "day": "2026-12-24",
+      "symbol": "USHOL.IS",
+      "BASE": 49.17,
+      "daily_excess": 0.03475363949266996,
+      "market": 0.0132463910249081,
+      "resilience": 42.49,
+      "relative": 69.89,
+      "trend": 50.0,
+      "risk": 80.08,
+      "liquidity": 26.45,
+      "volume": 55.56
+    },
+    {
+      "day": "2026-12-24",
+      "symbol": "KLSYN.IS",
+      "BASE": 42.22,
+      "daily_excess": 0.021589624224239712,
+      "market": 0.0132463910249081,
+      "resilience": 33.55,
+      "relative": 62.01,
+      "trend": 77.77,
+      "risk": 66.68,
+      "liquidity": 0.74,
+      "volume": 54.98
+    },
+    {
+      "day": "2026-12-24",
+      "symbol": "KRGYO.IS",
+      "BASE": 40.0,
+      "daily_excess": 0.04907656376073022,
+      "market": 0.0132463910249081,
+      "resilience": 30.31,
+      "relative": 66.46,
+      "trend": 85.74,
+      "risk": 49.71,
+      "liquidity": 31.03,
+      "volume": 63.97
+    }
+  ],
+  "model_hash": "f8086761bae00561b90faf1c78e507282f64588d9cc9b54f8ea41d65090ace7e",
+  "votes": {
+    "accounts": 103,
+    "active": 101,
+    "distinct": 18,
+    "by_symbol": {
+      "DMRGD.IS": {
+        "raw": 78,
+        "distinct": 4
+      },
+      "RTALB.IS": {
+        "raw": 79,
+        "distinct": 4
+      },
+      "MHRGY.IS": {
+        "raw": 86,
+        "distinct": 8
+      },
+      "EFOR.IS": {
+        "raw": 19,
+        "distinct": 10
+      },
+      "BAHKM.IS": {
+        "raw": 12,
+        "distinct": 7
+      },
+      "DGNMO.IS": {
+        "raw": 9,
+        "distinct": 5
+      },
+      "USHOL.IS": {
+        "raw": 7,
+        "distinct": 4
+      },
+      "KLSYN.IS": {
+        "raw": 2,
+        "distinct": 2
+      },
+      "KRGYO.IS": {
+        "raw": 1,
+        "distinct": 1
+      }
+    }
+  },
+  "context": {
+    "count": 9,
+    "matched": 0,
+    "mismatched": 0,
+    "missing": 9,
+    "rows": [],
+    "sectors": {}
+  },
+  "picks": {
+    "BASE": [
+      "DMRGD.IS",
+      "RTALB.IS",
+      "MHRGY.IS"
+    ],
+    "CONTEXT": [
+      "EFOR.IS",
+      "MHRGY.IS",
+      "DMRGD.IS"
+    ],
+    "ADAPT": [
+      "BAHKM.IS",
+      "DMRGD.IS",
+      "DGNMO.IS"
+    ],
+    "TAIL": [
+      "BAHKM.IS",
+      "DGNMO.IS",
+      "DMRGD.IS"
+    ],
+    "SELECTIVE": [],
+    "DISTINCT": [
+      "EFOR.IS",
+      "MHRGY.IS",
+      "BAHKM.IS"
+    ]
+  },
+  "forecasts": [
+    {
+      "symbol": "DMRGD.IS",
+      "prob": 0.44982622610541473,
+      "tail": 0.31162653749236474,
+      "prior": 0.4663615560640732,
+      "tail_prior": 0.18993135011441648
+    },
+    {
+      "symbol": "RTALB.IS",
+      "prob": 0.4322544094215225,
+      "tail": 0.2892369316610097,
+      "prior": 0.4663615560640732,
+      "tail_prior": 0.18993135011441648
+    },
+    {
+      "symbol": "MHRGY.IS",
+      "prob": 0.38133841928286005,
+      "tail": 0.4153096909245952,
+      "prior": 0.4663615560640732,
+      "tail_prior": 0.18993135011441648
+    },
+    {
+      "symbol": "EFOR.IS",
+      "prob": 0.41841756499745514,
+      "tail": 0.3121247990696212,
+      "prior": 0.4663615560640732,
+      "tail_prior": 0.18993135011441648
+    },
+    {
+      "symbol": "BAHKM.IS",
+      "prob": 0.4535784359912581,
+      "tail": 0.2017453718656044,
+      "prior": 0.4663615560640732,
+      "tail_prior": 0.18993135011441648
+    },
+    {
+      "symbol": "DGNMO.IS",
+      "prob": 0.43851684493694904,
+      "tail": 0.25249084148900464,
+      "prior": 0.4663615560640732,
+      "tail_prior": 0.18993135011441648
+    },
+    {
+      "symbol": "USHOL.IS",
+      "prob": 0.3223381815651064,
+      "tail": 0.21456630276841135,
+      "prior": 0.4663615560640732,
+      "tail_prior": 0.18993135011441648
+    },
+    {
+      "symbol": "KLSYN.IS",
+      "prob": 0.299201158936543,
+      "tail": 0.29402212474632883,
+      "prior": 0.4663615560640732,
+      "tail_prior": 0.18993135011441648
+    },
+    {
+      "symbol": "KRGYO.IS",
+      "prob": 0.3148770928918265,
+      "tail": 0.3598782613710772,
+      "prior": 0.4663615560640732,
+      "tail_prior": 0.18993135011441648
+    }
+  ],
+  "regime": "UP",
+  "champion_promoted": 0,
+  "record_hash": "7223d795087efbaf3bb6fc254b348a3f62a4ae1d8ac21f2fe6baef3fb3e7d1c3"
+}
