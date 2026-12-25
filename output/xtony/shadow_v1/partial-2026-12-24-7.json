@@ -1,0 +1,31 @@
+{
+  "record_hash": "7223d795087efbaf3bb6fc254b348a3f62a4ae1d8ac21f2fe6baef3fb3e7d1c3",
+  "target": "2026-12-25",
+  "benchmark": -0.003862782536965481,
+  "net": {
+    "DMRGD.IS": -0.01037576547499608,
+    "MHRGY.IS": 0.05989362980877133,
+    "EFOR.IS": 0.05426710105803423,
+    "DGNMO.IS": -0.04945131697184091,
+    "USHOL.IS": 0.034051529827876736,
+    "KLSYN.IS": -0.007926674116545462,
+    "KRGYO.IS": -0.03127269935417365
+  },
+  "rules": {
+    "CONTEXT": {
+      "net": 0.034594988463936494,
+      "active": true,
+      "joint": true,
+      "loss": 0,
+      "n": 3
+    },
+    "SELECTIVE": {
+      "net": 0.0,
+      "active": false,
+      "joint": false,
+      "loss": 0,
+      "n": 0
+    }
+  },
+  "version": "selection-v1"
+}
