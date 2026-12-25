@@ -519,6 +519,66 @@
       "regime": "UP",
       "daily_return": 0.019882213496359658,
       "daily_excess": 0.00878387218720178
+    },
+    {
+      "session": "2026-12-25",
+      "symbol": "RTALB.IS",
+      "first_seen_utc": "2026-12-25T08:28:34.910564+00:00",
+      "bar_end": "2026-12-25T11:15:00+03:00",
+      "score": 81.25,
+      "regime": "DOWN",
+      "daily_return": 0.09826587006380527,
+      "daily_excess": 0.09992527383154615
+    },
+    {
+      "session": "2026-12-25",
+      "symbol": "DMRGD.IS",
+      "first_seen_utc": "2026-12-25T08:28:34.910564+00:00",
+      "bar_end": "2026-12-25T11:15:00+03:00",
+      "score": 71.25,
+      "regime": "DOWN",
+      "daily_return": 0.01154256174541013,
+      "daily_excess": 0.013201965513151004
+    },
+    {
+      "session": "2026-12-25",
+      "symbol": "ENERY.IS",
+      "first_seen_utc": "2026-12-25T08:28:34.910564+00:00",
+      "bar_end": "2026-12-25T11:15:00+03:00",
+      "score": 69.17,
+      "regime": "DOWN",
+      "daily_return": 0.008982012675301965,
+      "daily_excess": 0.01064141644304284
+    },
+    {
+      "session": "2026-12-25",
+      "symbol": "USHOL.IS",
+      "first_seen_utc": "2026-12-25T08:28:34.910564+00:00",
+      "bar_end": "2026-12-25T11:15:00+03:00",
+      "score": 55.42,
+      "regime": "DOWN",
+      "daily_return": 0.018129712224779437,
+      "daily_excess": 0.019789115992520312
+    },
+    {
+      "session": "2026-12-25",
+      "symbol": "AHGAZ.IS",
+      "first_seen_utc": "2026-12-25T08:28:34.910564+00:00",
+      "bar_end": "2026-12-25T11:15:00+03:00",
+      "score": 50.0,
+      "regime": "DOWN",
+      "daily_return": 0.0036496412467470485,
+      "daily_excess": 0.005309045014487923
+    },
+    {
+      "session": "2026-12-25",
+      "symbol": "KLSYN.IS",
+      "first_seen_utc": "2026-12-25T08:28:34.910564+00:00",
+      "bar_end": "2026-12-25T11:15:00+03:00",
+      "score": 22.92,
+      "regime": "DOWN",
+      "daily_return": 0.0006600811309331878,
+      "daily_excess": 0.0023194848986740624
     }
   ]
 }
