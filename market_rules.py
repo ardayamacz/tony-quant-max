@@ -6,7 +6,7 @@ from zoneinfo import ZoneInfo
 TZ = ZoneInfo("Europe/Istanbul")
 FEE = 0.001
 # https://borsaistanbul.com/files/pay-piyasasi-2026-yili-tatil-tablosu.pdf
-# 2027 is a provisional public-holiday calendar pending the exchange notice.
+# https://www.borsaistanbul.com/files/equity-market-2027-holiday-schedule.pdf
 # https://borsaistanbul.com/files/pay-piyasasi-2025-yili-tatil-tablosu.pdf
 # https://www.borsaistanbul.com/files/pay-piyasasi-2024-yili-tatil-tablosu.pdf
 CLOSED = {
@@ -24,11 +24,11 @@ HALF = {
 FIXED = {"01-01", "04-23", "05-01", "05-19", "07-15", "08-30", "10-29"}
 
 
-VERIFIED_CALENDAR_YEARS = {2024, 2025, 2026}
+VERIFIED_CALENDAR_YEARS = {2024, 2025, 2026, 2027}
 
 
 def calendar_status(day):
-    return {2024: "BIST_2024", 2025: "BIST_2025", 2026: "BIST_2026", 2027: "PROVISIONAL_2027"}.get(
+    return {2024: "BIST_2024", 2025: "BIST_2025", 2026: "BIST_2026", 2027: "BIST_2027"}.get(
         day.year, "FIXED_HOLIDAYS_ONLY"
     )
 

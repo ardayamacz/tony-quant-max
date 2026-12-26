@@ -283,6 +283,15 @@ def audit(root, day, strict=True):
     for path in root.glob("*_error.json"):
         if read(path).get("session") == day:
             warnings.append(path.name)
+    if (root / "feedback.json").exists():
+        feedback = read(root/"feedback.json")
+        if feedback["day"] != day or feedback.get("issues"):
+            warnings.append("BIST execution evidence incomplete or stale")
+        require(feedback.get("promoted") is False, "Research cannot promote a strategy")
+        from feedback_store import read as read_ledger
+        pred=read_ledger(root/"feedback_v1"/("prediction-"+feedback["day"]+".json.gz"))
+        require(pred["run"]==feedback["run"] and len(pred["rows"])==rad["requested"],
+                "Prediction ledger mismatch")
     bm = read(root.parent / "market" / "report.json")
     if bm["last_bar"] != day:
         warnings.append("Market ledger date mismatch")

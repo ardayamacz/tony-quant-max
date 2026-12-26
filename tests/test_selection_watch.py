@@ -48,7 +48,10 @@ class Research(unittest.TestCase):
         self.assertEqual(cal.next_session(date(2024,6,14)),"2024-06-20")
         self.assertTrue(cal.is_half_day(date(2024,4,9)))
         self.assertFalse(cal.is_half_day(date(2024,6,15)))
-        self.assertFalse(cal.is_calendar_verified(date(2027,2,4)))
+        self.assertTrue(cal.is_calendar_verified(date(2027,2,4)))
+        self.assertFalse(cal.is_calendar_verified(date(2028,2,4)))
+        self.assertEqual(cal.next_session(date(2027,3,8)), "2027-03-12")
+        self.assertEqual(cal.next_session(date(2027,5,14)), "2027-05-20")
 
     def test_month_purge_and_mutation(self):
         self.assertEqual(self.model["last_label"],"2026-11-30")

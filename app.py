@@ -243,6 +243,8 @@ def candidate_view(r, intraday=False, archived=False, history_data=None, archive
 
 def render_overview(expected, health, history, latest):
     frame, done = dashboard(expected, health, history, latest, read)
+    from feedback_view import brief
+    brief(read,expected)
     if frame is not None and st.toggle("BIST 100 grafiği, destek ve dirençler", key="xt_bist_intel_toggle"):
         from overview_xtony import render_index
         render_index(latest)
@@ -427,12 +429,15 @@ def show_selection_study():
 
 def render_research_section(expected):
     topics = ["Hisse seçimi", "İşlem simülasyonu", "Puan ve faktörler", "Gösterge kombinasyonları",
-              "Deney laboratuvarı", "Veri ve istatistik", "Haftalık çalışma", "Seçim deneyleri", "Sürüm arşivi"]
+              "Deney laboratuvarı", "Veri ve istatistik", "Haftalık çalışma", "Seçim deneyleri", "Karar denetimi", "Sürüm arşivi"]
     topic = st.selectbox("Araştırma konusu", topics, key="qh_research")
     if topic == topics[0]:
         show_selection_study()
     elif topic == topics[1]:
         render_execution_research()
+    elif topic == "Karar denetimi":
+        from feedback_view import show
+        show(read,ROOT,expected)
     elif topic == "Seçim deneyleri":
         import selection_watch_view
         selection_watch_view.show(read,expected)
@@ -480,6 +485,7 @@ def render_research_section(expected):
 
 
 def render_portfolios_section():
+    st.caption("Geçmiş defter, brüt takas kontrolü öncesi işlemleri de içerir. 21–25 Aralık mutabakatı Araştırma → Karar denetimi bölümünde.")
     page = st.selectbox("Sanal portföyler", ["Genel durum", "Strateji ligi", "Deneysel hesap"], key="qh_folio")
     if page == "Genel durum":
         portfolio_summary(read("league.json"), read("history.json"))
@@ -1037,7 +1043,7 @@ def main():
     else:
         render_system_section(health, expected)
     st.divider()
-    st.caption("XTONY 9.8.2 · Gecikmeli, resmî olmayan verilerle araştırma amaçlıdır. "
+    st.caption("XTONY 9.8.3 · Gecikmeli, resmî olmayan verilerle araştırma amaçlıdır. "
                "Yatırım tavsiyesi içermez. Gerçek emir göndermez.")
 
 

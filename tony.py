@@ -226,7 +226,9 @@ def main():
         import diagnostics_xtony,model_xtony,sector_xtony
         import lab_xtony,paper_xtony,league_xtony,discovery_xtony
         import score_xtony,combo_replay_xtony
-        radar=xtony.radar(db,__import__('sys').modules[__name__],report)
+        import feedback_xtony
+        decisions={}
+        radar=xtony.radar(db,__import__('sys').modules[__name__],report,decisions=decisions)
         xtony_dir=ROOT/'output'/'xtony';xtony_dir.mkdir(parents=True,exist_ok=True)
         diagnostics_xtony.attach(db,__import__('sys').modules[__name__],radar)
         intelligence={'session':radar.get('session'),'generated_utc':utc(),'model':{},'sectors':{}}
@@ -243,8 +245,11 @@ def main():
             performance_xtony.update(db,__import__('sys').modules[__name__],radar,xtony_dir/'history.json')
         if report.get('quality',{}).get('benchmark_fresh'):
             lab=lab_xtony.update(db,__import__('sys').modules[__name__],radar,xtony_dir/'lab.json')
-            paper_xtony.update(db,__import__('sys').modules[__name__],radar,lab,xtony_dir/'paper_experimental.json')
-            league_xtony.update(db,__import__('sys').modules[__name__],radar,xtony_dir/'league.json')
+            bulletins,feed_issues=feedback_xtony.prepare(db,__import__('sys').modules[__name__],xtony_dir,radar['session'])
+            if feed_issues:
+                print('::warning::BIST execution evidence incomplete',feed_issues)
+            paper_xtony.update(db,__import__('sys').modules[__name__],radar,lab,xtony_dir/'paper_experimental.json',bulletins=bulletins)
+            league_xtony.update(db,__import__('sys').modules[__name__],radar,xtony_dir/'league.json',bulletins=bulletins)
             discovery_xtony.update(db,__import__('sys').modules[__name__],radar,report,xtony_dir/'discovery')
             # Isolate optional research so a failure cannot block production outputs.
             if not (xtony_dir/'score_research.json').exists() or json.loads((xtony_dir/'score_research.json').read_text()).get('session')!=radar['session']:
@@ -266,6 +271,16 @@ def main():
             except Exception as e:
                 marker.write_text(json.dumps({'session':radar['session'],'error':str(e)[:180]}))
                 print('::warning::SHADOW RESEARCH ERROR:',str(e)[:180])
+            if radar['status'] in ('CANDIDATES','NO_QUALIFYING_CANDIDATES'):
+                prediction=feedback_xtony.freeze_today(xtony_dir,radar,report,decisions,league)
+                marker=xtony_dir/'feedback_error.json'
+                try:
+                    monitor=feedback_xtony.run(xtony_dir,prediction,bulletins,feed_issues)
+                    marker.unlink(missing_ok=True)
+                    print("Decision feedback",monitor["states"],monitor["learning"]["status"])
+                except Exception as e:
+                    marker.write_text(json.dumps({"session":radar['session'],"error":type(e).__name__}))
+                    print('::warning::Feedback analysis failed',type(e).__name__,str(e)[:160])
             replay_path=xtony_dir/'combo_replay.json'
             if radar['status'] in ('CANDIDATES','NO_QUALIFYING_CANDIDATES') and (not replay_path.exists() or __import__('datetime').datetime.now(__import__('zoneinfo').ZoneInfo('Europe/Istanbul')).weekday()==5):
                 try:

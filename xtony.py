@@ -46,6 +46,8 @@ def measure(f,b,rules=RULES, *, trace=None):
         ("down_hit_rate", values["down_hit_rate"] < rules["min_down_hit_rate"]),
         ("down_excess", values["down_excess"] <= 0),
     ]
+    if trace is not None:
+        trace["values"] = dict(values)
     failed = [key for key, fail in gates if fail]
     if failed:
         if trace is not None:
@@ -63,7 +65,7 @@ def rank_components(rows, weights=WEIGHTS):
     return pd.DataFrame({k: frame[k].rank(pct=True,method="average")*w
                          for k,w in weights.items()})
 
-def radar(db,core,report):
+def radar(db,core,report, *, decisions=None):
     q=report.get("quality",{});cfg=core.CFG
     out={"name":"XTONY","version":"1.0","generated_utc":report["generated_utc"],"session":q.get("benchmark_last_bar"),
          "market_return":None,"regime":"UNKNOWN","status":"NO_FRESH_DATA","requested":len(cfg["symbols"]),
@@ -99,6 +101,8 @@ def radar(db,core,report):
         else:
             f=core.load(db,sym)
             values,reason=measure(f,b,trace=info)
+        if decisions is not None:
+            decisions[sym] = dict(features=info.get("values", {}), failed=info.get("failed", [reason] if reason else []))
         if values is None:
             reason = info.get("failed", [reason])[0]
             audit["rejected"][reason] = audit["rejected"].get(reason,0)+1
@@ -118,6 +122,9 @@ def radar(db,core,report):
             # Retain the original floating point expression for archived tie compatibility.
             r["score"] = round(float(score.iloc[i]), 2)
         rows.sort(key=lambda r:(-r["score"],-r["daily_excess"],r["symbol"]))
+        if decisions is not None:
+            for rank, item in enumerate(rows, 1):
+                decisions[item["symbol"]].update(rank=rank, score=item["score"], points=item["score_points"])
         selected=rows[:RULES["max_candidates"]]
         audit["below_cap"] = [{k:r[k] for k in ("symbol","score")} for r in rows[len(selected):]]
         for item in selected:

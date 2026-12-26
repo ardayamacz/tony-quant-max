@@ -58,7 +58,7 @@ def select(c,key,confirm,load):
         if q["adj_close"]>x["setup_high"] and q["low"]*x["factor"]>x["setup_low"]:passed.append(s)
     return passed,None
 
-def advance(a,key,cohorts,b,load,asof):
+def advance(a,key,cohorts,b,load,asof,*,bulletins=None):
     if not cohorts:return
     plans=plan(cohorts,key,b)
     earliest=min(publication_day(c) for c in cohorts)
@@ -76,7 +76,7 @@ def advance(a,key,cohorts,b,load,asof):
         if error:
             a["blocked"]={"day":day,"reason":error};break
         stub={"session":c["session"] if c else None,"items":c["items"] if c else [],"strategies":{"BASE":syms}}
-        result,error=simulate(a,stub,b,load,day)
+        result,error=simulate(a,stub,b,load,day,bulletins=bulletins)
         if error:
             a["blocked"]={"day":day,"reason":error};break
         rec,orders=result
@@ -144,7 +144,7 @@ def stock_stats(accounts):
              "down_mean":float(np.mean(downs)) if downs else None,"down_hit":float(np.mean(np.array(downs)>0)) if downs else None,"evidence":"DESCRIPTIVE_ONLY" if len(net)>=20 and len(downs)>=5 else "INSUFFICIENT"})
     return rows
 
-def update(db,core,rad,path):
+def update(db,core,rad,path,*,bulletins=None):
     path=Path(path)
     d=json.loads(path.read_text()) if path.exists() else {"version":VERSION,"cohorts":[],"accounts":{k:account(k) for k in DEFINITIONS}}
     if rad.get("status") not in ("CANDIDATES","NO_QUALIFYING_CANDIDATES"):return d
@@ -154,7 +154,7 @@ def update(db,core,rad,path):
         if s not in cache:cache[s]=core.load(db,s).loc[:rad["session"]]
         return cache[s]
     if not any(c["session"]==rad["session"] for c in d["cohorts"]):d["cohorts"].append(freeze(rad))
-    for k,a in d["accounts"].items():advance(a,k,d["cohorts"],b,load,rad["session"])
+    for k,a in d["accounts"].items():advance(a,k,d["cohorts"],b,load,rad["session"],bulletins=bulletins)
     base=d["accounts"]["BASE"]
     for a in d["accounts"].values():review(a,base)
     d["scoreboard"]=[summarize(a,base) for a in d["accounts"].values()]

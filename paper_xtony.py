@@ -11,7 +11,7 @@ def initial():
     return {"version":"paper-v1","start":"2026-12-15","initial_cash":CAPITAL,"cash":CAPITAL,"equity":CAPITAL,"peak":CAPITAL,"positions":[],"sessions":[],"orders":[],"status":"ACTIVE_EXPERIMENTAL","rules":RULES,"pending":[],"broker_connected":False,"note":"Only hypothetical next-open entries, same-day stop or close exits. 10 bps each side. Daily OHLC cannot verify liquidity, auction fills, order queues or price limits. No overnight positions. No real orders. No approved strategy."}
 def iso_week(day):
     d=datetime.fromisoformat(day).isocalendar();return (d.year,d.week)
-def simulate(state,cohort,b,load,day):
+def simulate(state,cohort,b,load,day,*,bulletins=None):
     # Entire session evaluated atomically after close. Entry sizing uses frozen pre-session data and opening price.
     qbm=quote(b,day,index=True)
     if qbm is None:return None,"benchmark missing"
@@ -27,9 +27,17 @@ def simulate(state,cohort,b,load,day):
                            or (num(item[k]) or 0)<=0 for k in ("factor","atr_pct","median_volume")):
             skips.append({"symbol":s,"reason":"missing or invalid frozen risk data"})
             continue
+        from bist_daily import order_gate
+        reason=order_gate(bulletins,day,s)
+        if reason in ("GROSS_SETTLEMENT","LOCKED"):
+            skips.append({"symbol":s,"reason":reason})
+            continue
+        if reason: return None,reason+" "+s
         q=quote(load(s),day)
         if q is None:return None,"missing daily bar for "+s
         if abs(q["adj_close"]/q["close"]/items[s]["factor"]-1)>.001:return None,"corporate action adjustment changed for "+s
+        if order_gate(bulletins,day,s,q):
+            return None,"PRICE_CONFLICT "+s
         bar[s]=q
     starting=float(state["cash"]);peak=float(state["peak"]);week=iso_week(day)
     prev=[r for r in state["sessions"] if iso_week(r["day"])==week]
@@ -49,6 +57,10 @@ def simulate(state,cohort,b,load,day):
             qty=math.floor(min(starting*RULES["max_weight"]/buy,free/buy,starting*RULES["risk_per_trade"]/risk,item["median_volume"]*RULES["max_prior_volume_fraction"]))
             if qty<=0:
                 skips.append({"symbol":s,"reason":"zero quantity"});continue
+            if bulletins is not None and day in bulletins:
+                official=bulletins[day]["bars"][s]
+                if qty > min(official["av"],official["cv"]):
+                    return None, "AUCTION_CAPACITY "+s
             debit=qty*buy;free-=debit
             # Long-only, no overnight, pessimistic stop proxy when daily low crosses the stop.
             hit=q["low"]<=stop
@@ -59,7 +71,7 @@ def simulate(state,cohort,b,load,day):
     rec={"day":day,"signal_day":cohort["session"],"starting_cash":starting,"equity":ending,"net_return":ending/starting-1,"benchmark_open_close":qbm["close"]/qbm["open"]-1,"orders":len(orders),"risk_pause":freeze,"skips":skips}
     return (rec,orders),None
 
-def update(db,core,rad,lab,path):
+def update(db,core,rad,lab,path,*,bulletins=None):
     path=Path(path);state=json.loads(path.read_text()) if path.exists() else initial()
     if rad.get("status") not in ("CANDIDATES","NO_QUALIFYING_CANDIDATES"):return state
     b=core.load(db,core.CFG["benchmark"]);cache={}
@@ -77,7 +89,7 @@ def update(db,core,rad,lab,path):
         if day in used:continue
         if state["sessions"] and day<=state["sessions"][-1]["day"]:
             state["blocked"]={"day":day,"reason":"out of order execution session"};break
-        result,error=simulate(state,c,b,load,day)
+        result,error=simulate(state,c,b,load,day,bulletins=bulletins)
         if error:
             state["blocked"]={"day":day,"reason":error};break
         rec,orders=result

@@ -1,6 +1,9 @@
 # XTONY PRO · TONY QUANT MAX
 
-**15 Aralık 2026 · Araştırma sürümü 7.0.2**
+**26 Aralık 2026 · XTONY 9.8.3**
+
+[Karar denetimi, işlem kısıtları ve öğrenme sonuçları](docs/karar-denetimi.md) · [Canlı terminal](https://xtonyy.streamlit.app)
+
 Güncel çalıştırma adımları, seans saatleri, risk kuralları ve veri sınırları [V7 denetim notlarında](AUDIT_V7.md) açıklanır. [Haftalık deney sonuçları](output/xtony/studies) ve [veri kontrolü](output/xtony/health.json) ayrı dosyalardadır.
 
 Kapanış radarı üretimdeki göreli sıralamayı kullanır. Yeni puanlar deneysel olarak izlenir. Portföyler sanaldır. Sinyallerin ileri performansı, sonradan yapılan tarihsel simülasyonlardan ayrı tutulur.

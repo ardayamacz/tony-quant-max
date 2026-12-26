@@ -1,0 +1,165 @@
+{
+  "balance": 100632.79771597996,
+  "legacy": 0.010925836299888747,
+  "cost": 143.59196968566562,
+  "daily": [
+    {
+      "Seans": "2026-12-21",
+      "Kayıtlı bakiye": 100336.96,
+      "Kontrollü bakiye": 100089.78,
+      "Günlük fark (TL)": 89.78
+    },
+    {
+      "Seans": "2026-12-22",
+      "Kayıtlı bakiye": 100535.01,
+      "Kontrollü bakiye": 100286.69,
+      "Günlük fark (TL)": 196.91
+    },
+    {
+      "Seans": "2026-12-23",
+      "Kayıtlı bakiye": 100259.76,
+      "Kontrollü bakiye": 100012.37,
+      "Günlük fark (TL)": -274.32
+    },
+    {
+      "Seans": "2026-12-24",
+      "Kayıtlı bakiye": 101127.73,
+      "Kontrollü bakiye": 100380.05,
+      "Günlük fark (TL)": 367.68
+    },
+    {
+      "Seans": "2026-12-25",
+      "Kayıtlı bakiye": 101341.85,
+      "Kontrollü bakiye": 100632.8,
+      "Günlük fark (TL)": 252.75
+    }
+  ],
+  "orders": [
+    {
+      "Seans": "2026-12-21",
+      "Hisse": "HRKET",
+      "Kayıtlı lot": 442,
+      "Kontrollü lot": 441,
+      "İlk sonuç": 81.24,
+      "Kontrollü sonuç": 81.06,
+      "Kontrol": "PROXY"
+    },
+    {
+      "Seans": "2026-12-21",
+      "Hisse": "BAHKM",
+      "Kayıtlı lot": 15,
+      "Kontrollü lot": 15,
+      "İlk sonuç": -191.74,
+      "Kontrollü sonuç": -191.74,
+      "Kontrol": "PROXY"
+    },
+    {
+      "Seans": "2026-12-21",
+      "Hisse": "DMRGD",
+      "Kayıtlı lot": 473,
+      "Kontrollü lot": 472,
+      "İlk sonuç": 200.88,
+      "Kontrollü sonuç": 200.46,
+      "Kontrol": "PROXY"
+    },
+    {
+      "Seans": "2026-12-22",
+      "Hisse": "ENERY",
+      "Kayıtlı lot": 562,
+      "Kontrollü lot": 561,
+      "İlk sonuç": 189.94,
+      "Kontrollü sonuç": 189.6,
+      "Kontrol": "PROXY"
+    },
+    {
+      "Seans": "2026-12-22",
+      "Hisse": "HRKET",
+      "Kayıtlı lot": 458,
+      "Kontrollü lot": 457,
+      "İlk sonuç": -176.79,
+      "Kontrollü sonuç": -176.41,
+      "Kontrol": "PROXY"
+    },
+    {
+      "Seans": "2026-12-22",
+      "Hisse": "AHGAZ",
+      "Kayıtlı lot": 156,
+      "Kontrollü lot": 155,
+      "İlk sonuç": 184.9,
+      "Kontrollü sonuç": 183.72,
+      "Kontrol": "PROXY"
+    },
+    {
+      "Seans": "2026-12-23",
+      "Hisse": "OZYSR",
+      "Kayıtlı lot": 429,
+      "Kontrollü lot": 428,
+      "İlk sonuç": -502.1,
+      "Kontrollü sonuç": -500.93,
+      "Kontrol": "PROXY"
+    },
+    {
+      "Seans": "2026-12-23",
+      "Hisse": "ENERY",
+      "Kayıtlı lot": 557,
+      "Kontrollü lot": 556,
+      "İlk sonuç": 132.16,
+      "Kontrollü sonuç": 131.92,
+      "Kontrol": "PROXY"
+    },
+    {
+      "Seans": "2026-12-23",
+      "Hisse": "AHGAZ",
+      "Kayıtlı lot": 157,
+      "Kontrollü lot": 157,
+      "İlk sonuç": 94.69,
+      "Kontrollü sonuç": 94.69,
+      "Kontrol": "PROXY"
+    },
+    {
+      "Seans": "2026-12-24",
+      "Hisse": "MHRGY",
+      "Kayıtlı lot": 1665,
+      "Kontrollü lot": 1661,
+      "İlk sonuç": 291.24,
+      "Kontrollü sonuç": 290.54,
+      "Kontrol": "PROXY"
+    },
+    {
+      "Seans": "2026-12-24",
+      "Hisse": "ENERY",
+      "Kayıtlı lot": 566,
+      "Kontrollü lot": 564,
+      "İlk sonuç": 77.41,
+      "Kontrollü sonuç": 77.14,
+      "Kontrol": "PROXY"
+    },
+    {
+      "Seans": "2026-12-24",
+      "Hisse": "DMRGD",
+      "Kayıtlı lot": 449,
+      "Kontrollü lot": 0,
+      "İlk sonuç": 499.32,
+      "Kontrollü sonuç": 0.0,
+      "Kontrol": "GROSS_SETTLEMENT"
+    },
+    {
+      "Seans": "2026-12-25",
+      "Hisse": "DMRGD",
+      "Kayıtlı lot": 409,
+      "Kontrollü lot": 0,
+      "İlk sonuç": -40.48,
+      "Kontrollü sonuç": -0.0,
+      "Kontrol": "GROSS_SETTLEMENT"
+    },
+    {
+      "Seans": "2026-12-25",
+      "Hisse": "MHRGY",
+      "Kayıtlı lot": 1646,
+      "Kontrollü lot": 1634,
+      "İlk sonuç": 254.6,
+      "Kontrollü sonuç": 252.75,
+      "Kontrol": "PROXY"
+    }
+  ]
+}
