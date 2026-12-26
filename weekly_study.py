@@ -129,3 +129,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+    from learning_cycle import weekly
+
+    if Path("output/xtony/research_v1/index.json").exists():
+        print("Decision research", weekly()["state"])

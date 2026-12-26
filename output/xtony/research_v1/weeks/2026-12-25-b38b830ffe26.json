@@ -1,0 +1,35 @@
+{
+  "day": "2026-12-25",
+  "run": "51818123764",
+  "observations": 135,
+  "distinct_days": 4,
+  "needs": 102,
+  "state": "RESEARCH",
+  "model": null,
+  "errors": {
+    "FN_CANDIDATE": 50,
+    "TN": 63,
+    "TP": 7,
+    "FP": 2,
+    "CAPACITY": 13
+  },
+  "hypotheses": [
+    "Brüt takasa giren güçlü hisseleri iki seanslık ayrı bir sepette sına.",
+    "Tek fiyattan kapanan adaylar için ilk serbest açılışı ayrı bir deneyde izle.",
+    "Günlük getiri eşiğini eğitim ve doğrulama dönemlerinde yeniden sına.",
+    "Göreli güç eşiğini eğitim ve doğrulama dönemlerinde yeniden sına."
+  ],
+  "snapshot": "b38b830ffe265f42ef12c10a133a1fe671ad9f56cec262bd75962c87cfc11e83",
+  "review": {
+    "month": "2026-12",
+    "forward": {
+      "paired": 0,
+      "down": 0,
+      "changed": 0,
+      "mean_delta": null,
+      "review_ready": false,
+      "promoted": false
+    },
+    "promoted": false
+  }
+}

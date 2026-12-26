@@ -1,0 +1,176 @@
+{
+  "day": "2026-12-25",
+  "seen": "2026-12-26T07:47:10.462705+00:00",
+  "run": "51818123764",
+  "schema": 1,
+  "parts": [
+    {
+      "file": "2026-12-21-01-b634c30d61987008.jsonl.gz",
+      "sha256": "b634c30d619870088089ba51bb59d25fb1ff0ee15660c76caa2cd3529b3de364",
+      "count": 575,
+      "day": "2026-12-21",
+      "h": 1,
+      "origin": "41c9194590bd05ae2217f6363191ed017e63c5952aa545f80fa925d3fba9be1d",
+      "counts": {
+        "completed_rows": 575,
+        "INSUFFICIENT_EVIDENCE": 348,
+        "FN_CANDIDATE": 5,
+        "unselected": 30,
+        "order_size_ok": 31,
+        "TN": 23,
+        "EXECUTION": 50,
+        "TP": 2,
+        "selected": 3,
+        "CAPACITY": 132,
+        "DATA": 14,
+        "FP": 1
+      },
+      "complete": true
+    },
+    {
+      "file": "2026-12-21-02-d91e7e12af572bf9.jsonl.gz",
+      "sha256": "d91e7e12af572bf9279c1274dec640a193bc3588cbce59d04b2c4734c988bc6c",
+      "count": 575,
+      "day": "2026-12-21",
+      "h": 2,
+      "origin": "12181482e31a8254d8ecab69af50283906b698a3a56bde53647ca498feaa1718",
+      "counts": {
+        "completed_rows": 575
+      },
+      "complete": true
+    },
+    {
+      "file": "2026-12-21-03-248c8e33e09a093e.jsonl.gz",
+      "sha256": "248c8e33e09a093e02ee11654a7c717e324276ee6a75df743468f692290ec793",
+      "count": 575,
+      "day": "2026-12-21",
+      "h": 3,
+      "origin": "7bc245db1da7e19c5fb8b60ce368f3eee9fddfac119592f9a4d4496cfcda5eae",
+      "counts": {
+        "completed_rows": 575
+      },
+      "complete": true
+    },
+    {
+      "file": "2026-12-22-01-19d4ed2507677a63.jsonl.gz",
+      "sha256": "19d4ed2507677a631264a3fb83bcc43efb572f31af24a2fac8df64281a0a2692",
+      "count": 575,
+      "day": "2026-12-22",
+      "h": 1,
+      "origin": "1056b8072aa53785c6f281621d7870455b2c6e0907139617a1008c0e279ecfc5",
+      "counts": {
+        "completed_rows": 575,
+        "INSUFFICIENT_EVIDENCE": 340,
+        "CAPACITY": 151,
+        "FN_CANDIDATE": 8,
+        "unselected": 18,
+        "order_size_ok": 19,
+        "EXECUTION": 50,
+        "TP": 2,
+        "selected": 3,
+        "DATA": 15,
+        "TN": 8,
+        "FP": 1
+      },
+      "complete": true
+    },
+    {
+      "file": "2026-12-22-02-07e3d62cecdc8e43.jsonl.gz",
+      "sha256": "07e3d62cecdc8e438c6bb07fc3cc3b1f72b9c4574eb4fe4580c1c5b1b6a94d4d",
+      "count": 575,
+      "day": "2026-12-22",
+      "h": 2,
+      "origin": "474eb8729e4c0b58195e25cc22e90812d64b2c24b6001c61ae799df63938de9a",
+      "counts": {
+        "completed_rows": 575
+      },
+      "complete": true
+    },
+    {
+      "file": "2026-12-22-03-accdff7460249a87.jsonl.gz",
+      "sha256": "accdff7460249a874bf5e1e9aaeee23409dd920c0e7bd21e9f49bab03169d5bf",
+      "count": 575,
+      "day": "2026-12-22",
+      "h": 3,
+      "origin": "800926da0a57b2898ed18007fe0363d3275ade21d09166cfb14b23e9c6fa46af",
+      "counts": {
+        "completed_rows": 575
+      },
+      "complete": true
+    },
+    {
+      "file": "2026-12-23-01-ce0ab77c2f508258.jsonl.gz",
+      "sha256": "ce0ab77c2f5082581892d0ec4f80ee7931c369fe96c89434dafd08dc982fee7b",
+      "count": 575,
+      "day": "2026-12-23",
+      "h": 1,
+      "origin": "3cc88042de25af3b1257007c7548fc995b0543e7063717b9437245d0e2c788b1",
+      "counts": {
+        "completed_rows": 575,
+        "INSUFFICIENT_EVIDENCE": 332,
+        "CAPACITY": 155,
+        "FN_CANDIDATE": 17,
+        "unselected": 33,
+        "order_size_ok": 32,
+        "EXECUTION": 51,
+        "TN": 13,
+        "DATA": 5,
+        "TP": 2,
+        "selected": 2
+      },
+      "complete": true
+    },
+    {
+      "file": "2026-12-23-02-fec4d8871dc77bd2.jsonl.gz",
+      "sha256": "fec4d8871dc77bd225471707b4576843a73908eb7b606ec42fbd3366b308143d",
+      "count": 575,
+      "day": "2026-12-23",
+      "h": 2,
+      "origin": "34d48932916ac731da1d1c670926c22e400e29cd787484d3fae0a538b52affa8",
+      "counts": {
+        "completed_rows": 575
+      },
+      "complete": true
+    },
+    {
+      "file": "2026-12-24-01-37f3cfaf9cce9f95.jsonl.gz",
+      "sha256": "37f3cfaf9cce9f958983a4d9c1438395b7cbbbc4cb769f6a21df9cf18782c781",
+      "count": 575,
+      "day": "2026-12-24",
+      "h": 1,
+      "origin": "bedebb7ef844c030f6967eccfd2f981ffd08edf5404c8955b50b2f86dea16cee",
+      "counts": {
+        "completed_rows": 575,
+        "INSUFFICIENT_EVIDENCE": 337,
+        "TN": 19,
+        "unselected": 45,
+        "order_size_ok": 40,
+        "CAPACITY": 138,
+        "EXECUTION": 52,
+        "FN_CANDIDATE": 20,
+        "DATA": 8,
+        "TP": 1,
+        "selected": 1
+      },
+      "complete": true
+    }
+  ],
+  "predictions": 2875,
+  "counts": {
+    "completed_rows": 5175,
+    "INSUFFICIENT_EVIDENCE": 1357,
+    "FN_CANDIDATE": 50,
+    "unselected": 126,
+    "order_size_ok": 122,
+    "TN": 63,
+    "EXECUTION": 203,
+    "TP": 7,
+    "selected": 9,
+    "CAPACITY": 576,
+    "DATA": 42,
+    "FP": 2
+  },
+  "pending_or_missing": 12075,
+  "digest": "b38b830ffe265f42ef12c10a133a1fe671ad9f56cec262bd75962c87cfc11e83",
+  "issues": []
+}

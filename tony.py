@@ -289,6 +289,8 @@ def main():
                 marker=xtony_dir/'feedback_error.json'
                 try:
                     monitor=feedback_xtony.run(xtony_dir,prediction,bulletins,feed_issues)
+                    from decision_dataset import build as build_dataset
+                    build_dataset(xtony_dir)
                     marker.unlink(missing_ok=True)
                     print("Decision feedback",monitor["states"],monitor["learning"]["status"])
                 except Exception as e:

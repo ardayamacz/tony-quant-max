@@ -309,9 +309,13 @@ def settle(folder, markets, asof, seen):
             freeze(path, settlement(p, n, markets, asof, seen))
 
 
-def ledger(folder, through, until, limit=120, horizons=HORIZONS, *, include_plan=False):
+def ledger(folder, through, until, limit=120, horizons=HORIZONS, *, include_plan=False, decision_day=None):
     """Join each forecast with the version observable at the given wall-clock cutoff."""
-    for p in records(folder, "prediction", through, limit):
+    if decision_day and decision_day > through:
+        raise ValueError("decision after data cutoff")
+    for p in records(folder, "prediction", decision_day or through, limit):
+        if decision_day and decision_day != p["day"]:
+            continue
         if instant(p["recorded"]) > instant(until):
             continue
         table = {}
