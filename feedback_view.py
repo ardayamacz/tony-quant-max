@@ -9,6 +9,19 @@ from feedback_store import HORIZONS, ledger, window
 
 LABELS = {
     "PROXY": "Ölçüldü",
+    "LOST": "Gün içi adayda kapanış eksiği",
+    "RECOVERED": "Tekrarla doğrulandı",
+    "RETRY_FAILED": "Tekrar başarısız",
+    "UNVERIFIED": "Doğrulanamadı",
+    "PARTIAL": "Üç pay yok",
+    "EXPIRED": "Bekleme doldu",
+    "INVALID_PATH": "Eksik veya kesintili veri",
+    "DISCONTINUITY": "Fiyat kopukluğu",
+    "history_or_alignment": "Eksik geçmiş",
+    "reference_mismatch": "Referans uyuşmuyor",
+    "nonfinite": "Geçersiz fiyat",
+    "invalid_liquidity": "Eksik hacim",
+    "PRICE_CONFLICT": "Fiyat uyuşmuyor",
     "GROSS_SETTLEMENT": "Brüt takas",
     "LOCKED": "Tek fiyat",
     "PENDING": "Bekliyor",
@@ -50,6 +63,7 @@ def pct(v):
 def navigate():
     st.session_state.xt_navigation = "Araştırma"
     st.session_state.qh_research = "Karar denetimi"
+    st.session_state.feedback_part = "Ana seçimler"
 
 
 def brief(read, expected):
@@ -62,7 +76,8 @@ def brief(read, expected):
         b = s["groups"]["1"]["base"]
         st.caption(
             f"Karar denetimi · {len(s['days'])} kapanış · {b['valid']}/{b['total']} ana seçim ölçüldü · "
-            f"İlk seans ortalaması {pct(b['net'])} · Bekleyen {s['states'].get('PENDING', 0)}"
+            f"İlk seans ortalaması {pct(b['net'])} · Bekleyen {s['states'].get('PENDING', 0)} · "
+            f"Ölçüm dışı {b['total'] - b['valid'] - s['states'].get('PENDING', 0)}"
         )
     st.button("Seçimleri ve kaçan fırsatları incele", on_click=navigate, key="feedback_link")
 
@@ -100,7 +115,52 @@ def show(read, root, expected):
     st.caption(
         f"{min(s['days'])} – {s['day']} · Kapanışta ilk üç · Ertesi açılış · Her yönde binde bir maliyet"
     )
-    h = st.selectbox("Ölçüm ufku", list(HORIZONS), format_func=lambda n: f"{n} seans", key="feedback_h")
+    options = [
+        "Ana seçimler",
+        "Diğer adaylar",
+        "Filtreler",
+        "Sepetler",
+        "Öğrenme",
+        "Mutabakat",
+        "Sınır adayları",
+    ]
+    section = st.radio("İnceleme", options, horizontal=True, key="feedback_part")
+    from decision_watch_view import show as show_watch, verified
+    from ui_kit_xtony import number
+
+    if section == "Sınır adayları":
+        show_watch(read, verified(read, expected))
+        return
+    if section == "Mutabakat":
+        w = verified(read, expected)
+        if w and w["cash"]["status"] == "PROXY":
+            v = w["cash"]
+            st.write(f"**Son beş seans · {v['start']} – {v['end']}**")
+            st.metric("100.000 TL ile kontrol hesabı", number(v["balance"]) + " TL", pct(v["net"]))
+            st.caption(
+                f"{v['orders']} işlem · {number(v['fees'])} TL maliyet · {len(v['excluded'])} kayıt dışarıda. Orijinal emirler ve risk duraklamaları korunur. Stop gerçekleşmesi varsayımdır."
+            )
+            st.dataframe(
+                [
+                    {
+                        "Seans": t["day"],
+                        "Günlük fark (TL)": number(t["pnl"]),
+                        "Bakiye (TL)": number(t["balance"]),
+                    }
+                    for t in v["daily"]
+                ],
+                hide_index=True,
+                width="stretch",
+            )
+        else:
+            st.warning("Son beş seansın mutabakatı tamamlanmadı.")
+        st.divider()
+        st.caption("Sabit tarihli ilk denetim")
+        historical_check(read, number)
+        return
+    h = st.selectbox(
+        "Ölçüm ufku", list(HORIZONS), format_func=lambda n: f"{n} seans", key="feedback_h"
+    )
     m = s["groups"][str(h)]
     a, b, c = st.columns(3)
     a.metric("İlk üç", pct(m["base"]["net"]))
@@ -109,15 +169,15 @@ def show(read, root, expected):
     st.caption(
         "Geçerli hisse gözlemlerinin basit ortalaması. Nakit, stop ve lot içeren sanal hesap ayrı izlenir. Günlük bülten emir sırasını kanıtlamaz."
     )
-    options = ["Ana seçimler", "Diğer adaylar", "Filtreler", "Sepetler", "Öğrenme", "Mutabakat"]
-    section = st.radio("İnceleme", options, horizontal=True, key="feedback_part")
     if section in options[:2]:
         day = st.selectbox("Karar tarihi", ["Tümü"] + list(reversed(s["days"])), key="feedback_day")
         source = [r for r in rows if day in ("Tümü", r["day"])]
         if section == options[0]:
             chosen = [r for r in source if r["selected"]]
         else:
-            what = st.selectbox("Aday grubu", ["Sıralı", "Tek filtre", "Tüm elenenler", "Tüm evren"])
+            what = st.selectbox(
+                "Aday grubu", ["Sıralı", "Tek filtre", "Tüm elenenler", "Tüm evren"]
+            )
             chosen = [
                 r
                 for r in source
@@ -230,7 +290,9 @@ def show(read, root, expected):
         )
         for line in s["hypotheses"]:
             st.write("• " + line)
-        st.write(f"Gölge model ile {s['forward']['paired']} ortak gün ölçüldü. Otomatik terfi kapalı.")
+        st.write(
+            f"Gölge model ile {s['forward']['paired']} ortak gün ölçüldü. Otomatik terfi kapalı."
+        )
         if "oos" in l:
             st.json(l)
         study = read("feedback_replay_dec2026.json")
@@ -250,21 +312,26 @@ def show(read, root, expected):
                         "Aday": pct(p["trial"]),
                         "Fark (yp)": round(p["delta"] * 100, 3) if p["delta"] is not None else None,
                     }
-                    for name, p in [("Doğrulama", study["validation"]), ("Örneklem dışı", study["oos"])]
+                    for name, p in [
+                        ("Doğrulama", study["validation"]),
+                        ("Örneklem dışı", study["oos"]),
+                    ]
                 ],
                 width="stretch",
                 hide_index=True,
             )
-    else:
-        a = read("audit_dec2026.json")
-        if a:
-            st.write("21–25 Aralık 2026 · Sanal hesap mutabakatı")
-            st.metric("100.000 TL ile yeniden hesaplanan bakiye", f"{a['balance']:,.2f} TL")
-            st.caption(
-                "İlk gün 18 Aralık listesinden gelir. 25 Aralık listesi 28 Aralık açılışını bekler. İki DMRGD işlemi brüt takas nedeniyle çıkarıldı. Orijinal defter korundu."
-            )
-            st.dataframe(a["daily"], width="stretch", hide_index=True)
-            st.dataframe(a["orders"], width="stretch", hide_index=True)
-            st.caption(
-                "Stop fiyatı günlük en düşük değere göre varsayıldı. Açılış ve kapanışta emir gerçekleşmesi garanti edilemez."
-            )
+
+
+def historical_check(read, number):
+    a = read("audit_dec2026.json")
+    if a:
+        st.write("21–25 Aralık 2026 · Sanal hesap mutabakatı")
+        st.metric("100.000 TL ile yeniden hesaplanan bakiye", number(a["balance"]) + " TL")
+        st.caption(
+            "İlk gün 18 Aralık listesinden gelir. 25 Aralık listesi 28 Aralık açılışını bekler. İki DMRGD işlemi brüt takas nedeniyle çıkarıldı. Orijinal defter korundu."
+        )
+        st.dataframe(a["daily"], width="stretch", hide_index=True)
+        st.dataframe(a["orders"], width="stretch", hide_index=True)
+        st.caption(
+            "Stop fiyatı günlük en düşük değere göre varsayıldı. Açılış ve kapanışta emir gerçekleşmesi garanti edilemez."
+        )

@@ -153,3 +153,11 @@
  .qh-reasons strong {font-size:16px}
  .qh-reasons small,.qh-pick>small {font-size:12px}
 }
+
+.qh-watch {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;
+ padding:10px 14px;border-radius:10px;background:#211f1b;border:1px solid #493b25}
+.qh-watch>div {display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;font-size:14px}
+.qh-watch strong {font-size:13px;color:#ffd08d}
+.qh-watch small {color:#dfcdb4;line-height:1.5}
+.qh-brand .qh-version {font-size:11px;color:var(--mint);letter-spacing:.1px;font-weight:600}
+@media(max-width:560px){.qh-brand .qh-version{font-size:10px}}

@@ -116,7 +116,9 @@ def decision(radar, raw, shadow, cohort, seen, *, archived=False, run_id=None):
     names = [r["symbol"] for r in radar["candidates"]]
     if len(names) != len(set(names)) or not set(names) <= raw.keys():
         raise ValueError("unknown or duplicate candidate")
-    if cohort["strategies"]["BASE"] != names[:3] or (shadow and shadow["picks"]["BASE"] != names[:3]):
+    if cohort["strategies"]["BASE"] != names[:3] or (
+        shadow and shadow["picks"]["BASE"] != names[:3]
+    ):
         raise ValueError("BASE order mismatch")
     inputs = {r["symbol"]: r for r in shadow.get("inputs", [])}
     proba = {r["symbol"]: r for r in shadow.get("forecasts", [])}
@@ -278,13 +280,18 @@ def collect(folder, day, fetch=download):
         p = folder / f"market-{d}.json.gz"
         if p.exists():
             markets[d] = read(p)
-        elif d >= "2026-12-21" and (i == 0 or i < 8 or (folder / f"prediction-{d}.json.gz").exists()):
+        elif (
+            fetch is not None
+            and d >= "2026-12-21"
+            and (i == 0 or i < 8 or (folder / f"prediction-{d}.json.gz").exists())
+        ):
             try:
                 markets[d] = fetch(d)
             except Exception as e:
                 issues.append([d, type(e).__name__])
+                # Keep using prior frozen days even when today's endpoint is unavailable.
                 if i == 0:
-                    break
+                    fetch = None
         d = prior_session(date.fromisoformat(d))
     return markets, issues
 
@@ -302,7 +309,7 @@ def settle(folder, markets, asof, seen):
             freeze(path, settlement(p, n, markets, asof, seen))
 
 
-def ledger(folder, through, until, limit=120, horizons=HORIZONS):
+def ledger(folder, through, until, limit=120, horizons=HORIZONS, *, include_plan=False):
     """Join each forecast with the version observable at the given wall-clock cutoff."""
     for p in records(folder, "prediction", through, limit):
         if instant(p["recorded"]) > instant(until):
@@ -332,6 +339,7 @@ def ledger(folder, through, until, limit=120, horizons=HORIZONS):
         for r in p["rows"]:
             yield dict(
                 r,
+                **({"boundary": p.get("boundary")} if include_plan else {}),
                 day=p["day"],
                 regime=p["regime"],
                 market=p["market"],

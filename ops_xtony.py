@@ -292,6 +292,26 @@ def audit(root, day, strict=True):
         pred=read_ledger(root/"feedback_v1"/("prediction-"+feedback["day"]+".json.gz"))
         require(pred["run"]==feedback["run"] and len(pred["rows"])==rad["requested"],
                 "Prediction ledger mismatch")
+        watch_path=root/"decision_watch.json"
+        if watch_path.exists():
+            watch=read(watch_path)
+            require(watch.get("promoted") is False, "Trial promoted")
+            if any(watch.get(key)!=feedback.get(key) for key in ("run","day","seen")):
+                warnings.append("Decision watch is stale")
+            elif watch["cash"]["status"]!="PROXY":
+                warnings.append("Five-session paper reconciliation incomplete")
+            else:
+                cash=watch["cash"]
+                require(len(cash["daily"])==5 and cash["end"]==feedback["day"]
+                     and equal(cash["initial"],100000) and equal(cash["balance"],
+                          cash["initial"]+sum(v["pnl"] for v in cash["daily"]))
+                     and equal(cash["balance"]/cash["initial"]-1,cash["net"]),
+                     "Repriced paper reconciliation mismatch")
+            lost=watch["coverage"]["counts"].get("lost",0)
+            if lost:
+                warnings.append(f"{lost} intraday candidates missing at close over five sessions")
+        else:
+            warnings.append("Missing decision watch")
     bm = read(root.parent / "market" / "report.json")
     if bm["last_bar"] != day:
         warnings.append("Market ledger date mismatch")

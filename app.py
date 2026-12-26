@@ -485,6 +485,8 @@ def render_research_section(expected):
 
 
 def render_portfolios_section():
+    from decision_watch_view import verified, account_card
+    st.html('<div class="qh">'+account_card(verified(read, completed_session(now)))+'</div>')
     st.caption("Geçmiş defter, brüt takas kontrolü öncesi işlemleri de içerir. 21–25 Aralık mutabakatı Araştırma → Karar denetimi bölümünde.")
     page = st.selectbox("Sanal portföyler", ["Genel durum", "Strateji ligi", "Deneysel hesap"], key="qh_folio")
     if page == "Genel durum":
@@ -1043,7 +1045,7 @@ def main():
     else:
         render_system_section(health, expected)
     st.divider()
-    st.caption("XTONY 9.8.3 · Gecikmeli, resmî olmayan verilerle araştırma amaçlıdır. "
+    st.caption("XTONY 9.8.4 · Gecikmeli, resmî olmayan verilerle araştırma amaçlıdır. "
                "Yatırım tavsiyesi içermez. Gerçek emir göndermez.")
 
 

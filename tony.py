@@ -170,10 +170,22 @@ def main():
         finally:
             if cache:cache.close()
     else: fetched=None
+    if a.universe=='all':
+        import closing_guard,sys
+        xtony_dir=ROOT/'output'/'xtony'
+        bulletins,feed_issues,retries,intraday_seen=closing_guard.before_scan(
+            db,sys.modules[__name__],xtony_dir,expected,run_start)
     scanrows=scan(db); trials=research(db) if a.universe!='all' else [];latest=db.execute('SELECT MAX(day),COUNT(DISTINCT symbol),COUNT(*) FROM bars').fetchone(); sources=[r[0] for r in db.execute('SELECT DISTINCT source FROM bars')];report={'generated_utc':utc(),'mode':'SYNTHETIC' if any('SYNTHETIC' in s for s in sources) else 'MARKET_DATA_UNVERIFIED','sources':sources,'fetch_success_this_run':fetched,'fetch_log':[{ 'time':t,'symbol':s,'status':st,'detail':d} for t,s,st,d in db.execute('SELECT created,symbol,status,detail FROM fetch_log ORDER BY rowid DESC LIMIT 21')],'last_bar':latest[0],'coverage_symbols_including_benchmark':latest[1],'requested_equities':len(CFG['symbols']),'stored_bars':latest[2],'scan':scanrows,'research':trials,'paper':paper_state(),'limitations':['Fixed current watchlist; not historical BIST membership; survivorship bias','Yahoo is unofficial, adjusted open proxy, no fill validation or official total-return benchmark','Holdout never read by research; scan is separate and not a sealed security boundary','No full selection max-stat, walk-forward or validated portfolio simulation; no candidate can be approved','AKD, financials, KAP, macro, real-time quotes unavailable in this engine; use separate TONY automation','No investment recommendation; stale prices may remain in database; inspect dates and fetch log']}
     report['universe']=CFG.get('universe',{'name':'watchlist'});report['universe_scope']=a.universe
     report['fetch_log']=[{'time':t,'symbol':s,'status':st,'detail':d} for t,s,st,d in db.execute('SELECT created,symbol,status,detail FROM fetch_log WHERE created>=? ORDER BY rowid DESC',(run_start,))]
     if a.mode=='live':
+        if a.universe=='all':
+            # Newest first. Preserve failed initial attempts in the DB and the recovery audit.
+            unique={}
+            for rec in report['fetch_log']:unique.setdefault(rec['symbol'],rec)
+            report.update(fetch_log=list(unique.values()),closing_retries=retries,
+                          intraday_seen=intraday_seen)
+            report['fetch_success_this_run']=sum(x['status']=='ok' for x in unique.values())
         ok=fresh_symbols(report['fetch_log'],expected)
         for item in report['fetch_log']:
             if item['status']=='ok':
@@ -189,6 +201,8 @@ def main():
     import quality_v22
     report['version']='2.3'
     report['audit']=quality_v22.quality_audit(db, __import__('sys').modules[__name__], report)
+    if a.universe=='all':
+        closing_guard.crosscheck(db,expected,bulletins.get(expected),report)
     bad={r['symbol'] for r in report['audit']['reference_check']['rows'] if not r['match']}
     if CFG['benchmark'] in bad:
         scanrows=[]
@@ -245,7 +259,6 @@ def main():
             performance_xtony.update(db,__import__('sys').modules[__name__],radar,xtony_dir/'history.json')
         if report.get('quality',{}).get('benchmark_fresh'):
             lab=lab_xtony.update(db,__import__('sys').modules[__name__],radar,xtony_dir/'lab.json')
-            bulletins,feed_issues=feedback_xtony.prepare(db,__import__('sys').modules[__name__],xtony_dir,radar['session'])
             if feed_issues:
                 print('::warning::BIST execution evidence incomplete',feed_issues)
             paper_xtony.update(db,__import__('sys').modules[__name__],radar,lab,xtony_dir/'paper_experimental.json',bulletins=bulletins)

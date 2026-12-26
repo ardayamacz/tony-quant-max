@@ -81,6 +81,16 @@ def freeze_today(root, radar, report, raw, league):
     if trial_file.exists():
         shadow = load(trial_file)
         verify(shadow)
+    from closing_guard import get_sectors
+
+    sectors = get_sectors(root, d)
+    for sym, rec in raw.items():
+        if sym in sectors:
+            rec["sector"] = sectors[sym]
+        if sym in report.get("intraday_seen", {}):
+            rec["intraday_first_seen"] = report["intraday_seen"][sym]
+    for retry in report.get("closing_retries", []):
+        raw[retry["symbol"]]["recovery"] = retry
     for r in report["scan"] + report.get("short_history_scan", []):
         if r["symbol"] in raw:
             raw[r["symbol"]]["scan"] = {
@@ -111,7 +121,11 @@ def freeze_today(root, radar, report, raw, league):
             raise ValueError("wrong discovery date")
         for item in pool["rows"]:
             raw[item["symbol"]]["discovery"] = True
+    from boundary_study import plan
+
+    boundary = plan([dict(r, symbol=sym) for sym, r in raw.items()])
     p = decision(radar, raw, shadow, cohort, utc(), run_id=os.getenv("GITHUB_RUN_ID"))
+    p["boundary"] = boundary
     freeze(path, p)
     return p
 
@@ -176,10 +190,12 @@ def run(root, pred, markets, issues, *, seen=None):
     folder = root / "feedback_v1"
     seen = seen or utc()
     settle(folder, markets, d, seen)
-    rows = list(ledger(folder, d, seen, limit=5))
+    rows = list(ledger(folder, d, seen, limit=5, include_plan=True))
     summary = diagnostics(rows)
     history = [
-        r for r in ledger(folder, d, seen, limit=180, horizons=(1,)) if usable(r) or r.get("rank")
+        r
+        for r in ledger(folder, d, seen, limit=180, horizons=(1,), include_plan=True)
+        if usable(r) or r.get("rank")
     ]
     research = folder / f"experiment-{d}.json.gz"
     if not research.exists() and pred["evidence"] == "TRUE_FORWARD":
@@ -201,10 +217,14 @@ def run(root, pred, markets, issues, *, seen=None):
     ml = read(research) if research.exists() else challenger(history, seen)
     if ml.get("run", pred["run"]) != pred["run"]:
         raise ValueError("model source mismatch")
-    summary["learning"] = {k: v for k, v in ml.items() if k not in ("model", "forecast", "selection")}
+    summary["learning"] = {
+        k: v for k, v in ml.items() if k not in ("model", "forecast", "selection")
+    }
     summary["forward"] = shadow_log(folder, history, d, seen)
     count = Counter(
-        obs(r).get("status", "PENDING" if r["target"] > d else "MISSING") for r in rows if r["selected"]
+        obs(r).get("status", "PENDING" if r["target"] > d else "MISSING")
+        for r in rows
+        if r["selected"]
     )
     notes = []
     if issues or count["MISSING"]:
@@ -237,5 +257,8 @@ def run(root, pred, markets, issues, *, seen=None):
         run=pred["run"],
         evidence=pred["evidence"],
     )
+    from decision_watch import report
+
+    report(root, summary, markets, weekly=rows, history=history)
     write(root / "feedback.json", summary, replace=True)
     return summary

@@ -1,0 +1,127 @@
+{
+  "kind": "HISTORICAL_REPLAY",
+  "policy": {
+    "version": "boundary-1",
+    "lower": 0.4,
+    "upper": 0.45,
+    "capital": 100000,
+    "max_weight": 0.1,
+    "fee": 0.001,
+    "entry": "NEXT_OPEN",
+    "exit": "SAME_CLOSE",
+    "locked_wait": 3
+  },
+  "promoted": false,
+  "periods": {
+    "train": {
+      "first": "2026-07-27",
+      "last": "2026-10-19",
+      "days": 61,
+      "last_exit": "2026-10-20",
+      "NEXT": {
+        "total": 61,
+        "n": 39,
+        "changed": 39,
+        "wins": 18,
+        "failures": {
+          "EXIT_UNVERIFIED": 10,
+          "PARTIAL": 12
+        },
+        "base": 0.002078120982051311,
+        "trial": -3.451624358971686e-05,
+        "delta": -0.002112637225641028,
+        "worst": -0.012642042799999986
+      },
+      "RELAXED": {
+        "total": 61,
+        "n": 50,
+        "changed": 20,
+        "wins": 8,
+        "failures": {
+          "EXIT_UNVERIFIED": 9,
+          "PARTIAL": 2
+        },
+        "base": 0.0011279957240000278,
+        "trial": 0.0007116435640000292,
+        "delta": -0.00041635215999999864,
+        "worst": -0.015307384999999977
+      }
+    },
+    "validation": {
+      "first": "2026-10-21",
+      "last": "2026-11-18",
+      "days": 20,
+      "last_exit": "2026-11-19",
+      "NEXT": {
+        "total": 20,
+        "n": 2,
+        "changed": 2,
+        "wins": 1,
+        "failures": {
+          "PARTIAL": 11,
+          "CAPACITY": 4,
+          "OPEN_UNVERIFIED": 2,
+          "EXIT_UNVERIFIED": 1
+        },
+        "base": 0.0032123781500000203,
+        "trial": 0.0038914634000000317,
+        "delta": 0.0006790852500000119,
+        "worst": 0.0011442494000000391
+      },
+      "RELAXED": {
+        "total": 20,
+        "n": 8,
+        "changed": 2,
+        "wins": 0,
+        "failures": {
+          "CAPACITY": 4,
+          "OPEN_UNVERIFIED": 2,
+          "PARTIAL": 5,
+          "EXIT_UNVERIFIED": 1
+        },
+        "base": 0.004268123237500032,
+        "trial": 0.003388373587500034,
+        "delta": -0.0008797496499999986,
+        "worst": -0.007305916699999984
+      }
+    },
+    "test": {
+      "first": "2026-11-20",
+      "last": "2026-12-17",
+      "days": 20,
+      "last_exit": "2026-12-18",
+      "NEXT": {
+        "total": 20,
+        "n": 5,
+        "changed": 5,
+        "wins": 2,
+        "failures": {
+          "PARTIAL": 12,
+          "EXIT_UNVERIFIED": 2,
+          "CAPACITY": 1
+        },
+        "base": 0.00014454100000003246,
+        "trial": -0.0021141250799999738,
+        "delta": -0.0022586660800000065,
+        "worst": -0.006525787700000003
+      },
+      "RELAXED": {
+        "total": 20,
+        "n": 14,
+        "changed": 6,
+        "wins": 3,
+        "failures": {
+          "PARTIAL": 4,
+          "EXIT_UNVERIFIED": 1,
+          "CAPACITY": 1
+        },
+        "base": 0.0008334898928571751,
+        "trial": 0.0012135850285714602,
+        "delta": 0.0003800951357142851,
+        "worst": -0.00882718599999997
+      }
+    }
+  },
+  "market_digest": "982a79b01f8f155c4f1a06b2ea7c3c782728a9585bcceef5785ba44b0ddb9403",
+  "universe": "2026-12-15"
+}

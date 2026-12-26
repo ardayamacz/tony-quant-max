@@ -269,7 +269,9 @@ class Terminal(TestCase):
         for section in a.radio(key="feedback_part").options:
             a.radio(key="feedback_part").set_value(section).run()
             self.assertFalse(a.exception, section)
+        a.radio(key="feedback_part").set_value("Ana seçimler").run()
         a.selectbox(key="feedback_h").set_value(20).run()
+        self.assertEqual(a.selectbox(key="feedback_h").value,20)
         self.assertFalse(a.exception)
 
 

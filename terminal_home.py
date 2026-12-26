@@ -38,7 +38,7 @@ def header(expected, health, latest):
         status = "Kontrol bekleniyor"
     mark = _icon("0 0 34 32", '<path fill="#50e4b4" d="M0 2h10l8 11-5 7zM20 10l6-8h8L24 16z"/>'
                  '<path fill="#edf4fa" d="M0 30l10-13 4 6-5 7zM16 21l5-7 13 16H24z"/>')
-    st.html(f"""<div class="qh qh-brand"><div>{mark}XTONY<span>QUANT MAX</span></div>
+    st.html(f"""<div class="qh qh-brand"><div>{mark}XTONY<span>QUANT MAX</span><small class="qh-version">9.8.4</small></div>
     <div class="qh-status"><time>{short_date(expected)}</time>
     <span class="{'ok' if ok else 'warn'}">{status}</span></div></div>""")
     return st.radio("Ana menü", list(NAV), format_func=NAV.get, horizontal=True,
@@ -178,11 +178,19 @@ def open_radar(name):
 def dashboard(expected, health, history, latest, read):
     rows = recent(history, read("league.json"), len(history.get("baskets", [])))
     done = [r for r in rows if r["net"] is not None]
-    last = result_card(done[0] if done else None)
+    from decision_watch_view import account_card, alerts, verified, open_watch
+    watch = verified(read, expected) if verified_report(health, latest, expected) else {}
+    last = account_card(watch)
     valid = current_close(latest, expected)
     frame = index_frame(latest) if valid else None
     if valid:
         st.html(f'<div class="qh qh-hero">{market_card(latest,frame)}{last}</div>')
+        warning = alerts(watch)
+        if warning:
+            st.html(warning)
+        if watch:
+            st.button("Sınır adayları ve işlem kontrolleri", on_click=open_watch,
+                      key="xt_watch_open", width="stretch")
         candidates = latest.get("candidates") or []
         matched = verified_report(health, latest, expected)
         fresh = (health if matched else {}).get("fresh", latest.get("fresh_equities"))

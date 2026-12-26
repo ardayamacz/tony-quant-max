@@ -50,3 +50,44 @@ python audit_replay.py /path/to/THB
 ```
 
 Takvimler [2026](https://borsaistanbul.com/files/pay-piyasasi-2026-yili-tatil-tablosu.pdf) ve [2027](https://www.borsaistanbul.com/files/equity-market-2027-holiday-schedule.pdf) duyurularına dayanır.
+
+## 9.8.4 · Hafta denetiminden çıkan değişiklikler
+
+26 Aralık 2026 · Özet → Sınır adayları ve işlem kontrolleri
+
+### Hesap ve veri
+
+Ana kart son beş **işlem** seansında arşivlenmiş sanal emirleri 100.000 TL üzerinden tekrar boyutlandırır. Her gün açılış nakdi, iki ATR stop, %0,5 risk, %10 ağırlık, geçmiş hacmin %1’i, tam lot ve iki yönde binde bir uygulanır. Risk duraklamaları ve ilk emrin bulunmadığı boş yerler korunur. Geriye dönük yeni emir oluşturulmaz. Çıkış kanıtı, lot kapasitesi, beş tarihten biri ya da fiyat uyumu eksikse kart sayısal getiri vermez. Eski defterler ile fiyat performansı ekranları araştırma geçmişidir. Bu hesap her pencerede yeniden başlar.
+
+Tam piyasa işinde yeni kapanıştan önce resmî THB verisi alınır. Eski veya eksik sağlayıcı verisinde gün içi kayıtları öne alınır. En çok 10 paya birer kez yeniden istek gönderilir. 40 saniyeden sonra yeni deneme başlatılmaz. Yeni veri için önceki kapanış, fiyat düzeltmesi, tarih, en az 62 bar, hacim ve dört ham fiyat kontrol edilir. Önceki veri revizyonları, kurumsal işlemler ve durdurmalar kısıtlanır. Ham bülten fiyatından düzeltilmiş kapanış üretilmez. İlk ve ikinci deneme izleri ayrı saklanır. Bültenle çelişen kapanış sıralamayı geçmez. Bekleyen 25 Aralık emirleri de yeniden değerlendirilirse işlem kanıtı gerekir.
+
+### İleri deneyler
+
+Ana sıralama %45 eşiği ve ilk üç kuralını korur. Yeni tahmin kaydındaki `boundary` alanına aşağıdaki iki deney fiyat sonuçlarından önce yazılır.
+
+- Düşüşte pozitiflik oranı en az %40 ve %45’in altında olup yalnız bu filtreden kalanları ekle. Beş faktörü genişletilmiş havuzda aynı ağırlıklarla yeniden sırala. Deney sırasını, puanını ve en zayıf göreli yüzdeliği sakla.
+- Yayınlanan sıra 4–6 ile aynı günün ilk üçünü karşılaştır. Eksik üyeyi daha alt sıradan tamamlama.
+
+Her sepette üç tam isim gerekir. 100.000 TL sermayede hisse başına 10.000 TL, iki yönde binde bir, sıfır nakit getirisi ve tam lot uygulanır. Araştırmanın hedefi açılıştan kapanışa seçim etkisidir. Stop uygulanmaz. Girişte brüt takas veya tek fiyat olan pay nakitte kalır. Tek tarafı pasif ya da eksik günü eşleşmiş sayma. Aynı sektör dağılımı için her iki listenin karar gününe ait geniş sektörleri eksiksiz olmalı. [BIST üye dosyası](https://www.borsaistanbul.com/datum/hisse_endeks_ds.csv) ileri tarihli ise yalnız o tarihin kararında kullanılabilir. Veri yoksa boş bırakılır.
+
+İlk seans brüt takasta ikinci seans kapanışı, tek fiyat sonrasında ise izleyen en çok üç seanstaki ilk serbest açılış izlenir. İlk olumsuz veya çıkışı belirsiz seans atlanmaz. Bunlar birbirinden bağımsız fiyat deneyleridir. Emir defteri derinliği ve gerçekleşme garantisi yoktur. Bu sonuçlar kasa bakiyesine geçmez.
+
+### 19 Aralık öncesi kontrol
+
+170 bültenden üretilen ayrı çalışmada 21–25 Aralık sonuçları deneye alınmadı. Son fiyat 18 Aralık. İlk dönem 61, doğrulama 20, son test 20 karar günü. İki ayırma günü var. Eşikler bu veriye göre optimize edilmedi. 15 Aralık tarihli pay evreninin geçmişe taşınması ve daha önce incelenen tarihler bağımsızlık sınırlarıdır.
+
+| Deney | Doğrulamada ortak gün | Ortalama fark (puan) | Son testte ortak gün | Ortalama fark (puan) |
+|---|---:|---:|---:|---:|
+| %40 | 8 | −0,088 | 14 | +0,038 |
+| Sıra 4–6 | 2 | +0,068 | 5 | −0,226 |
+
+21 ve 22 Aralık’ta MHRGY %43,75 oranıyla alt gruba girdi. %40 denemesinde her iki gün de altıncı kaldı. Eşiği değiştirmek tek başına bu kaçırılan fırsatı çözmedi. Gözlem sayıları küçük ve farklar kararsız. Otomatik terfi kapalı.
+
+[İzleme çıktısı](../output/xtony/decision_watch.json) aynı `day`, `seen` ve `run` ile [karar özetine](../output/xtony/feedback.json) bağlanır. İleri hesap son 180 tahmin gününü tarar, yalnız zamanında sabitlenmiş yeni deneyleri kapsar. [Geçmiş karşılaştırması](../output/xtony/boundary_history.json) ayrı tutulur.
+
+```bash
+python boundary_study.py /path/to/THB
+python decision_watch.py
+python -m unittest discover -s tests -v
+python ops_xtony.py verify
+```

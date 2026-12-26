@@ -11,7 +11,7 @@ from zipfile import ZipFile
 from market_rules import is_calendar_verified, trading_end
 
 # Financial controls apply to new sessions. Older simulated orders stay as published.
-CONTROL_START = "2026-12-28"
+CONTROL_START = "2026-12-25"
 MAX_ZIP = 4_000_000
 MAX_CSV = 24_000_000
 
@@ -67,13 +67,21 @@ def parse(raw, day):
                 if group != "EQT" or not ticker.endswith(".E"):
                     continue
                 key = ticker[:-2] + ".IS"
-                if dt != day or key in bars or gross not in ("0", "1") or suspended not in ("0", "1"):
+                if (
+                    dt != day
+                    or key in bars
+                    or gross not in ("0", "1")
+                    or suspended not in ("0", "1")
+                ):
                     raise ValueError("invalid bulletin identity or flags")
                 nums = [float(x or 0) for x in vals]
                 if not all(math.isfinite(v) and v >= 0 for v in nums):
                     raise ValueError("invalid bulletin price")
                 bars[key] = dict(
-                    zip(("o", "h", "l", "c", "v", "av", "cv", "bid", "ask", "prev", "ao", "cc"), nums),
+                    zip(
+                        ("o", "h", "l", "c", "v", "av", "cv", "bid", "ask", "prev", "ao", "cc"),
+                        nums,
+                    ),
                     gross=gross == "1",
                     suspended=suspended == "1",
                     action=action,
@@ -93,7 +101,11 @@ def download(day):
 
 def restriction(b, *, entry=True, exit=True):
     """Sufficient evidence for a price proxy only. A queue fill cannot be observed."""
-    if not b or b["v"] <= 0 or not 0 < b["l"] <= min(b["o"], b["c"]) <= max(b["o"], b["c"]) <= b["h"]:
+    if (
+        not b
+        or b["v"] <= 0
+        or not 0 < b["l"] <= min(b["o"], b["c"]) <= max(b["o"], b["c"]) <= b["h"]
+    ):
         return "MISSING"
     if b["action"] or b["suspended"]:
         return "CORPORATE_OR_HALT"
@@ -109,9 +121,13 @@ def restriction(b, *, entry=True, exit=True):
 
 
 def order_gate(bulletins, day, symbol, quote=None):
-    if bulletins is None or day < CONTROL_START:
+    # Recheck unbooked sessions as well, e.g. a blocked Dec 25 exit on a later rerun.
+    if day < CONTROL_START and (not bulletins or day not in bulletins):
         return None
-    b = bulletins.get(day, {}).get("bars", {}).get(symbol)
+    market = (bulletins or {}).get(day, {})
+    if market.get("day", day) != day:
+        return "MISSING"
+    b = market.get("bars", {}).get(symbol)
     reason = restriction(b)
     if reason:
         return reason
