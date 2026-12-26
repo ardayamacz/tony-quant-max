@@ -1,0 +1,25 @@
+{
+  "id": "C-01-db28cf200a7a",
+  "baseline": "a63db8a8a392b0a16a3042f3948c412860e576a9",
+  "seed": 20261226,
+  "commit": "b8d66fb7bc424053cb33f932968b25da689819ce",
+  "result": "db28cf200a7a3fbcea71b807c2ee6709e240c33a9cafe9f920796d60734e31c8",
+  "cut": "2026-12-18",
+  "replay_day": "2026-12-25",
+  "input_hash": "688eef30da7d8411ca0d0210cd0aa925c86fec1159360298c7043f9e878e38f8",
+  "hypothesis": "Giriş ve rejim filtresi BASE seçimine göre net farkı artırır.",
+  "acceptance": "Her iki kesitte 15 eşleşme ve pozitif alt sınır, düzeltilmiş p ≤ 0,05. Bağımsız ileri gözlem ayrıca gerekli.",
+  "decision": "SHADOW / ARAŞTIRMA",
+  "financial": "strategy.json",
+  "risk": "Günlük OHLC ve açık artırma kapasitesi. Gerçek fill yok.",
+  "rollback": "Gölge çağrısını devre dışı bırak, kayıtları koru.",
+  "seconds": {
+    "samples": [
+      1.716517475000046,
+      1.6644945330000382,
+      1.5513169600000083
+    ],
+    "median": 1.6644945330000382,
+    "p95": 1.716517475000046
+  }
+}

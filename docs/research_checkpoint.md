@@ -23,3 +23,9 @@ Başlangıç kaydı `79221601c8af226333da0bd06926c408307c3d77`. Uygulama `55c912
 ## Faz B · 27 Aralık 2026 · UYGULANDI & DOĞRULANDI
 
 Faz A arşivi `479a08777960cf613f989172a456e79c182dbac1`, GitHub testi 51993618899 başarılı. B deney kodu `60db796a9d67eec6075b26e6c66a48fdccd15eb3`. [12 proje ve erişim kaydı](research/sources.md), [B-01](research/B-01.json). Üç kütüphane, iki ekran, dört dizi boyu, üç tekrar. OpenBB eklentisinde iki endeks çözülemedi. Uygulamanın bağımlılıkları değişmedi. Dış yayınların üç bağlantısına ve makalenin tam metnine ERİŞİLEMEDİ. Ürün seviyesinde grafik geçişi SONRAKİ TUR. Sırada rejim, giriş ve risk senaryoları.
+
+## Faz C · 27 Aralık 2026 · SHADOW / ARAŞTIRMA
+
+B arşivi `8eba11874fd43cfedffd5b2f609c7b26c7f42850`. Kod `b8d66fb7bc424053cb33f932968b25da689819ce`. [Deneyler ve yöntem](research/regime.md). 230 yerel test geçti. İlk çalışmada test içe aktarımı ve sabit dağılımda PSI sınırı hatası bulundu, ikisi de düzeltildi. Üç tekrarda sonuç özeti aynı. `python strategy_lab.py THB_DIZINI b8d66fb7bc424053cb33f932968b25da689819ce BOS_DIZIN` için A-01 bültenlerine ek olarak TLREFORANI_D.zip gerekir. 25 Aralık sürümündeki latest.json ve market.sqlite gerekir.
+
+20 test gününde tek kural rejimi, 14 BASE eşleşmesi. Portföy rotasyonunun net farkı +0,002 yüzde puan. Kırılımda önceki kapanış teyidinden sonra açılış koşulu kullanıldı. Tarihsel rapor ayrı tutuldu. Eşit ağırlıklı tüm likit evren için tam gerçekleşme günü yok. Ek makro veri, sektör, alternatif gölge hesaplar, çok dönemli istatistik ve kayma ölçümü açık. Sırada Faz D arayüz ve yayın.
