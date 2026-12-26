@@ -296,6 +296,15 @@ def main():
                 except Exception as e:
                     marker.write_text(json.dumps({"session":radar['session'],"error":type(e).__name__}))
                     print('::warning::Feedback analysis failed',type(e).__name__,str(e)[:160])
+                desk_marker=xtony_dir/'research_v1'/'desk_error.json'
+                try:
+                    from regime_desk import daily as desk_daily
+                    desk_daily(xtony_dir,db,radar,feed_issues)
+                    desk_marker.unlink(missing_ok=True)
+                except Exception as e:
+                    from selection_watch import write as desk_write
+                    desk_write(desk_marker,dict(day=radar['session'],error=type(e).__name__),replace=True)
+                    print('::warning::Shadow desk failed',type(e).__name__,str(e)[:160])
             replay_path=xtony_dir/'combo_replay.json'
             if radar['status'] in ('CANDIDATES','NO_QUALIFYING_CANDIDATES') and (not replay_path.exists() or __import__('datetime').datetime.now(__import__('zoneinfo').ZoneInfo('Europe/Istanbul')).weekday()==5):
                 try:

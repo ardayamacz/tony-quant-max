@@ -81,6 +81,9 @@ def weekly(root=ROOT):
     label = day[:7]
     rows = list(samples(root, s["seen"]))
     days = sorted({r["day"] for r in rows})
+    signal = dict(drift_report(rows), day=day, snapshot=idx["digest"])
+    write(home / "drift" / (day + "-" + idx["digest"][:12] + ".json"), signal)
+    write(home / "drift.json", signal, replace=True)
     vintage = home / "weeks" / (day + "-" + idx["digest"][:12] + ".json")
     if vintage.exists():
         return load(vintage)
@@ -106,3 +109,75 @@ def weekly(root=ROOT):
     )
     write(vintage, rec)
     return rec
+
+
+def drift_report(rows):
+    """Use only recorded forward outcomes, never mix replays into a drift alert."""
+    forward = [r for r in rows if r["source"] == "TRUE_FORWARD"]
+    ds = sorted(set(r["day"] for r in forward))
+    result = dict(
+        days=len(ds),
+        minimum=40,
+        state="RESEARCH",
+        psi=None,
+        calibration=None,
+        window=20,
+    )
+    if len(ds) < 40:
+        return result
+    ref = [r for r in forward if r["day"] in ds[-40:-20]]
+    recent = [r for r in forward if r["day"] in ds[-20:]]
+    psi = {}
+    for k in FEATURES:
+        a, b = ([r["x"][k] for r in group] for group in (ref, recent))
+        bins = np.r_[-np.inf, np.unique(np.quantile(a, [0.2, 0.4, 0.6, 0.8])), np.inf]
+        if np.ptp(a) == 0:
+            bins = np.array([-np.inf, a[0], np.nextafter(float(a[0]), np.inf), np.inf])
+
+        def probs(x):
+            freq = np.histogram(x, bins)[0] + 0.5
+            return freq / freq.sum()
+
+        p, q = probs(a), probs(b)
+        psi[k] = float(np.sum((q - p) * np.log(q / p)))
+    ic = []
+    ret = []
+    precision = []
+    for d in ds[-20:]:
+        group = [
+            r for r in recent if r["day"] == d and r.get("rank") and r["y"]["feasible"]
+        ]
+        x = ric([-r["rank"] for r in group], [r["y"]["net"] for r in group])
+        if x is not None:
+            ic.append(x)
+        selected = [r["y"] for r in group if r["selected"]]
+        if len(selected) == 3:
+            ret.append(mean([v["net"] for v in selected]))
+            precision.append(mean([v["hit"] for v in selected]))
+
+    def ratio(x):
+        return (
+            float(np.mean(x) / np.std(x, ddof=1))
+            if len(x) > 1 and np.std(x, ddof=1) > 1e-12
+            else None
+        )
+
+    watch = bool(
+        max(psi.values()) > 0.25
+        and len(ic) >= 10
+        and mean(ic) < 0
+        and len(ret) >= 10
+        and mean(ret) < 0
+    )
+    return dict(
+        result,
+        state="QUARANTINED" if watch else "SHADOW",
+        psi=psi,
+        rank_ic=mean(ic),
+        icir=ratio(ic),
+        daily_sharpe=ratio(ret),
+        expectancy=mean(ret),
+        complete_baskets=len(ret),
+        precision3=mean(precision),
+        errors=dict(Counter(r["y"]["error"] for r in recent)),
+    )
