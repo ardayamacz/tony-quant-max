@@ -1,0 +1,62 @@
+{
+  "id": "A-01-c69fec329f71",
+  "base": "a63db8a8a392b0a16a3042f3948c412860e576a9",
+  "commit": "55c9128d7802677474061a18ff5aecba4017b8de",
+  "status": "SHADOW / ARAŞTIRMA",
+  "cut": "2026-12-18",
+  "hypothesis": "Aynı adayların farklı sıralanması net farkı iyileştirir.",
+  "criteria": "İki dönemde en az 15 eşleşme ve 5 değişim, pozitif alt güven sınırı ve düzeltilmiş p ≤ 0,05. Üretim için ayrıca bağımsız ileri kanıt ve açık onay.",
+  "result": "Hiçbiri birlikte geçmedi",
+  "results": "race.json",
+  "impact": "Gerçek hesap ve üretim sırası değişmedi",
+  "rollback": "BASE-3 sabit. İlgili deney kodunu geri al, geçmişi koru.",
+  "trace": "c0dcfa967f9eceb381a41b855a38de67923efdc901e8ad733b53d5a87d18d0e3",
+  "repeat": 3,
+  "fit_seconds": {
+    "RIDGE": {
+      "median": 0.006711424999934934,
+      "p95": 0.0071506859999317385,
+      "samples": [
+        0.006711424999934934,
+        0.005668400000104157,
+        0.0071506859999317385
+      ]
+    },
+    "LOGIT": {
+      "median": 0.01020343999994111,
+      "p95": 0.010587989999976344,
+      "samples": [
+        0.010000897999930203,
+        0.010587989999976344,
+        0.01020343999994111
+      ]
+    },
+    "TREES": {
+      "median": 0.19243931799996972,
+      "p95": 0.21944598800007498,
+      "samples": [
+        0.18814049399998112,
+        0.21944598800007498,
+        0.19243931799996972
+      ]
+    },
+    "HIST": {
+      "median": 0.05364970099992661,
+      "p95": 0.08311198100000183,
+      "samples": [
+        0.049201316999983646,
+        0.08311198100000183,
+        0.05364970099992661
+      ]
+    },
+    "LTR": {
+      "median": 0.006250668000006954,
+      "p95": 0.006757573000072625,
+      "samples": [
+        0.005028957000035916,
+        0.006757573000072625,
+        0.006250668000006954
+      ]
+    }
+  }
+}
