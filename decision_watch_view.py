@@ -90,15 +90,10 @@ def show(read, w):
         )
         band = w["band"]
         if band:
-            missed = [x for x in band if not x["trial"] and (x["net"] or 0) > 0]
-            if missed:
-                x = max(missed, key=lambda r: r["net"])
-                st.write(
-                    f"**{symbol(x['symbol'])} · {short(x['day'])}** &nbsp; Eşik %40 olsaydı {x['rank']}. sırada kalacaktı. En düşük göreli yüzdeliği {tr(x['weak']).lower()} faktöründe. Ertesi seans net fiyat değişimi {pct(x['net'])}."
-                )
-                st.caption(
-                    "Bu örnek, deneyin ilk üçü dışında kalıp sonradan en fazla yükselen paydır. Yalnızca hata incelemesi için gösterilir."
-                )
+            st.caption(
+                f"{len(band)} kayıt · Deneyde ilk üçe giren ve giremeyen tüm sınır adayları. "
+                "Aynı pay farklı karar günlerinde ayrı kaydedilir. Bekleyen ve kısıtlı işlemler kendi durumlarıyla gösterilir."
+            )
             st.dataframe(
                 [
                     {
@@ -251,3 +246,6 @@ def show(read, w):
         "xtony-izleme-" + w["day"] + ".json",
         "application/json",
     )
+
+
+UI_VERSION = "9.8.5"

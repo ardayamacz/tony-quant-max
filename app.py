@@ -10,9 +10,17 @@ import streamlit as st
 from market_rules import completed_session, intraday_open
 from ui_kit_v982 import inject_theme, render_kpi_strip
 from ui_kit_xtony import number, pct, short_date
-from terminal_home import candidate_brief, dashboard, header, portfolio_summary, stock_grid, verified_report
+from ui_release import ready
 
 st.set_page_config(page_title="XTONY · Borsa İstanbul", layout="wide")
+UI_VERSION = "9.8.5"
+if not ready(UI_VERSION):
+    st.warning("Ekran güncellemesi sürüyor. Bileşenler eşleşince sayfayı yenileyin.")
+    st.stop()
+
+# Bind the current functions only after the version check on long-lived workers.
+from terminal_home import candidate_brief, dashboard, header, portfolio_summary, stock_grid, verified_report
+
 inject_theme()
 
 ROOT = Path(__file__).resolve().parent / "output" / "xtony"
@@ -1045,7 +1053,7 @@ def main():
     else:
         render_system_section(health, expected)
     st.divider()
-    st.caption("XTONY 9.8.4 · Gecikmeli, resmî olmayan verilerle araştırma amaçlıdır. "
+    st.caption(f"XTONY {UI_VERSION} · Gecikmeli, resmî olmayan verilerle araştırma amaçlıdır. "
                "Yatırım tavsiyesi içermez. Gerçek emir göndermez.")
 
 

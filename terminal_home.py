@@ -38,7 +38,7 @@ def header(expected, health, latest):
         status = "Kontrol bekleniyor"
     mark = _icon("0 0 34 32", '<path fill="#50e4b4" d="M0 2h10l8 11-5 7zM20 10l6-8h8L24 16z"/>'
                  '<path fill="#edf4fa" d="M0 30l10-13 4 6-5 7zM16 21l5-7 13 16H24z"/>')
-    st.html(f"""<div class="qh qh-brand"><div>{mark}XTONY<span>QUANT MAX</span><small class="qh-version">9.8.4</small></div>
+    st.html(f"""<div class="qh qh-brand"><div>{mark}XTONY<span>QUANT MAX</span><small class="qh-version">{UI_VERSION}</small></div>
     <div class="qh-status"><time>{short_date(expected)}</time>
     <span class="{'ok' if ok else 'warn'}">{status}</span></div></div>""")
     return st.radio("Ana menü", list(NAV), format_func=NAV.get, horizontal=True,
@@ -175,6 +175,12 @@ def open_radar(name):
     st.session_state.v982_radar = name
 
 
+def open_records():
+    st.session_state.xt_navigation = "Araştırma"
+    st.session_state.qh_research = "Karar denetimi"
+    st.session_state.feedback_part = "Mutabakat"
+
+
 def dashboard(expected, health, history, latest, read):
     rows = recent(history, read("league.json"), len(history.get("baskets", [])))
     done = [r for r in rows if r["net"] is not None]
@@ -185,12 +191,23 @@ def dashboard(expected, health, history, latest, read):
     frame = index_frame(latest) if valid else None
     if valid:
         st.html(f'<div class="qh qh-hero">{market_card(latest,frame)}{last}</div>')
+        if done:
+            row = done[0]
+            day = short_date(row["execution"], False)
+            with st.expander(f"Arşiv · {day} · Tek seanslık sepet {pct(row['net'])}"):
+                st.html(f'<div class="qh">{result_card(row)}</div>')
+                st.caption("Arşivdeki son tam sepet tüm adaylara eşit ağırlık verir. "
+                           "Karttaki sanal hesap aynı günün özgün defteridir. Üstteki beş seanslık "
+                           "hesap 100.000 TL ile yeniden başlar ve işlem kısıtlarını içerir.")
         warning = alerts(watch)
         if warning:
             st.html(warning)
-        if watch:
-            st.button("Sınır adayları ve işlem kontrolleri", on_click=open_watch,
-                      key="xt_watch_open", width="stretch")
+        with st.container(horizontal=True, gap="small"):
+            if watch:
+                st.button("Sınır adayları ve işlem kontrolleri", on_click=open_watch,
+                          key="xt_watch_open", width="stretch")
+            st.button("Kayıtlar ve mutabakat", on_click=open_records,
+                      key="xt_records_open", width="stretch")
         candidates = latest.get("candidates") or []
         matched = verified_report(health, latest, expected)
         fresh = (health if matched else {}).get("fresh", latest.get("fresh_equities"))
@@ -262,3 +279,6 @@ def portfolio_summary(league, history):
                        "Tüm sepet":pct(x["net"]), "BIST 100":pct(x["benchmark"])}
                       for x in rows], hide_index=True, width="stretch")
     st.button("Lotları ve sonuçları incele", on_click=switch, key="qh_book")
+
+
+UI_VERSION = "9.8.5"

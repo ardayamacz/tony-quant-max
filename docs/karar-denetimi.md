@@ -1,4 +1,4 @@
-# XTONY 9.8.3 · Karar denetimi
+# XTONY 9.8.5 · Karar denetimi
 
 26 Aralık 2026 · [Terminal](https://xtonyy.streamlit.app) · Araştırma → Karar denetimi
 
@@ -91,3 +91,23 @@ python decision_watch.py
 python -m unittest discover -s tests -v
 python ops_xtony.py verify
 ```
+
+## 9.8.5 · Özgün kayıt ile kontrol hesabını birlikte okuma
+
+26 Aralık 2026 · Özet → Kayıtlar ve mutabakat
+
+Streamlit ana dosyası yenilendiğinde önceki ekran modülleri bellekte kalabiliyordu. Bu durum 9.8.4 etiketiyle eski sepet kartının birlikte görünmesine yol açtı. Başlangıç kontrolü üç ekran modülünü uygulama sürümüyle karşılaştırır. Yalnız uyumsuz ekran kodunu yeniden yükler. Eşleşme sağlanamazsa sürüm bilgisiyle tutarsız bir sonuç yayımlamadan kullanıcıyı bilgilendirir. Bu düzeltme finansal veri, hesap formülü, sıralama ve işlem kurallarını değiştirmez.
+
+| Gösterim | Hangi dönemi ve hesabı kapsıyor? | Kayıt |
+|---|---|---|
+| Arşivdeki tek seanslık sepet | 23 Aralık’taki altı adayın 24 Aralık açılışından kapanışına eşit ağırlıklı net fiyat değişimi +%4,88. Aynı gün ilk defterin sanal getirisi +%0,87. | [Sepetler](../output/xtony/history.json) |
+| İlk sanal hesap | 21–25 Aralık’ta 100.246,57 TL’den 101.341,85 TL’ye, +%1,09. | [Emirler ve bakiyeler](../output/xtony/league.json) |
+| Beş seanslık kontrol hesabı | 21–25 Aralık’ta 100.000 TL’den 100.632,80 TL’ye, +%0,63. Toplam gider 143,59 TL. | [Kontrol hesabı](../output/xtony/decision_watch.json) |
+
+İlk defterdeki 24 Aralık DMRGD işlemi +499,32 TL, 25 Aralık işlemi −40,48 TL olarak duruyor. Brüt takas kuralı nedeniyle ikisi de önceden yayımlanan kontrol hesabının dışında. Başlangıç tutarları ve lotlar da farklı olduğu için iki kapanış bakiyesini çıkarmak tek başına kısıtın etkisini vermez. [Gün ve işlem bazında iki kayıt](../output/xtony/audit_dec2026.json) aynı tabloda bulunur. Fiyat ve stop varsayımlarının sınırları yukarıda açıklanmıştır.
+
+Mutabakattaki altı JSON dosyası diskteki baytlarıyla indirilir. Tabloda görünen biçimlendirme, sıralama ya da seçimler bu dosyalara yansımaz. Bunlar proje kayıtlarıdır. Borsadan gelen özgün dosyalar için [bülten kaynağı](../bist_daily.py), karar ve sonuç izleri için [tarihli arşiv](../output/xtony/feedback_v1) kullanılabilir. Sınır adayları tablosu tüm kayıtları, deneyin geçmiş sonuçları tüm dönemleri ve ölçülemeyen günlerin gerekçelerini gösterir.
+
+### Değişiklik ve raporlama ilkesi
+
+Finansal veriye, işlem sonuçlarına veya zaman serisine dönüşüm, filtre ya da kısıt uygulamadan önce kapsamını ve etkisini açıkla ve kullanıcı onayı al. İlk kaydı koru. Onaylı hesapları kaynakları, varsayımları ve farklarıyla ayrı izlenebilir tut. Olumlu ve olumsuz sonuçları birlikte raporla. Paydaları, ölçülememiş kayıtları ve veri eksiklerini göster. Mevcut yayımlanmış hesapları okurken hiçbir kaydı geriye dönük değiştirme.

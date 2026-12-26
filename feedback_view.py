@@ -98,23 +98,6 @@ def result(r, h, d):
 
 def show(read, root, expected):
     st.subheader("Karar denetimi")
-    s = read("feedback.json")
-    if not s:
-        st.info("İlk denetim bekleniyor.")
-        return
-    if s["day"] != expected or read("feedback_error.json") or s["issues"]:
-        st.warning("Son denetimde eksik veya eski kanıt var. Kesim günü " + s["day"])
-    try:
-        rows = details(str(root / "feedback_v1"), s["day"], s["seen"])
-    except Exception:
-        st.error("Karar ve sonuç kayıtları eşleşmedi. Hesap durduruldu.")
-        return
-    if len({r["day"] for r in rows}) != len(s["days"]) or not rows:
-        st.error("Eksik karar kaydı")
-        return
-    st.caption(
-        f"{min(s['days'])} – {s['day']} · Kapanışta ilk üç · Ertesi açılış · Her yönde binde bir maliyet"
-    )
     options = [
         "Ana seçimler",
         "Diğer adaylar",
@@ -128,10 +111,13 @@ def show(read, root, expected):
     from decision_watch_view import show as show_watch, verified
     from ui_kit_xtony import number
 
-    if section == "Sınır adayları":
-        show_watch(read, verified(read, expected))
-        return
     if section == "Mutabakat":
+        st.caption(
+            "Her beş seanslık dönem 100.000 TL ile başlar. İşlem başına risk sınırı %0,5, "
+            "pay ağırlığı en çok %10, hacim sınırı önceki medyanın %1’i. Tam lot ve iki yönde "
+            "binde bir gider uygulanır. Stop iki ATR uzaklıktadır. Brüt takas ve tek fiyatta "
+            "gün içi işlem varsayılmaz. Açılış ve stop fiyatından gerçekleşme garanti edilemez."
+        )
         w = verified(read, expected)
         if w and w["cash"]["status"] == "PROXY":
             v = w["cash"]
@@ -152,11 +138,46 @@ def show(read, root, expected):
                 hide_index=True,
                 width="stretch",
             )
+            if v["excluded"]:
+                st.write("**İlk defterde yer alan ve kontrol hesabına girmeyen işlemler**")
+                st.dataframe(
+                    [
+                        {
+                            "Seans": x["day"],
+                            "Hisse": x["symbol"],
+                            "İlk sonuç (TL)": x["original"],
+                            "Gerekçe": tr(x["reason"]),
+                        }
+                        for x in v["excluded"]
+                    ],
+                    hide_index=True,
+                    width="stretch",
+                )
         else:
             st.warning("Son beş seansın mutabakatı tamamlanmadı.")
         st.divider()
-        st.caption("Sabit tarihli ilk denetim")
         historical_check(read, number)
+        original_files(root)
+        return
+    s = read("feedback.json")
+    if not s:
+        st.info("İlk denetim bekleniyor.")
+        return
+    if s["day"] != expected or read("feedback_error.json") or s["issues"]:
+        st.warning("Son denetimde eksik veya eski kanıt var. Kesim günü " + s["day"])
+    try:
+        rows = details(str(root / "feedback_v1"), s["day"], s["seen"])
+    except Exception:
+        st.error("Karar ve sonuç kayıtları eşleşmedi. Hesap durduruldu.")
+        return
+    if len({r["day"] for r in rows}) != len(s["days"]) or not rows:
+        st.error("Eksik karar kaydı")
+        return
+    st.caption(
+        f"{min(s['days'])} – {s['day']} · Kapanışta ilk üç · Ertesi açılış · Her yönde binde bir maliyet"
+    )
+    if section == "Sınır adayları":
+        show_watch(read, verified(read, expected))
         return
     h = st.selectbox(
         "Ölçüm ufku", list(HORIZONS), format_func=lambda n: f"{n} seans", key="feedback_h"
@@ -167,6 +188,7 @@ def show(read, root, expected):
     b.metric("Diğer sıralılar", pct(m["others"]["net"]))
     c.metric("Ölçülen ana seçim", f"{m['base']['valid']} / {m['base']['total']}")
     st.caption(
+        f"Diğer sıralılarda {m['others']['valid']} / {m['others']['total']} gözlem ölçüldü. "
         "Geçerli hisse gözlemlerinin basit ortalaması. Nakit, stop ve lot içeren sanal hesap ayrı izlenir. Günlük bülten emir sırasını kanıtlamaz."
     )
     if section in options[:2]:
@@ -326,12 +348,56 @@ def historical_check(read, number):
     a = read("audit_dec2026.json")
     if a:
         st.write("21–25 Aralık 2026 · Sanal hesap mutabakatı")
-        st.metric("100.000 TL ile yeniden hesaplanan bakiye", number(a["balance"]) + " TL")
+        left, right = st.columns(2)
+        left.metric(
+            "Özgün sanal hesap",
+            number(a["daily"][-1]["Kayıtlı bakiye"]) + " TL" if a.get("daily") else "—",
+            pct(a["legacy"]),
+        )
+        right.metric("100.000 TL ile kontrol hesabı", number(a["balance"]) + " TL")
         st.caption(
-            "İlk gün 18 Aralık listesinden gelir. 25 Aralık listesi 28 Aralık açılışını bekler. İki DMRGD işlemi brüt takas nedeniyle çıkarıldı. Orijinal defter korundu."
+            "İlk defter 18 Aralık kapanışındaki 100.246,57 TL ile başlar. "
+            "Kontrol hesabı 100.000 TL ile başlar ve lotları yeniden hesaplar. "
+            "Günlük fark sütunu kontrol hesabının o seanstaki kazanç veya kaybını gösterir."
+        )
+        st.caption(
+            "21 Aralık işlemleri 18 Aralık listesine dayanır. 25 Aralık listesinin hedef seansı 28 Aralık. Brüt takas nedeniyle kontrol hesabına girmeyen iki DMRGD işlemi özgün defterde duruyor."
         )
         st.dataframe(a["daily"], width="stretch", hide_index=True)
         st.dataframe(a["orders"], width="stretch", hide_index=True)
         st.caption(
             "Stop fiyatı günlük en düşük değere göre varsayıldı. Açılış ve kapanışta emir gerçekleşmesi garanti edilemez."
         )
+
+
+
+def original_files(root):
+    """Pass committed public JSON files through verbatim, independent of page selections."""
+    st.write("**Kaynak dosyaları**")
+    st.caption("Dosyalar tüm kayıtları ve özgün hassasiyeti korur. Ekrandaki yuvarlama ve seçimler dosyaları etkilemez.")
+    files = (
+        ("league.json", "Sanal hesaplar ve emirler"),
+        ("history.json", "Sepet geçmişi"),
+        ("audit_dec2026.json", "Aralık mutabakatı"),
+        ("feedback.json", "Karar özeti"),
+        ("decision_watch.json", "İzleme ve kontrol hesabı"),
+        ("boundary_history.json", "Geçmiş deney"),
+    )
+    with st.container(horizontal=True, gap="small"):
+        for filename, title in files:
+            try:
+                data = (Path(root) / filename).read_bytes()
+            except OSError:
+                st.warning(f"{filename} kaynağına ulaşılamadı.")
+                continue
+            st.download_button(
+                title, data, file_name=filename, mime="application/json",
+                key="source_" + filename, on_click="ignore",
+            )
+    st.markdown(
+        "[Tüm karar, piyasa ve sonuç kayıtları](https://github.com/ardayamacz/tony-quant-max/tree/main/output/xtony/feedback_v1)"
+        " · [Hesap yöntemi](https://github.com/ardayamacz/tony-quant-max/blob/main/docs/karar-denetimi.md)"
+    )
+
+
+UI_VERSION = "9.8.5"
