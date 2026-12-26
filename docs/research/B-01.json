@@ -1,0 +1,1005 @@
+{
+  "id": "B-01",
+  "baseline": "a63db8a8a392b0a16a3042f3948c412860e576a9",
+  "commit": "60db796a9d67eec6075b26e6c66a48fdccd15eb3",
+  "hypothesis": "Bağımsız yerel veri desteği ve aynı mum yüküyle daha hızlı çizim",
+  "cutoff": "2026-12-25",
+  "accept": "Endeks doğrulaması ve bağımsız kapsam artışı veya eşdeğer arayüzde en az %25 hız",
+  "result": "SHADOW / ARAŞTIRMA",
+  "finance": "ÖLÇÜLMEDİ",
+  "risk": "Sağlayıcı ortak, eşdeğer gösterge ve erişilebilirlik testi eksik",
+  "rollback": "Üretim değişmedi, iki araştırma betiğini kaldır",
+  "openbb": {
+    "THYAO.IS": {
+      "accepted": true,
+      "resolved": "THYAO.IS",
+      "warnings": [],
+      "n": 2270,
+      "ms": [
+        42.431439000012006,
+        42.19947799998636,
+        39.278222999996615
+      ],
+      "median": 42.19947799998636,
+      "p95": 42.431439000012006
+    },
+    "XU100.IS": {
+      "accepted": false,
+      "resolved": "",
+      "warnings": [
+        "Symbol Error: xu100.is is not a supported index."
+      ]
+    },
+    "XUSIN.IS": {
+      "accepted": false,
+      "resolved": "",
+      "warnings": [
+        "Symbol Error: xusin.is is not a supported index."
+      ]
+    }
+  },
+  "chart": {
+    "origin": "market.sqlite, first 10001 rows in day,symbol order, ordinal key only, no financial series",
+    "input_digest": "4cee13acb52e70bade55a203845279e2ce8fad4cde2272941e02a3e12f71eb4f",
+    "libraries": {
+      "Plotly": {
+        "raw": 4851164,
+        "gzip": 1463970,
+        "sha256": "8ef4c6ab1369f0019611cbcd2d5b8aafef23e5d19ef58c39d4b4249831fe2180",
+        "runs": [
+          {
+            "width": 1200,
+            "size": 250,
+            "samples": [
+              {
+                "initial": 583.6000000000058,
+                "redraw": 27.79999999998836,
+                "bundle_eval": 514.2000000000116,
+                "drawn": 3,
+                "overflow": false
+              },
+              {
+                "initial": 564.3999999999942,
+                "redraw": 35.5,
+                "bundle_eval": 515.3999999999942,
+                "drawn": 3,
+                "overflow": false
+              },
+              {
+                "initial": 483.20000000001164,
+                "redraw": 25.89999999999418,
+                "bundle_eval": 430.30000000001746,
+                "drawn": 3,
+                "overflow": false
+              }
+            ],
+            "initial": {
+              "median": 564.3999999999942,
+              "p95": 583.6000000000058
+            },
+            "redraw": {
+              "median": 27.79999999998836,
+              "p95": 35.5
+            },
+            "bundle_eval": {
+              "median": 514.2000000000116,
+              "p95": 515.3999999999942
+            }
+          },
+          {
+            "width": 1200,
+            "size": 1000,
+            "samples": [
+              {
+                "initial": 470.8999999999942,
+                "redraw": 34.39999999999418,
+                "bundle_eval": 406.3999999999942,
+                "drawn": 3,
+                "overflow": false
+              },
+              {
+                "initial": 518.5,
+                "redraw": 37,
+                "bundle_eval": 441.3999999999942,
+                "drawn": 3,
+                "overflow": false
+              },
+              {
+                "initial": 498.0999999999767,
+                "redraw": 32,
+                "bundle_eval": 430.29999999998836,
+                "drawn": 3,
+                "overflow": false
+              }
+            ],
+            "initial": {
+              "median": 498.0999999999767,
+              "p95": 518.5
+            },
+            "redraw": {
+              "median": 34.39999999999418,
+              "p95": 37
+            },
+            "bundle_eval": {
+              "median": 430.29999999998836,
+              "p95": 441.3999999999942
+            }
+          },
+          {
+            "width": 1200,
+            "size": 5000,
+            "samples": [
+              {
+                "initial": 620.2999999999884,
+                "redraw": 117.30000000001746,
+                "bundle_eval": 465.29999999998836,
+                "drawn": 3,
+                "overflow": false
+              },
+              {
+                "initial": 605.3999999999942,
+                "redraw": 99.30000000001746,
+                "bundle_eval": 439.3999999999942,
+                "drawn": 3,
+                "overflow": false
+              },
+              {
+                "initial": 620.2000000000116,
+                "redraw": 101.79999999998836,
+                "bundle_eval": 454.6000000000058,
+                "drawn": 3,
+                "overflow": false
+              }
+            ],
+            "initial": {
+              "median": 620.2000000000116,
+              "p95": 620.2999999999884
+            },
+            "redraw": {
+              "median": 101.79999999998836,
+              "p95": 117.30000000001746
+            },
+            "bundle_eval": {
+              "median": 454.6000000000058,
+              "p95": 465.29999999998836
+            }
+          },
+          {
+            "width": 1200,
+            "size": 10000,
+            "samples": [
+              {
+                "initial": 782.8999999999942,
+                "redraw": 203,
+                "bundle_eval": 519.7000000000116,
+                "drawn": 3,
+                "overflow": false
+              },
+              {
+                "initial": 683.5999999999767,
+                "redraw": 170,
+                "bundle_eval": 432.3999999999942,
+                "drawn": 3,
+                "overflow": false
+              },
+              {
+                "initial": 648.2000000000116,
+                "redraw": 183,
+                "bundle_eval": 405.1000000000058,
+                "drawn": 3,
+                "overflow": false
+              }
+            ],
+            "initial": {
+              "median": 683.5999999999767,
+              "p95": 782.8999999999942
+            },
+            "redraw": {
+              "median": 183,
+              "p95": 203
+            },
+            "bundle_eval": {
+              "median": 432.3999999999942,
+              "p95": 519.7000000000116
+            }
+          },
+          {
+            "width": 390,
+            "size": 250,
+            "samples": [
+              {
+                "initial": 485,
+                "redraw": 34.39999999999418,
+                "bundle_eval": 443.69999999998254,
+                "drawn": 3,
+                "overflow": false
+              },
+              {
+                "initial": 532.7999999999884,
+                "redraw": 28.60000000000582,
+                "bundle_eval": 477.5999999999767,
+                "drawn": 3,
+                "overflow": false
+              },
+              {
+                "initial": 506.4000000000233,
+                "redraw": 23.199999999982538,
+                "bundle_eval": 454.4000000000233,
+                "drawn": 3,
+                "overflow": false
+              }
+            ],
+            "initial": {
+              "median": 506.4000000000233,
+              "p95": 532.7999999999884
+            },
+            "redraw": {
+              "median": 28.60000000000582,
+              "p95": 34.39999999999418
+            },
+            "bundle_eval": {
+              "median": 454.4000000000233,
+              "p95": 477.5999999999767
+            }
+          },
+          {
+            "width": 390,
+            "size": 1000,
+            "samples": [
+              {
+                "initial": 499.29999999998836,
+                "redraw": 29.60000000000582,
+                "bundle_eval": 427.69999999998254,
+                "drawn": 3,
+                "overflow": false
+              },
+              {
+                "initial": 474.6000000000058,
+                "redraw": 42.79999999998836,
+                "bundle_eval": 404.20000000001164,
+                "drawn": 3,
+                "overflow": false
+              },
+              {
+                "initial": 466.70000000001164,
+                "redraw": 37.89999999999418,
+                "bundle_eval": 401.5,
+                "drawn": 3,
+                "overflow": false
+              }
+            ],
+            "initial": {
+              "median": 474.6000000000058,
+              "p95": 499.29999999998836
+            },
+            "redraw": {
+              "median": 37.89999999999418,
+              "p95": 42.79999999998836
+            },
+            "bundle_eval": {
+              "median": 404.20000000001164,
+              "p95": 427.69999999998254
+            }
+          },
+          {
+            "width": 390,
+            "size": 5000,
+            "samples": [
+              {
+                "initial": 531.2999999999884,
+                "redraw": 106.30000000001746,
+                "bundle_eval": 396.1000000000058,
+                "drawn": 3,
+                "overflow": false
+              },
+              {
+                "initial": 564.4000000000233,
+                "redraw": 111.89999999999418,
+                "bundle_eval": 415.70000000001164,
+                "drawn": 3,
+                "overflow": false
+              },
+              {
+                "initial": 583.3999999999942,
+                "redraw": 103.69999999998254,
+                "bundle_eval": 448.5999999999767,
+                "drawn": 3,
+                "overflow": false
+              }
+            ],
+            "initial": {
+              "median": 564.4000000000233,
+              "p95": 583.3999999999942
+            },
+            "redraw": {
+              "median": 106.30000000001746,
+              "p95": 111.89999999999418
+            },
+            "bundle_eval": {
+              "median": 415.70000000001164,
+              "p95": 448.5999999999767
+            }
+          },
+          {
+            "width": 390,
+            "size": 10000,
+            "samples": [
+              {
+                "initial": 621.1000000000058,
+                "redraw": 172.59999999997672,
+                "bundle_eval": 389.1000000000058,
+                "drawn": 3,
+                "overflow": false
+              },
+              {
+                "initial": 637.6999999999825,
+                "redraw": 166.10000000000582,
+                "bundle_eval": 390.5,
+                "drawn": 3,
+                "overflow": false
+              },
+              {
+                "initial": 644,
+                "redraw": 175.69999999998254,
+                "bundle_eval": 389.19999999998254,
+                "drawn": 3,
+                "overflow": false
+              }
+            ],
+            "initial": {
+              "median": 637.6999999999825,
+              "p95": 644
+            },
+            "redraw": {
+              "median": 172.59999999997672,
+              "p95": 175.69999999998254
+            },
+            "bundle_eval": {
+              "median": 389.19999999998254,
+              "p95": 390.5
+            }
+          }
+        ]
+      },
+      "Lightweight": {
+        "raw": 182311,
+        "gzip": 56499,
+        "sha256": "e6bd6516d9ab9cb897c0d6438e3fe1126f2fdce07e68c23836e84d527de81f52",
+        "runs": [
+          {
+            "width": 1200,
+            "size": 250,
+            "samples": [
+              {
+                "initial": 60,
+                "redraw": 19.60000000000582,
+                "bundle_eval": 6.100000000005821,
+                "drawn": 8,
+                "overflow": false
+              },
+              {
+                "initial": 43,
+                "redraw": 16.79999999998836,
+                "bundle_eval": 5.899999999994179,
+                "drawn": 8,
+                "overflow": false
+              },
+              {
+                "initial": 46.60000000000582,
+                "redraw": 18.79999999998836,
+                "bundle_eval": 6.100000000005821,
+                "drawn": 8,
+                "overflow": false
+              }
+            ],
+            "initial": {
+              "median": 46.60000000000582,
+              "p95": 60
+            },
+            "redraw": {
+              "median": 18.79999999998836,
+              "p95": 19.60000000000582
+            },
+            "bundle_eval": {
+              "median": 6.100000000005821,
+              "p95": 6.100000000005821
+            }
+          },
+          {
+            "width": 1200,
+            "size": 1000,
+            "samples": [
+              {
+                "initial": 45.60000000000582,
+                "redraw": 27.79999999998836,
+                "bundle_eval": 5.600000000005821,
+                "drawn": 8,
+                "overflow": false
+              },
+              {
+                "initial": 53.5,
+                "redraw": 16.79999999998836,
+                "bundle_eval": 5.899999999994179,
+                "drawn": 8,
+                "overflow": false
+              },
+              {
+                "initial": 59.59999999997672,
+                "redraw": 30.800000000017462,
+                "bundle_eval": 7.5,
+                "drawn": 8,
+                "overflow": false
+              }
+            ],
+            "initial": {
+              "median": 53.5,
+              "p95": 59.59999999997672
+            },
+            "redraw": {
+              "median": 27.79999999998836,
+              "p95": 30.800000000017462
+            },
+            "bundle_eval": {
+              "median": 5.899999999994179,
+              "p95": 7.5
+            }
+          },
+          {
+            "width": 1200,
+            "size": 5000,
+            "samples": [
+              {
+                "initial": 63.5,
+                "redraw": 31.39999999999418,
+                "bundle_eval": 5.699999999982538,
+                "drawn": 8,
+                "overflow": false
+              },
+              {
+                "initial": 64.70000000001164,
+                "redraw": 26.5,
+                "bundle_eval": 5.600000000005821,
+                "drawn": 8,
+                "overflow": false
+              },
+              {
+                "initial": 79.09999999997672,
+                "redraw": 17.800000000017462,
+                "bundle_eval": 5.699999999982538,
+                "drawn": 8,
+                "overflow": false
+              }
+            ],
+            "initial": {
+              "median": 64.70000000001164,
+              "p95": 79.09999999997672
+            },
+            "redraw": {
+              "median": 26.5,
+              "p95": 31.39999999999418
+            },
+            "bundle_eval": {
+              "median": 5.699999999982538,
+              "p95": 5.699999999982538
+            }
+          },
+          {
+            "width": 1200,
+            "size": 10000,
+            "samples": [
+              {
+                "initial": 85.5,
+                "redraw": 30.60000000000582,
+                "bundle_eval": 6.699999999982538,
+                "drawn": 8,
+                "overflow": false
+              },
+              {
+                "initial": 82.90000000002328,
+                "redraw": 19.79999999998836,
+                "bundle_eval": 6,
+                "drawn": 8,
+                "overflow": false
+              },
+              {
+                "initial": 91.39999999999418,
+                "redraw": 30.89999999999418,
+                "bundle_eval": 7.199999999982538,
+                "drawn": 8,
+                "overflow": false
+              }
+            ],
+            "initial": {
+              "median": 85.5,
+              "p95": 91.39999999999418
+            },
+            "redraw": {
+              "median": 30.60000000000582,
+              "p95": 30.89999999999418
+            },
+            "bundle_eval": {
+              "median": 6.699999999982538,
+              "p95": 7.199999999982538
+            }
+          },
+          {
+            "width": 390,
+            "size": 250,
+            "samples": [
+              {
+                "initial": 62.70000000001164,
+                "redraw": 21.199999999982538,
+                "bundle_eval": 8.5,
+                "drawn": 8,
+                "overflow": false
+              },
+              {
+                "initial": 70.30000000001746,
+                "redraw": 22,
+                "bundle_eval": 7.7000000000116415,
+                "drawn": 8,
+                "overflow": false
+              },
+              {
+                "initial": 57.30000000001746,
+                "redraw": 30.89999999999418,
+                "bundle_eval": 6.899999999994179,
+                "drawn": 8,
+                "overflow": false
+              }
+            ],
+            "initial": {
+              "median": 62.70000000001164,
+              "p95": 70.30000000001746
+            },
+            "redraw": {
+              "median": 22,
+              "p95": 30.89999999999418
+            },
+            "bundle_eval": {
+              "median": 7.7000000000116415,
+              "p95": 8.5
+            }
+          },
+          {
+            "width": 390,
+            "size": 1000,
+            "samples": [
+              {
+                "initial": 64.5,
+                "redraw": 18.60000000000582,
+                "bundle_eval": 8.700000000011642,
+                "drawn": 8,
+                "overflow": false
+              },
+              {
+                "initial": 55,
+                "redraw": 18.400000000023283,
+                "bundle_eval": 7.800000000017462,
+                "drawn": 8,
+                "overflow": false
+              },
+              {
+                "initial": 48,
+                "redraw": 18.5,
+                "bundle_eval": 6.7000000000116415,
+                "drawn": 8,
+                "overflow": false
+              }
+            ],
+            "initial": {
+              "median": 55,
+              "p95": 64.5
+            },
+            "redraw": {
+              "median": 18.5,
+              "p95": 18.60000000000582
+            },
+            "bundle_eval": {
+              "median": 7.800000000017462,
+              "p95": 8.700000000011642
+            }
+          },
+          {
+            "width": 390,
+            "size": 5000,
+            "samples": [
+              {
+                "initial": 65.89999999999418,
+                "redraw": 17.10000000000582,
+                "bundle_eval": 6.7000000000116415,
+                "drawn": 8,
+                "overflow": false
+              },
+              {
+                "initial": 99.60000000000582,
+                "redraw": 24,
+                "bundle_eval": 6.2999999999883585,
+                "drawn": 8,
+                "overflow": false
+              },
+              {
+                "initial": 78.39999999999418,
+                "redraw": 28.79999999998836,
+                "bundle_eval": 9,
+                "drawn": 8,
+                "overflow": false
+              }
+            ],
+            "initial": {
+              "median": 78.39999999999418,
+              "p95": 99.60000000000582
+            },
+            "redraw": {
+              "median": 24,
+              "p95": 28.79999999998836
+            },
+            "bundle_eval": {
+              "median": 6.7000000000116415,
+              "p95": 9
+            }
+          },
+          {
+            "width": 390,
+            "size": 10000,
+            "samples": [
+              {
+                "initial": 76.20000000001164,
+                "redraw": 23.5,
+                "bundle_eval": 5.600000000005821,
+                "drawn": 8,
+                "overflow": false
+              },
+              {
+                "initial": 71.5,
+                "redraw": 30.20000000001164,
+                "bundle_eval": 5.899999999994179,
+                "drawn": 8,
+                "overflow": false
+              },
+              {
+                "initial": 79.70000000001164,
+                "redraw": 31.199999999982538,
+                "bundle_eval": 6.100000000005821,
+                "drawn": 8,
+                "overflow": false
+              }
+            ],
+            "initial": {
+              "median": 76.20000000001164,
+              "p95": 79.70000000001164
+            },
+            "redraw": {
+              "median": 30.20000000001164,
+              "p95": 31.199999999982538
+            },
+            "bundle_eval": {
+              "median": 5.899999999994179,
+              "p95": 6.100000000005821
+            }
+          }
+        ]
+      },
+      "KLineChart": {
+        "raw": 205462,
+        "gzip": 51866,
+        "sha256": "a8c3ba3a681e8a5a09eff69dd7727efdac7e50ccb0e8e025230c5fbadf8c0147",
+        "runs": [
+          {
+            "width": 1200,
+            "size": 250,
+            "samples": [
+              {
+                "initial": 44.29999999998836,
+                "redraw": 22.5,
+                "bundle_eval": 6.100000000005821,
+                "drawn": 6,
+                "overflow": false
+              },
+              {
+                "initial": 49.79999999998836,
+                "redraw": 17.800000000017462,
+                "bundle_eval": 11.700000000011642,
+                "drawn": 6,
+                "overflow": false
+              },
+              {
+                "initial": 47.60000000000582,
+                "redraw": 20.60000000000582,
+                "bundle_eval": 5.800000000017462,
+                "drawn": 6,
+                "overflow": false
+              }
+            ],
+            "initial": {
+              "median": 47.60000000000582,
+              "p95": 49.79999999998836
+            },
+            "redraw": {
+              "median": 20.60000000000582,
+              "p95": 22.5
+            },
+            "bundle_eval": {
+              "median": 6.100000000005821,
+              "p95": 11.700000000011642
+            }
+          },
+          {
+            "width": 1200,
+            "size": 1000,
+            "samples": [
+              {
+                "initial": 55.69999999998254,
+                "redraw": 24,
+                "bundle_eval": 6.100000000005821,
+                "drawn": 6,
+                "overflow": false
+              },
+              {
+                "initial": 41.10000000000582,
+                "redraw": 28.29999999998836,
+                "bundle_eval": 5.5,
+                "drawn": 6,
+                "overflow": false
+              },
+              {
+                "initial": 43.89999999999418,
+                "redraw": 18.300000000017462,
+                "bundle_eval": 5.899999999994179,
+                "drawn": 6,
+                "overflow": false
+              }
+            ],
+            "initial": {
+              "median": 43.89999999999418,
+              "p95": 55.69999999998254
+            },
+            "redraw": {
+              "median": 24,
+              "p95": 28.29999999998836
+            },
+            "bundle_eval": {
+              "median": 5.899999999994179,
+              "p95": 6.100000000005821
+            }
+          },
+          {
+            "width": 1200,
+            "size": 5000,
+            "samples": [
+              {
+                "initial": 44.10000000000582,
+                "redraw": 24,
+                "bundle_eval": 5.899999999994179,
+                "drawn": 6,
+                "overflow": false
+              },
+              {
+                "initial": 46.40000000002328,
+                "redraw": 32.39999999999418,
+                "bundle_eval": 6.900000000023283,
+                "drawn": 6,
+                "overflow": false
+              },
+              {
+                "initial": 65.5,
+                "redraw": 22.10000000000582,
+                "bundle_eval": 5.2000000000116415,
+                "drawn": 6,
+                "overflow": false
+              }
+            ],
+            "initial": {
+              "median": 46.40000000002328,
+              "p95": 65.5
+            },
+            "redraw": {
+              "median": 24,
+              "p95": 32.39999999999418
+            },
+            "bundle_eval": {
+              "median": 5.899999999994179,
+              "p95": 6.900000000023283
+            }
+          },
+          {
+            "width": 1200,
+            "size": 10000,
+            "samples": [
+              {
+                "initial": 43.39999999999418,
+                "redraw": 32.20000000001164,
+                "bundle_eval": 5.399999999994179,
+                "drawn": 6,
+                "overflow": false
+              },
+              {
+                "initial": 44.30000000001746,
+                "redraw": 30,
+                "bundle_eval": 5.2000000000116415,
+                "drawn": 6,
+                "overflow": false
+              },
+              {
+                "initial": 54.80000000001746,
+                "redraw": 30.39999999999418,
+                "bundle_eval": 6.100000000005821,
+                "drawn": 6,
+                "overflow": false
+              }
+            ],
+            "initial": {
+              "median": 44.30000000001746,
+              "p95": 54.80000000001746
+            },
+            "redraw": {
+              "median": 30.39999999999418,
+              "p95": 32.20000000001164
+            },
+            "bundle_eval": {
+              "median": 5.399999999994179,
+              "p95": 6.100000000005821
+            }
+          },
+          {
+            "width": 390,
+            "size": 250,
+            "samples": [
+              {
+                "initial": 39.20000000001164,
+                "redraw": 24.29999999998836,
+                "bundle_eval": 6.800000000017462,
+                "drawn": 6,
+                "overflow": false
+              },
+              {
+                "initial": 39.39999999999418,
+                "redraw": 31.300000000017462,
+                "bundle_eval": 6.7999999999883585,
+                "drawn": 6,
+                "overflow": false
+              },
+              {
+                "initial": 36.10000000000582,
+                "redraw": 30.5,
+                "bundle_eval": 5.7000000000116415,
+                "drawn": 6,
+                "overflow": false
+              }
+            ],
+            "initial": {
+              "median": 39.20000000001164,
+              "p95": 39.39999999999418
+            },
+            "redraw": {
+              "median": 30.5,
+              "p95": 31.300000000017462
+            },
+            "bundle_eval": {
+              "median": 6.7999999999883585,
+              "p95": 6.800000000017462
+            }
+          },
+          {
+            "width": 390,
+            "size": 1000,
+            "samples": [
+              {
+                "initial": 36,
+                "redraw": 27.10000000000582,
+                "bundle_eval": 5.5,
+                "drawn": 6,
+                "overflow": false
+              },
+              {
+                "initial": 36.80000000001746,
+                "redraw": 28.60000000000582,
+                "bundle_eval": 5.600000000005821,
+                "drawn": 6,
+                "overflow": false
+              },
+              {
+                "initial": 36.10000000000582,
+                "redraw": 27.70000000001164,
+                "bundle_eval": 5.7000000000116415,
+                "drawn": 6,
+                "overflow": false
+              }
+            ],
+            "initial": {
+              "median": 36.10000000000582,
+              "p95": 36.80000000001746
+            },
+            "redraw": {
+              "median": 27.70000000001164,
+              "p95": 28.60000000000582
+            },
+            "bundle_eval": {
+              "median": 5.600000000005821,
+              "p95": 5.7000000000116415
+            }
+          },
+          {
+            "width": 390,
+            "size": 5000,
+            "samples": [
+              {
+                "initial": 42.5,
+                "redraw": 22.5,
+                "bundle_eval": 5.600000000005821,
+                "drawn": 6,
+                "overflow": false
+              },
+              {
+                "initial": 53.60000000000582,
+                "redraw": 25.39999999999418,
+                "bundle_eval": 8.300000000017462,
+                "drawn": 6,
+                "overflow": false
+              },
+              {
+                "initial": 39.29999999998836,
+                "redraw": 22.20000000001164,
+                "bundle_eval": 5.699999999982538,
+                "drawn": 6,
+                "overflow": false
+              }
+            ],
+            "initial": {
+              "median": 42.5,
+              "p95": 53.60000000000582
+            },
+            "redraw": {
+              "median": 22.5,
+              "p95": 25.39999999999418
+            },
+            "bundle_eval": {
+              "median": 5.699999999982538,
+              "p95": 8.300000000017462
+            }
+          },
+          {
+            "width": 390,
+            "size": 10000,
+            "samples": [
+              {
+                "initial": 50.59999999997672,
+                "redraw": 19.20000000001164,
+                "bundle_eval": 5.5,
+                "drawn": 6,
+                "overflow": false
+              },
+              {
+                "initial": 39.90000000002328,
+                "redraw": 26.5,
+                "bundle_eval": 5.300000000017462,
+                "drawn": 6,
+                "overflow": false
+              },
+              {
+                "initial": 48.5,
+                "redraw": 23.5,
+                "bundle_eval": 5.400000000023283,
+                "drawn": 6,
+                "overflow": false
+              }
+            ],
+            "initial": {
+              "median": 48.5,
+              "p95": 50.59999999997672
+            },
+            "redraw": {
+              "median": 23.5,
+              "p95": 26.5
+            },
+            "bundle_eval": {
+              "median": 5.400000000023283,
+              "p95": 5.5
+            }
+          }
+        ]
+      }
+    },
+    "chromium": "158.0.8127.0"
+  }
+}
