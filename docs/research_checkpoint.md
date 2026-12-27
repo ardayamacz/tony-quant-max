@@ -29,3 +29,15 @@ Faz A arşivi `479a08777960cf613f989172a456e79c182dbac1`, GitHub testi 519936188
 B arşivi `8eba11874fd43cfedffd5b2f609c7b26c7f42850`. Kod `b8d66fb7bc424053cb33f932968b25da689819ce`. [Deneyler ve yöntem](research/regime.md). 230 yerel test geçti. İlk çalışmada test içe aktarımı ve sabit dağılımda PSI sınırı hatası bulundu, ikisi de düzeltildi. Üç tekrarda sonuç özeti aynı. `python strategy_lab.py THB_DIZINI b8d66fb7bc424053cb33f932968b25da689819ce BOS_DIZIN` için A-01 bültenlerine ek olarak TLREFORANI_D.zip gerekir. 25 Aralık sürümündeki latest.json ve market.sqlite gerekir.
 
 20 test gününde tek kural rejimi, 14 BASE eşleşmesi. Portföy rotasyonunun net farkı +0,002 yüzde puan. Kırılımda önceki kapanış teyidinden sonra açılış koşulu kullanıldı. Tarihsel rapor ayrı tutuldu. Eşit ağırlıklı tüm likit evren için tam gerçekleşme günü yok. Ek makro veri, sektör, alternatif gölge hesaplar, çok dönemli istatistik ve kayma ölçümü açık. Sırada Faz D arayüz ve yayın.
+
+## Faz D · 27 Aralık 2026 · UYGULANDI & DOĞRULANDI
+
+C arşivi `0b25cbe103984177416e1d145f25b1875e37c61f`. Arayüz ve testler `bd1965f65a6b5e180d05b5a6483374140da8ab80` ile main dalında. [D-01 ölçüm kaydı](research/D-01.json). Başlangıçla aynı 116 dosya, 25 baz özeti ve kontrol hesabı eşleşti. 234 yerel test geçti. Derleme, arşiv doğrulaması ve terminal üretimi başarılı. Sağlık PARTIAL. Python bağımlılık listesi değişmedi. 360, 390 ve 1.280 piksel genişlikte ana sayfa, öğrenme ekranı ve teknik grafikte dokuz yerel kontrol geçti.
+
+- Son yedi süreçte medyan ilk açılış 439 ms, yeniden açılış 60 ms, ilk teknik grafik 954 ms, tekrar çizim 41 ms. İlk grafik ve işlemci süresi arttı. Büyük arşiv ekranlarının yüklenmesi ertelendi. Yeni denemeler üretim seçimini değiştirmez.
+- [Beş seansın kıstası](../output/xtony/research_v1/offline/reference-2026-12-25.json) önceki seansta yayımlanan TLREF yıllık oranının seans saatlerine bölünmesi ile hesaplanan yaklaşık değer ve aynı beş günün BIST 100 açılış-kapanış bileşiğidir. Gelecek tarihte yeni TLREF kaydı gelmeden oran taşınmaz. Eksik değerde çizgi görünür.
+- Sırada GitHub CI, tek canlı ekran kontrolü ve kanıtların [sonuç raporuna](research/final.md) eklenmesi var. Açık işler gerçek ileri eşleşmeler, ilk grafik maliyeti ve eksik veri izleme.
+
+### Yayın doğrulaması · UYGULANDI & DOĞRULANDI
+
+27 Aralık 2026 tarihinde [52071866115](https://github.com/ardayamacz/tony-quant-max/actions/runs/52071866115) başarıyla tamamlandı. Canlı uygulama 9.9.0 gösterdi. Tek oturumda altı aday, 25 Aralık tek fiyat uyarısı, 277 günlük teknik grafik, öğrenme günlüğü ve 14 model karşılaştırması doğrulandı. Günlükte 2.875 karar, 5.175 tamamlanan karar-ufuk ve 4/102 olgun gün vardı. [Sonuç, sınırlamalar ve sonraki adımlar](research/final.md). P0 olarak sonraki seansın tam iş akışı ve sonraki sonuç paketi bekleniyor. Sunucu logu, ilk yeni seans ve zorunlu yeniden başlatma testi doğrulanmadı.
