@@ -218,3 +218,154 @@ def rd_test_features():
     from feedback_store import FEATURES
 
     return FEATURES
+
+
+class ForwardBook(unittest.TestCase):
+    """Synthetic fixtures are isolated from both ledgers and from published statistics."""
+
+    def setUp(self):
+        from feedback_store import decision, FEATURES, settlement, digest
+        import research_race as race
+        from test_feedback import BAR
+        from unittest.mock import patch
+
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.src = self.root / "feedback_v1"
+        self.desk = self.root / "research_v1" / "desk"
+        self.day = d = "2026-12-28"
+        self.target = t = window(d, 1)[0]
+        self.seen = t + "T17:00:00Z"
+        cutoff = d + "T16:17:00Z"
+        names = list("ABCD")
+        radar = dict(
+            session=d,
+            requested=4,
+            generated_utc=cutoff,
+            version="test",
+            market_return=-0.01,
+            regime=rd.CHOP,
+            selection_audit=dict(weights=race.WEIGHTS),
+            rules={},
+            candidates=[
+                dict(
+                    symbol=s,
+                    score=10 - i,
+                    close_try=10.0,
+                    median_turnover_try=1e8,
+                    relative_20=0.01,
+                )
+                for i, s in enumerate(names)
+            ],
+        )
+        cohort = dict(session=d, published=cutoff, strategies={"BASE": names[:3]}, items=[])
+        raw = {
+            s: dict(
+                rank=i + 1,
+                failed=[],
+                features=dict(dict.fromkeys(FEATURES, i * 0.02), close_try=10.0),
+            )
+            for i, s in enumerate(names)
+        }
+        self.pred = decision(radar, raw, {}, cohort, d + "T16:18:00Z")
+        freeze(self.src / f"prediction-{d}.json.gz", self.pred)
+        slots = {s: dict(BAR, prev=10.0) for s in names}
+        m = dict(
+            day=d,
+            seen=cutoff,
+            bars={s: dict(b, c=10.0, cc=10.0) for s, b in slots.items()},
+            digest="day",
+            benchmark=[100.0, 101.0],
+        )
+        freeze(self.src / f"market-{d}.json.gz", m)
+        rd.write(self.desk.parent / "index.json", dict(day=d, run=self.pred["run"], issues=[]))
+        mats = ({d: dict(state=rd.CHOP, n=4)}, {}, {"c": names})
+        with (
+            patch.object(rd, "price_path", return_value=mats),
+            patch.object(
+                rd, "timing", return_value=dict(atr=0.5, c=10.0, prior_high=10.5, entry=60.0)
+            ),
+        ):
+            rd.daily(self.root, None, radar, [], seen=d + "T16:19:00Z")
+            # Same-day rerun reads the first sealed intent.
+            rd.daily(self.root, None, radar, [], seen=d + "T16:20:00Z")
+        self.plan = read(self.desk / f"plan-{d}.json.gz")
+        self.market = dict(
+            day=t, seen=self.seen, digest=digest(slots), bars=slots, benchmark=[100.0, 99.0]
+        )
+        self.batch = settlement(self.pred, 1, {t: self.market}, t, self.seen)
+
+    def test_common_day_only_after_matching_close(self):
+        from research_race import ALL, forward_report
+
+        def progress():
+            return forward_report(self.desk, self.target)
+
+        self.assertEqual(progress()["paired"], 0)
+        freeze(self.src / f"market-{self.target}.json.gz", self.market)
+        rd.close_books(self.root, self.target, self.seen)
+        self.assertEqual(progress()["pending"], [self.day])
+        freeze(self.src / f"outcome-{self.day}-01.json.gz", self.batch)
+        rd.close_books(self.root, self.target, self.seen)
+        first = progress()
+        rd.close_books(self.root, self.target, self.seen)
+        self.assertEqual(progress(), first)
+        self.assertEqual(first["down"], 1)
+        self.assertEqual(set(first["models"]), set(ALL))
+        self.assertEqual({m["paired"] for m in first["models"].values()}, {1})
+        fill = read(self.desk / f"fill-{self.target}.json.gz")
+        self.assertEqual(fill["race"]["books"]["BASE"]["symbols"], list("ABC"))
+        self.assertEqual(self.plan["race"]["policy"]["fee"], FEE)
+        self.assertTrue(
+            all(r["sole"] and r["breakout"] and r["net"] > 0 for r in fill["review"]["rows"])
+        )
+        self.assertFalse(first["promoted"])
+
+    def test_missing_capacity_is_not_a_zero_return_or_a_common_day(self):
+        from feedback_store import settlement
+        from research_race import forward_report
+
+        self.market["bars"]["A"]["av"] = 1
+        freeze(self.src / f"market-{self.target}.json.gz", self.market)
+        batch = settlement(self.pred, 1, {self.target: self.market}, self.target, self.seen)
+        freeze(self.src / f"outcome-{self.day}-01.json.gz", batch)
+        rd.close_books(self.root, self.target, self.seen)
+        result = forward_report(self.desk, self.target)
+        self.assertEqual(result["paired"], 0)
+        self.assertEqual(result["incomplete"][self.day]["BASE"], "CAPACITY")
+        self.assertIsNone(
+            read(self.desk / f"fill-{self.target}.json.gz")["review"]["rows"][0]["net"]
+        )
+
+    def test_mismatches_fail_closed(self):
+        from research_race import match, intent
+        from copy import deepcopy
+
+        for key in ("run", "snapshot", "day", "bar_digests"):
+            with self.assertRaises(ValueError):
+                match(self.plan, self.pred, dict(self.batch, **{key: "other"}), self.market)
+        for key in ("fee", "slippage_bps"):
+            bad = deepcopy(self.plan)
+            bad["race"]["policy"][key] = 0.05
+            with self.assertRaises(ValueError):
+                match(bad, self.pred, self.batch, self.market)
+        for bad in (dict(self.pred, evidence="ARCHIVED_DECISION"), dict(self.pred, weights={})):
+            with self.assertRaises(ValueError):
+                intent(bad)
+        with self.assertRaises(ValueError):
+            match(dict(self.plan, recorded=self.seen), self.pred, self.batch, self.market)
+
+    def test_review_separates_overlapping_and_untradable_cases(self):
+        self.plan["rows"][0]["risk"]["stock"].append("locked")
+        self.market["bars"]["B"]["gross"] = True
+        self.market["bars"]["C"].update(c=9.0, cc=9.0)
+        del self.market["bars"]["D"]
+        r = rd.distance_review(self.plan, self.market)["rows"]
+        self.assertFalse(r[0]["sole"])
+        self.assertIn("SINGLE_PRICE", r[0]["codes"])
+        self.assertEqual(r[1]["status"], "GROSS_SETTLEMENT")
+        self.assertIsNone(r[1]["net"])
+        self.assertLess(r[2]["net"], 0.0)
+        self.assertIsNone(r[3]["net"])
+        self.assertIsNone(r[3]["breakout"])

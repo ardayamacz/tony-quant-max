@@ -63,3 +63,36 @@ class Publish(unittest.TestCase):
 
     def test_code_race(self):
         self.assertEqual(self.scenario("model.py"), (1, '{"x":0}'))
+
+    def test_ledger_overwrite_removal_and_rename_are_rejected_before_commit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cwd = Path(tmp)
+
+            def git(*args):
+                return subprocess.check_output(["git", *args], cwd=cwd, text=True).strip()
+
+            git("init", "-b", "main")
+            git("config", "user.email", "local@example.test")
+            git("config", "user.name", "local test")
+            for name in ("feedback_v1/market-2026-12-25.json.gz", "research_v1/dataset/a.jsonl.gz"):
+                path = cwd / "output/xtony" / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(b"original")
+                git("add", ".")
+                git("commit", "-m", "archive")
+                head = git("rev-parse", "HEAD")
+                for mode in ("replace", "delete", "rename"):
+                    if mode == "replace":
+                        path.write_bytes(b"changed")
+                    elif mode == "delete":
+                        path.unlink()
+                    else:
+                        path.rename(path.with_suffix(".other"))
+                    git("add", "-A")
+                    result = subprocess.run(
+                        ["bash", str(SCRIPT), "test"], cwd=cwd, capture_output=True, text=True
+                    )
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn("Append-only", result.stdout)
+                    self.assertEqual(git("rev-parse", "HEAD"), head)
+                    git("restore", "--source=HEAD", "--staged", "--worktree", ".")

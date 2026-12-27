@@ -157,6 +157,226 @@ def check_frozen_order(snapshot, *ledgers):
         require([s for s in symbols if s in ready] == ready, "Frozen candidate order changed")
 
 
+# Dated artifacts never change. These four files are replaceable views of sealed records.
+VIEWS = ("index.json", "desk.json", "drift.json", "reference.json")
+
+
+def evidence_archive(root, *, seal=False):
+    """Check every original byte, including superseded shards. Seal only additions."""
+    from hashlib import sha256
+    from feedback_store import digest, freeze, read as frozen
+
+    home = root / "research_v1"
+    snapshots = home / "snapshots"
+    views = {n: read(home / n) for n in VIEWS if (home / n).exists()}
+    info = read(root / "feedback.json")
+    day = info["day"]
+    views["cash"] = read(root / "decision_watch.json")["cash"]
+    views["feedback"] = {k: info[k] for k in ("day", "run", "seen", "forward", "issues")}
+    current = {}
+    for directory in (root / "feedback_v1", home):
+        for f in directory.rglob("*"):
+            if not f.is_file() or snapshots in f.parents:
+                continue
+            if f.parent == home and f.name in (*VIEWS, "desk_error.json"):
+                continue
+            require(not f.is_symlink(), "linked archive file")
+            current[str(f.relative_to(root))] = sha256(f.read_bytes()).hexdigest()
+    prev = None
+    for i, path in enumerate(sorted(snapshots.glob("*.json.gz")), 1):
+        item = frozen(path)
+        require(
+            item["seq"] == i
+            and item["day"] <= day
+            and path.name == f"{i:06d}-{item['day']}-{digest(item)}.json.gz"
+            and item["parent"] == (digest(prev) if prev else None)
+            and (not prev or prev["day"] <= item["day"] <= day),
+            "broken dated snapshot chain",
+        )
+        for name, h in item["added"].items():
+            require(current.pop(name, None) == h, "missing or altered archive file " + name)
+        prev = item
+    if prev and not current and prev["views"] == views:
+        return digest(prev)
+    require(seal, "unsealed ledger or stale summary")
+    # Check embedded checksums before accepting new objects into the chain.
+    for name in current:
+        if name.endswith(".json.gz"):
+            frozen(root / name)
+        elif name.endswith(".json"):
+            read(root / name)
+        elif name.endswith(".jsonl.gz"):
+            import gzip
+
+            h = sha256(gzip.decompress((root / name).read_bytes())).hexdigest()
+            require(name.endswith(h[:16] + ".jsonl.gz"), "invalid shard " + name)
+    seq = prev["seq"] + 1 if prev else 1
+    record = dict(
+        seq=seq, day=day, views=views, added=current, parent=digest(prev) if prev else None
+    )
+    freeze(snapshots / f"{seq:06d}-{day}-{digest(record)}.json.gz", record)
+    return digest(record)
+
+
+def check_evidence(root, day):
+    """Reconcile date, provenance and time. Surface recoverable gaps without re-dating."""
+    import gzip
+    from hashlib import sha256
+    from datetime import date
+    from feedback_store import (
+        digest,
+        read as frozen,
+        instant,
+        settlement,
+        window,
+        HORIZONS,
+        revisions,
+    )
+    from market_rules import next_session
+    from research_race import intent, match, forward_report
+    from regime_desk import settle, distance_review
+    from xtony import WEIGHTS
+
+    home = root / "research_v1"
+    src, desk = root / "feedback_v1", home / "desk"
+    summary = read(root / "feedback.json")
+    idx = read(home / "index.json")
+    require(
+        idx["day"] == day
+        and all(idx[k] == summary[k] for k in ("day", "seen", "run"))
+        and digest(idx["parts"]) == idx["digest"],
+        "stale learning index",
+    )
+    gaps = []
+    parts = {(p["day"], p["h"]): p for p in idx["parts"]}
+    require(len(parts) == len(idx["parts"]), "duplicate dataset shard")
+    markets = {}
+    d = "2026-12-21"
+    while d <= day:
+        f = src / f"market-{d}.json.gz"
+        if f.exists():
+            m = frozen(f)
+            require(
+                m["day"] == d
+                and m.get("benchmark")
+                and len(m["benchmark"]) == 2
+                and min(m["benchmark"]) > 0
+                and instant(m["seen"]) <= instant(summary["seen"]),
+                "invalid market evidence " + d,
+            )
+            markets[d] = m
+        else:
+            gaps.append(d + " THB/BIST100")
+        d = next_session(date.fromisoformat(d))
+    d = "2026-12-21"
+    while d <= day:
+        target = next_session(date.fromisoformat(d))
+        path = src / f"prediction-{d}.json.gz"
+        if not path.exists():
+            gaps.append(d + " decision")
+            d = target
+            continue
+        pred = frozen(path)
+        require(
+            pred["day"] == d
+            and pred["target"] == target
+            and pred["strategy"] == "BASE-3"
+            and pred["weights"] == WEIGHTS
+            and completed_session(instant(pred["cutoff"])) == d
+            and instant(pred["cutoff"]) <= instant(pred["recorded"]) <= instant(summary["seen"])
+            and len({r["id"] for r in pred["rows"]})
+            == len({r["symbol"] for r in pred["rows"]})
+            == len(pred["rows"]),
+            "decision mismatch " + d,
+        )
+        batches = {}
+        for n in HORIZONS:
+            days = window(d, n)
+            f = src / f"outcome-{d}-{n:02d}.json.gz"
+            if days[-1] > day:
+                require(not f.exists(), "premature label " + d)
+                continue
+            if not f.exists():
+                gaps.append(f"{d} outcome {n}")
+                continue
+            batch = frozen(f)
+            require(
+                instant(batch["seen"]) <= instant(summary["seen"])
+                and batch == settlement(pred, n, markets, day, batch["seen"]),
+                "settlement mismatch " + d,
+            )
+            batches[n] = batch
+            latest = revisions(src, batch, summary["seen"])
+            part = parts.pop((d, n), None)
+            require(part is not None, "missing dated dataset " + d)
+            payload = gzip.decompress((home / "dataset" / part["file"]).read_bytes())
+            header, *rows = payload.splitlines()
+            require(
+                sha256(payload).hexdigest() == part["sha256"]
+                and json.loads(header)["prediction_hash"] == digest(pred)
+                and len(rows) == len(pred["rows"])
+                and all(json.loads(y)["available"] == latest["seen"] for y in rows),
+                "unlinked dataset " + d,
+            )
+        if d <= "2026-12-25":
+            require(pred["evidence"] == "ARCHIVED_DECISION", "archive misclassified")
+        else:
+            require(
+                pred["evidence"] == "TRUE_FORWARD"
+                and instant(pred["recorded"]).astimezone(TZ).date().isoformat() < target,
+                "not a forward decision " + d,
+            )
+            plan_path = desk / f"plan-{d}.json.gz"
+            if not plan_path.exists():
+                gaps.append(d + " intent")
+            else:
+                p = frozen(plan_path)
+                require(
+                    p["prediction"] == digest(pred)
+                    and p["source"] == pred["cutoff"]
+                    and p["race"] == intent(pred)
+                    and p["day"] == d
+                    and p["target"] == target
+                    and instant(pred["recorded"]) <= instant(p["recorded"])
+                    and instant(p["recorded"]).astimezone(TZ).date().isoformat() < target
+                    and (p["market"] is None or p["market"] == markets[d]["digest"]),
+                    "invalid shadow intent " + d,
+                )
+                fill_path = desk / f"fill-{target}.json.gz"
+                if target <= day and not fill_path.exists():
+                    gaps.append(target + " fill")
+                if fill_path.exists():
+                    value = frozen(fill_path)
+                    bar = markets[target]
+                    require(
+                        1 in batches
+                        and instant(batches[1]["seen"]) <= instant(value["recorded"])
+                        and value
+                        == dict(
+                            settle(p, bar),
+                            recorded=value["recorded"],
+                            race=match(p, pred, batches[1], bar),
+                            review=distance_review(p, bar),
+                        ),
+                        "invalid shadow settlement " + target,
+                    )
+        d = target
+    require(not parts, "orphaned learning shards")
+    forward = forward_report(desk, day)
+    if day > "2026-12-25":
+        require(summary["forward"] == forward, "common-day counter mismatch")
+    print(
+        "TRUE_FORWARD",
+        forward["paired"],
+        "paired | pending",
+        len(forward["pending"]),
+        "| incomplete",
+        len(forward["incomplete"]),
+        "| BASE-3 locked",
+    )
+    return gaps
+
+
 def audit(root, day, strict=True):
     from discovery_xtony import fingerprint
     from league_xtony import DEFINITIONS
@@ -200,7 +420,7 @@ def audit(root, day, strict=True):
             raise ValueError("Wrong fresh equity count")
         warnings.append("Legacy freshness overcount")
     if stale:
-        warnings.append(f"{len(stale)} unavailable symbols")
+        warnings.append(f"{len(stale)}/{rad['requested']} pay KAYIT YOK | " + ", ".join(stale))
     published = get("archive")["actual"]
     require(
         day in published and published[day]["session"] == day and get("intraday_baseline")["session"] == day,
@@ -239,7 +459,14 @@ def audit(root, day, strict=True):
     if paper.get("blocked"):
         blocked.append("reference")
     if blocked:
-        warnings.append(f"{len(blocked)} blocked portfolios")
+        reasons = defaultdict(list)
+        for key in blocked:
+            account = paper if key == "reference" else league["accounts"][key]
+            reasons[account["blocked"].get("reason") or "KAYIT YOK"].append(key)
+        warnings.append(
+            f"{len(blocked)} bloke portföy | "
+            + " | ".join(cause + " (" + ", ".join(keys) + ")" for cause, keys in reasons.items())
+        )
     require(
         discovery["as_of"] == day
         and discovery["rules_count"] == 83253
@@ -283,6 +510,9 @@ def audit(root, day, strict=True):
     for path in root.glob("*_error.json"):
         if read(path).get("session") == day:
             warnings.append(path.name)
+    gaps = check_evidence(root, day)
+    if gaps:
+        warnings.append("KAYIT YOK | " + ", ".join(gaps))
     if (root / "feedback.json").exists():
         feedback = read(root/"feedback.json")
         if feedback["day"] != day or feedback.get("issues"):
@@ -292,6 +522,13 @@ def audit(root, day, strict=True):
         pred=read_ledger(root/"feedback_v1"/("prediction-"+feedback["day"]+".json.gz"))
         require(pred["run"]==feedback["run"] and len(pred["rows"])==rad["requested"],
                 "Prediction ledger mismatch")
+        unknown = sum(not r.get("sector") for r in pred["rows"])
+        if unknown:
+            warnings.append(f"Sektör eşlemesi {unknown}/{len(pred['rows'])} payda KAYIT YOK")
+        ref = root / "research_v1" / "reference.json"
+        comp = read(ref) if ref.exists() else {}
+        if comp.get("day") != day or comp.get("tlref") is None:
+            warnings.append("Sürekli tarihli TLREF KAYIT YOK | " + day)
         watch_path=root/"decision_watch.json"
         if watch_path.exists():
             watch=read(watch_path)
@@ -323,6 +560,7 @@ def audit(root, day, strict=True):
         "run_id": os.getenv("GITHUB_RUN_ID"),
         "status": "PARTIAL" if warnings else "OK",
         "warnings": warnings,
+        "ledger_gaps": gaps,
         "fresh": n,
         "unavailable": stale,
         "requested": rad["requested"],
@@ -334,9 +572,7 @@ def audit(root, day, strict=True):
         "radar_generated": rad["generated_utc"],
         "eligible": rad["eligible_count"],
         "coverage_ratio": n / rad["requested"],
-        "confirmed_sources": sorted(
-            {v["reference"] for v in reference["rows"] if v["match"]}
-        ),
+        "confirmed_sources": sorted({v["reference"] for v in reference["rows"] if v["match"]}),
     }
     return data
 
@@ -418,7 +654,10 @@ if __name__ == "__main__":
         print("Market checked", check_market(root, day))
     elif "weekly" in sys.argv:
         print("Weekly checked", check_weekly(root, day))
+    elif "seal" in sys.argv:
+        print("Snapshot SHA-256", evidence_archive(root, seal=True))
     elif "verify" in sys.argv:
+        print("Snapshot SHA-256", evidence_archive(root))
         frozen = read(root / "latest.json")["session"]
         data = audit(root, frozen, strict=False)
         if frozen != day:

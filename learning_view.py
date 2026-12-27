@@ -276,6 +276,41 @@ def show(read, root, expected):
                 st.write(
                     f"Haftalık kayıt · {short_date(a['day'])} · {a['distinct_days']} / {a['needs']} olgun gün · {a['state']}"
                 )
+                report = a.get("diagnostics", {})
+                if report and report["filters"]:
+                    labels = {
+                        "DOWN_HIT_RATE": "Düşüşte pozitiflik",
+                        "DAILY_EXCESS": "Günlük fark",
+                        "NOT_POSITIVE_TODAY": "Günlük getiri",
+                        "RELATIVE_20": "Göreli güç",
+                        "DOWN_EXCESS": "Düşüşte fark",
+                        "RANK_BELOW_TOP3": "İlk üç dışında",
+                    }
+                    st.caption(
+                        "Bir seans · İşlem kapasitesi yeterli, elenen adaylar. Aynı aday birden fazla kuralda yer alabilir."
+                    )
+                    dataframe(
+                        [
+                            {
+                                "Kural": labels.get(k, k),
+                                "Artıda": v["positive"],
+                                "Ekside": v["negative"],
+                                "Nötr": v["flat"],
+                                "Ort. net": pct(v["mean_net"]),
+                            }
+                            for k, v in report["filters"].items()
+                        ],
+                        hide_index=True,
+                        width="stretch",
+                    )
+                for kind, detail in report.get("distance", {}).items():
+                    st.caption(
+                        f"Zirve mesafesi · {kind} · Tek engel olduğu durumlarda {detail['sole_breakouts']} kârlı kırılım, {detail['sole_losses']} önlenen kayıp."
+                    )
+                if report.get("distance_pending"):
+                    st.caption(
+                        f"Zirve mesafesi · Sonucu beklenen {len(report['distance_pending'])} aday · {report['distance_pending'][0]['kind']}"
+                    )
         st.markdown("**Sınanacak hipotezler**")
         for row in s.get("hypotheses", []):
             st.write("• " + row)

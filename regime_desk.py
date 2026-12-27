@@ -437,6 +437,100 @@ def settle(plan, market):
     )
 
 
+def distance_review(plan, market):
+    """Diagnostic next-open/close proxy only. Keep concurrent vetoes visible."""
+    day = plan["target"]
+    if day != market["day"] or day != window(plan["day"], 1)[0]:
+        raise ValueError("wrong review day")
+    from decision_dataset import reasons
+
+    result = []
+    for r in plan["rows"]:
+        if "rr" not in r["risk"]["stock"] or r["rr"] is None:
+            continue
+        symbol = r["symbol"]
+        y = measure(
+            dict(id=symbol, symbol=symbol, features={"close_try": r["signal_close"]}),
+            [day],
+            {day: market},
+        )
+        codes = reasons({}, {}, r)
+        status = y["status"]
+        if status == "PROXY":
+            qty = floor(10000 / (y["open"] * (1 + FEE)))
+            if not 0 < qty <= y["capacity"]:
+                status = "CAPACITY"
+        level = r["timing"]["prior_high"]
+        high = market["bars"].get(symbol, {}).get("h")
+        net = y.get("net") if status == "PROXY" else None
+        result.append(
+            dict(
+                symbol=symbol,
+                codes=codes,
+                sole=codes == ["PRIOR_HIGH_DISTANCE"],
+                status=status,
+                net=net,
+                prior_high=level,
+                already_above=r["signal_close"] > level,
+                breakout=r["signal_close"] <= level < high if high is not None else None,
+            )
+        )
+    return dict(
+        kind=plan["kind"],
+        day=plan["day"],
+        target=day,
+        market=market["digest"],
+        plan=digest(plan),
+        rows=result,
+    )
+
+
+def close_books(root, day, now):
+    from research_race import match
+
+    src = root / "feedback_v1"
+    home = root / "research_v1" / "desk"
+    for path in sorted(home.glob("plan-*.json.gz")):
+        d = path.name[5:15]
+        target = window(d, 1)[0]
+        dest = home / f"fill-{target}.json.gz"
+        bar = src / f"market-{target}.json.gz"
+        outcome = src / f"outcome-{d}-01.json.gz"
+        if (
+            target > day
+            or dest.exists()
+            or not bar.exists()
+            or not outcome.exists()
+            or not (src / f"market-{d}.json.gz").exists()
+        ):
+            continue
+        plan, market, batch = read(path), read(bar), read(outcome)
+        if instant(batch["seen"]) > instant(now):
+            raise ValueError("unavailable settlement")
+        pred = read(src / f"prediction-{d}.json.gz")
+        fill = settle(plan, market)
+        fill.update(
+            race=match(plan, pred, batch, market),
+            review=distance_review(plan, market),
+            recorded=now,
+        )
+        freeze(dest, fill)
+    replay = home.parent / "offline" / "desk-replay.json"
+    if replay.exists():
+        past = load(replay)
+        dest = home / ("review-replay-" + past["day"] + ".json.gz")
+        bar = src / ("market-" + past["target"] + ".json.gz")
+        if (
+            past["kind"] == "REPLAY"
+            and past["target"] <= day
+            and not dest.exists()
+            and bar.exists()
+        ):
+            market = read(bar)
+            if instant(market["seen"]) <= instant(now):
+                freeze(dest, dict(distance_review(past, market), recorded=now))
+
+
 def risk_history(home):
     vals = [read(p) for p in sorted(home.glob("fill-*.json.gz"))[-20:]]
     if any(
@@ -467,13 +561,9 @@ def daily(root, db, radar, issues, seen=None):
         or instant(now).astimezone(TZ).date().isoformat() >= window(d, 1)[0]
     ):
         raise ValueError("stale or late shadow plan")
-    for p in sorted(home.glob("plan-*.json.gz")):
-        prev = window(p.name[5:15], 1)[0]
-        fill = home / ("fill-" + prev + ".json.gz")
-        if prev <= d and not fill.exists():
-            bar = src / ("market-" + prev + ".json.gz")
-            if bar.exists():
-                freeze(fill, settle(read(p), read(bar)))
+    from research_race import intent, forward_report
+
+    close_books(root, d, now)
     portfolio, mismatch = risk_history(home)
     pred = read(src / ("prediction-" + d + ".json.gz"))
     if pred["evidence"] != "TRUE_FORWARD" or instant(pred["recorded"]) > instant(now):
@@ -489,8 +579,9 @@ def daily(root, db, radar, issues, seen=None):
         if index["day"] != d or index["run"] != pred["run"]:
             raise ValueError("unpaired index")
         states, changes, mats = price_path(db, d, [r["symbol"] for r in pred["rows"]])
-        b = read(src / ("market-" + d + ".json.gz"))
-        if b["day"] != d or instant(b["seen"]) > instant(now):
+        bulletin = src / ("market-" + d + ".json.gz")
+        b = read(bulletin) if bulletin.exists() else {}
+        if b and (b["day"] != d or instant(b["seen"]) > instant(now)):
             raise ValueError("market cutoff")
         flags = {
             k: k in str(issues).lower()
@@ -509,11 +600,12 @@ def daily(root, db, radar, issues, seen=None):
             recorded=now,
             kind="SHADOW",
             prediction=digest(pred),
-            market=b["digest"],
+            market=b.get("digest"),
+            race=intent(pred),
             transitions=changes,
             origin="Yahoo daily + THB",
         )
         freeze(dest, plan)
-    summary = dict(plan, observations=portfolio["observations"])
+    summary = dict(plan, observations=portfolio["observations"], forward=forward_report(home, d))
     write(root / "research_v1" / "desk.json", summary, replace=True)
     return summary

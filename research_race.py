@@ -180,7 +180,7 @@ def adaptive(data, days):
     return PRIOR + delta * min(0.2, 0.03 / max(abs(delta).max(), 1e-8))
 
 
-def scores(rows, alg, weights):
+def scores(rows, alg, weights, *, params=None):
     x = arr(rows)
     if not len(x):
         return {k: np.array([]) for k in ALL if k != "CASH"}
@@ -194,10 +194,155 @@ def scores(rows, alg, weights):
         "REGIME": z[:, 2] + z[:, 3] if rows[0]["market"] < 0 else z[:, 1] + z[:, 0],
         "ADAPT": z @ weights,
     }
-    for k, m in alg.items():
-        s[k] = m.predict_proba(x)[:, 1] if k == "LOGIT" else m.predict(x)
+    if params is not None:
+        s.update(infer(x, params))
+    else:
+        for k, m in alg.items():
+            s[k] = m.predict_proba(x)[:, 1] if k == "LOGIT" else m.predict(x)
     s["ENSEMBLE"] = np.mean([rankdata(s[k]) for k in MODELS], axis=0)
     return s
+
+
+def export_shadow(markets, data, home=OUT):
+    """Offline only. Reproduce the existing race and seal numeric inference parameters."""
+    from feedback_store import freeze
+    from selection_watch import load
+
+    r = load(home / "race.json")
+    p = periods(data)
+    snap = [[k, q["digest"], q["benchmark"]] for k, q in markets.items() if k < "2026-12-21"]
+    if p != r["periods"] or digest(snap) != r["snapshot"] or POLICY != r["policy"]:
+        raise ValueError("changed training sample")
+    alg, _ = fit(data, p["train"])
+    weights = np.asarray(r["adapt"])
+    trace = {n: evaluate(data, p[n], alg, weights, markets)[1] for n in ("validation", "oos")}
+    if digest(trace) != r["trace"]:
+        raise ValueError("offline model mismatch")
+    params = {}
+    for key in ("RIDGE", "LOGIT", "LTR"):
+        scaler, model = alg[key].steps[0][1], alg[key].steps[1][1]
+        params[key] = [
+            scaler.mean_.tolist(),
+            scaler.scale_.tolist(),
+            model.coef_.ravel().tolist(),
+            float(np.ravel(model.intercept_)[0]),
+        ]
+    trees = []
+    for e in alg["TREES"].estimators_:
+        t = e.tree_
+        trees.append(
+            [
+                a.tolist()
+                for a in (
+                    t.feature,
+                    t.threshold,
+                    t.children_left,
+                    t.children_right,
+                    t.value.ravel(),
+                )
+            ]
+        )
+    params["TREES"] = [0.0, trees]
+    hist = alg["HIST"]
+    trees = []
+    for nodes in hist._predictors:
+        t = nodes[0].nodes
+        trees.append(
+            [
+                a.tolist()
+                for a in (
+                    t["feature_idx"],
+                    t["num_threshold"],
+                    np.where(t["is_leaf"], -1, t["left"].astype(int)),
+                    t["right"],
+                    t["value"],
+                )
+            ]
+        )
+    params["HIST"] = [float(hist._baseline_prediction[0, 0]), trees]
+    pack = dict(
+        manifest=digest(r),
+        weights=WEIGHTS,
+        features=NAMES,
+        params=params,
+        adaptive=r["adapt"],
+        cutoff=r["cutoff"],
+        trace=r["trace"],
+    )
+    for day in p["validation"] + p["oos"]:
+        rows = top(data[day])
+        original = scores(rows, alg, weights)
+        portable = scores(rows, None, weights, params=params)
+        for model, values in original.items():
+            np.testing.assert_allclose(portable[model], values, rtol=1e-11, atol=1e-13)
+            np.testing.assert_array_equal(
+                np.argsort(-portable[model], kind="stable"), np.argsort(-values, kind="stable")
+            )
+    freeze(home / "shadow.json.gz", pack)
+    return digest(pack)
+
+
+def infer(x, params):
+    """Finite radar factors only. No model deserialization or sklearn on the runner."""
+    from scipy.special import expit
+
+    if not np.isfinite(x).all():
+        raise ValueError("missing race factor")
+    out = {}
+    for key in ("RIDGE", "LTR", "LOGIT"):
+        mu, scale, beta, bias = params[key]
+        y = (x - mu) / scale @ beta + bias
+        out[key] = expit(y) if key == "LOGIT" else y
+    for key in ("TREES", "HIST"):
+        bias, trees = params[key]
+        values = np.full(len(x), bias)
+        inputs = x.astype("float32").astype(float) if key == "TREES" else x
+        for feat, threshold, left, right, value in trees:
+            for i, row in enumerate(inputs):
+                j = 0
+                while left[j] != -1:
+                    j = left[j] if row[feat[j]] <= threshold[j] else right[j]
+                values[i] += value[j]
+        out[key] = values / len(trees) if key == "TREES" else values
+    return out
+
+
+def intent(pred, home=OUT):
+    from feedback_store import read
+    from selection_watch import load
+
+    pack = read(home / "shadow.json.gz")
+    if (
+        digest(pack) != "e9480610708d372765ce7b06f3b356ff3fb9f0ffc00ae53572572f5f9bc0d2b4"
+        or pack["manifest"] != digest(load(home / "race.json"))
+        or pack["features"] != NAMES
+        or pack["weights"] != WEIGHTS
+        or pred["weights"] != WEIGHTS
+        or pred["strategy"] != "BASE-3"
+        or pred["evidence"] != "TRUE_FORWARD"
+        or pred["day"] <= pack["cutoff"]
+        or window(pred["day"], 1)[0] != pred["target"]
+    ):
+        raise ValueError("incompatible forward inputs")
+    rows = [dict(r, market=pred["market"]) for r in top(pred["rows"])]
+    if rows and (pred["market"] is None or not np.isfinite(pred["market"])):
+        raise ValueError("missing regime input")
+    values = scores(rows, None, np.asarray(pack["adaptive"]), params=pack["params"])
+    picks = {
+        key: [rows[i]["symbol"] for i in np.argsort(-v, kind="stable")[:3]]
+        for key, v in values.items()
+    }
+    picks["CASH"] = []
+    if picks["BASE"] != [r["symbol"] for r in rows if r["selected"]]:
+        raise ValueError("BASE ranking mismatch")
+    return dict(
+        run=pred["run"],
+        snapshot=pred["snapshot"],
+        model=digest(pack),
+        universe=digest([r["id"] for r in pred["rows"]]),
+        policy=dict(POLICY, slippage_bps=0),
+        picks=picks,
+    )
 
 
 def stats_returns(vals):
@@ -381,19 +526,148 @@ def features(data, train, validation, trees):
     )
 
 
+def match(plan, pred, batch, bar):
+    """Settle the frozen ranking on one common, independently linked outcome."""
+    from feedback_store import instant, settlement
+    from market_rules import TZ
+
+    race = plan["race"]
+    day = pred["day"]
+    target = window(day, 1)[0]
+    if (
+        plan["kind"] != "SHADOW"
+        or plan["prediction"] != digest(pred)
+        or plan["source"] != pred["cutoff"]
+        or plan["day"] != day
+        or plan["target"] != target
+        or bar["day"] != target
+        or not instant(pred["cutoff"]) <= instant(pred["recorded"]) <= instant(plan["recorded"])
+        or instant(plan["recorded"]).astimezone(TZ).date().isoformat() >= target
+        or instant(plan["recorded"]) >= instant(batch["seen"])
+        or race != intent(pred)
+        or batch != settlement(pred, 1, {target: bar}, target, batch["seen"])
+    ):
+        raise ValueError("mismatched forward evidence")
+    index = {}
+    for row in batch["rows"]:
+        if (
+            row["status"] == "PROXY"
+            and floor(CAPITAL * POLICY["cap"] / (row["open"] * (1 + FEE))) == 0
+        ):
+            row = dict(row, status="CAPACITY")
+        index[row["symbol"]] = dict(outcomes={1: row})
+    books = {k: pocket(names, index, day) for k, names in race["picks"].items() if k != "CASH"}
+    books["CASH"] = score_basket(day, [], None)
+    return dict(
+        evidence="TRUE_FORWARD",
+        day=day,
+        target=target,
+        run=pred["run"],
+        cohort=digest([race["model"], race["policy"]]),
+        outcome=digest(batch),
+        available=batch["seen"],
+        regime=plan["regime"]["state"],
+        benchmark=bar["benchmark"][1] / bar["benchmark"][0] - 1,
+        books=books,
+    )
+
+
+def forward_report(home, through):
+    """Count a calendar session once and only on common, priced evidence."""
+    from feedback_store import read
+
+    pairs, pending, incomplete = [], [], {}
+    for path in sorted(home.glob("plan-*.json.gz")):
+        p = read(path)
+        if p["day"] > through:
+            continue
+        if (
+            path.name != f"plan-{p['day']}.json.gz"
+            or p["kind"] != "SHADOW"
+            or p["target"] != window(p["day"], 1)[0]
+        ):
+            raise ValueError("duplicate or misdated plan")
+        f = home / f"fill-{p['target']}.json.gz"
+        if p["target"] > through or not f.exists():
+            pending.append(p["day"])
+            continue
+        fill = read(f)
+        a = fill["race"]
+        if (
+            fill["plan"] != digest(p)
+            or a["evidence"] != "TRUE_FORWARD"
+            or a["day"] != p["day"]
+            or a["target"] != fill["day"]
+            or fill["day"] != p["target"]
+            or a["run"] != p["race"]["run"]
+            or set(a["books"]) != set(ALL)
+            or any(a["books"][k]["symbols"] != p["race"]["picks"][k] for k in ALL)
+        ):
+            raise ValueError("unpaired books")
+        missing = {k: v["status"] for k, v in a["books"].items() if v["net"] is None}
+        if missing:
+            incomplete[p["day"]] = missing
+        else:
+            pairs.append(a)
+    if len({r["cohort"] for r in pairs}) > 1:
+        raise ValueError("incompatible forward cohorts")
+    n = len(pairs)
+    down = sum(p["benchmark"] < 0 for p in pairs)
+    regimes = sorted({p["regime"] for p in pairs if p["regime"] and p["regime"] != "UNKNOWN"})
+    models = {}
+    for k in ALL:
+        delta = [p["books"][k]["net"] - p["books"]["BASE"]["net"] for p in pairs]
+        changed = sum(
+            set(p["books"][k]["symbols"]) != set(p["books"]["BASE"]["symbols"]) for p in pairs
+        )
+        models[k] = dict(
+            evidence="TRUE_FORWARD",
+            paired=n,
+            changed=changed,
+            down=down,
+            regimes=regimes,
+            mean_delta=mean(delta),
+            **intervals(delta, len(ALL) - 1),
+        )
+    return dict(
+        paired=n,
+        down=down,
+        pending=pending,
+        incomplete=incomplete,
+        models=models,
+        days=[a["day"] for a in pairs],
+        champion="BASE-3",
+        promoted=False,
+    )
+
+
 def qualifies(evidence):
-    return all(
-        evidence.get(k, 0) >= v
-        for k, v in {"paired": 60, "down": 20, "changed": 20}.items()
-    ) and all(
-        evidence.get(k) is True
-        for k in (
-            "oos",
-            "ci_positive",
-            "risk_ok",
-            "multiple_tests",
-            "diverse_regimes",
-            "independent",
+    from math import isfinite
+
+    def numeric(x):
+        return type(x) in (float, int) and isfinite(x)
+
+    ci = evidence.get("ci")
+    p = evidence.get("p_adjusted")
+    regimes = evidence.get("regimes")
+    from regime_desk import TREND, CHOP, VOL, EVENT
+
+    return (
+        evidence.get("evidence") == "TRUE_FORWARD"
+        and all(
+            type(evidence.get(k)) is int and v <= evidence[k] <= evidence["paired"]
+            for k, v in (("paired", 60), ("down", 20), ("changed", 20))
+        )
+        and isinstance(regimes, (list, tuple))
+        and len({v for v in regimes if isinstance(v, str) and v in (TREND, CHOP, VOL, EVENT)}) >= 2
+        and isinstance(ci, (list, tuple))
+        and len(ci) == 2
+        and all(map(numeric, ci))
+        and 0 < ci[0] <= ci[1]
+        and numeric(p)
+        and 0 <= p <= 0.05
+        and all(
+            evidence.get(k) is True for k in ("oos", "risk_ok", "independent", "multiple_tests")
         )
     )
 
@@ -416,9 +690,9 @@ def transition(old, new, evidence=None):
         return new
     if new not in graph.get(old, ()):
         raise ValueError("invalid transition")
-    if new == "CHAMPION" and not (
-        qualifies(evidence or {}) and evidence.get("approved") is True
-    ):
+    if new == "CHAMPION":
+        if not qualifies(evidence or {}) or evidence.get("approved") is not True:
+            raise ValueError("insufficient promotion evidence")
         raise ValueError("locked champion")
     return new
 

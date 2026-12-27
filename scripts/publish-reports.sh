@@ -5,6 +5,24 @@ if git diff --cached --quiet; then
   echo "No changed reports."
   exit 0
 fi
+# Only the current views may move. Previous bytes of both ledgers and all
+# dated snapshots must already be present in the checked-out parent tree.
+protected=(output/xtony/feedback_v1 output/xtony/research_v1)
+if ! git diff --cached --quiet -- "${protected[@]}"; then
+  while IFS= read -r -d '' file; do
+    if [[ ! "$file" =~ ^output/xtony/research_v1/(index|desk|reference|drift|desk_error)\.json$ ||
+          ( ! -f "$file" && "$file" != output/xtony/research_v1/desk_error.json ) || -L "$file" ]]; then
+      echo "::error::Append-only record changed: $file"
+      exit 1
+    fi
+  done < <(git diff --cached --name-only --no-renames --diff-filter=MDTUXB -z -- "${protected[@]}")
+  if ! git diff --quiet -- "${protected[@]}" output/xtony/feedback.json output/xtony/decision_watch.json; then
+    echo "::error::Ledger has unstaged changes."
+    exit 1
+  fi
+  python ops_xtony.py seal
+  git add -f output/xtony/research_v1/snapshots
+fi
 base=$(git rev-parse HEAD)
 git commit -m "${1:?supply a report commit message}"
 for attempt in 1 2; do

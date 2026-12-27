@@ -312,9 +312,25 @@ def validate(model, days, sets):
     )
 
 
-def challenger(rows, cutoff):
+def challenger(rows, cutoff, *, offline=True):
     """A fixed L2 logit. Past revisions arriving after validation start cannot train this fit."""
-    data = list(dataset(rows, cutoff))
+    from market_rules import FEE, TZ
+    from feedback_store import window
+
+    rows = [
+        r
+        for r in rows
+        if r["source"] == "TRUE_FORWARD"
+        and instant(r["cutoff"]) <= instant(r["recorded"])
+        and instant(r["recorded"]).astimezone(TZ).date().isoformat() < r["target"]
+        and r["target"] == window(r["day"], 1)[0]
+    ]
+    data = [
+        r
+        for r in dataset(rows, cutoff)
+        if instant(r["recorded"]) < instant(obs(r)["available"])
+        and 0 < math.floor(10000 / (obs(r)["open"] * (1 + FEE))) <= obs(r)["capacity"]
+    ]
     sets = groups([r for r in rows if usable(r) and instant(r["recorded"]) < instant(cutoff)])
     days = sorted({r["day"] for r in data})
     result = dict(
@@ -325,7 +341,7 @@ def challenger(rows, cutoff):
         version="feedback-logit-v1",
         promoted=False,
     )
-    if len(days) < result["requires"]:
+    if not offline or len(days) < result["requires"]:
         return result
     test = days[-TEST:]
     valid = days[-TEST - VALID - 1 : -TEST - 1]
@@ -335,14 +351,17 @@ def challenger(rows, cutoff):
         for r in data
         if r["day"] < valid[0] and r["target"] < valid[0] and instant(obs(r)["available"]) < boundary
     ]
-    if len(groups(train)) < MIN_TRAIN:
+    before_test = min(instant(r["cutoff"]) for r in sets[test[0]])
+    matured = {
+        r["day"] for r in data if r["day"] in valid and instant(obs(r)["available"]) < before_test
+    }
+    if len(groups(train)) < MIN_TRAIN or len(matured) != VALID:
         return result
     try:
         model = fit(train)
     except ValueError:
         return dict(result, status="INSUFFICIENT_CLASSES")
     # Strictly only the labels available when the OOS interval began.
-    before_test = min(instant(r["cutoff"]) for r in sets[test[0]])
     complete = {r["id"] for r in data}
 
     def view(dates, when):

@@ -170,3 +170,49 @@ chart_view(snap['candidates'][0],snap['session'])
                     np.testing.assert_allclose(
                         decode(a[field]), decode(b[field]), rtol=1e-12, atol=1e-12
                     )
+
+    def test_dated_reference_missing_cannot_turn_into_zero(self):
+        from io import BytesIO
+        from zipfile import ZipFile
+        from session_reference import dated_reference
+        from tempfile import TemporaryDirectory
+        import shutil
+
+        # Use a private copy of the fixed audit window, not tomorrow's cash pointer.
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            ref = source("research_v1/offline/reference-2026-12-25.json")
+            (root / "feedback_v1").mkdir()
+            cash = dict(
+                start=ref["start"],
+                end=ref["day"],
+                balance=ref["balance"],
+                net=ref["net"],
+                status="PROXY",
+                daily=[dict(day=r["day"]) for r in ref["sessions"]],
+            )
+            (root / "decision_watch.json").write_text(json.dumps(dict(cash=cash)))
+            for v in cash["daily"]:
+                shutil.copy(
+                    ROOT / "feedback_v1" / f"market-{v['day']}.json.gz", root / "feedback_v1"
+                )
+
+            def rates(*args, **kwargs):
+                stream = BytesIO()
+                with ZipFile(stream, "w") as z:
+                    z.writestr("test.csv", "header\n18/12/2026;;;;;30.5".encode("utf-16"))
+                stream.seek(0)
+                return stream
+
+            from contextlib import redirect_stdout
+            from io import StringIO
+
+            with redirect_stdout(StringIO()) as log:
+                r = dated_reference(root, rates)
+                invalid = dated_reference(root, lambda *a, **k: BytesIO(b"invalid"))
+            self.assertIn("KAYIT YOK", log.getvalue())
+            self.assertAlmostEqual(r["sessions"][0]["annual"], 0.305)
+            self.assertIsNone(r["sessions"][1]["annual"])
+            self.assertIsNone(r["tlref"])
+            self.assertIsNone(r["tlref_gap"])
+            self.assertIsNone(invalid["tlref"])

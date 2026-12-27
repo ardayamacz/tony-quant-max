@@ -1,0 +1,982 @@
+{
+  "day": "2026-12-25",
+  "diagnostics": {
+    "days": [
+      "2026-12-24",
+      "2026-12-23",
+      "2026-12-22",
+      "2026-12-21",
+      "2026-12-18"
+    ],
+    "missing_decisions": [
+      "2026-12-18"
+    ],
+    "errors": {
+      "FN_CANDIDATE": 50,
+      "TN": 63,
+      "TP": 7,
+      "FP": 2,
+      "CAPACITY": 13
+    },
+    "labels": [
+      {
+        "id": "82c512dde96a5b7f93c018ea",
+        "day": "2026-12-21",
+        "symbol": "AAGYO.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "f0a1deb8a1bb0e84ddc701e1",
+        "day": "2026-12-21",
+        "symbol": "FLAP.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "98b5d8c6587044922f317525",
+        "day": "2026-12-21",
+        "symbol": "FRIGO.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "a90e148be22b4d63d3bc4476",
+        "day": "2026-12-21",
+        "symbol": "HRKET.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FP",
+        "codes": [
+          "NONPOSITIVE_NET"
+        ]
+      },
+      {
+        "id": "ab0e191481f34f189652350e",
+        "day": "2026-12-21",
+        "symbol": "KRGYO.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "RANK_BELOW_TOP3"
+        ]
+      },
+      {
+        "id": "703e306967a593e886f50c18",
+        "day": "2026-12-21",
+        "symbol": "MHRGY.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "dc57c14b62264320b37e745e",
+        "day": "2026-12-21",
+        "symbol": "RTALB.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "1c4d431e9a412f6648c66aaa",
+        "day": "2026-12-21",
+        "symbol": "TUPRS.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "4178a4118dd0525f42f1f38d",
+        "day": "2026-12-22",
+        "symbol": "AAGYO.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "c8b08951c38cf659bc9f6dd6",
+        "day": "2026-12-22",
+        "symbol": "ANGEN.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "4378121e8b6c28c96aff8dcc",
+        "day": "2026-12-22",
+        "symbol": "BAHKM.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "RANK_BELOW_TOP3"
+        ]
+      },
+      {
+        "id": "32860a27bbda8a9fe86d008a",
+        "day": "2026-12-22",
+        "symbol": "DZGYO.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "a43fefe5d7e3a941774e959f",
+        "day": "2026-12-22",
+        "symbol": "FRIGO.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "7e4c947bc209e243ccc522e5",
+        "day": "2026-12-22",
+        "symbol": "KLSYN.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "NOT_POSITIVE_TODAY"
+        ]
+      },
+      {
+        "id": "bf4a93754a27709a8d23cd76",
+        "day": "2026-12-22",
+        "symbol": "MERKO.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "fc01992402027b53f5b6caf3",
+        "day": "2026-12-22",
+        "symbol": "MHRGY.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "abe05ebe9030f18b049a6560",
+        "day": "2026-12-22",
+        "symbol": "OZYSR.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FP",
+        "codes": [
+          "NONPOSITIVE_NET"
+        ]
+      },
+      {
+        "id": "fb2b19062ffee07964255928",
+        "day": "2026-12-22",
+        "symbol": "QUICK.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "eeeeebbcf01176f5ec5972b3",
+        "day": "2026-12-22",
+        "symbol": "RTALB.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "3209fa3abab12c52cc54da47",
+        "day": "2026-12-23",
+        "symbol": "AAGYO.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "d46ce04f47538269a4288d91",
+        "day": "2026-12-23",
+        "symbol": "ANGEN.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "46183fc38acc53e9490463b6",
+        "day": "2026-12-23",
+        "symbol": "ARFYE.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "1fd467fd765d3027f6c3d85a",
+        "day": "2026-12-23",
+        "symbol": "BAHKM.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "RANK_BELOW_TOP3"
+        ]
+      },
+      {
+        "id": "b429459eb11e9d80f667bd76",
+        "day": "2026-12-23",
+        "symbol": "BIENY.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "71f4ce30a854d7f50e384e63",
+        "day": "2026-12-23",
+        "symbol": "CITAS.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "781c31b473ee74b326a8ffc8",
+        "day": "2026-12-23",
+        "symbol": "DEVA.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "538eb15338104774cbdebe58",
+        "day": "2026-12-23",
+        "symbol": "DOCO.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "f1c7d784a6676f1244ae8a6c",
+        "day": "2026-12-23",
+        "symbol": "EREGL.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "bf0abcbb59b0aa92599d73fd",
+        "day": "2026-12-23",
+        "symbol": "FRIGO.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "f0c0e5c5247c7791e700369f",
+        "day": "2026-12-23",
+        "symbol": "GLYHO.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "d2953df6e08e06a90c4df947",
+        "day": "2026-12-23",
+        "symbol": "INVES.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "00b6fde716f466bddc3564c1",
+        "day": "2026-12-23",
+        "symbol": "ISCTR.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "1a88a49de26f35e01a1d58e3",
+        "day": "2026-12-23",
+        "symbol": "KLSYN.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "RANK_BELOW_TOP3"
+        ]
+      },
+      {
+        "id": "c3d69672918ba27c562f955c",
+        "day": "2026-12-23",
+        "symbol": "KRGYO.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "c85cd2a5cdabe6fcdf27a93c",
+        "day": "2026-12-23",
+        "symbol": "KRONT.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "0c716b2f1a67f305d2aaf2e3",
+        "day": "2026-12-23",
+        "symbol": "MOBTL.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "b9601753d63f2b2b3454efef",
+        "day": "2026-12-23",
+        "symbol": "QUICK.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "653f19fab3ae849d7b991a39",
+        "day": "2026-12-23",
+        "symbol": "TATGD.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "3d2794ccf6ee33b5b91cc22f",
+        "day": "2026-12-23",
+        "symbol": "ULUFA.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "8801f660520fa5719154e542",
+        "day": "2026-12-24",
+        "symbol": "AHGAZ.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS"
+        ]
+      },
+      {
+        "id": "f1248fddf9988452de513736",
+        "day": "2026-12-24",
+        "symbol": "AKFIS.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "cecac7b23769420309aa3817",
+        "day": "2026-12-24",
+        "symbol": "ALTNY.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "d041e0d1c4957715196401b2",
+        "day": "2026-12-24",
+        "symbol": "ANSGR.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "9a4ec91d2956f12a6824cd32",
+        "day": "2026-12-24",
+        "symbol": "AVPGY.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "75234f004836ed782fa5018e",
+        "day": "2026-12-24",
+        "symbol": "BALSU.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "27fdbce8da83f5dfffc4b012",
+        "day": "2026-12-24",
+        "symbol": "BIENY.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "f1a21fcb766712ac657550ab",
+        "day": "2026-12-24",
+        "symbol": "CELHA.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "f24b8f2e8f8cd2b3d07c1008",
+        "day": "2026-12-24",
+        "symbol": "DEVA.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "411a112ee4c89e5b1dd48a50",
+        "day": "2026-12-24",
+        "symbol": "DOHOL.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "b478d3b633b26361889e5760",
+        "day": "2026-12-24",
+        "symbol": "EFOR.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "RANK_BELOW_TOP3"
+        ]
+      },
+      {
+        "id": "f52b348a1c31532ad3b84cc2",
+        "day": "2026-12-24",
+        "symbol": "EGEGY.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "14de4c962c17a1a3c1c478ba",
+        "day": "2026-12-24",
+        "symbol": "ENERY.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS"
+        ]
+      },
+      {
+        "id": "818f1445748116e224905305",
+        "day": "2026-12-24",
+        "symbol": "FRIGO.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "4e127fc73c368b00c669db5f",
+        "day": "2026-12-24",
+        "symbol": "GLYHO.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "993cf699de6e57b4ed39b85b",
+        "day": "2026-12-24",
+        "symbol": "HALKB.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "c96c547679fd0866ee2f2996",
+        "day": "2026-12-24",
+        "symbol": "ISCTR.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "712728fe878803461bd37591",
+        "day": "2026-12-24",
+        "symbol": "KLSYN.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "RANK_BELOW_TOP3"
+        ]
+      },
+      {
+        "id": "5ce55a725538f146e22dd6f8",
+        "day": "2026-12-24",
+        "symbol": "NETGL.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "6b54f7ba266ec0699c7dde9f",
+        "day": "2026-12-24",
+        "symbol": "ONCSM.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "f45459be459a14825a5be415",
+        "day": "2026-12-24",
+        "symbol": "OTTO.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "aaa7129d56cd5edd6365db98",
+        "day": "2026-12-24",
+        "symbol": "QUICK.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "5b656bf6c34915dbb27af83d",
+        "day": "2026-12-24",
+        "symbol": "TATGD.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "5c944287b51fbb2aa7ffbbed",
+        "day": "2026-12-24",
+        "symbol": "TMPOL.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "00c328d45d929ecbfe1fe43f",
+        "day": "2026-12-24",
+        "symbol": "USHOL.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "RANK_BELOW_TOP3"
+        ]
+      },
+      {
+        "id": "56c6c106871c440b6dd7c846",
+        "day": "2026-12-24",
+        "symbol": "VERUS.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_HIT_RATE"
+        ]
+      }
+    ],
+    "filters": {
+      "DAILY_EXCESS": {
+        "n": 4,
+        "positive": 2,
+        "negative": 2,
+        "flat": 0,
+        "mean_net": -0.0013267157087595571
+      },
+      "DOWN_EXCESS": {
+        "n": 1,
+        "positive": 0,
+        "negative": 1,
+        "flat": 0,
+        "mean_net": -0.0312627222401658
+      },
+      "DOWN_HIT_RATE": {
+        "n": 86,
+        "positive": 36,
+        "negative": 50,
+        "flat": 0,
+        "mean_net": -0.0018326972452509494
+      },
+      "NOT_POSITIVE_TODAY": {
+        "n": 1,
+        "positive": 1,
+        "negative": 0,
+        "flat": 0,
+        "mean_net": 0.0041752062370621346
+      },
+      "RANK_BELOW_TOP3": {
+        "n": 10,
+        "positive": 6,
+        "negative": 4,
+        "flat": 0,
+        "mean_net": 0.01540466405410199
+      },
+      "RELATIVE_20": {
+        "n": 11,
+        "positive": 7,
+        "negative": 4,
+        "flat": 0,
+        "mean_net": 0.0037853378770133154
+      }
+    },
+    "excluded": {
+      "DATA_MISSING": 25,
+      "GROSS_SETTLEMENT": 200,
+      "EXIT_UNVERIFIED": 26,
+      "OPEN_UNVERIFIED": 6,
+      "INVALID_PATH": 10,
+      "LOCKED": 3
+    },
+    "pending": 0,
+    "distance": {},
+    "distance_pending": [
+      {
+        "symbol": "RTALB.IS",
+        "kind": "REPLAY",
+        "target": "2026-12-28",
+        "status": "PENDING",
+        "codes": [
+          "ENTRY_TIMING",
+          "PRIOR_HIGH_DISTANCE",
+          "SINGLE_PRICE"
+        ]
+      },
+      {
+        "symbol": "MHRGY.IS",
+        "kind": "REPLAY",
+        "target": "2026-12-28",
+        "status": "PENDING",
+        "codes": [
+          "ENTRY_TIMING",
+          "PRIOR_HIGH_DISTANCE"
+        ]
+      },
+      {
+        "symbol": "EFOR.IS",
+        "kind": "REPLAY",
+        "target": "2026-12-28",
+        "status": "PENDING",
+        "codes": [
+          "PRIOR_HIGH_DISTANCE"
+        ]
+      },
+      {
+        "symbol": "ENERY.IS",
+        "kind": "REPLAY",
+        "target": "2026-12-28",
+        "status": "PENDING",
+        "codes": [
+          "ENTRY_TIMING",
+          "PRIOR_HIGH_DISTANCE"
+        ]
+      },
+      {
+        "symbol": "USHOL.IS",
+        "kind": "REPLAY",
+        "target": "2026-12-28",
+        "status": "PENDING",
+        "codes": [
+          "ENTRY_TIMING",
+          "PRIOR_HIGH_DISTANCE"
+        ]
+      },
+      {
+        "symbol": "AHGAZ.IS",
+        "kind": "REPLAY",
+        "target": "2026-12-28",
+        "status": "PENDING",
+        "codes": [
+          "ENTRY_TIMING",
+          "PRIOR_HIGH_DISTANCE"
+        ]
+      }
+    ]
+  },
+  "asof": "2026-12-26T07:47:10.462705+00:00",
+  "generated_at": "2026-12-27T18:34:18.068042+00:00",
+  "archived_days": 4,
+  "issues": [],
+  "run": "51818123764",
+  "observations": 135,
+  "distinct_days": 0,
+  "needs": 102,
+  "state": "RESEARCH",
+  "model": null,
+  "errors": {
+    "FN_CANDIDATE": 50,
+    "TN": 63,
+    "TP": 7,
+    "FP": 2,
+    "CAPACITY": 13
+  },
+  "hypotheses": [
+    "Brüt takasa giren güçlü hisseleri iki seanslık ayrı bir sepette sına.",
+    "Tek fiyattan kapanan adaylar için ilk serbest açılışı ayrı bir deneyde izle.",
+    "Günlük getiri eşiğini eğitim ve doğrulama dönemlerinde yeniden sına.",
+    "Göreli güç eşiğini eğitim ve doğrulama dönemlerinde yeniden sına."
+  ],
+  "snapshot": "b38b830ffe265f42ef12c10a133a1fe671ad9f56cec262bd75962c87cfc11e83",
+  "review": {
+    "month": "2026-12",
+    "forward": {
+      "paired": 0,
+      "down": 0,
+      "pending": [],
+      "incomplete": {},
+      "models": {
+        "BASE": {
+          "evidence": "TRUE_FORWARD",
+          "paired": 0,
+          "changed": 0,
+          "down": 0,
+          "regimes": [],
+          "mean_delta": null,
+          "ci": null,
+          "p_adjusted": null
+        },
+        "EQUAL": {
+          "evidence": "TRUE_FORWARD",
+          "paired": 0,
+          "changed": 0,
+          "down": 0,
+          "regimes": [],
+          "mean_delta": null,
+          "ci": null,
+          "p_adjusted": null
+        },
+        "RS": {
+          "evidence": "TRUE_FORWARD",
+          "paired": 0,
+          "changed": 0,
+          "down": 0,
+          "regimes": [],
+          "mean_delta": null,
+          "ci": null,
+          "p_adjusted": null
+        },
+        "EXCESS": {
+          "evidence": "TRUE_FORWARD",
+          "paired": 0,
+          "changed": 0,
+          "down": 0,
+          "regimes": [],
+          "mean_delta": null,
+          "ci": null,
+          "p_adjusted": null
+        },
+        "PULLBACK": {
+          "evidence": "TRUE_FORWARD",
+          "paired": 0,
+          "changed": 0,
+          "down": 0,
+          "regimes": [],
+          "mean_delta": null,
+          "ci": null,
+          "p_adjusted": null
+        },
+        "REGIME": {
+          "evidence": "TRUE_FORWARD",
+          "paired": 0,
+          "changed": 0,
+          "down": 0,
+          "regimes": [],
+          "mean_delta": null,
+          "ci": null,
+          "p_adjusted": null
+        },
+        "ADAPT": {
+          "evidence": "TRUE_FORWARD",
+          "paired": 0,
+          "changed": 0,
+          "down": 0,
+          "regimes": [],
+          "mean_delta": null,
+          "ci": null,
+          "p_adjusted": null
+        },
+        "RIDGE": {
+          "evidence": "TRUE_FORWARD",
+          "paired": 0,
+          "changed": 0,
+          "down": 0,
+          "regimes": [],
+          "mean_delta": null,
+          "ci": null,
+          "p_adjusted": null
+        },
+        "LOGIT": {
+          "evidence": "TRUE_FORWARD",
+          "paired": 0,
+          "changed": 0,
+          "down": 0,
+          "regimes": [],
+          "mean_delta": null,
+          "ci": null,
+          "p_adjusted": null
+        },
+        "TREES": {
+          "evidence": "TRUE_FORWARD",
+          "paired": 0,
+          "changed": 0,
+          "down": 0,
+          "regimes": [],
+          "mean_delta": null,
+          "ci": null,
+          "p_adjusted": null
+        },
+        "HIST": {
+          "evidence": "TRUE_FORWARD",
+          "paired": 0,
+          "changed": 0,
+          "down": 0,
+          "regimes": [],
+          "mean_delta": null,
+          "ci": null,
+          "p_adjusted": null
+        },
+        "LTR": {
+          "evidence": "TRUE_FORWARD",
+          "paired": 0,
+          "changed": 0,
+          "down": 0,
+          "regimes": [],
+          "mean_delta": null,
+          "ci": null,
+          "p_adjusted": null
+        },
+        "ENSEMBLE": {
+          "evidence": "TRUE_FORWARD",
+          "paired": 0,
+          "changed": 0,
+          "down": 0,
+          "regimes": [],
+          "mean_delta": null,
+          "ci": null,
+          "p_adjusted": null
+        },
+        "CASH": {
+          "evidence": "TRUE_FORWARD",
+          "paired": 0,
+          "changed": 0,
+          "down": 0,
+          "regimes": [],
+          "mean_delta": null,
+          "ci": null,
+          "p_adjusted": null
+        }
+      },
+      "days": [],
+      "champion": "BASE-3",
+      "promoted": false
+    },
+    "promoted": false
+  }
+}

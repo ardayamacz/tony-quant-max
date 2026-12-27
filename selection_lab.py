@@ -15,7 +15,7 @@ KNOWN = ["day","symbol","BASE","daily_excess","market",*COMP]
 FEATURES = [*COMP, "BASE", "index", "risk_in_red", "trend_in_green"]
 TRIALS = ["BASE", "CONTEXT", "ADAPT", "TAIL", "SELECTIVE"]
 WINDOW = 180
-MIN_DAYS = 90
+MIN_DAYS = 102
 
 
 def digest(data):

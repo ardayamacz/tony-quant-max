@@ -132,4 +132,26 @@ if __name__ == "__main__":
     from learning_cycle import weekly
 
     if Path("output/xtony/research_v1/index.json").exists():
-        print("Decision research", weekly()["state"])
+        result = weekly()
+        report = result["diagnostics"]
+        print(
+            "Decision research", result["state"], result["distinct_days"], "/ 102", report["errors"]
+        )
+        print("Kural | Artıda kalan | Önlenen zarar (adet) | Nötr | Ortalama net")
+        for key, stats in report["filters"].items():
+            print(
+                key,
+                stats["positive"],
+                stats["negative"],
+                stats["flat"],
+                f"{stats['mean_net']:.2%}",
+                sep=" | ",
+            )
+        print("Önceki zirve mesafesi", report["distance"] or "KAYIT YOK")
+        print(
+            "Zirve kuralı | Bekleyen",
+            len(report["distance_pending"]),
+            "| Karar kaydı olmayan tarihler",
+            report["missing_decisions"],
+        )
+        print("Ayrı izlenenler", report["excluded"], "Bekleyen", report["pending"])

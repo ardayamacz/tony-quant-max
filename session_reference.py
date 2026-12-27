@@ -62,6 +62,47 @@ def compare(root, annual=None):
     )
 
 
+TLREF = "https://www.borsaistanbul.com/datum/TLREFORANI_D.zip"
+
+
+def dated_reference(root, fetch=None):
+    """Prior-session quote only. Record actual observation time, never impute."""
+    from hashlib import sha256
+    from tempfile import TemporaryDirectory
+    from urllib.request import urlopen
+    from zipfile import ZipFile
+    from strategy_lab import tlref
+    from feedback_store import utc
+
+    reference = compare(root)
+    if not reference:
+        print("::warning::TLREF | Kontrol hesabı KAYIT YOK")
+        return None
+    try:
+        with (fetch or urlopen)(TLREF, timeout=8) as response:
+            raw = response.read(2_000_001)
+        if len(raw) > 2_000_000:
+            raise ValueError("oversize TLREF source")
+        with TemporaryDirectory() as tmp:
+            f = Path(tmp) / "TLREFORANI_D.zip"
+            f.write_bytes(raw)
+            with ZipFile(f) as z:
+                if len(z.infolist()) != 1 or z.infolist()[0].file_size > 8_000_000:
+                    raise ValueError("unexpected TLREF archive")
+            rates = tlref(f.parent)
+        dates = {r["quote_day"] for r in reference["sessions"]}
+        annual = {d: rates[d] * 365 for d in dates if d in rates and isfinite(rates[d])}
+        reference = compare(root, annual)
+        reference.update(source=TLREF, sha256=sha256(raw).hexdigest(), observed=utc())
+    except Exception as e:
+        reference.update(source=TLREF, error=type(e).__name__, observed=utc())
+        print("::warning::TLREF |", type(e).__name__)
+    missing = [r["quote_day"] for r in reference["sessions"] if r["annual"] is None]
+    if missing:
+        print("::warning::TLREF | KAYIT YOK", ",".join(missing))
+    return reference
+
+
 if __name__ == "__main__":
     import sys
     from strategy_lab import tlref

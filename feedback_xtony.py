@@ -33,16 +33,24 @@ def prepare(db, core, root, day):
     folder = root / "feedback_v1"
     markets, issues = collect(folder, day)
     index = core.load(db, core.CFG["benchmark"])
-    for d, m in markets.items():
-        if d not in index.index:
+    from math import isfinite
+
+    for d, m in list(markets.items()):
+        if m["day"] != d:
+            raise ValueError("misdated bulletin")
+        if "benchmark" in m:
+            continue
+        if d not in index.index or not all(
+            isfinite(v) and v > 0 for v in (index.loc[d].open, index.loc[d].close)
+        ):
+            del markets[d]
             issues.append([d, "MISSING_INDEX"])
             continue
-        if "benchmark" not in m:
-            if d == day:
-                m["bars"] = {s: b for s, b in m["bars"].items() if s in core.CFG["symbols"]}
-            bar = index.loc[d]
-            m.update(benchmark=[float(bar.open), float(bar.close)])
-            freeze(folder / f"market-{d}.json.gz", m)
+        if d == day:
+            m["bars"] = {s: b for s, b in m["bars"].items() if s in core.CFG["symbols"]}
+        bar = index.loc[d]
+        m.update(benchmark=[float(bar.open), float(bar.close)])
+        freeze(folder / f"market-{d}.json.gz", m)
     return markets, issues
 
 
@@ -199,7 +207,12 @@ def run(root, pred, markets, issues, *, seen=None):
     ]
     research = folder / f"experiment-{d}.json.gz"
     if not research.exists() and pred["evidence"] == "TRUE_FORWARD":
-        model = challenger(history, seen)
+        model = challenger(history, seen, offline=False)
+        for file in sorted((root / "research_v1" / "models").glob("logit-*.json.gz"), reverse=True):
+            previous = read(file)
+            if instant(previous["recorded"]) < instant(pred["cutoff"]):
+                model = previous["model"]
+                break
         candidates = top(pred["rows"])[:15]
         selection = []
         forecast = {}
@@ -214,13 +227,18 @@ def run(root, pred, markets, issues, *, seen=None):
             research,
             dict(model, recorded=recorded, run=pred["run"], selection=selection, forecast=forecast),
         )
-    ml = read(research) if research.exists() else challenger(history, seen)
+    ml = read(research) if research.exists() else challenger(history, seen, offline=False)
     if ml.get("run", pred["run"]) != pred["run"]:
         raise ValueError("model source mismatch")
     summary["learning"] = {
         k: v for k, v in ml.items() if k not in ("model", "forecast", "selection")
     }
-    summary["forward"] = shadow_log(folder, history, d, seen)
+    from regime_desk import close_books
+    from research_race import forward_report
+
+    close_books(root, d, seen)
+    summary["logit_forward"] = shadow_log(folder, history, d, seen)
+    summary["forward"] = forward_report(root / "research_v1" / "desk", d)
     count = Counter(
         obs(r).get("status", "PENDING" if r["target"] > d else "MISSING")
         for r in rows

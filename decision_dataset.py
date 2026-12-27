@@ -1,7 +1,7 @@
 """Point-in-time supervised joins. New cutoffs append to a content-addressed JSONL archive."""
 
 from collections import Counter, defaultdict
-from datetime import date
+from datetime import date, timedelta
 import gzip
 from hashlib import sha256
 import json
@@ -11,7 +11,7 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 from scipy.stats import rankdata
-from feedback_research import usable
+from feedback_research import usable, EXCLUDED
 from feedback_store import (
     HORIZONS,
     FEATURES,
@@ -41,6 +41,43 @@ STATUS = (
 SEED = 20261226
 
 
+def reasons(row, y, desk=None):
+    """Observed gates, not retrospective diagnoses. Keep simultaneous vetoes."""
+    codes = set()
+    mapping = {
+        "rr": "PRIOR_HIGH_DISTANCE",
+        "locked": "SINGLE_PRICE",
+        "LOCKED": "SINGLE_PRICE",
+        "GROSS_SETTLEMENT": "GROSS_SETTLEMENT",
+        "CAPACITY": "CAPACITY",
+        "regime": "REGIME",
+        "entry": "ENTRY_TIMING",
+        "missing": "DATA_MISSING",
+    }
+    for f in row.get("failed", []):
+        codes.add("DATA_MISSING" if f in EXCLUDED else mapping.get(f, f.upper()))
+    if y.get("error") in ("DATA", "INSUFFICIENT_EVIDENCE"):
+        codes.add("DATA_MISSING")
+    if y.get("error") == "CAPACITY":
+        codes.add("CAPACITY")
+    if y.get("status") in mapping:
+        codes.add(mapping[y["status"]])
+    if row.get("rank") and not row.get("selected"):
+        codes.add("RANK_BELOW_TOP3")
+    if y.get("error") == "FP":
+        codes.add("NONPOSITIVE_NET" if y["net"] <= 0 else "BELOW_BENCHMARK")
+    if desk:
+        risk = desk["risk"]
+        for flag in risk["stock"] + risk["system"] + risk["portfolio"]:
+            if flag == "rr" and desk["rr"] is None:
+                codes.add("DATA_MISSING")
+            else:
+                codes.add(mapping.get(flag, flag.upper()))
+        if desk.get("timing") and desk["timing"]["entry"] < 50:
+            codes.add("ENTRY_TIMING")
+    return sorted(codes)
+
+
 def target(row, horizon, asof):
     """No inference about a fill from price direction. Label availability is checked again strictly before training."""
     y = row["outcomes"].get(horizon)
@@ -59,9 +96,10 @@ def target(row, horizon, asof):
         and y["n"] == horizon
     ):
         raise ValueError("invalid time, horizon or prediction identity")
-    if row["source"] == "TRUE_FORWARD" and instant(row["recorded"]).astimezone(
-        TZ
-    ).date() >= date.fromisoformat(row["target"]):
+    if row["source"] == "TRUE_FORWARD" and (
+        instant(row["recorded"]) >= known
+        or instant(row["recorded"]).astimezone(TZ).date() >= date.fromisoformat(row["target"])
+    ):
         raise ValueError("late forward record")
     status = y["status"]
     fields = dict(status=status, available=y["available"], end=y["end"], train=False)
@@ -80,7 +118,7 @@ def target(row, horizon, asof):
     ):
         raise ValueError("nonfinite outcome")
     f = row["features"]
-    valid = usable(row) and all(math.isfinite(f[k]) for k in FEATURES)
+    valid = usable(row) and all(f[k] is not None and math.isfinite(f[k]) for k in FEATURES)
     qty = math.floor(10000 / (y["open"] * (1 + FEE)))
     executable = 0 < qty <= y["capacity"]
     # Keep price labels and order-size feasibility separate.
@@ -105,9 +143,14 @@ def target(row, horizon, asof):
         entry_hit=executable and hit,
         train=valid,
         error=error,
-        continuation=y["net"] > 0 if f.get("relative_20", 0) > 0 else None,
+        continuation=y["net"] > 0
+        if f.get("relative_20") is not None and f["relative_20"] > 0
+        else None,
         recovery=y["net"] > 0
-        if f.get("relative_20", 0) > 0 and f.get("daily_return", 0) < 0
+        if f.get("relative_20") is not None
+        and f["relative_20"] > 0
+        and f.get("daily_return") is not None
+        and f["daily_return"] < 0
         else None,
     )
     return fields
@@ -183,6 +226,11 @@ def build(root=ROOT):
     predictions = 0
     idx = home / "index.json"
     old = load(idx) if idx.exists() else {}
+    if old and (
+        digest(old["parts"]) != old["digest"]
+        or len({(i["day"], i["h"]) for i in old["parts"]}) != len(old["parts"])
+    ):
+        raise ValueError("changed learning index")
     earliest = instant(old["seen"]) if old else None
     if earliest and earliest > instant(at):
         raise ValueError("index rollback")
@@ -204,6 +252,8 @@ def build(root=ROOT):
                     raise ValueError("missing committed outcome")
                 continue
             chain = [f, batch, *sorted(folder.glob("correction-" + key + "-*.json.gz"))]
+            if n > 1:
+                chain.extend(sorted(folder.glob(f"correction-{day}-01-*.json.gz")))
             origin = digest([sha256(q.read_bytes()).hexdigest() for q in chain])
             if item and item.get("origin") == origin and item.get("complete"):
                 payload = gzip.decompress(
@@ -275,12 +325,31 @@ def samples(root, asof, h=1):
     """Choose the newest revision observable before asof. Never train twice on a correction."""
     best = {}
     path = root / AREA / "dataset"
+    manifest = path.parent / "index.json"
+    committed = {}
+    if manifest.exists():
+        idx = load(manifest)
+        if digest(idx["parts"]) != idx["digest"]:
+            raise ValueError("bad learning index")
+        committed = {i["file"]: i["sha256"] for i in idx["parts"] if i["h"] == h}
+        if not all((path / name).is_file() for name in committed):
+            raise ValueError("missing learning shard")
     for file in sorted(path.glob(f"????-??-??-{h:02d}-*.jsonl.gz")):
         raw = gzip.decompress(file.read_bytes())
-        if sha256(raw).hexdigest()[:16] != file.name.split("-")[-1][:16]:
+        checksum = sha256(raw).hexdigest()
+        if (
+            checksum != committed.get(file.name, checksum)
+            or checksum[:16] != file.name.split("-")[-1][:16]
+        ):
             raise ValueError("corrupt learning shard")
         head, *ys = map(json.loads, raw.splitlines())
-        if not ys or head["h"] != h or len({y["available"] for y in ys}) != 1:
+        if (
+            not ys
+            or head["h"] != h
+            or len({y["available"] for y in ys}) != 1
+            or head["day"] != file.name[:10]
+            or any(y["status"] == "PENDING" for y in ys)
+        ):
             raise ValueError("mixed batch")
         t = instant(ys[0]["available"])
         if t >= instant(asof):
@@ -298,8 +367,21 @@ def samples(root, asof, h=1):
             or instant(p["cutoff"]) >= t
             or instant(p["recorded"]) > t
             or p["day"] != d
+            or p["target"] != window(d, 1)[0]
+            or head["snapshot"] != p["snapshot"]
+            or head["run"] != p["run"]
+            or head["source"] != p["evidence"]
+            or head["decision"] != p["cutoff"]
+            or head["recorded"] != p["recorded"]
+            or head["features"] != p["features"]
         ):
             raise ValueError("bad input link")
+        # An index can move forward. Revalidate even superseded shards as of the split.
+        until = (instant(asof) - timedelta(microseconds=1)).isoformat()
+        batches = joined(root, window(d, h)[-1], until, (1, h) if h > 1 else (1,), 1, d)
+        canonical = next((labels for _, n, labels in batches if n == h), None)
+        if not canonical or canonical != ys:
+            raise ValueError("stale or mismatched outcome revision")
         for r, y in zip(p["rows"], ys):
             if y["train"]:
                 yield dict(
@@ -310,7 +392,7 @@ def samples(root, asof, h=1):
                     rank=r.get("rank"),
                     source=p["evidence"],
                     x={k: r["features"][k] for k in FEATURES},
-                    y=y,
+                    y=dict(y, reasons=reasons(r, y)),
                 )
 
 

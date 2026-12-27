@@ -235,10 +235,16 @@ def settlement(pred, n, markets, asof, seen):
     days = window(pred["day"], n)
     if n not in HORIZONS or days[-1] > min(asof, completed_session(instant(seen))):
         raise ValueError("immature horizon")
-    if any(
-        d not in markets or markets[d]["day"] != d or instant(markets[d]["seen"]) > instant(seen)
-        for d in days
-    ) or instant(pred["recorded"]) > instant(seen):
+    if (
+        any(
+            d not in markets
+            or markets[d]["day"] != d
+            or instant(markets[d]["seen"]) > instant(seen)
+            for d in days
+        )
+        or instant(pred["recorded"]) > instant(seen)
+        or (pred["evidence"] == "TRUE_FORWARD" and instant(pred["recorded"]) >= instant(seen))
+    ):
         raise ValueError("evidence not available")
     return dict(
         day=pred["day"],
@@ -276,14 +282,22 @@ def collect(folder, day, fetch=download):
     markets = {}
     issues = []
     d = day
-    for i in range(25):
+    # Older missing bulletins can still close a frozen batch after the rolling window.
+    needed = set()
+    for f in folder.glob("prediction-????-??-??.json.gz"):
+        start = f.name[11:21]
+        if start < day and any(
+            not (folder / f"outcome-{start}-{n:02d}.json.gz").exists() for n in HORIZONS
+        ):
+            needed.update(dd for dd in window(start, 20) if dd <= day)
+    for i in range(125):
         p = folder / f"market-{d}.json.gz"
         if p.exists():
             markets[d] = read(p)
         elif (
             fetch is not None
             and d >= "2026-12-21"
-            and (i == 0 or i < 8 or (folder / f"prediction-{d}.json.gz").exists())
+            and (i < 8 or d in needed or (folder / f"prediction-{d}.json.gz").exists())
         ):
             try:
                 markets[d] = fetch(d)
@@ -298,7 +312,7 @@ def collect(folder, day, fetch=download):
 
 def settle(folder, markets, asof, seen):
     # Revisit unfinished batches on later days, including a temporarily missing bulletin.
-    for p in records(folder, "prediction", asof, 26):
+    for p in records(folder, "prediction", asof, 125):
         if p["evidence"] == "LATE":
             continue
         for n in HORIZONS:
@@ -329,7 +343,12 @@ def ledger(folder, through, until, limit=120, horizons=HORIZONS, *, include_plan
             b = revisions(folder, batch, until)
             keyed = {r["id"]: r for r in b["rows"]}
             if (
-                b["run"] != p["run"]
+                b["day"] != p["day"]
+                or b["run"] != p["run"]
+                or instant(b["seen"]) < instant(p["recorded"])
+                or (
+                    p["evidence"] == "TRUE_FORWARD" and instant(b["seen"]) <= instant(p["recorded"])
+                )
                 or b["snapshot"] != p["snapshot"]
                 or b["n"] != n
                 or b["end"] != window(p["day"], n)[-1]
