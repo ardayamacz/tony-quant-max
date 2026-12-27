@@ -6,13 +6,19 @@ from collections import Counter
 from html import escape
 from pathlib import Path
 
-import pandas as pd
+from contextlib import closing
 import streamlit as st
 
-from overview_xtony import DB, current_close, ledger_history, usable
 from radar_review import recent
 from radar_review_view import switch
 from ui_kit_xtony import _icon, _spark, number, pct, short_date, tone
+
+DB = Path(__file__).resolve().parent / "data" / "market.sqlite"
+
+
+def current_close(record, day):
+    return record.get("status") in ("CANDIDATES","NO_QUALIFYING_CANDIDATES") and record.get("session")==day
+
 
 NAV = {"Genel Bakış": "Özet", "Hisse Radar": "Radar", "Araştırma": "Araştırma",
        "Portföyler": "Portföy", "Sistem": "Sistem"}
@@ -47,7 +53,18 @@ def header(expected, health, latest):
 
 @st.cache_data(show_spinner=False, max_entries=4)
 def _read_index(path, session, revision):
-    return ledger_history(Path(path), session)
+    # Same fields and validity conditions as overview_xtony. Avoid importing pandas on the home page.
+    with closing(sqlite3.connect(Path(path).resolve().as_uri() + "?mode=ro", uri=True)) as db:
+        data = db.execute("""SELECT day,open,high,low,close,adj_close FROM bars
+             WHERE symbol='XU100.IS' AND day<=? AND source NOT LIKE '%SYNTHETIC%'
+             ORDER BY day DESC LIMIT 380""", (session,)).fetchall()
+    return tuple(reversed(data))
+
+
+def _closes(frame):
+    if not isinstance(frame,tuple):
+        return tuple(zip(frame.index,frame.close))
+    return tuple((r[0],r[4]) for r in frame)
 
 
 def index_frame(report):
@@ -55,16 +72,25 @@ def index_frame(report):
     try:
         day = report["session"]
         frame = _read_index(str(DB), day, DB.stat().st_mtime_ns)
-        if usable(frame, day) and math.isclose(float(frame.close.iloc[-1]/frame.close.iloc[-2]-1),
-                                                float(report["market_return"]), abs_tol=.0001):
-            return frame
-    except (sqlite3.Error, pd.errors.DatabaseError, KeyError, TypeError, ValueError, OSError):
+        if isinstance(frame, tuple):
+            valid = (len(frame)>=60 and frame[-1][0]==day
+                     and all(x[0]<y[0] for x,y in zip(frame,frame[1:]))
+                     and all(isinstance(v,(int,float)) and math.isfinite(v) and v>0
+                             for row in frame for v in row[1:]))
+        else:
+            from overview_xtony import usable
+            valid = usable(frame, day)
+        if valid:
+            (a,b) = _closes(frame)[-2:]
+            if math.isclose(float(b[1]/a[1]-1), float(report["market_return"]), abs_tol=.0001):
+                return frame
+    except (sqlite3.Error, KeyError, TypeError, ValueError, OSError):
         logging.warning("Cannot match closing series to radar", exc_info=True)
     return None
 
 
 def index_line(series):
-    values = series.tolist()
+    values = list(series)
     lo, hi = min(values), max(values)
     ink = "#58e0b5" if values[-1] >= values[0] else "#ff898b"
     xy = [(3 + i*553/(len(values)-1), 46 if hi==lo else 82 - 72*(v-lo)/(hi-lo))
@@ -89,14 +115,14 @@ def market_card(latest, frame):
         return f"""<div class="qh-card"><div class="qh-head">BIST 100 <small>{label}</small></div>
         <div class="qh-num {tone(move)}">{pct(move)}</div><div class="qh-muted">Günlük değişim</div>
         <p>Bu tarih için endeks grafiği doğrulanamadı.</p></div>"""
-    series = frame.close.tail(60)
+    days, series = zip(*_closes(frame)[-60:])
     return f"""<div class="qh-card qh-market">
-        <div class="qh-head">BIST 100 <small>Son {len(series)} kapanış · <span class="{tone(series.iloc[-1]-series.iloc[0])}">{pct(float(series.iloc[-1]/series.iloc[0]-1))}</span></small></div>
-        <div class="qh-numbers"><span class="qh-num">{number(float(series.iloc[-1]))}</span>
+        <div class="qh-head">BIST 100 <small>Son {len(series)} kapanış · <span class="{tone(series[-1]-series[0])}">{pct(float(series[-1]/series[0]-1))}</span></small></div>
+        <div class="qh-numbers"><span class="qh-num">{number(float(series[-1]))}</span>
         <span class="qh-change {tone(move)}">{pct(move)}</span><small>Günlük</small></div>
         <div class="qh-line">{index_line(series)}</div>
-        <div class="qh-axis"><span>{short_date(series.index[0],False)}</span>
-        <span>{short_date(series.index[len(series)//2],False)}</span><span>{label}</span></div></div>"""
+        <div class="qh-axis"><span>{short_date(days[0],False)}</span>
+        <span>{short_date(days[len(series)//2],False)}</span><span>{label}</span></div></div>"""
 
 
 def result_card(row):
@@ -115,7 +141,7 @@ def result_card(row):
         <small>Eşit ağırlıklı sepet · %0,20 işlem maliyeti dahil</small></div>"""
 
 
-def stock_grid(rows, *, intraday=False):
+def stock_grid(rows, *, intraday=False, entries=None):
     # Never re-sort displayed candidates by their realized outcome or chart.
     chart = not intraday and any(r.get("chart") for r in rows)
     price = "Fiyat" if intraday else "Kapanış"
@@ -129,6 +155,7 @@ def stock_grid(rows, *, intraday=False):
         volume = number(ratio)+"×" if number(ratio)!="—" else "—"
         score = r.get("score")
         points = number(score,1)
+        entry = '<td class="qh-entry">'+number(entries.get(r["symbol"]),0)+'</td>' if entries else ""
         width = min(max(0, score),100) if points != "—" else 0
         hit = r.get("down_hit_rate")
         resilience = "%"+number(hit*100,1) if number(hit)!="—" else "—"
@@ -136,10 +163,10 @@ def stock_grid(rows, *, intraday=False):
         parts.append(f"""<tr><th scope="row"><span class="qh-rank">{i:02d}</span>{code}</th>
           {spark}<td>{close}</td><td class="{tone(ret)}">{pct(ret)}</td>
           <td class="wide">{resilience}</td><td class="wide">{volume}</td>
-          <td><span class="qh-bar"><i style="width:{width:.1f}%"></i></span>{points}</td></tr>""")
+          <td><span class="qh-bar"><i style="width:{width:.1f}%"></i></span>{points}</td>{entry}</tr>""")
     return f"""<div class="qh qh-table"><table aria-label="Radar sıralaması">
       <thead><tr><th>Hisse</th>{trend}<th>{price} ₺</th><th>Günlük</th>
-      <th class="wide">Düşüşte pozitif</th><th class="wide">Hacim</th><th>Puan</th></tr></thead>
+      <th class="wide">Düşüşte pozitif</th><th class="wide">Hacim</th><th>{'Seçim' if entries else 'Puan'}</th>{'<th>Giriş</th>' if entries else ''}</tr></thead>
       <tbody>{''.join(parts)}</tbody></table></div>"""
 
 
@@ -191,6 +218,8 @@ def dashboard(expected, health, history, latest, read):
     frame = index_frame(latest) if valid else None
     if valid:
         st.html(f'<div class="qh qh-hero">{market_card(latest,frame)}{last}</div>')
+        from learning_view import brief
+        entries = brief(read, latest, expected, watch)
         if done:
             row = done[0]
             day = short_date(row["execution"], False)
@@ -218,12 +247,12 @@ def dashboard(expected, health, history, latest, read):
                   if signal and signal["status"] == "PENDING" else short_date(expected,False)+" kapanışı")
         title = f"""<div class="qh qh-title"><div>Kapanış radarı <span>{len(candidates)}</span></div>
                   <small>{escape(total)} <b>·</b> {status}</small></div>"""
-        st.html(title+(stock_grid(candidates[:7]) if candidates else ''))
+        st.html(title+(stock_grid(candidates[:7], entries=entries) if candidates else ''))
         if not candidates:
             st.caption("Bu kapanışta seçim kriterlerini geçen hisse yok.")
         else:
             tail = "İlk 7 hisse gösteriliyor. " if len(candidates)>7 else ""
-            st.caption(tail+"Günlük değişim önceki kapanışa göredir. Puan yalnızca adayların sıralamasını gösterir.")
+            st.caption(tail+("Seçim ana sıralamadır. Giriş 0–100 arası araştırma puanıdır. İşlem koşulları ayrıca denetlenir." if entries else "Günlük değişim önceki kapanışa göredir. Puan yalnızca adayların sıralamasını gösterir."))
     else:
         st.warning(f"{short_date(expected)} kapanış raporu bekleniyor. Önceki listelere arşivden ulaşabilirsin.")
         st.html(f'<div class="qh">{last}</div>')
@@ -281,4 +310,4 @@ def portfolio_summary(league, history):
     st.button("Lotları ve sonuçları incele", on_click=switch, key="qh_book")
 
 
-UI_VERSION = "9.8.5"
+UI_VERSION = "9.9.0"

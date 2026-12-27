@@ -4,7 +4,6 @@ import math
 from statistics import mean
 
 from market_rules import TZ, next_session, net_return
-from xtony import RULES, WEIGHTS, rank_components
 
 LABELS = {
     "daily_excess": "Günlük BIST farkı", "relative_20": "20 günlük göreli güç",
@@ -27,6 +26,7 @@ FILTERS = {"TREND":"Trend", "RSI":"RSI 14", "MACD":"MACD", "FLOW":"CMF ve hacim"
 
 def points(record):
     """Old records may not contain the whole ranking pool. Never re-rank a short list."""
+    from xtony import RULES, WEIGHTS, rank_components
     rows = record.get("candidates") or []
     if not rows:
         return {}

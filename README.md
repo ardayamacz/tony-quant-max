@@ -1,6 +1,8 @@
 # XTONY PRO · TONY QUANT MAX
 
-**26 Aralık 2026 · XTONY 9.8.3**
+**27 Aralık 2026 · XTONY 9.9.0**
+
+[Öğrenme ve rejim](docs/research_checkpoint.md) · [Motor yarışı](output/xtony/research_v1/offline/race.json) · [Giriş ve risk](docs/research/regime.md) · [Veri kaynakları ve grafik ölçümleri](docs/research/sources.md)
 
 [Karar denetimi, işlem kısıtları ve öğrenme sonuçları](docs/karar-denetimi.md) · [Canlı terminal](https://xtonyy.streamlit.app)
 

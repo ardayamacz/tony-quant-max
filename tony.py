@@ -298,6 +298,15 @@ def main():
                     print('::warning::Feedback analysis failed',type(e).__name__,str(e)[:160])
                 desk_marker=xtony_dir/'research_v1'/'desk_error.json'
                 try:
+                    from session_reference import compare
+                    from selection_watch import write as save_reference
+                    comparison=compare(xtony_dir)
+                    if comparison:
+                        save_reference(xtony_dir/'research_v1'/'reference.json',comparison,replace=True)
+                except Exception as e:
+                    print('::warning::Reference calculation failed',type(e).__name__,str(e)[:160])
+                try:
+                    if marker.exists():raise ValueError('feedback incomplete')
                     from regime_desk import daily as desk_daily
                     desk_daily(xtony_dir,db,radar,feed_issues)
                     desk_marker.unlink(missing_ok=True)

@@ -7,6 +7,8 @@ from plotly.subplots import make_subplots
 from market_rules import prior_session
 from indicators_xtony import calculate,GROUPS,OVERLAYS,ema,rsi,wma
 
+UI_VERSION = "9.9.0"
+
 @st.cache_data(ttl=900,show_spinner=False)
 def candidate_history(symbol,session):
     import yfinance as yf
@@ -38,7 +40,7 @@ def chart_view(item,session,intraday=False,archive=False):
     if f.empty:st.info("Seans öncesine ait veri yok.");return
     if str(f.index[-1])!=cutoff and not intraday:st.warning("Grafiğin son seansı seçilen tarihle eşleşmiyor.")
     st.caption(f"Son bar: {f.index[-1]} · {len(f)} günlük bar · Düzeltilmiş OHLC / ham hacim. Sonradan çekilen tarihsel veriler revize edilmiş olabilir.")
-    d=calculate(f)
+    d=indicator_frame(f)
     a,b,c=st.columns(3)
     with a:look=st.selectbox("Grafik aralığı",[30,60,90,180,280],index=2,format_func=lambda n:f"{n} seans")
     with b:chart_type=st.selectbox("Grafik tipi",["Mum","Çizgi","OHLC"])
@@ -55,12 +57,31 @@ def chart_view(item,session,intraday=False,archive=False):
             if typ in ("SMA","EMA","WMA"):overlays.append(key)
             else:selected.append(key)
     d=d.tail(look)
+    render_plot(d, item["symbol"], chart_type, scale, overlays, selected)
+    with st.expander("Tüm indikatör değerleri"):
+        rows=[]
+        for group,names in GROUPS.items():
+            for name in names:
+                v=d[name].iloc[-1]
+                rows.append({"Grup":group,"İndikatör":name,"Son değer":round(float(v),4) if pd.notna(v) else None})
+        st.dataframe(pd.DataFrame(rows),hide_index=True,width="stretch")
+        st.caption("Boş değer: yeterli geçmiş yok veya hesap tanımsız. Ichimoku bulut çizgileri ileri kaydırılmamıştır; VWAP günlük tipik fiyatla 20 bar yuvarlanan yaklaşımdır.")
+        st.download_button("Grafik verisi ve indikatörler CSV",d.to_csv().encode("utf-8"),item["symbol"]+"_indicators.csv")
+
+@st.cache_data(max_entries=12, show_spinner=False)
+def indicator_frame(frame):
+    return calculate(frame)
+
+
+@st.cache_data(max_entries=12, show_spinner=False)
+def render_plot(d, symbol, chart_type, scale, overlays, selected):
+    """Cache immutable chart messages, with all data and controls in the key."""
     panels=[];mac=[x for x in selected if x in ("MACD","MACD Signal","MACD Hist")]
     for k in selected:
         if k in mac:
             if mac not in panels:panels.append(mac)
         else:panels.append([k])
-    fig=make_subplots(rows=1+len(panels),cols=1,shared_xaxes=True,vertical_spacing=min(.025,.5/(1+len(panels))),row_heights=[3]+[1]*len(panels),subplot_titles=[item["symbol"]]+[" / ".join(p) for p in panels])
+    fig=make_subplots(rows=1+len(panels),cols=1,shared_xaxes=True,vertical_spacing=min(.025,.5/(1+len(panels))),row_heights=[3]+[1]*len(panels),subplot_titles=[symbol]+[" / ".join(p) for p in panels])
     x=d.index
     if chart_type=="Mum":fig.add_trace(go.Candlestick(x=x,open=d.Open,high=d.High,low=d.Low,close=d.Close,name="Fiyat",increasing_line_color="#20c997",decreasing_line_color="#f87171"),row=1,col=1)
     elif chart_type=="OHLC":fig.add_trace(go.Ohlc(x=x,open=d.Open,high=d.High,low=d.Low,close=d.Close,name="OHLC"),row=1,col=1)
@@ -76,12 +97,3 @@ def chart_view(item,session,intraday=False,archive=False):
     fig.update_xaxes(type="category",nticks=5,tickangle=-35,rangeslider_visible=False)
     fig.update_yaxes(type="log" if scale=="Logaritmik" else "linear",row=1,col=1)
     st.plotly_chart(fig,width="stretch",config={"displaylogo":False,"scrollZoom":False})
-    with st.expander("Tüm indikatör değerleri"):
-        rows=[]
-        for group,names in GROUPS.items():
-            for name in names:
-                v=d[name].iloc[-1]
-                rows.append({"Grup":group,"İndikatör":name,"Son değer":round(float(v),4) if pd.notna(v) else None})
-        st.dataframe(pd.DataFrame(rows),hide_index=True,width="stretch")
-        st.caption("Boş değer: yeterli geçmiş yok veya hesap tanımsız. Ichimoku bulut çizgileri ileri kaydırılmamıştır; VWAP günlük tipik fiyatla 20 bar yuvarlanan yaklaşımdır.")
-        st.download_button("Grafik verisi ve indikatörler CSV",d.to_csv().encode("utf-8"),item["symbol"]+"_indicators.csv")
