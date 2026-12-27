@@ -68,6 +68,14 @@ jobs:
           if [ -n "$SINCE" ]; then args=(--reuse-db data/market.sqlite --since "$SINCE"); fi
           python measure_xtony.py tony.py live --universe all --db "$RUNNER_TEMP/tony-all.sqlite" --out output/all "${args[@]}"
           python ops_xtony.py
+      - name: Persist the audited close before optional research
+        if: steps.gate.outputs.go == 'true' && env.FULL == 'true'
+        run: |
+          git config user.name 'tony-research[bot]'
+          git config user.email 'tony-research[bot]@users.noreply.github.com'
+          git add -f data/market.sqlite output/market/report.json output/market/scan.csv
+          git add -f output/all/report.json output/all/scan.csv output/xtony
+          bash scripts/publish-reports.sh 'Seal audited XTONY close and forward records'
       - name: Weekly extended research
         if: env.WEEKLY == 'true'
         run: |
@@ -83,7 +91,7 @@ jobs:
         run: |
           python terminal_v23.py
           test -s output/terminal.html
-      - name: Publish one consistent set of reports
+      - name: Publish validated research and resource reports
         if: steps.gate.outputs.go == 'true'
         run: |
           git config user.name 'tony-research[bot]'
@@ -98,6 +106,16 @@ jobs:
           path: output/terminal.html
           retention-days: 3
           if-no-files-found: error
+      - name: Signal unresolved closing gaps after preserving observations
+        if: steps.gate.outputs.go == 'true' && env.FULL == 'true'
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          gaps = json.loads(Path("output/xtony/health.json").read_text())["ledger_gaps"]
+          if gaps:
+              raise SystemExit("::error::KAYIT YOK | " + ", ".join(gaps))
+          PY
       - name: Report failed publication
         if: failure()
-        run: echo "::error::Check the failed step and the last confirmed session before using any reports."
+        run: echo "::error::Check the failed step and the last verified snapshot. An earlier close may already have been sealed."
