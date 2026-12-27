@@ -23,14 +23,14 @@ class ReleaseTests(unittest.TestCase):
             patch.object(terminal_home, "UI_VERSION", "previous"),
             patch.object(terminal_home, "dashboard", side_effect=AssertionError("stale view")),
             patch.object(feedback_view, "UI_VERSION", None),
-            patch.object(feedback_view, "brief", side_effect=AssertionError("stale summary")),
+            patch.object(feedback_view, "tr", side_effect=AssertionError("stale alert")),
         ):
             a = AppTest.from_file(APP, default_timeout=25).run()
             self.assertFalse(a.exception)
             self.assertTrue(a.radio(key="xt_navigation"))
             self.assertEqual(terminal_home.UI_VERSION, feedback_view.UI_VERSION)
             self.assertEqual(terminal_home.UI_VERSION, decision_watch_view.UI_VERSION)
-            self.assertIn(f"XTONY {terminal_home.UI_VERSION}", a.caption[-1].value)
+            self.assertEqual([b.key for b in a.button], ["xt_radar_open"])
             self.assertTrue(any(terminal_home.UI_VERSION in h.proto.body for h in a.get("html")))
 
     def test_unresolved_version_skew_cannot_publish_a_new_label(self):
@@ -69,13 +69,9 @@ class ReleaseTests(unittest.TestCase):
     def test_records_and_comparison_show_the_full_archive(self):
         import json
         a = AppTest.from_file(APP, default_timeout=25).run()
-        if any(b.key == "xt_records_open" for b in a.button):
-            self.assertTrue(any("Tek seanslık sepet" in e.label for e in a.expander))
-            a.button(key="xt_records_open").click().run()
-        else:
-            a.radio(key="xt_navigation").set_value("Araştırma").run()
-            a.selectbox(key="qh_research").set_value("Karar denetimi").run()
-            a.radio(key="feedback_part").set_value("Mutabakat").run()
+        a.radio(key="xt_navigation").set_value("Araştırma").run()
+        a.selectbox(key="qh_research").set_value("Karar denetimi").run()
+        a.radio(key="feedback_part").set_value("Mutabakat").run()
         self.assertFalse(a.exception)
         self.assertEqual(a.radio(key="feedback_part").value, "Mutabakat")
         audit = json.loads((ROOT / "output/xtony/audit_dec2026.json").read_bytes())

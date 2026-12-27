@@ -4,8 +4,10 @@ import json
 from pathlib import Path
 
 import streamlit as st
+from table_view import dataframe
 
 from feedback_store import HORIZONS, ledger, window
+from ui_kit_xtony import pct, short_date
 
 LABELS = {
     "PROXY": "Ölçüldü",
@@ -56,33 +58,6 @@ def tr(v):
     return LABELS.get(v, v)
 
 
-def pct(v):
-    return "—" if v is None else f"{100 * v:+.2f}%".replace(".", ",")
-
-
-def navigate():
-    st.session_state.xt_navigation = "Araştırma"
-    st.session_state.qh_research = "Karar denetimi"
-    st.session_state.feedback_part = "Ana seçimler"
-
-
-def brief(read, expected):
-    s = read("feedback.json")
-    if not s:
-        return
-    if s["day"] != expected or read("feedback_error.json"):
-        st.warning("Yeni karar denetimi bekleniyor. Son kayıt " + s["day"])
-    else:
-        b = s["groups"]["1"]["base"]
-        st.caption(
-            f"Karar denetimi · {len(s['days'])} kapanış · {b['valid']}/{b['total']} ana seçim ölçüldü · "
-            f"İlk seans ortalaması {pct(b['net'])} · Bekleyen {s['states'].get('PENDING', 0)} · "
-            f"Ölçüm dışı {b['total'] - b['valid'] - s['states'].get('PENDING', 0)}"
-        )
-    st.button("Seçimleri ve kaçan fırsatları incele", on_click=navigate, key="feedback_link")
-
-
-@st.cache_data(max_entries=3, show_spinner=False)
 def details(folder, day, seen):
     return list(ledger(Path(folder), day, seen, limit=5))
 
@@ -121,12 +96,12 @@ def show(read, root, expected):
         w = verified(read, expected)
         if w and w["cash"]["status"] == "PROXY":
             v = w["cash"]
-            st.write(f"**Son beş seans · {v['start']} – {v['end']}**")
+            st.write(f"**Son beş seans · {short_date(v['start'])} – {short_date(v['end'])}**")
             st.metric("100.000 TL ile kontrol hesabı", number(v["balance"]) + " TL", pct(v["net"]))
             st.caption(
                 f"{v['orders']} işlem · {number(v['fees'])} TL maliyet · {len(v['excluded'])} kayıt dışarıda. Orijinal emirler ve risk duraklamaları korunur. Stop gerçekleşmesi varsayımdır."
             )
-            st.dataframe(
+            dataframe(
                 [
                     {
                         "Seans": t["day"],
@@ -140,7 +115,7 @@ def show(read, root, expected):
             )
             if v["excluded"]:
                 st.write("**İlk defterde yer alan ve kontrol hesabına girmeyen işlemler**")
-                st.dataframe(
+                dataframe(
                     [
                         {
                             "Seans": x["day"],
@@ -164,7 +139,7 @@ def show(read, root, expected):
         st.info("İlk denetim bekleniyor.")
         return
     if s["day"] != expected or read("feedback_error.json") or s["issues"]:
-        st.warning("Son denetimde eksik veya eski kanıt var. Kesim günü " + s["day"])
+        st.warning("Son denetimde eksik veya eski kanıt var. Kesim günü " + short_date(s["day"]))
     try:
         rows = details(str(root / "feedback_v1"), s["day"], s["seen"])
     except Exception:
@@ -174,7 +149,7 @@ def show(read, root, expected):
         st.error("Eksik karar kaydı")
         return
     st.caption(
-        f"{min(s['days'])} – {s['day']} · Kapanışta ilk üç · Ertesi açılış · Her yönde binde bir maliyet"
+        f"{short_date(min(s['days']))} – {short_date(s['day'])} · Kapanışta ilk üç · Ertesi açılış · Her yönde binde bir maliyet"
     )
     if section == "Sınır adayları":
         show_watch(read, verified(read, expected))
@@ -192,7 +167,7 @@ def show(read, root, expected):
         "Geçerli hisse gözlemlerinin basit ortalaması. Nakit, stop ve lot içeren sanal hesap ayrı izlenir. Günlük bülten emir sırasını kanıtlamaz."
     )
     if section in options[:2]:
-        day = st.selectbox("Karar tarihi", ["Tümü"] + list(reversed(s["days"])), key="feedback_day")
+        day = st.selectbox("Karar tarihi", ["Tümü"] + list(reversed(s["days"])), format_func=lambda d: d if d == "Tümü" else short_date(d), key="feedback_day")
         source = [r for r in rows if day in ("Tümü", r["day"])]
         if section == options[0]:
             chosen = [r for r in source if r["selected"]]
@@ -238,7 +213,7 @@ def show(read, root, expected):
                 }
             )
         if tab:
-            st.dataframe(tab, hide_index=True, width="stretch")
+            dataframe(tab, hide_index=True, width="stretch")
             st.download_button(
                 "Kararları ve sonuçları indir",
                 json.dumps(chosen, ensure_ascii=False),
@@ -251,7 +226,7 @@ def show(read, root, expected):
             "Önceki arşivlerde gerekçesi eksik hisselere sonradan puan atanmadı. Brüt takaslı aynı gün işlemleri ve tek fiyatlı açılışlar getiriye katılmaz."
         )
     elif section == "Filtreler":
-        st.dataframe(
+        dataframe(
             [
                 {
                     "Filtre": tr(x["gate"]),
@@ -290,8 +265,8 @@ def show(read, root, expected):
             if x["h"] == h
         ]
         if tab:
-            st.dataframe(tab, hide_index=True, width="stretch")
-            st.dataframe(
+            dataframe(tab, hide_index=True, width="stretch")
+            dataframe(
                 [{k: v for k, v in x.items() if k != "h"} for x in s["rank"] if x["h"] == h],
                 width="stretch",
                 hide_index=True,
@@ -323,7 +298,7 @@ def show(read, root, expected):
             st.caption(
                 "Bugünkü evrenin ham fiyat geçmişi kullanıldı. Kurumsal işlem içeren yollar çıkarıldı. İleri sayaçlara katılmaz."
             )
-            st.dataframe(
+            dataframe(
                 [
                     {
                         "Bölüm": name,
@@ -363,8 +338,8 @@ def historical_check(read, number):
         st.caption(
             "21 Aralık işlemleri 18 Aralık listesine dayanır. 25 Aralık listesinin hedef seansı 28 Aralık. Brüt takas nedeniyle kontrol hesabına girmeyen iki DMRGD işlemi özgün defterde duruyor."
         )
-        st.dataframe(a["daily"], width="stretch", hide_index=True)
-        st.dataframe(a["orders"], width="stretch", hide_index=True)
+        dataframe(a["daily"], width="stretch", hide_index=True)
+        dataframe(a["orders"], width="stretch", hide_index=True)
         st.caption(
             "Stop fiyatı günlük en düşük değere göre varsayıldı. Açılış ve kapanışta emir gerçekleşmesi garanti edilemez."
         )
@@ -400,4 +375,4 @@ def original_files(root):
     )
 
 
-UI_VERSION = "9.9.0"
+UI_VERSION = "9.9.1"

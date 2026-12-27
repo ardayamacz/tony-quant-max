@@ -258,13 +258,14 @@ class DecisionTests(TestCase):
 
 
 class Terminal(TestCase):
-    def test_feedback_link_and_all_sections(self):
+    def test_feedback_menu_and_all_sections(self):
         from streamlit.testing.v1 import AppTest
 
         a = AppTest.from_file(
             str(Path(__file__).resolve().parents[1] / "app.py"), default_timeout=25
         ).run()
-        a.button(key="feedback_link").click().run()
+        a.radio(key="xt_navigation").set_value("Araştırma").run()
+        a.selectbox(key="qh_research").set_value("Karar denetimi").run()
         self.assertEqual(a.selectbox(key="qh_research").value, "Karar denetimi")
         for section in a.radio(key="feedback_part").options:
             a.radio(key="feedback_part").set_value(section).run()

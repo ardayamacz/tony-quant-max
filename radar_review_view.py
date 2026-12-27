@@ -1,5 +1,6 @@
 """Selection journal for the terminal. Render archived evidence without regenerating signals."""
 import streamlit as st
+from table_view import dataframe
 from radar_review import (GATES, LABELS, VARIANTS, paired_monitor, alternatives, outcome, paper, points,
                           recent, record_for, target)
 from ui_kit_xtony import number, pct, short_date
@@ -18,7 +19,7 @@ def fraction(v):
 
 
 def lines(rows):
-    st.dataframe(rows, hide_index=True, width="stretch", height=min(380, 39+35*len(rows)))
+    dataframe(rows, hide_index=True, width="stretch", height=min(380, 39+35*len(rows)))
 
 
 def risk_notes(item):

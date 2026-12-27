@@ -44,6 +44,7 @@ def view(item,session,archived=False):
     import streamlit as st
     import plotly.graph_objects as go
     from chart_xtony import candidate_history
+    from ui_kit_xtony import short_date
     st.subheader("Çok zaman dilimli grafik")
     options=["Haftalık (tamamlanmış)"] if archived else ["Haftalık (tamamlanmış)","60 dakika (gecikmeli)","4 saat (gecikmeli)"]
     mode=st.selectbox("Ek grafik periyodu",options)
@@ -59,10 +60,11 @@ def view(item,session,archived=False):
             if mode.startswith("4"):d=four_hour(d)
         if d.empty:st.info("Tamamlanmış uygun bar yok.");return
         d=d.tail(120)
-        fig=go.Figure(go.Candlestick(x=d.index.astype(str),open=d.open,high=d.high,low=d.low,close=d.close,name=mode))
-        fig.add_trace(go.Scatter(x=d.index.astype(str),y=d.close.rolling(20).mean(),name="SMA 20"))
-        fig.update_layout(template="plotly_dark",height=450,xaxis_rangeslider_visible=False)
+        labels = [short_date(t.date()) + ("" if mode.startswith("Haftalık") else t.strftime(" %H:%M")) for t in d.index]
+        fig=go.Figure(go.Candlestick(x=labels,open=d.open,high=d.high,low=d.low,close=d.close,name=mode))
+        fig.add_trace(go.Scatter(x=labels,y=d.close.rolling(20).mean(),name="SMA 20"))
+        fig.update_layout(separators=",.",template="plotly_dark",height=450,xaxis_rangeslider_visible=False)
         fig.update_xaxes(type="category",nticks=8)
         st.plotly_chart(fig,width="stretch")
-        st.caption(f"Son bar başlangıcı/hafta sonu: {d.index[-1]}. Gün içi fiyatlar gecikmeli ve düzeltilmemiş; 4 saatlik barlar yalnızca 4 tam saat mevcutsa oluşturulur. Arşivde sadece tarih sınırına kadar haftalık grafik.")
+        st.caption(f"Son bar · {labels[-1]}. Gün içi fiyatlar gecikmeli ve düzeltilmemiştir. Dört saatlik barlar dört tam saat gerektirir. Arşivde tamamlanmış haftalar gösterilir.")
     except Exception as e:st.warning("Ek grafik alınamadı: "+str(e)[:140])

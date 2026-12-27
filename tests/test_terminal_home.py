@@ -7,7 +7,7 @@ import pandas as pd
 from streamlit.testing.v1 import AppTest
 
 from terminal_home import (dashboard, index_frame, overlap, result_card, stock_grid,
-                           verified_report)
+                           verified_report, visible_session)
 
 APP = str(Path(__file__).resolve().parents[1] / "app.py")
 
@@ -36,7 +36,7 @@ class SnapshotTests(unittest.TestCase):
     def test_stale_radar_never_surfaces_old_selections(self):
         latest = {"session":"2026-12-17","status":"CANDIDATES","candidates":[{"symbol":"OLD.IS"}]}
         with patch("terminal_home.st") as st, patch("terminal_home.index_frame") as fetch:
-            dashboard("2026-12-18", {}, {}, latest, lambda f:{})
+            dashboard("2026-12-18", {}, latest, lambda f:{})
             st.warning.assert_called_once()
             fetch.assert_not_called()
             self.assertNotIn("OLD", str(st.html.call_args_list))
@@ -49,6 +49,42 @@ class SnapshotTests(unittest.TestCase):
         self.assertIn("71,0",html)
         self.assertNotIn("%71",html)
         self.assertNotIn("nan",html)
+
+    def test_placeholder_only_hides_future_empty_pending_sessions(self):
+        row = dict(status="PENDING", execution="2026-12-28", paper=None, net=None, benchmark=None)
+        self.assertFalse(visible_session(row, "2026-12-25"))
+        self.assertTrue(visible_session(row, "2026-12-28"))
+        self.assertTrue(visible_session(dict(row, status="INCOMPLETE"), "2026-12-25"))
+        for column in ("net", "benchmark", "paper"):
+            self.assertTrue(visible_session({**row, column: 0.0}, "2026-12-25"))
+        self.assertIsNone(row["paper"])
+
+    def test_volume_accent_follows_alert_and_is_not_tied_to_a_ticker(self):
+        rows = [dict(symbol="X.IS", volume_ratio=.1), dict(symbol="Y.IS", volume_ratio=.1),
+                dict(symbol="Z.IS", volume_ratio=None)]
+        html = stock_grid(rows, warnings={"Y.IS","Z.IS"})
+        self.assertEqual(html.count('class="qh-vol low"'), 1)
+        self.assertIn('class="qh-vol low">0,10x', html)
+        self.assertEqual(html.count("0,10x"), 2)
+
+    def test_table_style_is_independent_of_the_data_and_downloads(self):
+        from table_view import colour, dataframe, label
+
+        df = pd.DataFrame({"Tarih": ["2026-12-25"], "Fark (yp)": [-1.23456789], "Oran": ["%99.1"]})
+        original = df.to_csv(index=False)
+        with patch("table_view.st.dataframe") as display:
+            dataframe(df)
+            pd.testing.assert_frame_equal(display.call_args.args[0].data, df)
+        self.assertEqual(df.to_csv(index=False), original)
+        self.assertEqual(label(df.at[0, "Tarih"]), "25 Ara 2026")
+        self.assertEqual(label(df.at[0, "Oran"]), "%99,1")
+        self.assertEqual(label("-0.25%"), "−%0,25")
+        for value in ("−%0,20", "-0,20 yp", "-0.20%"):
+            self.assertIn("#ff8e91", colour(value))
+        self.assertIn("#65e4bb", colour("+%0,10"))
+        self.assertIn("#65e4bb", colour(.001, signed=True))
+        for value in ("—", "PENDING", "2026-12-25", "%0,00", "7", None, 0):
+            self.assertFalse(colour(value))
 
     def test_empty_basket_is_not_a_failed_trade(self):
         h = result_card(None)
@@ -94,12 +130,33 @@ class NavigationTests(unittest.TestCase):
             a.selectbox(key="qh_version").set_value(version).run()
             self.assertFalse(a.exception,version)
 
+    def test_system_uses_turkish_labels_for_the_current_report(self):
+        import json
+        from ui_kit_xtony import number, short_date
+
+        health = json.loads((Path(APP).parent / "output/xtony/health.json").read_bytes())
+        a = AppTest.from_file(APP, default_timeout=25).run()
+        a.radio(key="xt_navigation").set_value("Sistem").run()
+        self.assertFalse(a.exception)
+        cards = "".join(x.value for x in a.markdown)
+        self.assertIn(short_date(health["as_of"]), cards)
+        self.assertIn("%" + number(health["fresh"] / max(1, health["requested"]) * 100, 1), cards)
+        body = "".join(x.proto.body for x in a.get("html") if "<style>" not in x.proto.body)
+        for symbol in health.get("unavailable", []):
+            self.assertIn(f"<span>{symbol.removesuffix('.IS')}</span>", body)
+
     def test_radar_shortcut_and_journal(self):
         a = AppTest.from_file(APP,default_timeout=25).run()
-        forward = a.button(key="xt_radar_open").label == "Hisseleri incele"
+        self.assertEqual([b.label for b in a.button], ["Hisseleri incele"])
+        self.assertEqual(len(a.toggle) + len(a.expander), 0)
+        self.assertFalse(a.get("download_button"))
         a.button(key="xt_radar_open").click().run()
         self.assertFalse(a.exception)
-        self.assertEqual(a.radio(key="v982_radar").value,"Kapanış Radarı" if forward else "Öneri Arşivi")
+        self.assertEqual(a.radio(key="v982_radar").value,"Kapanış Radarı")
+        if any(x.key == "qh_stock" for x in a.selectbox):
+            self.assertEqual([e.label for e in a.expander], ["Detaylar ve CSV"])
+            self.assertEqual(len(a.get("download_button")), 1)
+            self.assertEqual(a.selectbox(key="qh_topic").value, "Seçim gerekçesi")
         a.radio(key="v982_radar").set_value("Seçim günlüğü").run()
         self.assertFalse(a.exception)
 

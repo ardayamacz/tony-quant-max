@@ -84,7 +84,7 @@ def show_forward(read,expected):
     elif latest.get("session")!=expected:
         st.warning("Bu ekran en son kapanışa ait değil. Güncel kayıt bekleniyor.")
     if f.get("incomplete"):
-        st.warning("Bazı fiyatları eksik seanslar · " + ", ".join(f["incomplete"][-5:]))
+        st.warning("Bazı fiyatları eksik seanslar · " + ", ".join(map(short_date, f["incomplete"][-5:])))
     if latest:
         st.write(f"**{f.get('observed',0)}** ilk üç sonucu · **{len(f.get('pending',[]))}** bekleyen seans")
         if f.get("observed"):
@@ -123,7 +123,7 @@ def show(read,expected):
         st.info("Geçmiş karşılaştırması bekleniyor.")
         return
     st.markdown("#### Geçmişte ne değişti?")
-    st.caption("Ocak 2025 – "+data["through"]+" · Tekrar kullanılan geçmiş veri · Bir seanslık eşit ağırlıklı sepet")
+    st.caption("Ocak 2025 – "+short_date(data["through"])+" · Tekrar kullanılan geçmiş veri · Bir seanslık eşit ağırlıklı sepet")
     option=st.selectbox("Karşılaştırma",list(PERIODS),key="sx_period")
     key=PERIODS[option]
     sample=data["without_references"] if key=="raw" else data["periods"][key]

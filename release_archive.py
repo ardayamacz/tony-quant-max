@@ -2,6 +2,8 @@
 import json
 from pathlib import Path
 import streamlit as st
+from table_view import dataframe
+from ui_kit_xtony import number, short_date, pct
 from ui_kit_v982 import render_kpi_strip
 
 def render_v90_canonical_panel(read):
@@ -20,7 +22,7 @@ def render_v90_canonical_panel(read):
     val = read("v89_validation_canonical_v90.json")
     if val:
         with st.expander("V8.9 Sonuçlarının Kronolojik Yeniden Doğrulaması & Benchmarklar"):
-            st.dataframe(val.get("v90_chronological_cases", []), width="stretch", hide_index=True)
+            dataframe(val.get("v90_chronological_cases", []), width="stretch", hide_index=True)
             st.json(val.get("benchmarks", {}))
     ml = read("ml_multi_horizon_v90.json")
     if ml:
@@ -43,19 +45,19 @@ def render_v89_causal_panel(read):
     lg = read("ledger_exit_optimization_v89.json")
     if lg:
         with st.expander("Olay Tabanlı Portföy Muhasebesi (h=1..20, Gap/Stop & Maliyet Matrisi)"):
-            st.dataframe(lg.get("holding_horizons_event_ledger", []), width="stretch", hide_index=True)
-            st.dataframe(lg.get("exit_rules_gap_aware_h5", []), width="stretch", hide_index=True)
-            st.dataframe(lg.get("cost_matrix_h10_ledger", []), width="stretch", hide_index=True)
+            dataframe(lg.get("holding_horizons_event_ledger", []), width="stretch", hide_index=True)
+            dataframe(lg.get("exit_rules_gap_aware_h5", []), width="stretch", hide_index=True)
+            dataframe(lg.get("cost_matrix_h10_ledger", []), width="stretch", hide_index=True)
     mw = read("ml_weights_causal_v89.json")
     if mw:
         with st.expander("Nedensel ML (NO_SC / NO_NO) & Ağırlık Yeniden Doğrulaması"):
             st.json(mw.get("causal_weights_no_sc", {}))
-            st.dataframe(mw.get("ml_no_no", {}).get("models", []), width="stretch", hide_index=True)
+            dataframe(mw.get("ml_no_no", {}).get("models", []), width="stretch", hide_index=True)
     cc = read("champion_challenger_v89.json")
     if cc:
         with st.expander("Gölge Champion–Challenger (V8.9)"):
             st.caption(f"Korunan sanal portföy: {cc.get('preserved_virtual_accounts', 0)} · Üretim değişmedi")
-            st.dataframe(cc.get("challengers", []), width="stretch", hide_index=True)
+            dataframe(cc.get("challengers", []), width="stretch", hide_index=True)
 
 def render_v88_research_panel(read):
     v88 = read("adaptive_research_v88.json")
@@ -74,7 +76,7 @@ def render_v88_research_panel(read):
     ml = read("ml_benchmark_v88.json")
     if ml and ml.get("models"):
         with st.expander("Makine Öğrenmesi Karşılaştırması (Tarih Bazlı Panel OOS)"):
-            st.dataframe(ml["models"], width="stretch", hide_index=True)
+            dataframe(ml["models"], width="stretch", hide_index=True)
     eh = read("exit_holding_optimization_v88.json")
     if eh:
         with st.expander("Zamanlama (O2C / C2C / Overnight), Vade & Çıkış Optimizasyonu"):
@@ -96,7 +98,7 @@ def render_v88_research_panel(read):
     if cc:
         with st.expander("Champion–Challenger (Gölge İzleme)"):
             st.caption(f"Korunan sanal portföy sayısı: {cc.get('preserved_virtual_accounts', 0)} · Üretim değişmedi")
-            st.dataframe(cc.get("challengers", []), width="stretch", hide_index=True)
+            dataframe(cc.get("challengers", []), width="stretch", hide_index=True)
     cov = read("data_coverage_v88.json")
     if cov:
         with st.expander("Tarihsel Veri Kapsamı (V8.8 Denetimi)"):
@@ -116,7 +118,7 @@ def _render_v93_status_panel() -> None:
             c1.metric("BIST100 Rejim", b.get("regime", "—"))
             c2.metric("Doğrulanmış Öneri", len(d93.get("verified_recommendations", [])))
             c3.metric("Gölge Aday", len(d93.get("experimental_shadow_candidates", [])))
-            c4.metric("Evren Kapsamı", f"%{cov.get('historical_coverage_pct', 0):.2f}")
+            c4.metric("Evren Kapsamı", f"%{number(cov.get('historical_coverage_pct', 0), 2)}")
             st.caption(d93.get("verified_notice", ""))
     except Exception:
         pass
@@ -138,10 +140,10 @@ def _render_v94_production_panel() -> None:
         pw = d.get("performance_windows", {})
         with st.expander("XTONY V9.4 — Günlük Üretim, Model Tahminleri & Champion–Challenger", expanded=True):
             c1, c2, c3, c4 = st.columns(4)
-            c1.metric("BIST100 Rejim", b.get("regime", "—"), f"20G: {(b.get('momentum_20d') or 0)*100:+.2f}%")
+            c1.metric("BIST100 Rejim", b.get("regime", "—"), f"20G: {pct(b.get('momentum_20d') or 0)}")
             c2.metric("Doğrulanmış Öneri", len(d.get("verified_recommendations", [])))
-            c3.metric("Günlük Tarama", f"%{dcov.get('coverage_pct', 0):.2f}", f"{dcov.get('fresh', 0)}/{dcov.get('requested', 0)}")
-            c4.metric("Tarihsel Araştırma", f"%{hcov.get('historical_coverage_pct', 0):.2f}", f"{hcov.get('stocks_in_db', 0)}/{hcov.get('target_universe_count', 575)}")
+            c3.metric("Günlük Tarama", f"%{number(dcov.get('coverage_pct', 0), 2)}", f"{dcov.get('fresh', 0)}/{dcov.get('requested', 0)}")
+            c4.metric("Tarihsel Araştırma", f"%{number(hcov.get('historical_coverage_pct', 0), 2)}", f"{hcov.get('stocks_in_db', 0)}/{hcov.get('target_universe_count', 575)}")
             st.caption(
                 f"Veri: {d.get('data_as_of', '—')} · Son Güncelleme (UTC): {d.get('generated_utc', '—')[:19]} · "
                 f"Destek: {b.get('support_20d', '—')} · Direnç: {b.get('resistance_20d', '—')} · "
@@ -160,7 +162,7 @@ def _render_v94_production_panel() -> None:
                 cstr = ", ".join(f"{c['symbol']} ({c['score']:.4f})" for c in mp.get("top_candidates", [])[:5])
                 rows.append({"Model": mname, "Durum": "EXPERIMENTAL_SHADOW", "İlk 5 Aday": cstr})
             if rows:
-                st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+                dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
             if cc:
                 cc_rows = []
                 for p in cc:
@@ -176,7 +178,7 @@ def _render_v94_production_panel() -> None:
                         "Son Ay %": w.get("last_month_20d"),
                         "İşlem": p["trades_count"],
                     })
-                st.dataframe(pd.DataFrame(cc_rows), hide_index=True, width="stretch")
+                dataframe(pd.DataFrame(cc_rows), hide_index=True, width="stretch")
     except Exception as exc:
         st.warning(f"V9.4 panel okunamadı: {exc}")
 
@@ -200,7 +202,7 @@ def render_v959_live_status_panel() -> None:
         finally:
             con.close()
     with st.expander("XTONY V9.5.9 — Canlı Otomasyon, Challenger Takibi & Dinamik Hipotezler", expanded=False):
-        st.caption(f"Son tamamlanmış seans (market.sqlite): **{latest_bar}** | Canlı ve tarihsel tahminler kesin olarak ayrı tutulur.")
+        st.caption(f"Son tamamlanmış seans · **{short_date(latest_bar)}** · Canlı ve tarihsel tahminler ayrı tutulur.")
         if ch_db.exists():
             con = sqlite3.connect(str(ch_db))
             try:
@@ -214,11 +216,11 @@ def render_v959_live_status_panel() -> None:
                 con.close()
             if rows:
                 df = pd.DataFrame(rows, columns=["Model", "Sinyal", "İlk İcra", "Sıra", "Hisse", "Skor", "Durum", "Getiri %", "Ayrışma %"])
-                st.dataframe(df, width="stretch", hide_index=True)
+                dataframe(df, width="stretch", hide_index=True)
         hyp_csv = repo / "V959_MULTI_HORIZON_HYPOTHESES.csv"
         if hyp_csv.exists():
             st.markdown("**Dinamik Hipotezler (SQLite kaynaklı)**")
-            st.dataframe(pd.read_csv(hyp_csv), width="stretch", hide_index=True)
+            dataframe(pd.read_csv(hyp_csv), width="stretch", hide_index=True)
         ph_json = repo / "output" / "xtony" / "provider_health.json"
         if ph_json.exists():
             try:
@@ -228,13 +230,13 @@ def render_v959_live_status_panel() -> None:
                 st.caption(
                     f"BIST Kapsamı: **{ph.get('bist_coverage', 'bilinmiyor')}** | "
                     f"FX Doğrulama: **{fxv.get('status', 'UNKNOWN')}** "
-                    f"(TCMB={fxv.get('tcmb_mid')} vs ECB={fxv.get('ecb_usdtry')}, fark=%{fxv.get('rel_diff_pct')}, "
+                    f"(TCMB={fxv.get('tcmb_mid')} vs ECB={fxv.get('ecb_usdtry')}, fark=%{str(fxv.get('rel_diff_pct')).replace('.', ',')}, "
                     f"failover={'EVET' if fxv.get('fallback_used') else 'HAYIR'}) | "
                     f"Maliyet: **{ph.get('cost_budget_tl', 0.0)} TL**"
                 )
                 provs = ph.get("providers", [])
                 if provs:
-                    st.dataframe(pd.DataFrame(provs), width="stretch", hide_index=True)
+                    dataframe(pd.DataFrame(provs), width="stretch", hide_index=True)
             except Exception:
                 pass
         v961_rm = repo / "output" / "xtony" / "v961_research_metrics.json"
@@ -245,9 +247,9 @@ def render_v959_live_status_panel() -> None:
                 st.markdown("**V9.6.1 Risk Intelligence & Learning-to-Rank Özeti (Tarihsel Kıyas)**")
                 st.caption(
                     f"Etiket: **{m961.get('benchmark_label', 'REUSED_HISTORICAL_BENCHMARK')}** | "
-                    f"Üst Aday: **{bs.get('strategy', '-')}** (Getiri: **%{bs.get('ret_pct', 0)}**, "
-                    f"Sharpe: **{bs.get('sharpe', 0)}**, MDD: **%{bs.get('mdd_pct', 0)}**, "
-                    f"Düşüş Günü Endeksi Geçen: **%{bs.get('down_beat_pct', 0)}**) | "
+                    f"Üst Aday: **{bs.get('strategy', '-')}** (Getiri: **%{str(bs.get('ret_pct', 0)).replace('.', ',')}**, "
+                    f"Sharpe: **{bs.get('sharpe', 0)}**, MDD: **%{str(bs.get('mdd_pct', 0)).replace('.', ',')}**, "
+                    f"Düşüş Günü Endeksi Geçen: **%{str(bs.get('down_beat_pct', 0)).replace('.', ',')}**) | "
                     f"Champion Terfisi: **{m961.get('champion_promoted', 0)}**"
                 )
             except Exception:
@@ -277,7 +279,7 @@ def _render_v952_panel() -> None:
             if p_rep.exists():
                 rp = json.loads(p_rep.read_text(encoding="utf-8"))
                 st.caption(
-                    f"İzole REPLAY_SIM ({rp.get('sessions', 30)} seans, {rp.get('replay_start')}..{rp.get('replay_end')}): "
+                    f"İzole REPLAY_SIM ({rp.get('sessions', 30)} seans, {short_date(rp.get('replay_start'))} – {short_date(rp.get('replay_end'))}): "
                     f"{rp.get('groups_inserted', 0)} grup · {rp.get('orders_matched', 0)} emir · "
                     f"{rp.get('outcomes_inserted', 0)} sonuç · Hash={'OK' if rp.get('forward_archive_replay', {}).get('integrity', {}).get('ok') else 'HATA'}"
                 )
@@ -315,9 +317,9 @@ def _render_v951_panels() -> None:
                 tm = json.loads(p_tm.read_text(encoding="utf-8"))
                 ov = tm.get("overnight_intraday_decomposition", {})
                 st.caption(
-                    f"Temporal Alpha: Overnight EW={ov.get('overnight_prev_close_to_open_ew', {}).get('mean_gross_pct', 0):+.4f}% vs "
-                    f"Intraday EW={ov.get('intraday_open_to_close_ew', {}).get('mean_gross_pct', 0):+.4f}% · "
-                    f"Önerilen takvim ağırlığı: %{tm.get('recommended_temporal_score_weight', 0)*100:.1f}"
+                    f"Temporal Alpha: Overnight EW={pct(ov.get('overnight_prev_close_to_open_ew', {}).get('mean_gross_pct', 0)/100, 4)} vs "
+                    f"Intraday EW={pct(ov.get('intraday_open_to_close_ew', {}).get('mean_gross_pct', 0)/100, 4)} · "
+                    f"Önerilen takvim ağırlığı: %{number(tm.get('recommended_temporal_score_weight', 0)*100, 1)}"
                 )
             if p_se.exists():
                 se = json.loads(p_se.read_text(encoding="utf-8"))
@@ -346,11 +348,11 @@ def _render_v95_alpha_panel() -> None:
         with st.expander("XTONY V9.5 — Alpha Keşfi, Skor Optimizasyonu & Kanonik Doğrulama", expanded=True):
             c1, c2, c3, c4 = st.columns(4)
             c1.metric("XTONY_SCORE_V95 IC", f"{ga.get('rank_ic', 0):+.5f}")
-            c2.metric("En İyi Combo P@5", f"%{combos.get('COMBO_TOP3_PLUS_LOWVOL', {}).get('p_at_5', 0):.1f}")
+            c2.metric("En İyi Combo P@5", f"%{number(combos.get('COMBO_TOP3_PLUS_LOWVOL', {}).get('p_at_5', 0), 1)}")
             c3.metric("En İyi Sharpe (OOS)", f"{best_bt.get('sharpe', 0):.3f}")
             c4.metric("BY+DSR Doğrulanmış", int(d.get("statistically_verified_portfolios", 0)))
             st.caption(
-                f"Evren: {d['panel_shape'][1]}/575 hisse · OOS: {d['oos_period'][0]}..{d['oos_period'][1]} · "
+                f"Evren: {d['panel_shape'][1]}/575 hisse · OOS: {short_date(d['oos_period'][0])} – {short_date(d['oos_period'][1])} · "
                 f"Kanonik BT: {d['canonical_portfolio_backtests_executed']} · "
                 "Aile geneli BY FDR + DSR eşiğini geçen portföy henüz 0 (tüm adaylar gölge portföyde takip edilir)."
             )
@@ -375,7 +377,7 @@ def _render_v942_temporal_panel() -> None:
                 c3.metric("BACKDATED_BOOTSTRAP", int(fa.get("backdated_bootstrap_predictions", 0)))
                 c4.metric("Hash Zinciri", "OK" if ig.get("ok") else "HATA")
                 st.caption(
-                    f"Veri kesimi: {dl.get('data_as_of')} · Beklenen seans: {dl.get('expected_session')} · "
+                    f"Veri kesimi: {short_date(dl.get('data_as_of'))} · Beklenen seans: {short_date(dl.get('expected_session'))} · "
                     "Eski 45 V9.4.1 tahmini silinmeden BACKDATED_BOOTSTRAP olarak ayrılmıştır ve canlı emirlerde engellenir."
                 )
             if p_rep.exists():
@@ -409,8 +411,8 @@ def _render_v941_live_panel() -> None:
             c1, c2, c3, c4 = st.columns(4)
             c1.metric("Veri Kesim", d.get("data_as_of", "—"), f"İlk İşlem: {d.get('first_executable_day_next', '—')}")
             c2.metric("Canlı Tahmin", fa.get("total_predictions", 0), f"Sonuç: {fa.get('total_outcomes', 0)}")
-            c3.metric("Günlük Tarama", f"%{cov.get('daily_scan_coverage', {}).get('coverage_pct', 0):.2f}")
-            c4.metric("Tarihsel / Model Kapsam", f"%{cov.get('historical_research_coverage', {}).get('historical_coverage_pct', 0):.2f}")
+            c3.metric("Günlük Tarama", f"%{number(cov.get('daily_scan_coverage', {}).get('coverage_pct', 0), 2)}")
+            c4.metric("Tarihsel / Model Kapsam", f"%{number(cov.get('historical_research_coverage', {}).get('historical_coverage_pct', 0), 2)}")
             st.caption(f"Eğitim Penceresi: {d.get('window_mode')} · Embargo: {d.get('embargo_sessions')} seans · Top-K: {d.get('canonical_top_k')}")
             rows = []
             for mname in ("ENSEMBLE_V93", "IC_WEIGHTED", "CURRENT_V89", "RIDGE_H10", "LGBM_RANKER_H10"):
@@ -420,7 +422,7 @@ def _render_v941_live_panel() -> None:
                 cstr = ", ".join(f"{c['symbol']} ({c['score']:.4f})" for c in mp.get("top_candidates", [])[:5])
                 rows.append({"Model": mname, "Eğitim Bitiş": mp.get("train_end_day", "—"), "İlk 5 (Top-K=5)": cstr})
             if rows:
-                st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+                dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
     except Exception as exc:
         st.warning(f"V9.4.1 panel hatası: {exc}")
 
@@ -439,7 +441,7 @@ def _render_v91_status_panel() -> None:
             c1.metric("Portföy Backtest", pv.get("total_portfolio_backtests", 0))
             c2.metric("Geçerli BH / BY", f"{pv.get('bh_fdr_survivors', 0)} / {pv.get('by_fdr_survivors', 0)}")
             c3.metric("Düzeltilen Eski SS", ra.get("downgraded_statistically_supported", 0))
-            c4.metric("Holdout Getiri", f"{(ho.get('strategy_metrics', {}).get('compounded_return') or 0)*100:+.1f}%")
+            c4.metric("Holdout Getiri", f"{pct(ho.get('strategy_metrics', {}).get('compounded_return') or 0, 1)}")
             st.caption("Naif IID t-test sonuçları üretim kararlarından çıkarıldı. 0/600 strateji BY+DSR eşiğini geçti.")
     except Exception:
         pass

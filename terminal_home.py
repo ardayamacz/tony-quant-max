@@ -8,6 +8,7 @@ from pathlib import Path
 
 from contextlib import closing
 import streamlit as st
+from table_view import dataframe
 
 from radar_review import recent
 from radar_review_view import switch
@@ -141,7 +142,7 @@ def result_card(row):
         <small>Eşit ağırlıklı sepet · %0,20 işlem maliyeti dahil</small></div>"""
 
 
-def stock_grid(rows, *, intraday=False, entries=None):
+def stock_grid(rows, *, intraday=False, entries=None, warnings=()):
     # Never re-sort displayed candidates by their realized outcome or chart.
     chart = not intraday and any(r.get("chart") for r in rows)
     price = "Fiyat" if intraday else "Kapanış"
@@ -152,7 +153,8 @@ def stock_grid(rows, *, intraday=False, entries=None):
         close = number(r.get("price" if intraday else "close_try"))
         ret = r.get("daily_return")
         ratio = r.get("volume_ratio")
-        volume = number(ratio)+"×" if number(ratio)!="—" else "—"
+        volume = number(ratio)+"x" if number(ratio)!="—" else "—"
+        low = r.get("symbol") in warnings and volume != "—" and ratio < 1
         score = r.get("score")
         points = number(score,1)
         entry = '<td class="qh-entry">'+number(entries.get(r["symbol"]),0)+'</td>' if entries else ""
@@ -162,11 +164,11 @@ def stock_grid(rows, *, intraday=False, entries=None):
         spark = '<td class="trend">'+_spark(r.get("chart") or [])+'</td>' if chart else ""
         parts.append(f"""<tr><th scope="row"><span class="qh-rank">{i:02d}</span>{code}</th>
           {spark}<td>{close}</td><td class="{tone(ret)}">{pct(ret)}</td>
-          <td class="wide">{resilience}</td><td class="wide">{volume}</td>
+          <td class="wide">{resilience}</td><td class="qh-vol{' low' if low else ''}">{volume}</td>
           <td><span class="qh-bar"><i style="width:{width:.1f}%"></i></span>{points}</td>{entry}</tr>""")
     return f"""<div class="qh qh-table"><table aria-label="Radar sıralaması">
       <thead><tr><th>Hisse</th>{trend}<th>{price} ₺</th><th>Günlük</th>
-      <th class="wide">Düşüşte pozitif</th><th class="wide">Hacim</th><th>{'Seçim' if entries else 'Puan'}</th>{'<th>Giriş</th>' if entries else ''}</tr></thead>
+      <th class="wide">Düşüşte pozitif</th><th>Hacim</th><th>{'Seçim' if entries else 'Puan'}</th>{'<th>Giriş</th>' if entries else ''}</tr></thead>
       <tbody>{''.join(parts)}</tbody></table></div>"""
 
 
@@ -191,10 +193,9 @@ def candidate_brief(item):
     note = risk_notes(item)
     alert = f'<div class="qh-alert">İzlenecek nokta · {escape(note)}</div>' if note != "—" else ""
     return f"""<div class="qh qh-card qh-pick">
-        <div class="qh-head">{symbol} neden seçildi?<small>{number(item.get('score'),1)} / 100</small></div>
+        <div class="qh-head">{symbol} neden seçildi?<small class="qh-score">{number(item.get('score'),1)} / 100</small></div>
         <div class="qh-reasons">{labels}</div>
-        <small>Fark, hissenin getirisi ile BIST 100 getirisi arasındadır. Düşüş günleri önceki 60 seanstan,
-        hacim ortalaması önceki 20 seanstan alınır.</small>{alert}</div>"""
+        <small>Farklar BIST 100’e göre. Düşüş günleri son 60, hacim ortalaması önceki 20 seansa ait.</small>{alert}</div>"""
 
 
 def open_radar(name):
@@ -202,66 +203,32 @@ def open_radar(name):
     st.session_state.v982_radar = name
 
 
-def open_records():
-    st.session_state.xt_navigation = "Araştırma"
-    st.session_state.qh_research = "Karar denetimi"
-    st.session_state.feedback_part = "Mutabakat"
+def dashboard(expected, health, latest, read):
+    from decision_watch_view import account_card, alerts, flagged, verified
+    from learning_view import paired
 
-
-def dashboard(expected, health, history, latest, read):
-    rows = recent(history, read("league.json"), len(history.get("baskets", [])))
-    done = [r for r in rows if r["net"] is not None]
-    from decision_watch_view import account_card, alerts, verified, open_watch
     watch = verified(read, expected) if verified_report(health, latest, expected) else {}
-    last = account_card(watch)
-    valid = current_close(latest, expected)
-    frame = index_frame(latest) if valid else None
-    if valid:
-        st.html(f'<div class="qh qh-hero">{market_card(latest,frame)}{last}</div>')
-        from learning_view import brief
-        entries = brief(read, latest, expected, watch)
-        if done:
-            row = done[0]
-            day = short_date(row["execution"], False)
-            with st.expander(f"Arşiv · {day} · Tek seanslık sepet {pct(row['net'])}"):
-                st.html(f'<div class="qh">{result_card(row)}</div>')
-                st.caption("Arşivdeki son tam sepet tüm adaylara eşit ağırlık verir. "
-                           "Karttaki sanal hesap aynı günün özgün defteridir. Üstteki beş seanslık "
-                           "hesap 100.000 TL ile yeniden başlar ve işlem kısıtlarını içerir.")
+    account = account_card(watch)
+    if current_close(latest, expected):
+        market = market_card(latest, index_frame(latest))
+        st.html(f'<div class="qh qh-hero">{market}{account}</div>')
         warning = alerts(watch)
         if warning:
             st.html(warning)
-        with st.container(horizontal=True, gap="small"):
-            if watch:
-                st.button("Sınır adayları ve işlem kontrolleri", on_click=open_watch,
-                          key="xt_watch_open", width="stretch")
-            st.button("Kayıtlar ve mutabakat", on_click=open_records,
-                      key="xt_records_open", width="stretch")
         candidates = latest.get("candidates") or []
-        matched = verified_report(health, latest, expected)
-        fresh = (health if matched else {}).get("fresh", latest.get("fresh_equities"))
-        count = latest.get("requested")
-        total = f'{int(fresh)} / {int(count)} hisse güncel' if fresh is not None and count else ''
-        signal = next((r for r in rows if r["signal"] == expected), None)
-        status = ("İlk ölçüm " + short_date(signal["execution"],False)
-                  if signal and signal["status"] == "PENDING" else short_date(expected,False)+" kapanışı")
-        title = f"""<div class="qh qh-title"><div>Kapanış radarı <span>{len(candidates)}</span></div>
-                  <small>{escape(total)} <b>·</b> {status}</small></div>"""
-        st.html(title+(stock_grid(candidates[:7], entries=entries) if candidates else ''))
+        plan = paired(read, latest, expected)
+        entries = {a["symbol"]: (a.get("timing") or {}).get("entry") for a in plan.get("rows", [])}
+        title = f'<div class="qh qh-title"><div>Kapanış radarı <span>{len(candidates)}</span></div></div>'
+        warnings = {r["symbol"] for r in flagged(watch)}
+        grid = stock_grid(candidates, entries=entries, warnings=warnings) if candidates else ""
+        st.html(title + grid)
         if not candidates:
-            st.caption("Bu kapanışta seçim kriterlerini geçen hisse yok.")
-        else:
-            tail = "İlk 7 hisse gösteriliyor. " if len(candidates)>7 else ""
-            st.caption(tail+("Seçim ana sıralamadır. Giriş 0–100 arası araştırma puanıdır. İşlem koşulları ayrıca denetlenir." if entries else "Günlük değişim önceki kapanışa göredir. Puan yalnızca adayların sıralamasını gösterir."))
+            st.caption("Bu kapanışta kriterleri geçen hisse yok.")
     else:
-        st.warning(f"{short_date(expected)} kapanış raporu bekleniyor. Önceki listelere arşivden ulaşabilirsin.")
-        st.html(f'<div class="qh">{last}</div>')
-    with st.container(horizontal=True, key="qh_actions", gap="small"):
-        st.button("Hisseleri incele" if valid else "Arşivi aç",
-                  on_click=open_radar, args=("Kapanış Radarı" if valid else "Öneri Arşivi",),
-                  key="xt_radar_open", type="primary", width="stretch")
-        st.button("Seçim günlüğü", on_click=switch, key="xt_review_open", width="stretch")
-    return frame, done
+        st.warning(f"{short_date(expected)} kapanış raporu bekleniyor.")
+        st.html(f'<div class="qh">{account}</div>')
+    st.button("Hisseleri incele", on_click=open_radar, args=("Kapanış Radarı",),
+              key="xt_radar_open", type="primary", width="stretch")
 
 
 def overlap(cohort):
@@ -274,7 +241,15 @@ def overlap(cohort):
                 common=common, n=n, groups=groups)
 
 
-def portfolio_summary(league, history):
+def visible_session(row, completed):
+    """Hide only future placeholders in this view. Keep gaps and any partial result."""
+    return not (
+        row["status"] == "PENDING" and row["execution"] > completed
+        and all(row[key] is None for key in ("paper", "net", "benchmark"))
+    )
+
+
+def portfolio_summary(league, history, completed):
     cohorts = sorted(league.get("cohorts", []), key=lambda x:x["session"], reverse=True)
     if not cohorts:
         st.info("Sanal hesaplar için henüz seçim kaydı yok.")
@@ -289,25 +264,25 @@ def portfolio_summary(league, history):
         ("Seçim yapmayan",s["accounts"]-s["active"]))])
     if s["active"]:
         names = " · ".join(x.removesuffix(".IS") for x in s["common"])
-        st.markdown(f"**{names}**  ·  {s['active']} stratejinin {s['n']} tanesi bu sepeti seçti.")
-    st.caption("Aynı hisseler farklı sırada seçilse de tek sepet sayılır. Ağırlıklar ve gerçekleşen sanal işlemler farklı olabilir.")
+        st.markdown(f"**{names}**  ·  {s['n']}/{s['active']} strateji")
+    st.caption("Aynı hisseler tek sepet sayılır. Ağırlıklar ve işlemler değişebilir.")
     with st.expander("Sepetler ve tekrar sayıları"):
         day = st.selectbox("Kapanış", [x["day"] for x in stats], format_func=short_date, key="qh_day")
         group = next(x for x in stats if x["day"]==day)
         if group["active"]:
-            st.dataframe([{"Hisseler":" · ".join(t.removesuffix(".IS") for t in basket),
+            dataframe([{"Hisseler":" · ".join(t.removesuffix(".IS") for t in basket),
                            "Strateji":n, "Seçimlerdeki payı": "%"+number(100*n/group["active"],1)}
                           for basket,n in group["groups"].most_common()], hide_index=True, width="stretch")
         else:
             st.caption("Bu seansta seçim yok.")
     st.subheader("Ana sanal hesap")
-    rows = recent(history, league, 12)
-    st.caption("Sepet tüm adayları eşit ağırlıkla ölçer. Sanal hesap en fazla üç hisseye, risk sınırları içinde pay ayırır.")
+    rows = [row for row in recent(history, league, 12) if visible_session(row, completed)]
+    st.caption("Sepet eşit ağırlıklıdır. Sanal hesap en fazla üç hisse tutar.")
     if rows:
-        st.dataframe([{"İşlem günü":short_date(x["execution"]), "Sanal hesap":pct(x["paper"]),
+        dataframe([{"İşlem günü":short_date(x["execution"]), "Sanal hesap":pct(x["paper"]),
                        "Tüm sepet":pct(x["net"]), "BIST 100":pct(x["benchmark"])}
                       for x in rows], hide_index=True, width="stretch")
     st.button("Lotları ve sonuçları incele", on_click=switch, key="qh_book")
 
 
-UI_VERSION = "9.9.0"
+UI_VERSION = "9.9.1"

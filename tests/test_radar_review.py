@@ -168,7 +168,8 @@ class JournalTests(unittest.TestCase):
         from streamlit.testing.v1 import AppTest
         at=AppTest.from_file(str(ROOT/"app.py"),default_timeout=20).run()
         self.assertFalse(at.exception)
-        at.button(key="xt_review_open").click().run()
+        at.radio(key="xt_navigation").set_value("Hisse Radar").run()
+        at.radio(key="v982_radar").set_value("Seçim günlüğü").run()
         self.assertFalse(at.exception)
         self.assertEqual(at.radio(key="v982_radar").value,"Seçim günlüğü")
         latest=max(x["session"] for x in json.loads((ROOT/"output/xtony/history.json").read_text())["baskets"])

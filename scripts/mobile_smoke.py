@@ -1,4 +1,4 @@
-"""Local-only Playwright check on 9.9.0 with a current dated snapshot containing candidates."""
+"""Local-only Playwright check with a current dated snapshot containing candidates."""
 
 from playwright.sync_api import sync_playwright
 import json, sys, os
@@ -23,7 +23,7 @@ with sync_playwright() as p:
             ),
         )
         pg.goto("http://127.0.0.1:8517")
-        pg.locator(".qh-desk").wait_for(timeout=25000)
+        pg.locator(".qh-hero").wait_for(timeout=25000)
         pg.locator(".qh-table").wait_for()
 
         def verify(name):
@@ -39,23 +39,52 @@ with sync_playwright() as p:
                     path=os.path.join(os.environ["SCREENSHOTS"], f"ui-{w}-{name}.png")
                 )
 
+        nav = pg.locator(".st-key-xt_navigation")
+        pg.get_by_text("Hisseleri incele", exact=True).wait_for()
         verify("home")
-        pg.get_by_text("Rejim, giriş ve model sonuçları", exact=True).first.click()
-        pg.get_by_text("Seçim, giriş ve risk denetimi", exact=True).first.wait_for(
-            timeout=12000
-        )
-        pg.get_by_text("Risk kontrolleri ve geçişler", exact=True).first.wait_for()
-        pg.wait_for_timeout(850)
-        verify("desk")
-        pg.get_by_text("Radar", exact=True).first.click()
-        pg.wait_for_timeout(1400)
-        pg.locator(".st-key-qh_topic").wait_for()
+        assert pg.locator(".st-key-xt_radar_open").count() == 1
+        if pg.locator(".qh-table tbody tr").count() <= 6:
+            btn = pg.locator(".st-key-xt_radar_open button").bounding_box()
+            assert btn["y"] + btn["height"] <= h, btn
+        pg.get_by_text("Hisseleri incele", exact=True).click()
+        score = pg.locator(".qh-pick .qh-score")
+        score.wait_for()
+        assert score.evaluate("e => parseFloat(getComputedStyle(e).fontSize)") >= 18
+        pg.get_by_text("Detaylar ve CSV", exact=True).wait_for()
+        pg.locator(".st-key-qh_topic [role=combobox]").first.wait_for()
+        pg.wait_for_timeout(650)
+        verify("radar")
+        details = pg.get_by_text("Detaylar ve CSV", exact=True)
+        details.click()
+        pg.get_by_text("CSV indir", exact=True).wait_for()
+        details.click()
         pg.locator(".st-key-qh_topic [role=combobox]").first.click(timeout=6000)
         pg.get_by_text("Grafik ve göstergeler", exact=True).last.click(timeout=10000)
         pg.locator(".js-plotly-plot").first.wait_for(timeout=20000)
         pg.locator(".js-plotly-plot").first.scroll_into_view_if_needed()
         pg.wait_for_timeout(650)
         verify("chart")
+        for menu, title in [
+            ("Araştırma", "Seçimler işe yarıyor mu?"),
+            ("Portföy", "Ana sanal hesap"),
+        ]:
+            nav.get_by_text(menu, exact=True).click()
+            pg.get_by_text(title, exact=True).first.wait_for()
+            pg.wait_for_timeout(450)
+            if menu == "Portföy":
+                verify("account")
+            table = pg.locator('[data-testid="stDataFrame"]:visible').first
+            table.hover()
+            pg.wait_for_timeout(350)
+            verify("research" if menu == "Araştırma" else "portfolio")
+            toolbar = pg.locator('[data-testid="stElementToolbar"]:visible')
+            assert toolbar.count() == 0, toolbar.first.evaluate(
+                "e => e.parentElement.parentElement.outerHTML.slice(0, 420)"
+            )
+        nav.get_by_text("Sistem", exact=True).click()
+        pg.get_by_text("Veri kapsamı", exact=True).wait_for()
+        pg.wait_for_timeout(400)
+        verify("system")
         ctx.close()
     b.close()
     with open(sys.argv[1], "x") as f:

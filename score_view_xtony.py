@@ -1,9 +1,14 @@
 """XTONY scoring comparison, experimental IC weights, walk-forward combo survivors, and forward observations."""
 import pandas as pd
 import streamlit as st
+from table_view import dataframe
+
+from ui_kit_xtony import pct as percent, short_date
+
 
 def pct(v):
-    return f"{100 * v:+.3f}%" if isinstance(v, (int, float)) else "—"
+    return percent(v, 3)
+
 
 LABELS = {
     "resilience": "Düşüş dayanıklılığı",
@@ -35,10 +40,10 @@ def view(d, replay, usage, leaderboard_v82=None):
     st.caption("Puan, başarı olasılığı değildir. Eski sıralama korunuyor; yeni mutlak puanlar ve IC ağırlıkları deneyseldir.")
 
     if d and d.get("status") != "ERROR":
-        st.caption("Seans: " + str(d.get("session")))
+        st.caption("Seans · " + short_date(d.get("session")))
         weights = d.get("weights", {})
         if weights:
-            st.dataframe(pd.DataFrame(weights).rename(index=LABELS) * 100, width="stretch")
+            dataframe(pd.DataFrame(weights).rename(index=LABELS) * 100, width="stretch")
 
         # Experimental Spearman IC Suggested Weights
         exp_w = d.get("experimental_suggested_weights", {})
@@ -55,12 +60,12 @@ def view(d, replay, usage, leaderboard_v82=None):
                         }
                         for k, v in exp_w["suggested_weights"].items()
                     ]
-                    st.dataframe(pd.DataFrame(w_rows), hide_index=True, width="stretch")
+                    dataframe(pd.DataFrame(w_rows), hide_index=True, width="stretch")
 
         choices = d.get("current", {})
         if choices:
             k = st.selectbox("Puanlama modeli", list(choices), index=list(choices).index("BALANCED") if "BALANCED" in choices else 0)
-            st.dataframe(
+            dataframe(
                 pd.DataFrame([{"Hisse": r["symbol"], "Puan": r["score"], **{LABELS.get(c, c): v for c, v in r["components"].items()}} for r in choices[k]]),
                 hide_index=True,
                 width="stretch",
@@ -73,31 +78,31 @@ def view(d, replay, usage, leaderboard_v82=None):
         st.subheader("Tarihsel test · eğitim / dış dönem")
         st.caption(h.get("note", ""))
         if h.get("outer_summary"):
-            st.dataframe(metrics([dict(v, name=k + " seans") for k, v in h["outer_summary"].items()]), hide_index=True, width="stretch")
+            dataframe(metrics([dict(v, name=k + " seans") for k, v in h["outer_summary"].items()]), hide_index=True, width="stretch")
 
         with st.expander("Tüm parametre ve çıkış deneyleri"):
             st.caption("Bu bölüm tarihsel keşiftir; en yüksek geçmiş sonuç otomatik seçilmez.")
             if h.get("historical"):
-                st.dataframe(metrics(h["historical"]), hide_index=True, width="stretch")
+                dataframe(metrics(h["historical"]), hide_index=True, width="stretch")
             if h.get("outer_folds"):
-                st.dataframe(pd.DataFrame(h["outer_folds"]), hide_index=True, width="stretch")
+                dataframe(pd.DataFrame(h["outer_folds"]), hide_index=True, width="stretch")
 
         f = d.get("forward", {})
         st.subheader("Gerçek ileri gözlemler")
         st.caption(f.get("note", ""))
         if f.get("scores"):
-            st.dataframe(metrics([dict(v, name=k) for k, v in f["scores"].items()]), hide_index=True, width="stretch")
+            dataframe(metrics([dict(v, name=k) for k, v in f["scores"].items()]), hide_index=True, width="stretch")
         st.caption(f"Dondurulmuş seçim: {f.get('frozen', 0)} · Tamamlanan seans: {f.get('observed', 0)} · Kapsam: {d.get('coverage', {}).get('eligible_today', 0)} güncel uygun hisse")
     else:
         st.info("Puan araştırma çıktısı henüz hazır değil.")
 
     st.subheader("83.253 kombinasyonun tarihsel tekrarı & Walk-Forward")
     if replay and (replay.get("finalists") is not None or replay.get("walk_forward_survivors") is not None):
-        st.caption(f"Eğitim: {replay.get('train_days')} seans · Sonraki test: {replay.get('test_days')} seans · Son kayıt: {replay.get('as_of')}")
+        st.caption(f"Eğitim: {replay.get('train_days')} seans · Sonraki test: {replay.get('test_days')} seans · Son kayıt: {short_date(replay.get('as_of'))}")
         wf_surv = replay.get("walk_forward_survivors", [])
         if wf_surv:
             st.write("Walk-Forward Elemesini Geçen Kombinasyonlar")
-            st.dataframe(pd.DataFrame(wf_surv), hide_index=True, width="stretch")
+            dataframe(pd.DataFrame(wf_surv), hide_index=True, width="stretch")
         rows = []
         for z in replay.get("finalists", []):
             a, b = z["train"], z["test"]
@@ -110,7 +115,7 @@ def view(d, replay, usage, leaderboard_v82=None):
                 "Test ortak düşüş": b["common_down"],
             })
         if rows:
-            st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+            dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
         else:
             st.info("Eğitim kriterlerini geçen aday yok.")
     else:
@@ -119,7 +124,7 @@ def view(d, replay, usage, leaderboard_v82=None):
     if leaderboard_v82 and leaderboard_v82.get("diverse_leaders"):
         with st.expander("V8.2 Çeşitlilik & FDR Filtreli Kombinasyon Liderleri", expanded=True):
             st.caption(f"Toplam test edilen kural: {leaderboard_v82.get('total_trials', 0):,} · FDR hayatta kalan: {leaderboard_v82.get('fdr_survivors', 0)} · {leaderboard_v82.get('p_value_note', '')}")
-            st.dataframe(
+            dataframe(
                 pd.DataFrame([
                     {
                         "Kombinasyon": " + ".join(x.get("indicators", [])),

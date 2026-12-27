@@ -5,9 +5,11 @@ import streamlit as st
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 from market_rules import prior_session
+from table_view import dataframe
+from ui_kit_xtony import short_date
 from indicators_xtony import calculate,GROUPS,OVERLAYS,ema,rsi,wma
 
-UI_VERSION = "9.9.0"
+UI_VERSION = "9.9.1"
 
 @st.cache_data(ttl=900,show_spinner=False)
 def candidate_history(symbol,session):
@@ -39,7 +41,7 @@ def chart_view(item,session,intraday=False,archive=False):
     f=f.loc[f.index<=cutoff]
     if f.empty:st.info("Seans öncesine ait veri yok.");return
     if str(f.index[-1])!=cutoff and not intraday:st.warning("Grafiğin son seansı seçilen tarihle eşleşmiyor.")
-    st.caption(f"Son bar: {f.index[-1]} · {len(f)} günlük bar · Düzeltilmiş OHLC / ham hacim. Sonradan çekilen tarihsel veriler revize edilmiş olabilir.")
+    st.caption(f"{short_date(f.index[-1])} · {len(f)} günlük bar · Düzeltilmiş OHLC ve ham hacim. Geçmiş veriler revize edilebilir.")
     d=indicator_frame(f)
     a,b,c=st.columns(3)
     with a:look=st.selectbox("Grafik aralığı",[30,60,90,180,280],index=2,format_func=lambda n:f"{n} seans")
@@ -64,7 +66,7 @@ def chart_view(item,session,intraday=False,archive=False):
             for name in names:
                 v=d[name].iloc[-1]
                 rows.append({"Grup":group,"İndikatör":name,"Son değer":round(float(v),4) if pd.notna(v) else None})
-        st.dataframe(pd.DataFrame(rows),hide_index=True,width="stretch")
+        dataframe(pd.DataFrame(rows),hide_index=True,width="stretch")
         st.caption("Boş değer: yeterli geçmiş yok veya hesap tanımsız. Ichimoku bulut çizgileri ileri kaydırılmamıştır; VWAP günlük tipik fiyatla 20 bar yuvarlanan yaklaşımdır.")
         st.download_button("Grafik verisi ve indikatörler CSV",d.to_csv().encode("utf-8"),item["symbol"]+"_indicators.csv")
 
@@ -82,7 +84,7 @@ def render_plot(d, symbol, chart_type, scale, overlays, selected):
             if mac not in panels:panels.append(mac)
         else:panels.append([k])
     fig=make_subplots(rows=1+len(panels),cols=1,shared_xaxes=True,vertical_spacing=min(.025,.5/(1+len(panels))),row_heights=[3]+[1]*len(panels),subplot_titles=[symbol]+[" / ".join(p) for p in panels])
-    x=d.index
+    x=[short_date(day) for day in d.index]
     if chart_type=="Mum":fig.add_trace(go.Candlestick(x=x,open=d.Open,high=d.High,low=d.Low,close=d.Close,name="Fiyat",increasing_line_color="#20c997",decreasing_line_color="#f87171"),row=1,col=1)
     elif chart_type=="OHLC":fig.add_trace(go.Ohlc(x=x,open=d.Open,high=d.High,low=d.Low,close=d.Close,name="OHLC"),row=1,col=1)
     else:fig.add_trace(go.Scatter(x=x,y=d.Close,name="Fiyat",line=dict(color="#2dd4bf")),row=1,col=1)
@@ -93,7 +95,7 @@ def render_plot(d, symbol, chart_type, scale, overlays, selected):
             else:fig.add_trace(go.Scatter(x=x,y=d[k],name=k,connectgaps=False),row=i,col=1)
         if any(k.startswith("RSI") or k.startswith("Özel RSI") for k in group):
             for y in (30,70):fig.add_hline(y=y,line_dash="dot",line_color="#94a3b8",row=i,col=1)
-    fig.update_layout(height=max(540,420+160*len(panels)),template="plotly_dark",margin=dict(l=15,r=15,t=60,b=20),legend=dict(orientation="h",y=-.14,yanchor="top",x=0,font=dict(size=10)),hovermode="x unified",paper_bgcolor="#101722",plot_bgcolor="#101722")
+    fig.update_layout(separators=",.",height=max(540,420+160*len(panels)),template="plotly_dark",margin=dict(l=15,r=15,t=60,b=20),legend=dict(orientation="h",y=-.14,yanchor="top",x=0,font=dict(size=10)),hovermode="x unified",paper_bgcolor="#101722",plot_bgcolor="#101722")
     fig.update_xaxes(type="category",nticks=5,tickangle=-35,rangeslider_visible=False)
     fig.update_yaxes(type="log" if scale=="Logaritmik" else "linear",row=1,col=1)
     st.plotly_chart(fig,width="stretch",config={"displaylogo":False,"scrollZoom":False})

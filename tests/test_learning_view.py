@@ -60,13 +60,28 @@ class LearningScreen(TestCase):
             )
             self.assertLess(i["quote_day"], i["day"])
 
+    def test_portfolio_gap_rejects_mismatched_account_or_period(self):
+        from decision_watch_view import benchmark_gap, account_card
+        from feedback_store import digest
+
+        reference = source("research_v1/offline/reference-2026-12-25.json")
+        cash = dict(start=reference["start"], end=reference["day"], status="PROXY",
+                    balance=reference["balance"], net=reference["net"], orders=0, fees=0.)
+        watch = dict(day=cash["end"], cash=cash)
+        ref = dict(reference, account=digest(cash))
+        gap = benchmark_gap(lambda _: ref, watch)
+        self.assertEqual(gap, reference["benchmark_gap"])
+        self.assertIn("+1,579 yüzde puan", account_card(watch, gap))
+        self.assertNotIn("BIST 100 farkı", account_card(watch))
+        for change in [dict(start="2026-12-18"), dict(day="2026-12-24"), dict(account="other")]:
+            self.assertIsNone(benchmark_gap(lambda _: {**ref, **change}, watch))
+        self.assertIsNone(benchmark_gap(lambda _: {}, watch))
+        self.assertIsNone(benchmark_gap(lambda _: ref, dict(watch, day="2026-12-28")))
+
     def test_areas(self):
         app = AppTest.from_file(str(Path("app.py").resolve()), default_timeout=35).run()
-        if any(b.key == "desk_link" for b in app.button):
-            app.button(key="desk_link").click().run()
-        else:
-            app.radio(key="xt_navigation").set_value("Araştırma").run()
-            app.selectbox(key="qh_research").set_value("Öğrenme ve rejim").run()
+        app.radio(key="xt_navigation").set_value("Araştırma").run()
+        app.selectbox(key="qh_research").set_value("Öğrenme ve rejim").run()
         self.assertFalse(app.exception)
         for choice in app.selectbox(key="desk_section").options:
             app.selectbox(key="desk_section").set_value(choice).run()

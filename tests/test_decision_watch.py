@@ -331,7 +331,9 @@ class Screen(TestCase):
         if w["day"] == completed_session(datetime.now(TZ)) and verified(
             lambda name: load(ROOT / name) if (ROOT / name).exists() else {}, w["day"]
         ):
-            a.button(key="xt_watch_open").click().run()
+            a.radio(key="xt_navigation").set_value("Araştırma").run()
+            a.selectbox(key="qh_research").set_value("Karar denetimi").run()
+            a.radio(key="feedback_part").set_value("Sınır adayları").run()
             self.assertEqual(a.radio(key="feedback_part").value, "Sınır adayları")
             for k in a.selectbox(key="watch_section").options:
                 a.selectbox(key="watch_section").set_value(k).run()

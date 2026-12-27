@@ -2,6 +2,8 @@
 
 import pandas as pd
 import streamlit as st
+from table_view import dataframe
+from ui_kit_xtony import number, short_date, pct as percent
 
 LABELS = {
     "resilience": "Düşüş dayanıklılığı",
@@ -24,7 +26,7 @@ PATTERNS = {
 
 
 def pct(x):
-    return "—" if x is None else f"%{100 * x:.3f}".replace(".", ",")
+    return percent(x, 3)
 
 
 def detail(item, radar, scores, league):
@@ -41,8 +43,8 @@ def detail(item, radar, scores, league):
     )
     with st.expander("Puanın bileşenleri ve strateji seçimleri", expanded=True):
         left, right = st.columns(2)
-        left.metric("Göreli puan", f"{item['score']:.1f} / 100")
-        right.metric("Mutlak kalite", f"{model['score']:.1f} / 100" if model else "—")
+        left.metric("Göreli puan", f"{number(item['score'], 1)} / 100")
+        right.metric("Mutlak kalite", f"{number(model['score'], 1)} / 100" if model else "—")
         n = radar["eligible_count"]
         st.caption(
             f"Sıralama {n} adayın günlük ve 20 seanslık göreli getirisine, düşüş performansına ve hacmine dayanır. Puanlar olasılık göstermez."
@@ -64,7 +66,7 @@ def detail(item, radar, scores, league):
                         "Katkı": round(w * value, 2),
                     }
                 )
-            st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+            dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
             st.caption(
                 "Mutlak kalite deneysel BALANCED modelinden gelir. Düşük risk puanında yüksek değer daha sınırlı oynaklığa ve betaya karşılık gelir."
             )
@@ -109,7 +111,7 @@ def weekly(data):
     combo = data["combinations"]
     st.subheader("V7 · Haftalık tarihsel araştırma")
     st.caption(
-        f"{data['from']} – {data['as_of']} · {data['benchmark_sessions']} endeks seansı · Güncel BIST 100 listesi · Revize fiyatlar"
+        f"{short_date(data['from'])} – {short_date(data['as_of'])} · {data['benchmark_sessions']} endeks seansı · Güncel BIST 100 listesi · Revize fiyatlar"
     )
     st.info(
         "Bu sonuçlar kronolojik simülasyonlardan gelir. Geçmiş endeks üyelikleri doğrulanmadı. Üretim puanı değişmedi."
@@ -124,7 +126,7 @@ def weekly(data):
     r = score["horizons"][h]
     start, end, n = r["splits"][-1]
     st.caption(
-        f"Dış test sinyalleri {start} – {end} · {n} olası seans · Sonraki açılış · Her yönde 10 baz puan · En fazla üç adet %10 pozisyon"
+        f"Dış test sinyalleri {short_date(start)} – {short_date(end)} · {n} olası seans · Sonraki açılış · Her yönde 10 baz puan · En fazla üç adet %10 pozisyon"
     )
     st.caption(
         "Düşüş, ilk işlem gününün önceki kapanışa göre BIST 100 değişimidir. Birden uzun vadelerde sinyal sepetleri örtüşür."
@@ -147,7 +149,7 @@ def weekly(data):
                 "Örtüşmeyen sepet": x["nonoverlap"]["common"],
             }
         )
-    st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
+    dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
     st.caption(
         "Ortalama net getiriler nakit günlerini içerir. Eksik sonuçlar çiftlerden çıkarılır. Son fark aynı gün ve aynı sayıda BASE pozisyonuyla hesaplanır."
     )
@@ -155,7 +157,7 @@ def weekly(data):
         st.caption(
             f"Eğitimde {combo['rules']} kural, doğrulamada {combo['validation_count']} kural. İlk {len(combo['results'])} aday doğrulama sırasındadır. Karşılaştırma göstergesiz likit havuzla yapılır."
         )
-        st.dataframe(
+        dataframe(
             pd.DataFrame(
                 [
                     {
@@ -192,13 +194,13 @@ def weekly(data):
                         "Örtüşmeyen fark": pct(stats["nonoverlap_diff"]),
                     }
                 )
-            st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
+            dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
         with st.expander("Hisseye göre gösterge araştırması"):
             per = combo["per_stock"]
             st.caption(
                 f"Bir seanslık net hisse getirisi · {per['tested_indicator_symbol_pairs']} hisse ve gösterge eşleşmesi. Her hisse için eğitim döneminde tek gösterge seçildi. Düşüş günleri sonuçları az gözlem içerebilir."
             )
-            st.dataframe(
+            dataframe(
                 pd.DataFrame(
                     [
                         {
@@ -222,7 +224,7 @@ def weekly(data):
             st.caption(
                 "Başlangıç 100.000 TL · Gün içi kapanan pozisyonlar · Her hesap ilk çözülemeyen veride durur. Bu simülasyon ileri hesapları değiştirmez."
             )
-            st.dataframe(
+            dataframe(
                 pd.DataFrame(
                     [
                         {
@@ -253,7 +255,7 @@ def weekly(data):
             "net1": "Net getiri",
             "abs_move": "Mutlak hareket",
         }
-        st.dataframe(
+        dataframe(
             pd.DataFrame(
                 [
                     {
@@ -273,7 +275,7 @@ def weekly(data):
         st.caption(
             "Daha düşük hata daha iyi. Modellerin olasılık çıktıları adaylara yansıtılmaz. Ayı formasyonları uzun pozisyon riskini ölçer."
         )
-        st.dataframe(
+        dataframe(
             pd.DataFrame(
                 [
                     {

@@ -4,6 +4,7 @@ import json
 from html import escape
 
 import streamlit as st
+from table_view import dataframe
 
 from ui_kit_xtony import number, pct, short_date, tone
 
@@ -32,10 +33,38 @@ def verified(read, expected):
     return w
 
 
-def account_card(w):
+def benchmark_gap(read, w):
+    """Use only a stored comparison for this exact account and period."""
+    from feedback_store import digest
+    from learning_view import HOME, OFF
+
+    cash = w.get("cash", {})
+    day = w.get("day")
+    if not day or cash.get("status") != "PROXY" or cash.get("end") != day:
+        return None
+    ref = read(HOME + "reference.json") or read(OFF + "reference-" + day + ".json")
+    if (
+        isinstance(ref, dict)
+        and ref.get("day") == day
+        and cash.get("start")
+        and ref.get("start") == cash["start"]
+        and ref.get("account") == digest(cash)
+    ):
+        return ref.get("benchmark_gap")
+    return None
+
+
+def account_card(w, gap=None):
     a = w.get("cash", {})
     if a.get("status") != "PROXY" or a.get("end") != w.get("day"):
         return '<div class="qh-card"><div class="qh-head">Sanal hesap · 5 seans</div><p>Güncel hesap doğrulanamadı. Eksik seanslar getiriye katılmadı.</p></div>'
+    relative = ""
+    if number(gap) != "—":
+        sign = "+" if gap > 0 else "−" if gap < 0 else ""
+        relative = (
+            f'<small class="qh-gap">BIST 100 farkı (seans içi) '
+            f'<b class="{tone(gap)}">{sign}{number(abs(gap)*100, 3)} yüzde puan</b></small>'
+        )
     return f"""<div class="qh-card qh-result">
         <div class="qh-head">Sanal hesap <small>{short(a["start"])} – {short(a["end"])}</small></div>
         <div class="qh-numbers"><span class="qh-num {tone(a["net"])}">{pct(a["net"])}</span>
@@ -43,27 +72,24 @@ def account_card(w):
         <div class="qh-facts"><div><span>Bakiye</span><strong>{number(a["balance"])} TL</strong></div>
         <div><span>İşlem</span><strong>{int(a["orders"])}</strong></div>
         <div><span>Toplam gider</span><strong>{number(a["fees"])} TL</strong></div></div>
-        <small>100.000 TL başlangıç · Stop ve işlem kısıtları dahil</small></div>"""
+        <small>100.000 TL başlangıç · Stop ve işlem kısıtları dahil</small>{relative}</div>"""
+
+
+def flagged(w):
+    return [r for r in w.get("latest", []) if r["alert"] != "CHECK_OPEN"]
 
 
 def alerts(w):
     from feedback_view import tr
 
-    items = [r for r in w.get("latest", []) if r["alert"] != "CHECK_OPEN"]
+    items = flagged(w)
     lines = "".join(
         f"<span><b>{escape(symbol(r['symbol']))}</b> · {escape(tr(r['alert']))}</span>"
         for r in items
     )
     if not lines:
         return ""
-    return f"""<div class="qh qh-watch"><div><strong>Kapanış uyarısı</strong>{lines}</div>
-       <small>{short(w["day"])} bülteni · {short(items[0]["target"])} seansının koşulları gün sonu bülteniyle kontrol edilir.</small></div>"""
-
-
-def open_watch():
-    st.session_state.xt_navigation = "Araştırma"
-    st.session_state.qh_research = "Karar denetimi"
-    st.session_state.feedback_part = "Sınır adayları"
+    return f'<div class="qh qh-watch" role="note">{lines}</div>'
 
 
 def source(r):
@@ -94,7 +120,7 @@ def show(read, w):
                 f"{len(band)} kayıt · Deneyde ilk üçe giren ve giremeyen tüm sınır adayları. "
                 "Aynı pay farklı karar günlerinde ayrı kaydedilir. Bekleyen ve kısıtlı işlemler kendi durumlarıyla gösterilir."
             )
-            st.dataframe(
+            dataframe(
                 [
                     {
                         "Karar": short(x["day"]),
@@ -119,7 +145,7 @@ def show(read, w):
             "Her seçimde 100.000 TL, hisse başı en çok 10.000 TL, tam lot, iki yönde binde bir maliyet. Ertesi açılıştan kapanışa stop uygulanmaz. Brüt takas ve tek fiyat payı nakitte kalır. Eksik veya yetersiz eşleşme varsa o gün kıyasa girmez."
         )
         names = {"BASE": "İlk üç", "NEXT": "4–6. sıra", "RELAXED": "%40 deneyi"}
-        st.dataframe(
+        dataframe(
             [
                 {
                     "Karar": short(x["day"]),
@@ -142,7 +168,7 @@ def show(read, w):
         st.caption(
             "Yalnız hedef seanstan önce kayda giren deneyler. İkinci karşılaştırma, sektör dağılımı bilinen ve eşit olan sepetleri kapsar. Geçmiş tekrarlar sayılmaz."
         )
-        st.dataframe(
+        dataframe(
             [
                 {
                     "Deney": names[k],
@@ -167,7 +193,7 @@ def show(read, w):
             "Yeniden deneme yalnız yeni taramalarda çalışır. Arşivdeki bir kayıp sonradan seçime dönüştürülmez."
         )
         if coverage["events"]:
-            st.dataframe(
+            dataframe(
                 [
                     {
                         "Karar": short(x["day"]),
@@ -190,7 +216,7 @@ def show(read, w):
             "İlk seans brüt takas varsa ikinci seans kapanışı incelenir. Tek fiyat varsa sonraki en çok üç seans içinde ilk serbest açılış izlenir. Kötü sonuç atlanmaz. Sadece fiyat çalışmasıdır. Sanal hesaba eklenmez."
         )
         if w["waiting"]:
-            st.dataframe(
+            dataframe(
                 [
                     {
                         "Karar": short(x["day"]),
@@ -219,7 +245,7 @@ def show(read, w):
             "Denetlenen hafta dışarıda bırakıldı. 15 Aralık evreni geçmişe taşındı. Ham fiyat ve üyelik yanlılığı var. Tarihsel sonuçlar yeni ileri gözlem sayılmaz."
         )
         parts = {"train": "İlk dönem", "validation": "Doğrulama", "test": "Son test"}
-        st.dataframe(
+        dataframe(
             [
                 {
                     "Dönem": parts[tag],
@@ -248,4 +274,4 @@ def show(read, w):
     )
 
 
-UI_VERSION = "9.9.0"
+UI_VERSION = "9.9.1"

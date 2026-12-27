@@ -1,6 +1,8 @@
 """Streamlit strategy league with stability shortlist, regime leaders, and risk/stress analytics."""
 import pandas as pd
 import streamlit as st
+from table_view import dataframe, local_dates
+from ui_kit_xtony import number, pct, short_date
 
 from portfolio_analytics_xtony import (
     analyze_portfolio_correlations,
@@ -11,19 +13,14 @@ from portfolio_analytics_xtony import (
 from stats_reliability_xtony import build_strategy_reliability_card
 
 
-def pct(v):
-    return f"{v * 100:+.2f}%" if isinstance(v, (float, int)) else "—"
-
-
 def tr(v):
-    return f"{v:,.2f} TL" if isinstance(v, (float, int)) else "—"
+    return number(v) + " TL" if isinstance(v, (float, int)) else "—"
 
 
 def view(d):
     st.subheader("XTONY · Strateji ligi (103 Sanal Portföy)")
     st.caption(
-        "Bağımsız sanal hesaplar, aynı risk ve işlem maliyeti kuralları. "
-        "Tüm sonuçlar ileriye dönük varsayımsal günlük işlemlerdir; yatırım tavsiyesi veya gerçek gerçekleşme değildir."
+        "Bağımsız sanal hesaplar aynı risk ve maliyet kurallarını kullanır. İşlemler varsayımsaldır."
     )
     if not d or not d.get("accounts"):
         st.info("İlk lig kaydı henüz üretilmedi.")
@@ -38,7 +35,7 @@ def view(d):
     b.metric("Her hesap başlangıcı", "100.000 TL")
     c.metric("Ön incelemeye yeterli", len(ready))
     st.caption(
-        f"Son kayıt: {d.get('as_of')} · Sürüm: {d.get('version')} · Dondurulan seçim günü: {len(d.get('cohorts', []))}"
+        f"{short_date(d.get('as_of'))} · {d.get('version')} · {len(d.get('cohorts', []))} seçim günü"
     )
 
     # 1. Stability shortlist & Pareto frontier
@@ -60,14 +57,14 @@ def view(d):
                 ]
             )
         if shortlist:
-            st.dataframe(pd.DataFrame(shortlist), hide_index=True, width="stretch")
+            dataframe(pd.DataFrame(shortlist), hide_index=True, width="stretch")
         else:
-            st.info("60 ortak seans ve istikrar eşiğini geçen strateji henüz yok (INSUFFICIENT_DATA).")
+            st.info("60 ortak seans ve istikrar koşullarını geçen strateji yok.")
 
         pareto = pareto_frontier(rows, return_key="total_net", dd_key="max_drawdown")
         if pareto:
             st.write("Pareto-Optimal Stratejiler (En düşük düşüşe karşı en yüksek getiri)")
-            st.dataframe(
+            dataframe(
                 pd.DataFrame(
                     [
                         {
@@ -93,7 +90,7 @@ def view(d):
                     st.markdown(f"**{reg_key} Rejimi**")
                     items = reg_leaders.get(reg_key, [])
                     if items:
-                        st.dataframe(pd.DataFrame(items[:5]), hide_index=True, width="stretch")
+                        dataframe(pd.DataFrame(items[:5]), hide_index=True, width="stretch")
                     else:
                         st.caption("Yeterli aktif seans yok.")
 
@@ -133,14 +130,14 @@ def view(d):
                 "BASE farkı (düşüş)": pct(r["common_down_difference"]),
             }
         )
-    st.dataframe(
+    dataframe(
         pd.DataFrame(result),
         hide_index=True,
         width="stretch",
-        column_config={
-            "Sermaye": st.column_config.NumberColumn(format="%.2f TL"),
-            "Toplam %": st.column_config.NumberColumn(format="%.3f"),
-            "Maks. düşüş %": st.column_config.NumberColumn(format="%.3f"),
+        formats={
+            "Sermaye": lambda v: number(v) + " TL",
+            "Toplam %": lambda v: number(v, 3),
+            "Maks. düşüş %": lambda v: number(v, 3),
         },
     )
 
@@ -158,9 +155,9 @@ def view(d):
     c.metric("Kapanan işlem", len(account["orders"]))
 
     if account.get("blocked"):
-        st.warning("Eksik veri nedeniyle durdu: " + str(account["blocked"]))
+        st.warning("Eksik veri · " + local_dates(str(account["blocked"])))
     if account.get("review", {}).get("paused_after"):
-        st.warning("Yeni sanal tahsis durduruldu: " + account["review"]["paused_after"])
+        st.warning("Sanal tahsis durdu · " + short_date(account["review"]["paused_after"]))
 
     def curve(acc, name):
         return pd.Series({r["day"]: r["equity"] for r in acc["sessions"]}, dtype=float, name=name)
@@ -189,7 +186,7 @@ def view(d):
             stress = stress_test_portfolio(ret_s)
             if stress.get("status") == "OK":
                 st.caption(stress["note"])
-                st.dataframe(pd.DataFrame(stress["scenarios"]), hide_index=True, width="stretch")
+                dataframe(pd.DataFrame(stress["scenarios"]), hide_index=True, width="stretch")
 
     # Correlation & Clustering across top strategies
     with st.expander("Portföy Korelasyon & Kümeleme Analizi", expanded=False):
@@ -205,16 +202,16 @@ def view(d):
             if corr_res.get("status") == "OK":
                 st.caption(f"İncelenen portföy: {corr_res['n_portfolios']} · Küme sayısı: {corr_res['n_clusters']}")
                 if corr_res["duplicate_pairs"]:
-                    st.dataframe(pd.DataFrame(corr_res["duplicate_pairs"][:10]), hide_index=True, width="stretch")
+                    dataframe(pd.DataFrame(corr_res["duplicate_pairs"][:10]), hide_index=True, width="stretch")
                 else:
-                    st.info("0.85 eşiği üzerinde neredeyse özdeş portföy çifti bulunmadı.")
+                    st.info("0,85 eşiği üzerinde neredeyse özdeş portföy çifti bulunmadı.")
         else:
             st.info("Korelasyon analizi için yeterli ortak seans henüz oluşmadı (INSUFFICIENT_DATA).")
 
 
     cs = d.get("cohorts", [])
     if cs:
-        day = st.selectbox("Dondurulmuş sinyal tarihi", [c["session"] for c in cs[::-1]])
+        day = st.selectbox("Dondurulmuş sinyal tarihi", [c["session"] for c in cs[::-1]], format_func=short_date)
         cohort = next(c for c in cs if c["session"] == day)
         syms = cohort["strategies"].get(k, [])
         st.write("Seçim: " + (", ".join(syms) if syms else "Aday yok"))
@@ -225,9 +222,9 @@ def view(d):
 
     with st.expander("İşlemler ve risk denetimi"):
         if account["orders"]:
-            st.dataframe(pd.DataFrame(account["orders"]), hide_index=True, width="stretch")
+            dataframe(pd.DataFrame(account["orders"]), hide_index=True, width="stretch")
         if account["sessions"]:
-            st.dataframe(pd.DataFrame(account["sessions"]), hide_index=True, width="stretch")
+            dataframe(pd.DataFrame(account["sessions"]), hide_index=True, width="stretch")
         st.json(account["review"])
         st.json(account["rules"])
 
@@ -236,7 +233,7 @@ def view(d):
     if stats:
         sym = st.selectbox("Hisse", sorted({r["symbol"] for r in stats}))
         sr = [r for r in stats if r["symbol"] == sym]
-        st.dataframe(
+        dataframe(
             pd.DataFrame([
                 {
                     "Strateji": r["strategy"],
@@ -253,8 +250,8 @@ def view(d):
             hide_index=True,
             width="stretch",
         )
-        st.caption("Aynı hisse ve gün farklı stratejilerde tekrar edebilir; bağımsız örnek sayılmaz.")
+        st.caption("Aynı gün tekrarlanan seçimler bağımsız örnek sayılmaz.")
     else:
         st.info("Henüz hisse bazında gerçekleşmiş sanal işlem yok.")
     with st.expander("Lig yöntemi ve eleme kriterleri"):
-        st.write(d.get("policy", ""))
+        st.write(d.get("policy", "").replace("+/-0.25%", "±%0,25"))

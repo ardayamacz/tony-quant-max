@@ -1,12 +1,10 @@
 """Read only. Keep the research clock, live close and archived experiments distinct."""
 
-from html import escape
-from datetime import datetime
-from zoneinfo import ZoneInfo
 import streamlit as st
+from table_view import dataframe
 from ui_kit_xtony import number, short_date, pct
 
-UI_VERSION = "9.9.0"
+UI_VERSION = "9.9.1"
 HOME = "research_v1/"
 OFF = HOME + "offline/"
 LABELS = {
@@ -85,64 +83,6 @@ def paired(read, latest, expected):
     return plan
 
 
-def navigate():
-    st.session_state.xt_navigation = "Araştırma"
-    st.session_state.qh_research = "Öğrenme ve rejim"
-
-
-def brief(read, latest, expected, watch):
-    plan = paired(read, latest, expected)
-    if not plan:
-        st.caption("Rejim ve giriş incelemesi için aynı kapanışa ait kayıt bekleniyor.")
-        return {}
-    mode = "Tarihsel tekrar" if plan["kind"] == "REPLAY" else "Gölge izleme"
-    s = plan["regime"]
-    name = LABELS.get(s.get("state"), "Yetersiz veri")
-
-    def cell(label, text, detail):
-        return f"<div><small>{escape(label)}</small><strong>{escape(text)}</strong><small>{escape(detail)}</small></div>"
-
-    def breadth(k):
-        v = s.get("above" + str(k))
-        w = v * 100 if isinstance(v, (float, int)) and 0 <= v <= 1 else 0
-        n = number(s.get("n" + str(k)), 0)
-        return f'<div><small>EMA{k} üstü · {n} pay</small><strong>{percent(v)}</strong><span class="breadth"><i style="width:{w:.2f}%"></i></span></div>'
-
-    stamp = datetime.fromisoformat(plan["source"]).astimezone(
-        ZoneInfo("Europe/Istanbul")
-    )
-    html = cell(
-        mode,
-        name,
-        number(s.get("duration"), 0) + " seans · " + stamp.strftime("%d.%m %H.%M"),
-    )
-    html += breadth(20) + breadth(50)
-    html += cell(
-        "Ana model · BASE-3",
-        str(len(plan.get("picks", []))) + " / " + str(len(plan["rows"])) + " aday",
-        "Gölge girişine uygun",
-    )
-    st.html('<div class="qh qh-desk">' + html + "</div>")
-    cash = watch.get("cash", {})
-    if cash.get("status") == "PROXY" and cash.get("end") == expected:
-        from feedback_store import digest
-
-        ref = read(HOME + "reference.json") or read(
-            OFF + "reference-" + expected + ".json"
-        )
-        if ref and ref.get("account") == digest(cash):
-            st.caption(
-                f"5 seans · BIST 100 farkı {point(ref['benchmark_gap'])} yp · TLREF farkı {point(ref['tlref_gap'])} yp · Yalnız seans saatleri"
-            )
-    st.button(
-        "Rejim, giriş ve model sonuçları",
-        on_click=navigate,
-        key="desk_link",
-        width="stretch",
-    )
-    return {a["symbol"]: (a["timing"] or {}).get("entry") for a in plan["rows"]}
-
-
 def reasons(row):
     r = row["risk"]
     items = (
@@ -162,7 +102,7 @@ def candidate(read, latest, item):
         return
     t = row.get("timing") or {}
     st.caption(
-        f"{p['kind']} · Seçim {number(row['selection'], 1)} · Giriş {number(t.get('entry'), 0)} / 100 · {reasons(row)}"
+        f"{p['kind']} · Giriş {number(t.get('entry'), 0)} / 100 · {reasons(row)}"
     )
 
 
@@ -191,7 +131,7 @@ def strategy_table(a, b, model=False):
         else:
             r.update({"TLREF farkı (yp)": point(o["tlref_delta"])})
         out.append(r)
-    st.dataframe(
+    dataframe(
         out, hide_index=True, width="stretch", height=min(545, len(out) * 36 + 40)
     )
     st.caption(
@@ -232,7 +172,7 @@ def show(read, root, expected):
         st.caption(
             f"Yükselen {number(a.get('adv'), 0)} · Düşen {number(a.get('dec'), 0)} · Yeni tepe {number(a.get('new_high'), 0)} · Yeni dip {number(a.get('new_low'), 0)}"
         )
-        st.dataframe(
+        dataframe(
             [
                 {
                     "Ortalama": "EMA " + str(k),
@@ -266,7 +206,7 @@ def show(read, root, expected):
                 }
             )
         if rows:
-            st.dataframe(rows, hide_index=True, width="stretch")
+            dataframe(rows, hide_index=True, width="stretch")
         st.caption(
             "Gölge kuralı girişte en az 50 puan ve önceki 20 seanslık tepeye kadar en az 1,5 kat risk mesafesi arar. Yeni zirve yapan paylar bu kuralla dışarıda kalabilir. Ana seçimler korunur."
         )
@@ -308,7 +248,7 @@ def show(read, root, expected):
         st.caption(
             "Fiyat etiketi olan ilk seans örnekleri. Kapasite, işlem hatalarından ayrı sayılır."
         )
-        st.dataframe(
+        dataframe(
             [
                 {"Sınıf": v, "Adet": ct.get(k, 0)}
                 for k, v in [
@@ -360,7 +300,7 @@ def show(read, root, expected):
         )
         strategy_table(race["models"], {}, True)
         with st.expander("Faktörler ve model kayıtları"):
-            st.dataframe(
+            dataframe(
                 [{"Faktör": k, **v} for k, v in race["features"]["factors"].items()],
                 hide_index=True,
                 width="stretch",
@@ -411,7 +351,7 @@ def show(read, root, expected):
             st.caption(
                 "Giriş tablosu pay getirisini, diğer tablolar tek pozisyonun sermayeye katkısını gösterir. Sıfır eşleşmede nakit dahil sonuç sıfırdır."
             )
-            st.dataframe(
+            dataframe(
                 [
                     {
                         "Yöntem": "%" + number(float(k) * 100, 2)
