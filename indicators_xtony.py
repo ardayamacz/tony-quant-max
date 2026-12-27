@@ -1,7 +1,5 @@
 """Daily technical indicators on split/dividend-adjusted OHLC, raw volume.
 Causal calculations only; no centered windows or forward fills."""
-import numpy as np
-import pandas as pd
 
 GROUPS={
 "Trend":["SMA 5","SMA 10","SMA 20","SMA 50","SMA 100","SMA 200","EMA 5","EMA 9","EMA 12","EMA 20","EMA 26","EMA 50","EMA 100","EMA 200","WMA 20","HMA 20","DEMA 20","TEMA 20","Supertrend 10/3","Parabolic SAR","ADX 14","+DI 14","-DI 14","Aroon Up 25","Aroon Down 25"],
@@ -14,14 +12,19 @@ OVERLAYS=set(GROUPS["Trend"][:20]+["Bollinger Upper","Bollinger Mid","Bollinger 
 OVERLAYS.discard("ADX 14")
 def ema(x,n):return x.ewm(span=n,adjust=False,min_periods=n).mean()
 def wild(x,n):return x.ewm(alpha=1/n,adjust=False,min_periods=n).mean()
-def divide(a,b):return a/b.replace(0,np.nan)
+def divide(a,b):
+    import numpy as np
+    return a/b.replace(0,np.nan)
 def wma(x,n):
+    import numpy as np
     w=np.arange(1,n+1,dtype=float)
     return x.rolling(n).apply(lambda a:np.dot(a,w)/w.sum(),raw=True)
 def rsi(c,n):
     d=c.diff();g=wild(d.clip(lower=0),n);l=wild(-d.clip(upper=0),n)
     return (100-100/(1+divide(g,l))).mask((l==0)&(g>0),100).mask((l==0)&(g==0),50)
 def supertrend(h,l,c,atr):
+    import numpy as np
+    import pandas as pd
     mid=(h+l)/2;u=(mid+3*atr).to_numpy(dtype=float,copy=True);v=(mid-3*atr).to_numpy(dtype=float,copy=True);cc=c.to_numpy(dtype=float,copy=True);out=np.full(len(c),np.nan);trend=1
     for i in range(len(c)):
         if not np.isfinite(u[i]):continue
@@ -33,6 +36,8 @@ def supertrend(h,l,c,atr):
         out[i]=v[i] if trend==1 else u[i]
     return pd.Series(out,index=c.index)
 def psar(h,l):
+    import numpy as np
+    import pandas as pd
     hh=h.to_numpy(dtype=float,copy=True);ll=l.to_numpy(dtype=float,copy=True);out=np.full(len(h),np.nan)
     if len(h)<2:return pd.Series(out,index=h.index)
     bull=hh[1]+ll[1]>=hh[0]+ll[0];ep=hh[0] if bull else ll[0];sar=ll[0] if bull else hh[0];af=.02
@@ -49,6 +54,8 @@ def psar(h,l):
         out[i]=sar
     return pd.Series(out,index=h.index)
 def calculate(f):
+    import numpy as np
+    import pandas as pd
     f=f.copy().sort_index()
     factor=divide(f.adj_close,f.close);c=f.adj_close;h=f.high*factor;l=f.low*factor;o=f.open*factor;v=f.volume
     x={"Open":o,"High":h,"Low":l,"Close":c,"Volume":v}

@@ -1,18 +1,64 @@
 """Candidate-only technical chart. Indicators are computed on completed daily bars."""
-import pandas as pd
-import numpy as np
+import json
+from pathlib import Path
+from datetime import date
+from hashlib import sha256
+from feedback_store import digest, encoded
+import gzip
+from tempfile import NamedTemporaryFile
 import streamlit as st
-import plotly.graph_objects as go
-from plotly.subplots import make_subplots
+from inspect import signature
 from market_rules import prior_session
-from table_view import dataframe
 from ui_kit_xtony import short_date
 from indicators_xtony import calculate,GROUPS,OVERLAYS,ema,rsi,wma
 
 UI_VERSION = "9.9.1"
 
+DEFAULT_OVER = ["SMA 20","SMA 50","Bollinger Upper","Bollinger Lower"]
+DEFAULT_SUB = ["Volume","RSI 14","MACD","MACD Signal","MACD Hist"]
+CACHE = Path("output/xtony/chart_cache.json.gz")
+SOURCE = sha256(b"".join(Path(__file__).with_name(n).read_bytes()
+                         for n in ("chart_xtony.py","indicators_xtony.py","ui_kit_xtony.py"))).hexdigest()
+
+
+def chart_key(symbol, cutoff, rows):
+    return digest([SOURCE, symbol, cutoff, rows])
+
+
+def prepare_cache(snapshot, path=CACHE):
+    """Only the disposable default view. Never a price or ledger source."""
+    import pandas as pd
+    specs = {}
+    for item in snapshot["candidates"]:
+        symbol, cutoff = item["symbol"], snapshot["session"]
+        rows = [r for r in item.get("ohlcv") or [] if r["day"] <= cutoff]
+        if not rows:
+            continue
+        frame = calculate(pd.DataFrame(rows).set_index("day")).tail(90)
+        fig = figure(frame, symbol, "Mum", "Lineer", DEFAULT_OVER, DEFAULT_SUB)
+        specs[chart_key(symbol, cutoff, rows)] = json.loads(fig.to_json())
+    raw = gzip.compress(encoded({"sha256":digest(specs), "specs":specs}), mtime=0)
+    with NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
+        tmp.write(raw)
+    Path(tmp.name).replace(path)
+
+
+@st.cache_data(max_entries=12, show_spinner=False)
+def prepared(key, stamp):
+    try:
+        cache = json.loads(gzip.decompress(CACHE.read_bytes()))
+        if digest(cache["specs"]) == cache["sha256"] and key in cache["specs"]:
+            display(cache["specs"][key])
+            return True
+    except (EOFError, OSError, ValueError, TypeError, KeyError):
+        pass
+    return False
+
+
 @st.cache_data(ttl=900,show_spinner=False)
 def candidate_history(symbol,session):
+    import numpy as np
+    import pandas as pd
     import yfinance as yf
     end=(pd.Timestamp(session)+pd.Timedelta(days=1)).date().isoformat()
     start=(pd.Timestamp(session)-pd.Timedelta(days=550)).date().isoformat()
@@ -32,35 +78,56 @@ def chart_view(item,session,intraday=False,archive=False):
     st.subheader("Teknik analiz")
     rows=item.get("ohlcv")
     cutoff=str(session)
-    if intraday:cutoff=prior_session(pd.Timestamp(session).date())
-    if rows:f=pd.DataFrame(rows).set_index("day")
+    if intraday:cutoff=prior_session(date.fromisoformat(cutoff))
+    if rows:
+        rows = [r for r in rows if r["day"] <= cutoff]
+        days = [r["day"] for r in rows]
     else:
         try:f=candidate_history(item["symbol"],cutoff)
         except Exception as e:st.warning("Grafik verisi alınamadı: "+str(e)[:140]);return
-    if f.empty:st.info("Grafik verisi yok.");return
-    f=f.loc[f.index<=cutoff]
-    if f.empty:st.info("Seans öncesine ait veri yok.");return
-    if str(f.index[-1])!=cutoff and not intraday:st.warning("Grafiğin son seansı seçilen tarihle eşleşmiyor.")
-    st.caption(f"{short_date(f.index[-1])} · {len(f)} günlük bar · Düzeltilmiş OHLC ve ham hacim. Geçmiş veriler revize edilebilir.")
-    d=indicator_frame(f)
+        if f.empty:st.info("Grafik verisi yok.");return
+        f=f.loc[f.index<=cutoff]
+        days = f.index.tolist()
+    if not days:st.info("Seans öncesine ait veri yok.");return
+    if days[-1]!=cutoff and not intraday:st.warning("Grafiğin son seansı seçilen tarihle eşleşmiyor.")
+    st.caption(f"{short_date(days[-1])} · {len(days)} günlük bar · Düzeltilmiş OHLC ve ham hacim. Geçmiş veriler revize edilebilir.")
     a,b,c=st.columns(3)
     with a:look=st.selectbox("Grafik aralığı",[30,60,90,180,280],index=2,format_func=lambda n:f"{n} seans")
     with b:chart_type=st.selectbox("Grafik tipi",["Mum","Çizgi","OHLC"])
     with c:scale=st.selectbox("Ölçek",["Lineer","Logaritmik"])
-    overlays=st.multiselect("Fiyat üstü indikatörler",sorted(OVERLAYS),default=["SMA 20","SMA 50","Bollinger Upper","Bollinger Lower"])
+    overlays=st.multiselect("Fiyat üstü indikatörler",sorted(OVERLAYS),default=DEFAULT_OVER)
     other=[x for group in GROUPS.values() for x in group if x not in OVERLAYS]
-    selected=st.multiselect("Alt panel indikatörleri",other,default=["Volume","RSI 14","MACD","MACD Signal","MACD Hist"])
+    selected=st.multiselect("Alt panel indikatörleri",other,default=DEFAULT_SUB)
     with st.expander("Özel periyot"):
         typ=st.selectbox("Özel gösterge",["SMA","EMA","RSI","ROC","WMA"])
         n=st.slider("Periyot",2,250,20)
-        if st.checkbox("Özel göstergeyi ekle"):
+        custom = st.checkbox("Özel göstergeyi ekle")
+    cached = False
+    if (rows and not custom and look == 90 and chart_type == "Mum" and scale == "Lineer"
+            and overlays == DEFAULT_OVER and selected == DEFAULT_SUB):
+        try:
+            cached = prepared(chart_key(item["symbol"],cutoff,rows), CACHE.stat().st_mtime_ns)
+        except OSError:
+            pass
+    if not cached:
+        import pandas as pd
+        d = indicator_frame(pd.DataFrame(rows).set_index("day") if rows else f)
+        if custom:
             key=f"Özel {typ} {n}"
             d[key]={"SMA":lambda:d.Close.rolling(n).mean(),"EMA":lambda:ema(d.Close,n),"RSI":lambda:rsi(d.Close,n),"ROC":lambda:100*d.Close.pct_change(n),"WMA":lambda:wma(d.Close,n)}[typ]()
             if typ in ("SMA","EMA","WMA"):overlays.append(key)
             else:selected.append(key)
-    d=d.tail(look)
-    render_plot(d, item["symbol"], chart_type, scale, overlays, selected)
-    with st.expander("Tüm indikatör değerleri"):
+        d=d.tail(look)
+        render_plot(d, item["symbol"], chart_type, scale, overlays, selected)
+    lazy = "on_change" in signature(st.expander).parameters
+    details = st.expander("Tüm indikatör değerleri", **({"on_change": "rerun"} if lazy else {}))
+    if lazy and not details.open:
+        return
+    with details:
+        import pandas as pd
+        if cached:
+            d = indicator_frame(pd.DataFrame(rows).set_index("day")).tail(look)
+        from table_view import dataframe
         rows=[]
         for group,names in GROUPS.items():
             for name in names:
@@ -78,6 +145,13 @@ def indicator_frame(frame):
 @st.cache_data(max_entries=12, show_spinner=False)
 def render_plot(d, symbol, chart_type, scale, overlays, selected):
     """Cache immutable chart messages, with all data and controls in the key."""
+    display(figure(d, symbol, chart_type, scale, overlays, selected))
+
+
+def figure(d, symbol, chart_type, scale, overlays, selected):
+    import plotly.graph_objects as go
+    from plotly.subplots import make_subplots
+
     panels=[];mac=[x for x in selected if x in ("MACD","MACD Signal","MACD Hist")]
     for k in selected:
         if k in mac:
@@ -98,4 +172,12 @@ def render_plot(d, symbol, chart_type, scale, overlays, selected):
     fig.update_layout(separators=",.",height=max(540,420+160*len(panels)),template="plotly_dark",margin=dict(l=15,r=15,t=60,b=20),legend=dict(orientation="h",y=-.14,yanchor="top",x=0,font=dict(size=10)),hovermode="x unified",paper_bgcolor="#101722",plot_bgcolor="#101722")
     fig.update_xaxes(type="category",nticks=5,tickangle=-35,rangeslider_visible=False)
     fig.update_yaxes(type="log" if scale=="Logaritmik" else "linear",row=1,col=1)
+    return fig
+
+
+def display(fig):
     st.plotly_chart(fig,width="stretch",config={"displaylogo":False,"scrollZoom":False})
+
+
+if __name__ == "__main__":
+    prepare_cache(json.loads(CACHE.with_name("latest.json").read_bytes()))

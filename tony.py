@@ -314,6 +314,11 @@ def main():
                     from selection_watch import write as desk_write
                     desk_write(desk_marker,dict(day=radar['session'],error=type(e).__name__),replace=True)
                     print('::warning::Shadow desk failed',type(e).__name__,str(e)[:160])
+                try:
+                    from chart_xtony import prepare_cache
+                    prepare_cache(radar, xtony_dir/'chart_cache.json.gz')
+                except Exception as e:
+                    print('::warning::Chart cache unavailable, using live calculation',type(e).__name__)
             replay_path=xtony_dir/'combo_replay.json'
             if radar['status'] in ('CANDIDATES','NO_QUALIFYING_CANDIDATES') and (not replay_path.exists() or __import__('datetime').datetime.now(__import__('zoneinfo').ZoneInfo('Europe/Istanbul')).weekday()==5):
                 try:

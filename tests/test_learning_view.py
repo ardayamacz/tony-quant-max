@@ -65,15 +65,26 @@ class LearningScreen(TestCase):
         from feedback_store import digest
 
         reference = source("research_v1/offline/reference-2026-12-25.json")
-        cash = dict(start=reference["start"], end=reference["day"], status="PROXY",
-                    balance=reference["balance"], net=reference["net"], orders=0, fees=0.)
+        cash = dict(
+            start=reference["start"],
+            end=reference["day"],
+            status="PROXY",
+            balance=reference["balance"],
+            net=reference["net"],
+            orders=0,
+            fees=0.0,
+        )
         watch = dict(day=cash["end"], cash=cash)
         ref = dict(reference, account=digest(cash))
         gap = benchmark_gap(lambda _: ref, watch)
         self.assertEqual(gap, reference["benchmark_gap"])
         self.assertIn("+1,579 yüzde puan", account_card(watch, gap))
         self.assertNotIn("BIST 100 farkı", account_card(watch))
-        for change in [dict(start="2026-12-18"), dict(day="2026-12-24"), dict(account="other")]:
+        for change in [
+            dict(start="2026-12-18"),
+            dict(day="2026-12-24"),
+            dict(account="other"),
+        ]:
             self.assertIsNone(benchmark_gap(lambda _: {**ref, **change}, watch))
         self.assertIsNone(benchmark_gap(lambda _: {}, watch))
         self.assertIsNone(benchmark_gap(lambda _: ref, dict(watch, day="2026-12-28")))
@@ -113,3 +124,49 @@ chart_view(snap['candidates'][0],snap['session'])
         self.assertFalse(app.exception)
         self.assertEqual(spec()["data"][0]["type"], "scatter")
         self.assertEqual(old["data"][0]["type"], "candlestick")
+
+    def test_default_chart_matches_uncached_and_invalidates(self):
+        import gzip
+        from chart_xtony import (
+            CACHE,
+            chart_key,
+            figure,
+            calculate,
+            DEFAULT_OVER,
+            DEFAULT_SUB,
+        )
+        import pandas as pd
+        from feedback_store import digest
+
+        snap = source("latest.json")
+        if not CACHE.exists() or not snap.get("candidates"):
+            self.skipTest("No cached chart for this close")
+        cache = json.loads(gzip.decompress(CACHE.read_bytes()))
+        self.assertEqual(digest(cache["specs"]), cache["sha256"])
+        item = snap["candidates"][0]
+        bars = item["ohlcv"]
+        key = chart_key(item["symbol"], snap["session"], bars)
+        if key not in cache["specs"]:
+            self.skipTest("Run chart_xtony.py to refresh the disposable view")
+        self.assertNotEqual(key, chart_key(item["symbol"], snap["session"], bars[:-1]))
+        frame = calculate(pd.DataFrame(bars).set_index("day")).tail(90)
+        f = figure(frame, item["symbol"], "Mum", "Lineer", DEFAULT_OVER, DEFAULT_SUB)
+        import numpy as np
+        from base64 import b64decode
+
+        def decode(value):
+            if isinstance(value, dict) and "bdata" in value:
+                return np.frombuffer(b64decode(value["bdata"]), dtype=value["dtype"])
+            return np.array(value, dtype=float)
+
+        for a, b in zip(
+            json.loads(f.to_json())["data"], cache["specs"][key]["data"], strict=True
+        ):
+            self.assertEqual(
+                (a["name"], a["type"], a["x"]), (b["name"], b["type"], b["x"])
+            )
+            for field in ("open", "high", "low", "close", "y"):
+                if field in a:
+                    np.testing.assert_allclose(
+                        decode(a[field]), decode(b[field]), rtol=1e-12, atol=1e-12
+                    )
