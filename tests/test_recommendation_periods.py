@@ -210,7 +210,7 @@ class RecommendationPeriods(TestCase):
             self.assertEqual(len(app.get("plotly_chart")), 1)
             app.radio(key="qh_period").set_value("Aylık").run()
             self.assertFalse(app.exception)
-            self.assertFalse(app.selectbox)
+            self.assertEqual([w.key for w in app.selectbox], ["v982_radar"])
             self.assertFalse(app.get("plotly_chart"))
             app.radio(key="xt_navigation").set_value("Genel Bakış").run()
             self.assertEqual(app.radio(key="qh_period").value, "Aylık")

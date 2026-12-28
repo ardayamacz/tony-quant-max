@@ -115,14 +115,21 @@ class Release(unittest.TestCase):
         app = AppTest.from_file(str(tony.ROOT / "app.py"), default_timeout=20).run()
         self.assertFalse(app.exception)
         expected = {
-            "Genel Bakış", "Hisse Radar", "Araştırma", "Portföyler", "Sistem",
+            "Genel Bakış", "Hisse Radar", "Portföyler", "Diğer",
         }
         self.assertEqual(app.radio(key="xt_navigation").options,
-                         ["Özet", "Radar", "Araştırma", "Portföy", "Sistem"])
+                         ["Özet", "Hisseler", "Sonuçlar", "Diğer"])
         for name in sorted(expected):
             app.radio(key="xt_navigation").set_value(name).run()
             self.assertEqual(app.radio(key="xt_navigation").value, name)
             self.assertFalse(app.exception, name)
+            if name == "Diğer":
+                self.assertEqual(app.selectbox(key="xt_more").options,
+                                 ["Araştırma ve geçmiş testler", "Veri durumu ve hatalar"])
+                for extra in ("Araştırma", "Sistem"):
+                    app.selectbox(key="xt_more").set_value(extra).run()
+                    self.assertEqual(app.selectbox(key="xt_more").value, extra)
+                    self.assertFalse(app.exception, extra)
 
 
 class Reports(unittest.TestCase):

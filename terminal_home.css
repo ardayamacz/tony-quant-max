@@ -221,3 +221,46 @@
  .stApp .block-container:has(.st-key-xt_radar_open) {padding-top:2.6rem}
  .stApp .block-container:has(.st-key-xt_radar_open) .qh-table table tbody :is(th,td) {padding-block:9px}
 }
+
+/* The daily shortlist is intentionally readable without horizontal scrolling. */
+.stApp .st-key-xt_navigation [role=radiogroup] {
+ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0; width:100%
+}
+.stApp .st-key-xt_navigation [role=radiogroup] label {width:100%; justify-content:center}
+.stApp .st-key-xt_navigation [role=radiogroup] label>div:last-child {text-align:center; flex:1}
+.qh-five {border:1px solid var(--edge); border-radius:16px; background:#101720; overflow:hidden}
+.qh-five .qh-head {padding:16px 20px 13px; font-size:18px; font-weight:600; margin:0}
+.qh-five .qh-head small {font-size:12px; font-weight:500; color:#a9bcd0}
+.stApp .qh-five table {width:100%; margin:0; font-size:15px; border:0; border-collapse:collapse}
+.stApp .qh-five table :is(th,td) {text-align:right; border:0; padding:11px 20px; line-height:1.4; white-space:nowrap}
+.stApp .qh-five table th:first-child {text-align:left}
+.stApp .qh-five table :is(th,td):nth-child(2) {text-align:left}
+.stApp .qh-five table thead th {background:#131e2b; font-size:12px; color:#b0c0d1; font-weight:500}
+.stApp .qh-five tbody tr {border-top:1px solid #202a35}
+.stApp .qh-five tbody tr:hover {background:#16212d}
+.stApp .qh-five tbody th span {display:inline-block; width:26px; color:#92a5b9; font-weight:400; font-size:12px}
+.stApp .qh-five tbody tr.extra {background:#101b29}
+.stApp .qh-five tbody tr b {display:inline-block; font-size:12px; font-weight:550;
+ color:#68e6bd; background:#14332d; padding:2px 9px; border-radius:5px}
+.stApp .qh-five tbody tr.extra b {color:#a3ceff; background:#1d334b}
+.stApp .qh-five p {margin:0; font-size:13px; line-height:1.55; color:#acbdcf; border-top:1px solid #26323e; padding:12px 20px}
+@media(max-width:650px){
+ .stApp .qh-five .qh-head {padding:12px; font-size:16px}
+ .stApp .qh-five table :is(th,td){padding:10px 4px; font-size:13px}
+ .stApp .qh-five table thead th {font-size:11px}
+ .stApp .qh-five tbody th span {width:15px; font-size:10px}
+ .stApp .qh-five table th:first-child {padding-left:10px}
+ .stApp .qh-five table :is(th,td):last-child {padding-right:10px}
+ .stApp .qh-five tbody tr b {padding:2px 5px; font-size:11px}
+ .stApp .qh-five p {font-size:12px; padding:10px 12px}
+}
+@media(max-width:380px){
+ .stApp .qh-five table :is(th,td) {font-size:12px; padding-inline:3px}
+ .stApp .qh-five table thead th {font-size:10px}
+ .stApp .qh-five tbody tr b {padding:2px 3px; font-size:10px}
+ .stApp .qh-five tbody th span {width:12px}
+}
+@media(max-width:335px){
+ .stApp .qh-five table :is(th,td):last-child {display:none}
+ .stApp .qh-five table :is(th,td):nth-child(4) {padding-right:8px}
+}

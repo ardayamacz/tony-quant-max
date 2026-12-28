@@ -364,7 +364,8 @@ class ViewAndArchive(unittest.TestCase):
         from streamlit.testing.v1 import AppTest
         root=Path(__file__).resolve().parents[1]
         a=AppTest.from_file(str(root/"app.py"),default_timeout=28).run()
-        a.radio(key="xt_navigation").set_value("Araştırma").run()
+        a.radio(key="xt_navigation").set_value("Diğer").run()
+        a.selectbox(key="xt_more").set_value("Araştırma").run()
         a.selectbox(key="qh_research").set_value("Seçim deneyleri").run()
         self.assertFalse(a.exception)
         for option in a.selectbox(key="sx_period").options:

@@ -14,14 +14,14 @@ from ui_kit_xtony import number, pct, short_date
 from ui_release import ready
 
 st.set_page_config(page_title="XTONY · Borsa İstanbul", layout="wide")
-UI_VERSION = "9.11.0"
+UI_VERSION = "9.12.0"
 if not ready(UI_VERSION):
     st.warning("Ekran güncellemesi sürüyor. Bileşenler eşleşince sayfayı yenileyin.")
     st.stop()
 
 # Bind the current functions only after the version check on long-lived workers.
 from terminal_home import (candidate_brief, dashboard, header, period_details, period_picker, period_report,
-                           portfolio_summary, stock_grid, verified_report)
+                           portfolio_summary, stock_grid, verified_report, watch_grid)
 
 inject_theme()
 
@@ -197,7 +197,10 @@ def candidate_view(r, intraday=False, archived=False, history_data=None, archive
     if not rows:
         st.info("Bu seans için kriterleri geçen kayıt yok.")
         return
-    choices = {x["symbol"]: x for x in rows}
+    focus = rows if intraday else rows[:5]
+    if not intraday:
+        st.html(watch_grid(focus))
+    choices = {x["symbol"]: x for x in focus}
     topics = ["Seçim gerekçesi", "Teknik görünüm", "Grafik ve göstergeler", "Diğer zaman aralıkları"]
     if not archived:
         if not intraday:
@@ -244,14 +247,17 @@ def candidate_view(r, intraday=False, archived=False, history_data=None, archive
         intelligence_view(read("intelligence.json"), r["session"], chosen)
     elif topic == "Deneysel puanlar":
         import study_view
-        st.caption("Kalite puanı deneyseldir. Ana radar sıralamasını değiştirmez.")
+        st.caption("Deneysel kalite puanı ana sıralamayı değiştirmez.")
         study_view.detail(item, r, quality, read("league_summary.json"))
     elif topic == "Şirket ve haberler":
         company_view(chosen)
-    st.subheader("Adayları karşılaştır")
     warnings = {row["symbol"] for row in r.get("latest", []) if row["alert"] != "CHECK_OPEN"}
-    st.html(stock_grid(rows, intraday=intraday, warnings=warnings))
+    if intraday:
+        st.html(stock_grid(rows, intraday=True, warnings=warnings))
     with st.expander("Detaylar ve CSV"):
+        if not intraday:
+            st.caption("Tüm adaylar · Puanlar sıralama içindir. Getiri olasılığı göstermez.")
+            st.html(stock_grid(rows, warnings=warnings))
         measurements(rows)
         if not intraday and topic == topics[0]:
             if not archived:
@@ -274,9 +280,8 @@ def show_rules(report):
 def render_radar_section(expected, health, history, archive):
     import pandas as pd
     views = ["Kapanış Radarı", "Seans İçi Fırsat", "Öneri Arşivi", "Seçim günlüğü"]
-    labels = dict(zip(views, ["Kapanış", "Seans içi", "Arşiv", "Kayıtlar"]))
-    active = st.radio("Radar görünümü", views, key="v982_radar", format_func=labels.get,
-                      horizontal=True, label_visibility="collapsed", width="stretch")
+    labels = dict(zip(views, ["Kapanış listesi", "Seans içi · gecikmeli", "Geçmiş listeler", "İşlem günlüğü"]))
+    active = st.selectbox("Görünüm", views, key="v982_radar", format_func=labels.get)
     if active == views[3]:
         from radar_review_view import render
         render(history, archive, read)
@@ -420,7 +425,8 @@ def show_selection_study():
 def render_research_section(expected):
     topics = ["Hisse seçimi", "İşlem simülasyonu", "Puan ve faktörler", "Gösterge kombinasyonları",
               "Deney laboratuvarı", "Veri ve istatistik", "Haftalık çalışma", "Seçim deneyleri", "Karar denetimi", "Öğrenme ve rejim", "Sürüm arşivi"]
-    topic = st.selectbox("Araştırma konusu", topics, key="qh_research")
+    topic = st.selectbox("Araştırma konusu", topics, key="qh_research",
+                         help="Günlük ilk beşin performansı Sonuçlar bölümünde. Bu bölüm geçmiş testler ve ayrıntılı incelemeler içindir.")
     if topic == topics[0]:
         show_selection_study()
     elif topic == topics[1]:
@@ -471,10 +477,13 @@ def render_research_section(expected):
 def render_portfolios_section(expected):
     from decision_watch_view import verified, account_card, benchmark_gap
     watch = verified(read, expected)
-    st.html('<div class="qh">' + account_card(watch, benchmark_gap(read, watch)) + '</div>')
-    st.caption("Brüt takas kontrolü öncesi işlemler dahildir. Mutabakat · Araştırma → Karar denetimi")
-    page = st.selectbox("Sanal portföyler", ["Genel durum", "Strateji ligi", "Deneysel hesap"], key="qh_folio")
-    if page == "Genel durum":
+    from first_five import show
+    show(ROOT, read, expected)
+    st.divider()
+    page = st.selectbox("Sanal hesap", ["Ana hesap", "Strateji ligi", "Deneysel hesap"], key="qh_folio")
+    if page == "Ana hesap":
+        st.html('<div class="qh">' + account_card(watch, benchmark_gap(read, watch)) + '</div>')
+        st.caption("Hesap kontrolü için Diğer → Araştırma ve geçmiş testler → Karar denetimi.")
         portfolio_summary(read("league.json"), read("history.json"), expected)
     elif page == "Strateji ligi":
         from league_view_xtony import view as league_view
@@ -487,7 +496,13 @@ def render_portfolios_section(expected):
 def render_system_section(health, expected):
     st.subheader("Veri kontrolleri")
     from selection_watch_view import checks
-    checks((read("shadow_monitor.json") or read("selection_preview.json")).get("signal"))
+    if health.get("as_of") != expected:
+        st.warning(f"{short_date(expected)} kapanışına ait kontroller henüz tamamlanmadı.")
+    for file, label in (("shadow_error.json", "Araştırma seçimi"), ("score_research_error.json", "Puan kontrolü"),
+                        ("feedback_error.json", "Tahmin ve sonuç kaydı")):
+        err = read(file)
+        if err and err.get("session") == expected:
+            st.warning(f"{label} tamamlanamadı. Bu bölümdeki sonuçlar güncel olmayabilir.")
     if not health:
         st.info("health.json henüz oluşturulmadı.")
     else:
@@ -517,9 +532,11 @@ def render_system_section(health, expected):
         latest = read("latest.json")
         if latest:
             st.caption("Son radar raporu · " + local_time(latest.get("generated_utc")) + " TSİ")
+    with st.expander("Araştırma verisinin teknik kontrolleri"):
+        checks((read("shadow_monitor.json") or read("selection_preview.json")).get("signal"))
     usage = read("usage.json")
     if usage:
-        with st.expander("GitHub Actions & Kullanım Bütçesi"):
+        with st.expander("Otomatik görevlerin kaynak kullanımı"):
             daily = {local_dates(k): v for k, v in usage.get("daily_utc", {}).items()}
             st.json({**usage, "daily_utc": daily})
 

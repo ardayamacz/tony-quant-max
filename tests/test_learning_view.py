@@ -91,7 +91,8 @@ class LearningScreen(TestCase):
 
     def test_areas(self):
         app = AppTest.from_file(str(Path("app.py").resolve()), default_timeout=35).run()
-        app.radio(key="xt_navigation").set_value("Araştırma").run()
+        app.radio(key="xt_navigation").set_value("Diğer").run()
+        app.selectbox(key="xt_more").set_value("Araştırma").run()
         app.selectbox(key="qh_research").set_value("Öğrenme ve rejim").run()
         self.assertFalse(app.exception)
         for choice in app.selectbox(key="desk_section").options:

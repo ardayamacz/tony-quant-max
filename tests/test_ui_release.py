@@ -69,7 +69,8 @@ class ReleaseTests(unittest.TestCase):
     def test_records_and_comparison_show_the_full_archive(self):
         import json
         a = AppTest.from_file(APP, default_timeout=25).run()
-        a.radio(key="xt_navigation").set_value("Araştırma").run()
+        a.radio(key="xt_navigation").set_value("Diğer").run()
+        a.selectbox(key="xt_more").set_value("Araştırma").run()
         a.selectbox(key="qh_research").set_value("Karar denetimi").run()
         a.radio(key="feedback_part").set_value("Mutabakat").run()
         self.assertFalse(a.exception)

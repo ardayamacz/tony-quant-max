@@ -114,11 +114,12 @@ class NavigationTests(unittest.TestCase):
         a.button(key="qh_book").click().run()
         self.assertFalse(a.exception)
         self.assertEqual(a.radio(key="xt_navigation").value,"Hisse Radar")
-        self.assertEqual(a.radio(key="v982_radar").value,"Seçim günlüğü")
+        self.assertEqual(a.selectbox(key="v982_radar").value,"Seçim günlüğü")
 
     def test_research_and_archived_panels_are_lazy(self):
         a = AppTest.from_file(APP,default_timeout=25).run()
-        a.radio(key="xt_navigation").set_value("Araştırma").run()
+        a.radio(key="xt_navigation").set_value("Diğer").run()
+        a.selectbox(key="xt_more").set_value("Araştırma").run()
         self.assertFalse(a.exception)
         self.assertFalse(any(x.key=="qh_version" for x in a.selectbox))
         self.assertFalse(any(x.key=="ledger982" for x in a.get("download_button")))
@@ -136,7 +137,8 @@ class NavigationTests(unittest.TestCase):
 
         health = json.loads((Path(APP).parent / "output/xtony/health.json").read_bytes())
         a = AppTest.from_file(APP, default_timeout=25).run()
-        a.radio(key="xt_navigation").set_value("Sistem").run()
+        a.radio(key="xt_navigation").set_value("Diğer").run()
+        a.selectbox(key="xt_more").set_value("Sistem").run()
         self.assertFalse(a.exception)
         cards = "".join(x.value for x in a.markdown)
         self.assertIn(short_date(health["as_of"]), cards)
@@ -147,17 +149,27 @@ class NavigationTests(unittest.TestCase):
 
     def test_radar_shortcut_and_journal(self):
         a = AppTest.from_file(APP,default_timeout=25).run()
-        self.assertEqual([b.label for b in a.button], ["Hisseleri incele"])
+        from datetime import datetime
+        from market_rules import completed_session, TZ
+        from terminal_home import current_close
+        import json
+        latest = json.loads((Path(APP).parent / "output/xtony/latest.json").read_bytes())
+        archived = not current_close(latest, completed_session(datetime.now(TZ)))
+        self.assertEqual([b.label for b in a.button],
+                         ["Son listeyi arşivde aç" if archived else "Hisseleri incele"])
         self.assertEqual(len(a.toggle) + len(a.expander), 0)
         self.assertFalse(a.get("download_button"))
         a.button(key="xt_radar_open").click().run()
         self.assertFalse(a.exception)
-        self.assertEqual(a.radio(key="v982_radar").value,"Kapanış Radarı")
+        self.assertEqual(a.selectbox(key="v982_radar").value,
+                         "Öneri Arşivi" if archived else "Kapanış Radarı")
         if any(x.key == "qh_stock" for x in a.selectbox):
-            self.assertEqual([e.label for e in a.expander], ["Detaylar ve CSV"])
+            self.assertEqual([e.label for e in a.expander],
+                             (["Arşiv takvimi"] if archived else []) + ["Detaylar ve CSV"])
+            self.assertLessEqual(len(a.selectbox(key="qh_stock").options), 5)
             self.assertEqual(len(a.get("download_button")), 1)
             self.assertEqual(a.selectbox(key="qh_topic").value, "Seçim gerekçesi")
-        a.radio(key="v982_radar").set_value("Seçim günlüğü").run()
+        a.selectbox(key="v982_radar").set_value("Seçim günlüğü").run()
         self.assertFalse(a.exception)
 
 

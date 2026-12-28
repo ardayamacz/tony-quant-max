@@ -22,8 +22,9 @@ def current_close(record, day):
     return record.get("status") in ("CANDIDATES","NO_QUALIFYING_CANDIDATES") and record.get("session")==day
 
 
-NAV = {"Genel Bakış": "Özet", "Hisse Radar": "Radar", "Araştırma": "Araştırma",
-       "Portföyler": "Portföy", "Sistem": "Sistem"}
+NAV = {"Genel Bakış": "Özet", "Hisse Radar": "Hisseler",
+       "Portföyler": "Sonuçlar", "Diğer": "Diğer"}
+EXTRAS = {"Araştırma": "Araştırma ve geçmiş testler", "Sistem": "Veri durumu ve hatalar"}
 
 
 def verified_report(health, report, expected):
@@ -49,8 +50,14 @@ def header(expected, health, latest):
     st.html(f"""<div class="qh qh-brand"><div>{mark}XTONY<span>QUANT MAX</span><small class="qh-version">{UI_VERSION}</small></div>
     <div class="qh-status"><time>{short_date(expected)}</time>
     <span class="{'ok' if ok else 'warn'}">{status}</span></div></div>""")
-    return st.radio("Ana menü", list(NAV), format_func=NAV.get, horizontal=True,
-                    label_visibility="collapsed", key="xt_navigation", width="stretch")
+    if st.session_state.get("xt_navigation") in EXTRAS:
+        st.session_state.xt_more = st.session_state.xt_navigation
+        st.session_state.xt_navigation = "Diğer"
+    section = st.radio("Ana menü", list(NAV), format_func=NAV.get, horizontal=True,
+                       label_visibility="collapsed", key="xt_navigation", width="stretch")
+    if section == "Diğer":
+        return st.selectbox("Bölüm", list(EXTRAS), format_func=EXTRAS.get, key="xt_more")
+    return section
 
 
 @st.cache_data(show_spinner=False, max_entries=4)
@@ -141,6 +148,30 @@ def result_card(row):
         <small>{day} · Açılış → kapanış</small></div>
         <div class="qh-facts">{facts}</div>
         <small>Eşit ağırlıklı sepet · %0,20 işlem maliyeti dahil</small></div>"""
+
+
+def watch_grid(rows):
+    """Daily display only. No replacement if the first three include a restricted name."""
+    shown = rows[:5]
+    if not shown:
+        return ""
+    body = []
+    for i, row in enumerate(shown, 1):
+        name = escape(row["symbol"].removesuffix(".IS"))
+        group = "Ana" if i <= 3 else "Takip"
+        code = "base" if i <= 3 else "extra"
+        change = row.get("daily_return")
+        body.append(f'<tr class="{code}"><th scope="row"><span>{i}</span>{name}</th>'
+                    f'<td><b>{group}</b></td><td>{number(row.get("close_try"))}</td>'
+                    f'<td class="{tone(change)}">{pct(change)}</td>'
+                    f'<td>{number(row.get("score"), 1)}</td></tr>')
+    title = "İlk 5 hisse" if len(shown) == 5 else f"{len(shown)} aday"
+    return (f'<div class="qh qh-five"><div class="qh-head">{title}'
+            '<small>Günlük kapanış</small></div>'
+            '<table aria-label="Günlük ilk beş"><thead><tr><th>Hisse</th><th>Grup</th>'
+            '<th>Kapanış ₺</th><th>Günlük</th><th>Puan</th></tr></thead>'
+            f'<tbody>{"".join(body)}</tbody></table>'
+            '<p>İlk 3 ana seçim. 4 ve 5 yalnızca takipte. Günlük değişim, seçim öncesi fiyat hareketidir.</p></div>')
 
 
 def stock_grid(rows, *, intraday=False, entries=None, warnings=()):
@@ -326,16 +357,13 @@ def period_details(book, now):
 
 
 def dashboard(expected, health, latest, read, *, root=None, now=None):
-    from decision_watch_view import account_card, alerts, flagged, verified
-    from learning_view import paired
+    from decision_watch_view import account_card, alerts, verified
 
     watch = verified(read, expected) if verified_report(health, latest, expected) else {}
     account = account_card(watch)
     if current_close(latest, expected):
         market = market_card(latest, index_frame(latest))
         st.html(f'<div class="qh qh-hero">{market}{account}</div>')
-    else:
-        st.html(f'<div class="qh">{account}</div>')
     choice = period_picker()
     if choice in ("Haftalık", "Aylık"):
         book = period_report(choice, root, now)
@@ -346,17 +374,18 @@ def dashboard(expected, health, latest, read, *, root=None, now=None):
         if warning:
             st.html(warning)
         candidates = latest.get("candidates") or []
-        plan = paired(read, latest, expected)
-        entries = {a["symbol"]: (a.get("timing") or {}).get("entry") for a in plan.get("rows", [])}
-        title = f'<div class="qh qh-title"><div>Kapanış radarı <span>{len(candidates)}</span></div></div>'
-        warnings = {r["symbol"] for r in flagged(watch)}
-        grid = stock_grid(candidates, entries=entries, warnings=warnings) if candidates else ""
-        st.html(title + grid)
-        if not candidates:
+        if candidates:
+            st.html(watch_grid(candidates))
+        else:
             st.caption("Bu kapanışta kriterleri geçen hisse yok.")
     else:
-        st.warning(f"{short_date(expected)} kapanış raporu bekleniyor.")
-    st.button("Hisseleri incele", on_click=open_radar, args=("Kapanış Radarı",),
+        missing = short_date(expected)
+        previous = latest.get("session")
+        label = f" Son yayımlanan liste {short_date(previous)}." if previous and previous < expected else ""
+        st.warning(f"{missing} kapanışı henüz doğrulanmadı.{label}")
+    archive = choice == "Günlük" and not current_close(latest, expected)
+    st.button("Son listeyi arşivde aç" if archive else "Hisseleri incele", on_click=open_radar,
+              args=("Öneri Arşivi" if archive else "Kapanış Radarı",),
               key="xt_radar_open", type="primary", width="stretch")
 
 
@@ -386,24 +415,6 @@ def portfolio_summary(league, history, completed):
     stats = [overlap(c) for c in cohorts]
     s = stats[0]
     from ui_kit_v982 import render_kpi_strip
-    st.subheader("Stratejiler ne kadar farklı?")
-    st.caption(f"{short_date(s['day'])} kapanışı · Sanal portföyler")
-    render_kpi_strip([dict(label=key, value=str(value)) for key,value in (
-        ("Strateji",s["accounts"]), ("Seçim yapan",s["active"]), ("Farklı sepet",s["sets"]),
-        ("Seçim yapmayan",s["accounts"]-s["active"]))])
-    if s["active"]:
-        names = " · ".join(x.removesuffix(".IS") for x in s["common"])
-        st.markdown(f"**{names}**  ·  {s['n']}/{s['active']} strateji")
-    st.caption("Aynı hisseler tek sepet sayılır. Ağırlıklar ve işlemler değişebilir.")
-    with st.expander("Sepetler ve tekrar sayıları"):
-        day = st.selectbox("Kapanış", [x["day"] for x in stats], format_func=short_date, key="qh_day")
-        group = next(x for x in stats if x["day"]==day)
-        if group["active"]:
-            dataframe([{"Hisseler":" · ".join(t.removesuffix(".IS") for t in basket),
-                           "Strateji":n, "Seçimlerdeki payı": "%"+number(100*n/group["active"],1)}
-                          for basket,n in group["groups"].most_common()], hide_index=True, width="stretch")
-        else:
-            st.caption("Bu seansta seçim yok.")
     st.subheader("Ana sanal hesap")
     rows = [row for row in recent(history, league, 12) if visible_session(row, completed)]
     st.caption("Sepet eşit ağırlıklıdır. Sanal hesap en fazla üç hisse tutar.")
@@ -411,7 +422,25 @@ def portfolio_summary(league, history, completed):
         dataframe([{"İşlem günü":short_date(x["execution"]), "Sanal hesap":pct(x["paper"]),
                        "Tüm sepet":pct(x["net"]), "BIST 100":pct(x["benchmark"])}
                       for x in rows], hide_index=True, width="stretch")
-    st.button("Lotları ve sonuçları incele", on_click=switch, key="qh_book")
+    st.button("İşlem günlüğünü aç", on_click=switch, key="qh_book")
+    with st.expander("Araştırma hesaplarını karşılaştır"):
+        st.caption(f"{short_date(s['day'])} kapanışı · Sanal portföyler")
+        render_kpi_strip([dict(label=key, value=str(value)) for key,value in (
+            ("Strateji",s["accounts"]), ("Seçim yapan",s["active"]), ("Farklı sepet",s["sets"]),
+            ("Seçim yapmayan",s["accounts"]-s["active"]))])
+        if s["active"]:
+            names = " · ".join(x.removesuffix(".IS") for x in s["common"])
+            st.markdown(f"**{names}**  ·  {s['n']}/{s['active']} strateji")
+        st.caption("Aynı hisseler tek sepet sayılır. Ağırlıklar ve işlemler değişebilir.")
+        if stats:
+            day = st.selectbox("Kapanış", [x["day"] for x in stats], format_func=short_date, key="qh_day")
+            group = next(x for x in stats if x["day"]==day)
+            if group["active"]:
+                dataframe([{"Hisseler":" · ".join(t.removesuffix(".IS") for t in basket),
+                               "Strateji":n, "Seçimlerdeki payı": "%"+number(100*n/group["active"],1)}
+                              for basket,n in group["groups"].most_common()], hide_index=True, width="stretch")
+            else:
+                st.caption("Bu seansta seçim yok.")
 
 
-UI_VERSION = "9.11.0"
+UI_VERSION = "9.12.0"

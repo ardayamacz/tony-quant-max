@@ -264,7 +264,8 @@ class Terminal(TestCase):
         a = AppTest.from_file(
             str(Path(__file__).resolve().parents[1] / "app.py"), default_timeout=25
         ).run()
-        a.radio(key="xt_navigation").set_value("Araştırma").run()
+        a.radio(key="xt_navigation").set_value("Diğer").run()
+        a.selectbox(key="xt_more").set_value("Araştırma").run()
         a.selectbox(key="qh_research").set_value("Karar denetimi").run()
         self.assertEqual(a.selectbox(key="qh_research").value, "Karar denetimi")
         for section in a.radio(key="feedback_part").options:

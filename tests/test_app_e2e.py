@@ -18,7 +18,13 @@ class TestAppE2E(unittest.TestCase):
         self.assertFalse(at.exception, f"Default page raised: {at.exception}")
         for page in PAGES:
             with self.subTest(page=page):
-                at.radio(key="xt_navigation").set_value(page).run()
+                if page in ("Araştırma", "Sistem"):
+                    at.radio(key="xt_navigation").set_value("Diğer").run()
+                    at.selectbox(key="xt_more").set_value(page).run()
+                    self.assertEqual(at.selectbox(key="xt_more").value, page)
+                else:
+                    at.radio(key="xt_navigation").set_value(page).run()
+                    self.assertEqual(at.radio(key="xt_navigation").value, page)
                 self.assertFalse(at.exception, f"Page '{page}' raised: {at.exception}")
 
 
