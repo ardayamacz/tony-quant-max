@@ -262,7 +262,7 @@ def main():
             if feed_issues:
                 print('::warning::BIST execution evidence incomplete',feed_issues)
             paper_xtony.update(db,__import__('sys').modules[__name__],radar,lab,xtony_dir/'paper_experimental.json',bulletins=bulletins)
-            league_xtony.update(db,__import__('sys').modules[__name__],radar,xtony_dir/'league.json',bulletins=bulletins)
+            league=league_xtony.update(db,__import__('sys').modules[__name__],radar,xtony_dir/'league.json',bulletins=bulletins)
             discovery_xtony.update(db,__import__('sys').modules[__name__],radar,report,xtony_dir/'discovery')
             # Isolate optional research so a failure cannot block production outputs.
             if not (xtony_dir/'score_research.json').exists() or json.loads((xtony_dir/'score_research.json').read_text()).get('session')!=radar['session']:
