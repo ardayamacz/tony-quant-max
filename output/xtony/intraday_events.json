@@ -659,6 +659,26 @@
       "regime": "DOWN",
       "daily_return": 0.004647592589145377,
       "daily_excess": 0.007465145106176019
+    },
+    {
+      "session": "2026-12-28",
+      "symbol": "MHRGY.IS",
+      "first_seen_utc": "2026-12-28T13:43:00.599539+00:00",
+      "bar_end": "2026-12-28T16:30:00+03:00",
+      "score": 65.71,
+      "regime": "UP",
+      "daily_return": 0.014598526172921567,
+      "daily_excess": 0.013887810478071971
+    },
+    {
+      "session": "2026-12-28",
+      "symbol": "KRGYO.IS",
+      "first_seen_utc": "2026-12-28T13:43:00.599539+00:00",
+      "bar_end": "2026-12-28T16:30:00+03:00",
+      "score": 19.29,
+      "regime": "UP",
+      "daily_return": 0.005494500096186128,
+      "daily_excess": 0.004783784401336533
     }
   ]
 }
