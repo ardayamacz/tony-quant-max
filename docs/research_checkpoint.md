@@ -41,3 +41,36 @@ C arşivi `0b25cbe103984177416e1d145f25b1875e37c61f`. Arayüz ve testler `bd1965
 ### Yayın doğrulaması · UYGULANDI & DOĞRULANDI
 
 27 Aralık 2026 tarihinde [52071866115](https://github.com/ardayamacz/tony-quant-max/actions/runs/52071866115) başarıyla tamamlandı. Canlı uygulama 9.9.0 gösterdi. Tek oturumda altı aday, 25 Aralık tek fiyat uyarısı, 277 günlük teknik grafik, öğrenme günlüğü ve 14 model karşılaştırması doğrulandı. Günlükte 2.875 karar, 5.175 tamamlanan karar-ufuk ve 4/102 olgun gün vardı. [Sonuç, sınırlamalar ve sonraki adımlar](research/final.md). P0 olarak sonraki seansın tam iş akışı ve sonraki sonuç paketi bekleniyor. Sunucu logu, ilk yeni seans ve zorunlu yeniden başlatma testi doğrulanmadı.
+
+## 28 Aralık 2026 · Günlük, haftalık ve aylık öneriler
+
+[9.10.0 kodu](https://github.com/ardayamacz/tony-quant-max/commit/93fe6dab0d410cecba110a938a4b440f6dc693bf) · Başlangıç `66bdbdac2e4d0e1cceeac74b8a584e0dcf5e96d8`
+
+**UYGULANDI & DOĞRULANDI** · Özet ve Radar aynı dönem seçimini kullanır. Günlük radarın bütün adayları korunur. Haftalık ve aylık görünüm, ilk BIST seansından önceki son kapanışın BASE-3 seçimini, o tarihteki sırası, puanı, grafiği ve uyarılarıyla sabitler. Yeni model eğitilmez ve ek emir üretilmez. Dönemler aynı gün başladığında tek kayıt paylaşılır.
+
+- İlk [haftalık kayıt](../output/xtony/research_v1/periods/2026-12-28.json.gz) 28–31 Aralık için 25 Aralık kapanışındaki RTALB, MHRGY ve EFOR seçimini gösterir. Kaynak `ARCHIVED_DECISION`. RTALB tek fiyat uyarısı 25 Aralık bültenine aittir. Bu görünüm ileri karşılaştırma sayacına gün eklemez.
+- Aralık ayı için 30 Kasım tarihli karar **KAYIT YOK**. Güncel listeyle geçmiş başlangıç oluşturulmadı. Kriterleri geçen hisse olmayan bir kapanış, kayıt kaybından ayrı raporlanır.
+- [Kapanış işi](../tony.py) kararı dondurduktan sonra [dönem kontrolünü](../recommendation_periods.py) çalıştırır. Dosyalar `research_v1/periods` altında ilk seans tarihiyle oluşturulur. Yayın sırasında [SHA-256 zincirine](../output/xtony/research_v1/snapshots) eklenir. İlk dönem kaydını içeren üçüncü mühür yalnızca bu dosyayı ekledi. Yeniden tarama, geç kayıt veya gelecek bar geçmiş seçimi değiştiremez.
+- Yerel derleme, 259 test, `python terminal_v23.py` ve 116 eski dosyanın özet kontrolü geçti. `python ops_xtony.py verify` ile mühür doğrulandı. 25 Aralık veri durumu **PARTIAL**. Beş pay, 11 bloke portföy, sektör eşlemesi, tarihli TLREF ve bağımsız kontrol eksikleri sürüyor. BASE-3 kilitli, eşleşmiş gerçek ileri gün sayısı 0.
+- 360, 390 ve 1.280 pikselde toplam 27 tarayıcı kontrolü geçti. İlk denemede ana düğme 360 ve 1.280 pikselde ekran alt sınırını aştı. Boşluklar daraltıldı ve bütün kontroller yeniden çalıştırıldı. Üretim bağımlılığı değişmedi.
+
+### Yerel performans
+
+`python scripts/benchmark_app.py` her sürüm için yedi bağımsız süreçte çalıştırıldı. Sıcak ölçümler 21 örnek içerir. Değerler medyan / p95 biçimindedir. Canlı sunucu ve ağ süresi ölçülmedi.
+
+| Ölçüm | 9.9.1 | 9.10.0 |
+|---|---:|---:|
+| Açılış (ms) | 291,17 / 357,03 | 300,93 / 315,29 |
+| Yeniden çizim (ms) | 37,98 / 41,72 | 38,32 / 42,44 |
+| İlk grafik (ms) | 276,02 / 288,53 | 283,49 / 315,30 |
+| Sonraki grafik (ms) | 11,91 / 13,72 | 11,48 / 13,22 |
+| CPU (sn) | 0,722 / 0,784 | 0,734 / 0,781 |
+| En yüksek bellek (MiB) | 84,75 / 85,17 | 84,88 / 85,11 |
+
+**SONRAKİ TUR** · İlk yeni kapanışta haftalık kaydın özetinin korunduğunu kontrol et. 31 Aralık kapanışında geçerli karar oluşursa 4 Ocak 2027 için tek dosyada hem `week` hem `month` beklenir. Yeni dönem başında iki görünümün de bu kayda geçtiğini ilk gerçek koşuda doğrula. Dönem getirileri **ÖLÇÜLMEDİ**.
+
+### GitHub ve canlı durum
+
+[GitHub Actions 52232089137](https://github.com/ardayamacz/tony-quant-max/actions/runs/52232089137) kod kontrollerini, testleri ve arşiv incelemesini başarıyla tamamladı. Daha sonra `788b50d` sürümünde seans içi iki dosya güncellenirken dönem kaydı korundu. 28 Aralık haftasının dosya SHA-256 değeri `7bd3170b07f57678e705e52e249c4daba9a493b5f335e284c5c30ca2eb0c2a8d`.
+
+**ERİŞİLEMEDİ** · Canlı tarayıcı kontrolü tamamlanamadı. [Streamlit](https://xtonyy.streamlit.app) üzerinde 9.10.0 sürümü, Özet ve Radar’daki üç dönem ile haftalık sıra henüz bağımsız olarak doğrulanmadı.
