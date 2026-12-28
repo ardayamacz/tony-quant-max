@@ -589,6 +589,76 @@
       "regime": "DOWN",
       "daily_return": 0.006992966885427165,
       "daily_excess": 0.009393345664670427
+    },
+    {
+      "session": "2026-12-28",
+      "symbol": "RTALB.IS",
+      "first_seen_utc": "2026-12-28T08:45:44.248532+00:00",
+      "bar_end": "2026-12-28T11:30:00+03:00",
+      "score": 83.93,
+      "regime": "DOWN",
+      "daily_return": 0.09999996862913396,
+      "daily_excess": 0.1028175211461646
+    },
+    {
+      "session": "2026-12-28",
+      "symbol": "ENERY.IS",
+      "first_seen_utc": "2026-12-28T08:45:44.248532+00:00",
+      "bar_end": "2026-12-28T11:30:00+03:00",
+      "score": 71.43,
+      "regime": "DOWN",
+      "daily_return": 0.009434066238082961,
+      "daily_excess": 0.012251618755113602
+    },
+    {
+      "session": "2026-12-28",
+      "symbol": "EFOR.IS",
+      "first_seen_utc": "2026-12-28T08:45:44.248532+00:00",
+      "bar_end": "2026-12-28T11:30:00+03:00",
+      "score": 71.07,
+      "regime": "DOWN",
+      "daily_return": 0.0667111417791173,
+      "daily_excess": 0.06952869429614794
+    },
+    {
+      "session": "2026-12-28",
+      "symbol": "OZYSR.IS",
+      "first_seen_utc": "2026-12-28T08:45:44.248532+00:00",
+      "bar_end": "2026-12-28T11:30:00+03:00",
+      "score": 64.64,
+      "regime": "DOWN",
+      "daily_return": 0.012907134515318885,
+      "daily_excess": 0.015724687032349527
+    },
+    {
+      "session": "2026-12-28",
+      "symbol": "AHGAZ.IS",
+      "first_seen_utc": "2026-12-28T08:45:44.248532+00:00",
+      "bar_end": "2026-12-28T11:30:00+03:00",
+      "score": 55.0,
+      "regime": "DOWN",
+      "daily_return": 0.006999969482421875,
+      "daily_excess": 0.009817521999452516
+    },
+    {
+      "session": "2026-12-28",
+      "symbol": "CELHA.IS",
+      "first_seen_utc": "2026-12-28T08:45:44.248532+00:00",
+      "bar_end": "2026-12-28T11:30:00+03:00",
+      "score": 31.07,
+      "regime": "DOWN",
+      "daily_return": 0.001271484955226443,
+      "daily_excess": 0.004089037472257084
+    },
+    {
+      "session": "2026-12-28",
+      "symbol": "ARFYE.IS",
+      "first_seen_utc": "2026-12-28T08:45:44.248532+00:00",
+      "bar_end": "2026-12-28T11:30:00+03:00",
+      "score": 22.86,
+      "regime": "DOWN",
+      "daily_return": 0.004647592589145377,
+      "daily_excess": 0.007465145106176019
     }
   ]
 }
