@@ -375,4 +375,4 @@ def original_files(root):
     )
 
 
-UI_VERSION = "9.9.1"
+UI_VERSION = "9.10.0"

@@ -14,13 +14,14 @@ from ui_kit_xtony import number, pct, short_date
 from ui_release import ready
 
 st.set_page_config(page_title="XTONY · Borsa İstanbul", layout="wide")
-UI_VERSION = "9.9.1"
+UI_VERSION = "9.10.0"
 if not ready(UI_VERSION):
     st.warning("Ekran güncellemesi sürüyor. Bileşenler eşleşince sayfayı yenileyin.")
     st.stop()
 
 # Bind the current functions only after the version check on long-lived workers.
-from terminal_home import candidate_brief, dashboard, header, portfolio_summary, stock_grid, verified_report
+from terminal_home import (candidate_brief, dashboard, header, period_picker, period_report,
+                           portfolio_summary, stock_grid, verified_report)
 
 inject_theme()
 
@@ -202,6 +203,9 @@ def candidate_view(r, intraday=False, archived=False, history_data=None, archive
         if not intraday:
             topics.extend(["Sektör ve piyasa", "Deneysel puanlar"])
         topics.append("Şirket ve haberler")
+    for key, options in (("qh_stock", choices), ("qh_topic", topics)):
+        if key in st.session_state and st.session_state[key] not in options:
+            del st.session_state[key]
     a,b = st.columns([1,2])
     chosen = a.selectbox("Hisse", list(choices), format_func=lambda name:name.removesuffix(".IS"), key="qh_stock")
     topic = b.selectbox("İnceleme", topics, key="qh_topic")
@@ -245,7 +249,8 @@ def candidate_view(r, intraday=False, archived=False, history_data=None, archive
     elif topic == "Şirket ve haberler":
         company_view(chosen)
     st.subheader("Adayları karşılaştır")
-    st.html(stock_grid(rows, intraday=intraday))
+    warnings = {row["symbol"] for row in r.get("latest", []) if row["alert"] != "CHECK_OPEN"}
+    st.html(stock_grid(rows, intraday=intraday, warnings=warnings))
     with st.expander("Detaylar ve CSV"):
         measurements(rows)
         if not intraday and topic == topics[0]:
@@ -269,7 +274,7 @@ def show_rules(report):
 def render_radar_section(expected, health, history, archive):
     import pandas as pd
     views = ["Kapanış Radarı", "Seans İçi Fırsat", "Öneri Arşivi", "Seçim günlüğü"]
-    labels = dict(zip(views, ["Kapanış", "Seans içi", "Arşiv", "Günlük"]))
+    labels = dict(zip(views, ["Kapanış", "Seans içi", "Arşiv", "Kayıtlar"]))
     active = st.radio("Radar görünümü", views, key="v982_radar", format_func=labels.get,
                       horizontal=True, label_visibility="collapsed", width="stretch")
     if active == views[3]:
@@ -277,6 +282,12 @@ def render_radar_section(expected, health, history, archive):
         render(history, archive, read)
         return
     if active == views[0]:
+        period = period_picker()
+        if period != "Günlük":
+            book = period_report(period, ROOT, now)
+            if book and book["candidates"]:
+                candidate_view(book, archived=True)
+            return
         r = read("latest.json")
         if not r:
             st.info("Kapanış radarı raporu henüz yok.")
@@ -544,7 +555,7 @@ def main():
     health, latest = read("health.json"), read("latest.json")
     page = header(expected, health, latest)
     if page == "Genel Bakış":
-        dashboard(expected, health, latest, read)
+        dashboard(expected, health, latest, read, root=ROOT, now=now)
         return
     elif page == "Hisse Radar":
         render_radar_section(expected, health, read("history.json"), read("archive.json"))

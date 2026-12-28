@@ -203,7 +203,47 @@ def open_radar(name):
     st.session_state.v982_radar = name
 
 
-def dashboard(expected, health, latest, read):
+def period_picker():
+    options = ("Günlük", "Haftalık", "Aylık")
+    # A separate value survives Streamlit's widget cleanup on other pages.
+    last = st.session_state.get("xt_period_choice", "Günlük")
+    choice = st.radio("Öneri dönemi", options, index=options.index(last) if last in options else 0,
+                      key="qh_period", horizontal=True, label_visibility="collapsed", width="stretch")
+    st.session_state["xt_period_choice"] = choice
+    return choice
+
+
+def period_report(choice, root, now):
+    from decision_watch_view import alerts
+    from recommendation_periods import PERIODS, active
+    from market_rules import TZ
+
+    try:
+        span, book = active(root, PERIODS[choice], now)
+    except (OSError, ValueError, TypeError, KeyError, EOFError):
+        logging.exception("BASE-3 period verification failed")
+        st.warning("Dönem kaydı veya işlem takvimi doğrulanamadı.")
+        return
+    first, last, source, renewal = (short_date(span[k], year=k != "first")
+                                    for k in ("first", "last", "source", "renewal"))
+    if now.astimezone(TZ).date().isoformat() < span["first"]:
+        note = f"İlk işlem günü {short_date(span['first'])}."
+    elif book is None:
+        note = f"KAYIT YOK · {source} kapanışına ait dönem listesi bulunamadı. Yenileme {renewal}."
+    else:
+        note = f"{source} kapanışı · Yenileme {renewal}"
+    st.html(f'<div class="qh qh-period" data-period="{choice}"><strong>{first} – {last}</strong>'
+            f'<span>BASE-3</span><small>{note}</small></div>')
+    if book:
+        if not book["candidates"]:
+            st.caption("Bu dönem için kriterleri geçen hisse yok.")
+        warning = alerts(book)
+        if warning:
+            st.html(warning)
+    return book
+
+
+def dashboard(expected, health, latest, read, *, root=None, now=None):
     from decision_watch_view import account_card, alerts, flagged, verified
     from learning_view import paired
 
@@ -212,6 +252,15 @@ def dashboard(expected, health, latest, read):
     if current_close(latest, expected):
         market = market_card(latest, index_frame(latest))
         st.html(f'<div class="qh qh-hero">{market}{account}</div>')
+    else:
+        st.html(f'<div class="qh">{account}</div>')
+    choice = period_picker()
+    if choice in ("Haftalık", "Aylık"):
+        book = period_report(choice, root, now)
+        if not book or not book["candidates"]:
+            return
+        st.html(stock_grid(book["candidates"], warnings={r["symbol"] for r in flagged(book)}))
+    elif current_close(latest, expected):
         warning = alerts(watch)
         if warning:
             st.html(warning)
@@ -226,7 +275,6 @@ def dashboard(expected, health, latest, read):
             st.caption("Bu kapanışta kriterleri geçen hisse yok.")
     else:
         st.warning(f"{short_date(expected)} kapanış raporu bekleniyor.")
-        st.html(f'<div class="qh">{account}</div>')
     st.button("Hisseleri incele", on_click=open_radar, args=("Kapanış Radarı",),
               key="xt_radar_open", type="primary", width="stretch")
 
@@ -285,4 +333,4 @@ def portfolio_summary(league, history, completed):
     st.button("Lotları ve sonuçları incele", on_click=switch, key="qh_book")
 
 
-UI_VERSION = "9.9.1"
+UI_VERSION = "9.10.0"

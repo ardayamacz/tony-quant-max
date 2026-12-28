@@ -235,6 +235,7 @@ def check_evidence(root, day):
     from market_rules import next_session
     from research_race import intent, match, forward_report
     from regime_desk import settle, distance_review
+    from recommendation_periods import path_for, starting, validate
     from xtony import WEIGHTS
 
     home = root / "research_v1"
@@ -289,6 +290,15 @@ def check_evidence(root, day):
             == len(pred["rows"]),
             "decision mismatch " + d,
         )
+        period = path_for(root, target)
+        if period.is_file():
+            validate(root, frozen(period), pred)
+        else:
+            try:
+                if starting(target):
+                    gaps.append(target + " BASE-3 dönem listesi")
+            except ValueError:
+                gaps.append(target + " doğrulanmış dönem takvimi")
         batches = {}
         for n in HORIZONS:
             days = window(d, n)

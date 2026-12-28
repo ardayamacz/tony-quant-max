@@ -1,10 +1,18 @@
 # XTONY PRO · TONY QUANT MAX
 
-**27 Aralık 2026 · XTONY 9.9.1**
+**28 Aralık 2026 · XTONY 9.10.0**
 
 [Öğrenme ve rejim](docs/research_checkpoint.md) · [Motor yarışı](output/xtony/research_v1/offline/race.json) · [Giriş ve risk](docs/research/regime.md) · [Veri kaynakları ve grafik ölçümleri](docs/research/sources.md)
 
 [Karar denetimi, işlem kısıtları ve öğrenme sonuçları](docs/karar-denetimi.md) · [Canlı terminal](https://xtonyy.streamlit.app)
+
+## Öneri dönemleri
+
+Özet ve Radar aynı dönem seçimini hatırlar. **Günlük** her kapanışta mevcut radarın tüm adaylarını gösterir. **Haftalık** ve **Aylık** ilgili dönemin ilk BIST seansından önceki son kapanışta yayımlanan BASE-3 seçimini dönem boyunca sabit tutar. İlk gün tatilse açılan ilk seans esas alınır. İki dönem aynı gün başlarsa aynı karar kullanılır.
+
+Sabit listelerde fiyat, günlük değişim, grafik, uyarı ve puanlar seçim kapanışına aittir. Bunlar dönem getirisi veya yeni işlem emri anlamına gelmez. Ana modelin işlem süresi, ağırlıkları ve ileri doğrulama sayacı değişmez. Kayıt eksikse ekranda **KAYIT YOK** görünür. Kriterleri geçen hisse olmaması ayrıca belirtilir.
+
+## Çalışma ve denetim
 
 Güncel çalıştırma adımları, seans saatleri, risk kuralları ve veri sınırları [V7 denetim notlarında](AUDIT_V7.md) açıklanır. [Haftalık deney sonuçları](output/xtony/studies) ve [veri kontrolü](output/xtony/health.json) ayrı dosyalardadır.
 

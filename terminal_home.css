@@ -33,17 +33,17 @@
 .stApp .st-key-xt_navigation [role=radiogroup], .stApp .st-key-v982_radar [role=radiogroup] {
  display:flex; align-items:center; flex-wrap:nowrap; width:100%; gap:clamp(20px,4vw,58px);
  border-bottom:1px solid #232e39; padding:0; margin:0 0 .38rem}
-.stApp :is(.st-key-xt_navigation,.st-key-v982_radar) [role=radiogroup] label {
+.stApp :is(.st-key-xt_navigation,.st-key-v982_radar,.st-key-qh_period) [role=radiogroup] label {
  margin:0; padding:9px 1px 12px; border-bottom:2px solid transparent; min-height:44px; cursor:pointer; justify-content:center}
-.stApp :is(.st-key-xt_navigation,.st-key-v982_radar) [role=radiogroup] label>div:first-child {
+.stApp :is(.st-key-xt_navigation,.st-key-v982_radar,.st-key-qh_period) [role=radiogroup] label>div:first-child {
  position:absolute; width:1px; height:1px; opacity:0; overflow:hidden}
-.stApp :is(.st-key-xt_navigation,.st-key-v982_radar) [role=radiogroup] label>div:last-child {padding:0}
-.stApp :is(.st-key-xt_navigation,.st-key-v982_radar) [role=radiogroup] label p {
+.stApp :is(.st-key-xt_navigation,.st-key-v982_radar,.st-key-qh_period) [role=radiogroup] label>div:last-child {padding:0}
+.stApp :is(.st-key-xt_navigation,.st-key-v982_radar,.st-key-qh_period) [role=radiogroup] label p {
  color:#a2b1bf; font-size:15px; font-weight:530; white-space:nowrap; line-height:1.35}
-.stApp :is(.st-key-xt_navigation,.st-key-v982_radar) [role=radiogroup] label:hover p {color:#fff}
-.stApp :is(.st-key-xt_navigation,.st-key-v982_radar) [role=radiogroup] label:has(input:checked) {border-color:#65e4bb}
-.stApp :is(.st-key-xt_navigation,.st-key-v982_radar) [role=radiogroup] label:has(input:checked) p {color:#65e4bb; font-weight:650}
-.stApp :is(.st-key-xt_navigation,.st-key-v982_radar) label:has(input:focus-visible) {outline:2px solid #d7f7ef}
+.stApp :is(.st-key-xt_navigation,.st-key-v982_radar,.st-key-qh_period) [role=radiogroup] label:hover p {color:#fff}
+.stApp :is(.st-key-xt_navigation,.st-key-v982_radar,.st-key-qh_period) [role=radiogroup] label:has(input:checked) {border-color:#65e4bb}
+.stApp :is(.st-key-xt_navigation,.st-key-v982_radar,.st-key-qh_period) [role=radiogroup] label:has(input:checked) p {color:#65e4bb; font-weight:650}
+.stApp :is(.st-key-xt_navigation,.st-key-v982_radar,.st-key-qh_period) label:has(input:focus-visible) {outline:2px solid #d7f7ef}
 .stApp .st-key-v982_radar [role=radiogroup] {border:0; gap:6px}
 .stApp .st-key-v982_radar [role=radiogroup] label {padding:8px 14px; border-radius:9px; border:0; background:#131c26}
 .stApp .st-key-v982_radar [role=radiogroup] label:has(input:checked) {background:#123129}
@@ -109,7 +109,7 @@
  .qh-brand>div:first-child span,.qh-rank,.qh-table .trend {display:none}
  .qh-status {gap:7px; font-size:11px}
  .qh-status span {font-size:11px; padding:5px 8px; gap:4px}
- .stApp :is(.st-key-xt_navigation,.st-key-v982_radar) [role=radiogroup] label p {font-size:13px}
+ .stApp :is(.st-key-xt_navigation,.st-key-v982_radar,.st-key-qh_period) [role=radiogroup] label p {font-size:13px}
  .stApp .st-key-v982_radar [role=radiogroup] label {padding-inline:4px}
  .qh-hero {gap:10px}
  .qh-card {padding:14px; border-radius:14px}
@@ -123,14 +123,14 @@
  .qh-title>div {justify-content:start; font-size:17px; margin-bottom:2px}
 }
 @media(max-width:365px) {
- .stApp :is(.st-key-xt_navigation,.st-key-v982_radar) [role=radiogroup] label p {font-size:12px}
+ .stApp :is(.st-key-xt_navigation,.st-key-v982_radar,.st-key-qh_period) [role=radiogroup] label p {font-size:12px}
  .qh-brand .qh-status {gap:5px}
  .qh-status span {padding:4px 6px}
 
 }
 .stApp [data-testid="stCaptionContainer"] {opacity:1}
-.stApp :is(.st-key-xt_navigation,.st-key-v982_radar) label[data-testid="stRadioOption"]>div>div:first-child:not([data-testid]) {display:none}
-.stApp :is(.st-key-xt_navigation,.st-key-v982_radar) label:has(input:focus-visible) {outline:1px solid #548778; outline-offset:2px; border-radius:3px}
+.stApp :is(.st-key-xt_navigation,.st-key-v982_radar,.st-key-qh_period) label[data-testid="stRadioOption"]>div>div:first-child:not([data-testid]) {display:none}
+.stApp :is(.st-key-xt_navigation,.st-key-v982_radar,.st-key-qh_period) label:has(input:focus-visible) {outline:1px solid #548778; outline-offset:2px; border-radius:3px}
 .stApp .xt-kpi-label {text-transform:none; letter-spacing:0; font-size:13px}
 .qh-pick {background:linear-gradient(105deg,#101d22,#111821 75%)}
 .qh-reasons {display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin:16px 0 12px}
@@ -192,4 +192,32 @@
 }
 @media(max-width:380px){
  .stApp .qh-table table :is(th,td){padding:6px 3px}
+}
+
+.stApp .st-key-qh_period [role=radiogroup] {display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+ max-width:460px; gap:3px; padding:3px; background:#101720; border:1px solid #24303b; border-radius:12px}
+.stApp .st-key-qh_period [role=radiogroup] label {width:100%; justify-content:center; padding:6px 0;
+ min-height:34px; margin:0; border:0; border-radius:8px}
+.stApp .st-key-qh_period [role=radiogroup] label:has(input:checked) {background:#12362e}
+.stApp :is(.st-key-v982_radar,.st-key-qh_period) [role=radiogroup] label>div:last-child {
+ display:flex; align-items:center; justify-content:center; flex:1; text-align:center}
+.stApp :is(.st-key-v982_radar,.st-key-qh_period) [role=radiogroup] label p {text-align:center}
+.stApp .st-key-qh_period [role=radiogroup] label p {font-size:14px}
+.qh-period {display:flex; align-items:center; flex-wrap:wrap; gap:5px 10px}
+.qh-period strong {font-size:17px; font-weight:600}
+.qh-period span {color:var(--mint); font-size:12px; background:#152b28; border-radius:6px; padding:3px 7px}
+.qh-period small {flex-basis:100%; font-size:14px; color:#bfcbda; line-height:1.45}
+@media(max-width:560px){
+ .stApp [data-testid="stMainBlockContainer"] [data-testid="stVerticalBlock"]:has(.st-key-qh_period) {gap:8px}
+}
+@media(max-width:380px){
+ .stApp [data-testid="stMainBlockContainer"] [data-testid="stVerticalBlock"]:has(.st-key-xt_radar_open) {gap:6px}
+ .qh-hero .qh-card {padding-block:8px}
+}
+@media(min-width:781px){
+ .stApp [data-testid="stMainBlockContainer"] [data-testid="stVerticalBlock"]:has(.st-key-xt_radar_open) {gap:10px}
+ .qh-hero .qh-card {padding-block:16px}
+ .qh-title {margin:0 0 8px}
+ .stApp .block-container:has(.st-key-xt_radar_open) {padding-top:2.6rem}
+ .stApp .block-container:has(.st-key-xt_radar_open) .qh-table table tbody :is(th,td) {padding-block:9px}
 }

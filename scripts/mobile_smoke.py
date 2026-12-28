@@ -46,6 +46,14 @@ with sync_playwright() as p:
         if pg.locator(".qh-table tbody tr").count() <= 6:
             btn = pg.locator(".st-key-xt_radar_open button").bounding_box()
             assert btn["y"] + btn["height"] <= h, btn
+        picker = pg.locator(".st-key-qh_period")
+        for label, name in [("Haftalık", "weekly"), ("Aylık", "monthly")]:
+            picker.get_by_text(label, exact=True).click()
+            pg.locator(f'.qh-period[data-period="{label}"]').wait_for(timeout=10000)
+            pg.wait_for_timeout(300)
+            verify(name)
+        picker.get_by_text("Günlük", exact=True).click()
+        pg.locator(".qh-title").wait_for(timeout=10000)
         pg.get_by_text("Hisseleri incele", exact=True).click()
         score = pg.locator(".qh-pick .qh-score")
         score.wait_for()
