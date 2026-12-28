@@ -74,3 +74,34 @@ C arşivi `0b25cbe103984177416e1d145f25b1875e37c61f`. Arayüz ve testler `bd1965
 [GitHub Actions 52232089137](https://github.com/ardayamacz/tony-quant-max/actions/runs/52232089137) kod kontrollerini, testleri ve arşiv incelemesini başarıyla tamamladı. Daha sonra `788b50d` sürümünde seans içi iki dosya güncellenirken dönem kaydı korundu. 28 Aralık haftasının dosya SHA-256 değeri `7bd3170b07f57678e705e52e249c4daba9a493b5f335e284c5c30ca2eb0c2a8d`.
 
 **ERİŞİLEMEDİ** · Canlı tarayıcı kontrolü tamamlanamadı. [Streamlit](https://xtonyy.streamlit.app) üzerinde 9.10.0 sürümü, Özet ve Radar’daki üç dönem ile haftalık sıra henüz bağımsız olarak doğrulanmadı.
+
+## 28 Aralık 2026 · Bağımsız vade sıralamaları 9.11.0
+
+[Uygulama ve kapanış işi](https://github.com/ardayamacz/tony-quant-max/commit/ad889f36c5b30180ac22eb45f9d559a9598f2db3) · [Şema ve yöntem](../README.md#öneri-dönemleri) · [Gölge motor](../horizon_shadow.py) · [Regresyon testleri](../tests/test_horizon_shadow.py)
+
+**UYGULANDI & DOĞRULANDI** · Günlük BASE-3 ve 19.17 / 19.37 İstanbul saatleri korundu. Günlük kapanışın GitHub yayını gölge işinden önce tamamlanır. Gölge kayıtları `output/xtony/horizon_shadow_v1/week` ve `output/xtony/horizon_shadow_v1/month` altında ilk seans tarihiyle ayrılır. İlk seans öncesi son karar ve gölge planı zorunludur. Tam evrenin her üyesi için sıra, seçim puanı, giriş puanı, durum, gerekçeler ve varsa eleme kodları saklanır. Aradaki günler fiyat ve işlem yapılabilirliği günceller. Son seansta `learning.json.gz` her sembolün sonucunu ilk kararla eşleştirir. Yetkisiz eski kaydın üzerine yazma, silme ve ad değiştirme yayın öncesinde reddedilir.
+
+**SHADOW / ARAŞTIRMA** · Önceki 9.10.0 sürümünün 28 Aralık tarihli BASE-3 kopyası arşivde kaldı. Yeni iki deneyde kullanılmaz. Herhangi bir döneme geriye dönük gerçek öneri yazılmadı. Seçim, giriş ve işlem yapılabilirlik ayrı alanlardır. Gölge çalışmaların günlük eğitime ve terfiye bağlantısı yoktur. Aynı hisse iki listede de yer alabilir. Eşit faktör ağırlıkları henüz araştırma varsayımıdır.
+
+### Veri bütünlüğü
+
+- İlk başvuru `66bdbda`, 9.10.0 kodu `93fe6da`, 9.11.0 öncesindeki son yayın `61dfc11`. İki sürüm arasında günlük zincire daha önce eklenen haftalık kopya ve üçüncü mühür korundu. 9.11.0 değişiklikleri 115 izlenen veri dosyasının hiçbirine dokunmadı. Üretilen `output/terminal.html` ile beraber yerel 116/116 SHA-256 kontrolü geçti. `66bdbda` ile güncel sürüm arasında `intraday.json` ve `intraday_events.json` seans içi otomasyonla zaten yenilenmişti. Bunlar geri alınmadı.
+- `feedback_v1` içinde 19, `research_v1` içinde 27 dosya bayt düzeyinde aynı. Son günlük mühür `f07b7bb45d16b2dfaf6aaae600b1c5e3bc428dd826ade8e4020e8352b16772f4`. 21–25 Aralık hesabı 100.632,80 TL. BASE-3 kilitli. Eşleşen TRUE_FORWARD günü 0. 25 Aralık veri durumu PARTIAL. Beş pay, 11 bloke portföy, sektör, bağımsız kaynak ve sürekli tarihli TLREF eksikleri sürüyor.
+- Yerel derleme, 269 test, `ops_xtony.py verify` ve `terminal_v23.py` geçti. 360, 390 ve 1.280 pikselde 27 standart tarayıcı kontrolü ve geçici test verisiyle 12 dolu liste kontrolü geçti. Yerel geçici Git deposunda iki gölge kararını, iki ara gözlemi ve aynı gün tekrar çalıştırmayı denedik. Son çalıştırma yeni dosya üretmedi. Günlük dosya özetleri değişmedi.
+
+### Performans
+
+Aynı ortamda sürüm başına yedi bağımsız süreç. Yeniden çizimlerde 21 ölçüm. Medyan / p95 değerleri yerel uygulama testine aittir.
+
+| Ölçüm | 66bdbda | 9.10.0 | 9.11.0 |
+|---|---:|---:|---:|
+| Açılış (ms) | 286,73 / 315,71 | 270,08 / 348,65 | 283,67 / 290,64 |
+| Yeniden çizim (ms) | 37,40 / 40,30 | 36,94 / 39,24 | 37,41 / 39,92 |
+| İlk grafik (ms) | 269,03 / 284,11 | 263,27 / 349,19 | 254,77 / 287,71 |
+| Grafik yenileme (ms) | 11,25 / 14,02 | 11,07 / 12,22 | 11,36 / 13,11 |
+| CPU (sn) | 0,701 / 0,741 | 0,682 / 0,756 | 0,686 / 0,723 |
+| En yüksek bellek (MiB) | 84,82 / 85,10 | 85,01 / 85,23 | 85,08 / 85,21 |
+
+**SONRAKİ TUR** · 31 Aralık kapanışında tam ve zamanında alınan girdiler varsa 4 Ocak 2027 için iki bağımsız karar beklenir. Sonraki kapanışta karar özetlerini, elenenleri ve ara kaydı kontrol et. İç takvime göre ilk haftalık kapanış 8 Ocak, aylık kapanış 29 Ocak. Gerçek dönem sonuçları, kayma ve canlı sayfa hızı **ÖLÇÜLMEDİ**.
+
+[GitHub Actions 52276812528](https://github.com/ardayamacz/tony-quant-max/actions/runs/52276812528) derleme, birim testleri ve arşiv kontrollerini başarıyla tamamladı. **ERİŞİLEMEDİ** · Canlı Streamlit sürümü ve ilk gerçek dönem değişimi bu kontrollerin kapsamında doğrulanmadı.
