@@ -286,12 +286,6 @@ def main():
                 print('::warning::SHADOW RESEARCH ERROR:',str(e)[:180])
             if radar['status'] in ('CANDIDATES','NO_QUALIFYING_CANDIDATES'):
                 prediction=feedback_xtony.freeze_today(xtony_dir,radar,report,decisions,league)
-                try:
-                    from recommendation_periods import capture
-                    capture(xtony_dir, prediction, radar)
-                except (OSError, ValueError, TypeError, KeyError, EOFError) as e:
-                    # Preserve the daily ledger. The audit reports the missing period.
-                    print('::warning::BASE-3 dönem kaydı oluşturulamadı', prediction['target'], str(e)[:180])
                 marker=xtony_dir/'feedback_error.json'
                 try:
                     monitor=feedback_xtony.run(xtony_dir,prediction,bulletins,feed_issues)

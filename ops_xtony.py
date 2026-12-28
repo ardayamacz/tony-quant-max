@@ -235,7 +235,7 @@ def check_evidence(root, day):
     from market_rules import next_session
     from research_race import intent, match, forward_report
     from regime_desk import settle, distance_review
-    from recommendation_periods import path_for, starting, validate
+    from recommendation_periods import START, path_for, validate
     from xtony import WEIGHTS
 
     home = root / "research_v1"
@@ -293,12 +293,8 @@ def check_evidence(root, day):
         period = path_for(root, target)
         if period.is_file():
             validate(root, frozen(period), pred)
-        else:
-            try:
-                if starting(target):
-                    gaps.append(target + " BASE-3 dönem listesi")
-            except ValueError:
-                gaps.append(target + " doğrulanmış dönem takvimi")
+        elif target == START:
+            gaps.append(target + " BASE-3 arşiv kaydı")
         batches = {}
         for n in HORIZONS:
             days = window(d, n)
@@ -668,6 +664,8 @@ if __name__ == "__main__":
         print("Snapshot SHA-256", evidence_archive(root, seal=True))
     elif "verify" in sys.argv:
         print("Snapshot SHA-256", evidence_archive(root))
+        from horizon_shadow import verify as verify_horizons
+        print("SHADOW archive verified", verify_horizons(root))
         frozen = read(root / "latest.json")["session"]
         data = audit(root, frozen, strict=False)
         if frozen != day:

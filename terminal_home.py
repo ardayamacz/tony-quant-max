@@ -10,6 +10,7 @@ from contextlib import closing
 import streamlit as st
 from table_view import dataframe
 
+from market_rules import completed_session
 from radar_review import recent
 from radar_review_view import switch
 from ui_kit_xtony import _icon, _spark, number, pct, short_date, tone
@@ -213,34 +214,115 @@ def period_picker():
     return choice
 
 
+FACTOR_NAMES = {
+    "relative_5": "5 seanslık göreli güç", "ema5_20": "EMA 5/20",
+    "volume_ratio": "Göreli hacim", "pullback": "Geri çekilme",
+    "relative_20": "20 seanslık göreli güç", "ema20_50": "EMA 20/50",
+    "down_hit_rate": "Düşüş dayanıklılığı", "low_volatility": "Düşük oynaklık",
+}
+
+
 def period_report(choice, root, now):
-    from decision_watch_view import alerts
-    from recommendation_periods import PERIODS, active
+    from recommendation_periods import PERIODS
+    from horizon_shadow import FIRST, PROFILES, active
     from market_rules import TZ
 
+    kind = PERIODS[choice]
     try:
-        span, book = active(root, PERIODS[choice], now)
+        span, book = active(root, kind, now)
     except (OSError, ValueError, TypeError, KeyError, EOFError):
-        logging.exception("BASE-3 period verification failed")
+        logging.exception("Horizon verification failed")
         st.warning("Dönem kaydı veya işlem takvimi doğrulanamadı.")
         return
     first, last, source, renewal = (short_date(span[k], year=k != "first")
                                     for k in ("first", "last", "source", "renewal"))
-    if now.astimezone(TZ).date().isoformat() < span["first"]:
+    if span["first"] < FIRST:
+        note = f"KAYIT YOK · İlk bağımsız liste için {short_date(FIRST)} bekleniyor."
+    elif now.astimezone(TZ).date().isoformat() < span["first"]:
         note = f"İlk işlem günü {short_date(span['first'])}."
     elif book is None:
-        note = f"KAYIT YOK · {source} kapanışına ait dönem listesi bulunamadı. Yenileme {renewal}."
+        note = f"KAYIT YOK · {source} dönem kararı eksik. Yenileme {renewal}."
     else:
         note = f"{source} kapanışı · Yenileme {renewal}"
+    factors = " · ".join(FACTOR_NAMES[k] for k in PROFILES[kind])
     st.html(f'<div class="qh qh-period" data-period="{choice}"><strong>{first} – {last}</strong>'
-            f'<span>BASE-3</span><small>{note}</small></div>')
-    if book:
-        if not book["candidates"]:
-            st.caption("Bu dönem için kriterleri geçen hisse yok.")
-        warning = alerts(book)
-        if warning:
-            st.html(warning)
+            f'<span>SHADOW / ARAŞTIRMA</span><small>{note}</small><small>{factors}</small></div>')
+    if not book:
+        return
+    picks = sorted((r for r in book["rows"] if r["selected"]),key=lambda r:r["rank"])
+    if not picks:
+        st.caption("Bu dönem giriş ve risk koşullarını birlikte geçen hisse yok.")
+    else:
+        st.html(stock_grid([dict(r,close_try=r["signal_close"]) for r in picks],
+                           entries={r["symbol"]:r["entry"] for r in picks}))
+    last_mark = book["latest"]
+    if not last_mark:
+        status = "PENDING" if completed_session(now) < span["first"] else "KAYIT YOK"
+        st.caption("İlk kapanış sonucu · " + status)
+    else:
+        from feedback_view import tr
+        updates = {r["symbol"]:r for r in last_mark["rows"]}
+        lines = []
+        for pick in picks:
+            r = updates[pick["symbol"]]
+            text = (f'{pct(r["net"])} net · {pct(r["drawdown"])} düşüş' if r["net"] is not None
+                    else f'KAYIT YOK · {tr(r["status"])}')
+            lines.append(pick["symbol"].removesuffix(".IS")+" · "+text)
+        state = "Dönem sonu" if last_mark["status"]=="CLOSED" else "PENDING · Ara sonuç"
+        if last_mark["day"] < min(completed_session(now),span["last"]):
+            state += " · Son kapanış KAYIT YOK"
+        st.caption("  \n".join([short_date(last_mark["day"])+" · "+state]+lines))
     return book
+
+
+def period_details(book, now):
+    import pandas as pd
+    from feedback_view import tr
+    from learning_view import REASONS
+
+    picks = {r["symbol"]:r for r in sorted(book["rows"],key=lambda r:r["rank"] or 10**6) if r["selected"]}
+    if picks:
+        topics = ["Seçim gerekçesi","Grafik ve göstergeler"]
+        for key, options in (("qh_stock",picks),("qh_topic",topics)):
+            if key in st.session_state and st.session_state[key] not in options:
+                del st.session_state[key]
+        a,b = st.columns([1,2])
+        symbol = a.selectbox("Hisse", list(picks), format_func=lambda s:s.removesuffix(".IS"), key="qh_stock")
+        topic = b.selectbox("İnceleme",topics,key="qh_topic")
+        r = picks[symbol]
+        if topic == topics[0]:
+            parts = " · ".join(f"{FACTOR_NAMES[k]} {number(r['points'][k],1)}" for k in book["factors"])
+            st.caption(f"Seçim puanının bileşenleri · {parts}")
+            st.caption("Her bileşen %25 ağırlıklı. Giriş için en az 50 puan ve risk onayı aranır.")
+        else:
+            import chart_xtony
+            chart_xtony.chart_view(dict(symbol=symbol,ohlcv=book["charts"][symbol]),book["span"]["source"],archive=True)
+    last = book["latest"] or {}
+    updates = {r["symbol"]:r for r in last.get("rows",[])}
+    empty = "PENDING" if not last and completed_session(now)<book["span"]["first"] else "KAYIT YOK"
+    def ret(row,key):
+        return pct(row[key]) if row.get(key) is not None else empty
+    codes = {**{k.upper():v for k,v in REASONS.items()}, "PRIOR_HIGH_DISTANCE":"Zirve mesafesi",
+             "ENTRY_TIMING":"Giriş puanı", "RANK_BELOW_TOP3":"Kontenjan",
+             "DATA_MISSING":"Eksik veri", "SINGLE_PRICE":"Tek fiyat", "REGIME":"Rejim"}
+    rows=[]
+    for r in sorted(book["rows"],key=lambda x:(not x["selected"],x["rank"] or 10**6,x["symbol"])):
+        y=updates.get(r["symbol"],{})
+        rows.append({"Hisse":r["symbol"].removesuffix(".IS"),
+            "Karar":"Seçildi" if r["selected"] else " · ".join(codes.get(k,tr(k)) for k in r["reasons"]),
+            "Sıra": str(r["rank"]) if r["rank"] else "KAYIT YOK",
+            "Seçim":number(r["score"],1) if r["score"] is not None else "KAYIT YOK",
+            "Giriş":number(r["entry"],0) if r["entry"] is not None else "KAYIT YOK",
+            "Sonuç":tr(y.get("status",empty)), "Brüt":ret(y,"gross"),"Net":ret(y,"net"),
+            "Düşüş":ret(y,"drawdown"),"BIST farkı":ret(y,"benchmark_gap"),"TLREF farkı":ret(y,"tlref_gap"),
+            "Maliyet":ret(y,"cost"),"5 bp kaymalı net":ret(y,"net_5bps")})
+    with st.expander("Detaylar ve CSV"):
+        st.caption("İlk açılıştan izlenen kapanışa kadar. Elenenlerde sonuçlar varsayımsaldır. "
+                   "Her yönde 10 baz puan komisyon. Ek 5 baz puan kayma yalnızca senaryodur.")
+        frame=pd.DataFrame(rows)
+        dataframe(frame,hide_index=True,width="stretch")
+        st.download_button("CSV indir",frame.to_csv(index=False,sep=";").encode("utf-8-sig"),
+                           f"{book['kind']}-{book['span']['first']}.csv",mime="text/csv")
 
 
 def dashboard(expected, health, latest, read, *, root=None, now=None):
@@ -257,9 +339,8 @@ def dashboard(expected, health, latest, read, *, root=None, now=None):
     choice = period_picker()
     if choice in ("Haftalık", "Aylık"):
         book = period_report(choice, root, now)
-        if not book or not book["candidates"]:
+        if not book:
             return
-        st.html(stock_grid(book["candidates"], warnings={r["symbol"] for r in flagged(book)}))
     elif current_close(latest, expected):
         warning = alerts(watch)
         if warning:
@@ -333,4 +414,4 @@ def portfolio_summary(league, history, completed):
     st.button("Lotları ve sonuçları incele", on_click=switch, key="qh_book")
 
 
-UI_VERSION = "9.10.0"
+UI_VERSION = "9.11.0"

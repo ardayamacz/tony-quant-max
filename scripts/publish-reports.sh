@@ -7,6 +7,15 @@ if git diff --cached --quiet; then
 fi
 # Only the current views may move. Previous bytes of both ledgers and all
 # dated snapshots must already be present in the checked-out parent tree.
+horizons=output/xtony/horizon_shadow_v1
+if ! git diff --cached --quiet -- "$horizons"; then
+  if ! git diff --cached --quiet --no-renames --diff-filter=MDTUXB -- "$horizons" ||
+     ! git diff --quiet -- "$horizons"; then
+    echo "::error::Append-only shadow record changed or not staged."
+    exit 1
+  fi
+  python horizon_shadow.py verify
+fi
 protected=(output/xtony/feedback_v1 output/xtony/research_v1)
 if ! git diff --cached --quiet -- "${protected[@]}"; then
   while IFS= read -r -d '' file; do

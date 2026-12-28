@@ -14,13 +14,13 @@ from ui_kit_xtony import number, pct, short_date
 from ui_release import ready
 
 st.set_page_config(page_title="XTONY · Borsa İstanbul", layout="wide")
-UI_VERSION = "9.10.0"
+UI_VERSION = "9.11.0"
 if not ready(UI_VERSION):
     st.warning("Ekran güncellemesi sürüyor. Bileşenler eşleşince sayfayı yenileyin.")
     st.stop()
 
 # Bind the current functions only after the version check on long-lived workers.
-from terminal_home import (candidate_brief, dashboard, header, period_picker, period_report,
+from terminal_home import (candidate_brief, dashboard, header, period_details, period_picker, period_report,
                            portfolio_summary, stock_grid, verified_report)
 
 inject_theme()
@@ -285,8 +285,8 @@ def render_radar_section(expected, health, history, archive):
         period = period_picker()
         if period != "Günlük":
             book = period_report(period, ROOT, now)
-            if book and book["candidates"]:
-                candidate_view(book, archived=True)
+            if book:
+                period_details(book, now)
             return
         r = read("latest.json")
         if not r:

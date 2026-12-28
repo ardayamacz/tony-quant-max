@@ -74,7 +74,9 @@ class Publish(unittest.TestCase):
             git("init", "-b", "main")
             git("config", "user.email", "local@example.test")
             git("config", "user.name", "local test")
-            for name in ("feedback_v1/market-2026-12-25.json.gz", "research_v1/dataset/a.jsonl.gz"):
+            for name in ("feedback_v1/market-2026-12-25.json.gz", "research_v1/dataset/a.jsonl.gz",
+                         "horizon_shadow_v1/week/2027-01-04/decision.json.gz",
+                         "horizon_shadow_v1/month/2027-01-04/learning.json.gz"):
                 path = cwd / "output/xtony" / name
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(b"original")

@@ -1,6 +1,6 @@
 # XTONY PRO · TONY QUANT MAX
 
-**28 Aralık 2026 · XTONY 9.10.0**
+**28 Aralık 2026 · XTONY 9.11.0**
 
 [Öğrenme ve rejim](docs/research_checkpoint.md) · [Motor yarışı](output/xtony/research_v1/offline/race.json) · [Giriş ve risk](docs/research/regime.md) · [Veri kaynakları ve grafik ölçümleri](docs/research/sources.md)
 
@@ -8,9 +8,25 @@
 
 ## Öneri dönemleri
 
-Özet ve Radar aynı dönem seçimini hatırlar. **Günlük** her kapanışta mevcut radarın tüm adaylarını gösterir. **Haftalık** ve **Aylık** ilgili dönemin ilk BIST seansından önceki son kapanışta yayımlanan BASE-3 seçimini dönem boyunca sabit tutar. İlk gün tatilse açılan ilk seans esas alınır. İki dönem aynı gün başlarsa aynı karar kullanılır.
+Özet ve Radar aynı dönem seçimini hatırlar. Günlük BASE-3 hattı kilitlidir. Haftalık ve aylık modeller ayrı **SHADOW / ARAŞTIRMA** deneyleridir. Her ikisi de kapanışta kaydedilen tam aday evreninden başlar. Günlük ilk üçe veya günlük pozitif getiri şartına bağlı kalmaz.
 
-Sabit listelerde fiyat, günlük değişim, grafik, uyarı ve puanlar seçim kapanışına aittir. Bunlar dönem getirisi veya yeni işlem emri anlamına gelmez. Ana modelin işlem süresi, ağırlıkları ve ileri doğrulama sayacı değişmez. Kayıt eksikse ekranda **KAYIT YOK** görünür. Kriterleri geçen hisse olmaması ayrıca belirtilir.
+| Görünüm | Yenileme | Puan |
+|---|---|---|
+| Günlük | Her geçerli kapanış | Mevcut BASE-3 kuralları ve ağırlıkları |
+| Haftalık | Haftanın ilk BIST seansı | 5 seanslık BIST 100 farkı, EMA5/EMA20 farkı, göreli hacim, geri çekilme kalitesi |
+| Aylık | Ayın ilk BIST seansı | 20 seanslık BIST 100 farkı, EMA20/EMA50 farkı, düşüşte pozitif gün oranı, düşük 20 seans oynaklığı |
+
+Gölge puanda dört bileşenin her biri %25 ağırlıklıdır. Mevcut yüzdelik sıralama yöntemi eşit değerlerde ortalama sıra verir. Hesap, karar gününde yeterli verisi olan adayları kullanır. Eksikler puan almaz ve eleme günlüğünde kalır. Fiyat, likidite, oynaklık, önceki zirveye mesafe, rejim, sistem ve portföy kontrolleri ile en az 50 giriş puanı aranır. Uygun ilk üç seçilir. Eşit puanda hisse kodu belirleyicidir. İki listede aynı hisse yer alabilir. Boş liste geçerli bir karardır. Ağırlıklar araştırma varsayımıdır.
+
+İlk seanstan önceki son kapanışta girdiler ve sıralama sabitlenir. Liste ilk BIST işlem gününde görünür. Hafta ve ay farklı günlerde bitse de ilk günleri çakışabilir. Sonraki kapanışlar seçimi değiştirmez. İlk tam dönem 4 Ocak 2027'de başlayabilir. 28 Aralık tarihli eski günlük kopyası yalnızca arşivde kalır.
+
+### Kayıt ve hesap
+
+- Günlük arşivler `output/xtony/feedback_v1/` ve `output/xtony/research_v1/` altında kalır. Hafta içi 19.17 kapanış işi önce bu dosyaları yayımlar.
+- Sonraki [gölge işi](horizon_shadow.py), salt okunur tam evren veritabanını kullanır. `output/xtony/horizon_shadow_v1/{week,month}/YYYY-MM-DD/` içindeki tarih ilk seanstır. `decision.json.gz` ilk kararı ve eleme kodlarını, `track-YYYY-MM-DD.json.gz` ara sonuçları, `learning.json.gz` son seanstaki seçilen ve elenen tüm adayları kaydeder. Her kayıtta SHA-256 bulunur. Gözlemler karara ve önceki kayda bağlanır. `python ops_xtony.py verify` iki hattı ayrı denetler.
+- Performans ilk açılıştan ilgili kapanışa kadar hesaplanır. Ara sonuçlar `PENDING` kalır. Düşüş, ilk açılış ve günlük kapanışlarda görülmüş en yüksek değere göredir. BIST 100 farkı aynı aralığın net getiri farkıdır. TLREF hesabında her seans için önceki seansın tarihli yıllık kotasyonu kullanılır. İlk gün açılıştan, sonraki günlerde önceki kapanıştan itibaren geçen dakika üzerinden 365 gün esasıyla bileşik hesap yapılır. Kayıp kotasyon veya fiyat sıfırla doldurulmaz.
+- İşlem yapılabilirlik için 100.000 TL referansın %10'u ile tam lot ve açılış/kapanış eşleşme kapasitesi kontrol edilir. Maliyet yön başına 10 baz puandır. Ek 5 baz puan kayma ayrı bir duyarlılık senaryosudur. Gerçek kayma ölçülmedi. Elenenlerin getirileri varsayımsaldır. Bir engel varsa ölçülebilen ham hareket saklanır, işlem getirisi gösterilmez.
+- Canlı emir, otomatik terfi ve günlük ileri gün sayacıyla birleşim yoktur. Yetersiz kanıt **KAYIT YOK** olarak görünür.
 
 ## Çalışma ve denetim
 

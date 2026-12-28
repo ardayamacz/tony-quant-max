@@ -76,6 +76,14 @@ jobs:
           git add -f data/market.sqlite output/market/report.json output/market/scan.csv
           git add -f output/all/report.json output/all/scan.csv output/xtony
           bash scripts/publish-reports.sh 'Seal audited XTONY close and forward records'
+      - name: Separate weekly and monthly shadow books after the daily push
+        if: steps.gate.outputs.go == 'true' && env.FULL == 'true'
+        run: |
+          python horizon_shadow.py close "$RUNNER_TEMP/tony-all.sqlite"
+          if [ -d output/xtony/horizon_shadow_v1 ]; then
+            git add -f output/xtony/horizon_shadow_v1
+            bash scripts/publish-reports.sh 'Append weekly and monthly SHADOW records'
+          fi
       - name: Weekly extended research
         if: env.WEEKLY == 'true'
         run: |

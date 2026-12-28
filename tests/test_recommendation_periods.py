@@ -166,9 +166,34 @@ class RecommendationPeriods(TestCase):
     def test_home_and_radar_share_period_without_leaking_daily_details(self):
         # Pin the calendar lookup, even when CI runs after the fixture week.
         def fixture_period(root, kind, now):
-            return active(root, kind, at(FIRST))
+            # Presentation fixture only. Real archived mirrors must never be accepted as SHADOW.
+            from horizon_shadow import PROFILES
 
-        with patch("recommendation_periods.active", side_effect=fixture_period):
+            span, old = active(root, kind, at(FIRST))
+            if old is None:
+                return span, None
+            rows = [
+                dict(
+                    r,
+                    rank=i,
+                    selected=True,
+                    entry=70,
+                    signal_close=r["close_try"],
+                    reasons=[],
+                    points={k: 10 for k in PROFILES[kind]},
+                )
+                for i, r in enumerate(old["candidates"], 1)
+            ]
+            return span, dict(
+                rows=rows,
+                latest=None,
+                span=span,
+                kind=kind,
+                factors=PROFILES[kind],
+                charts={r["symbol"]: r["ohlcv"] for r in rows},
+            )
+
+        with patch("horizon_shadow.active", side_effect=fixture_period):
             app = AppTest.from_file(str(PROJECT / "app.py"), default_timeout=25).run()
             self.assertEqual(app.radio(key="qh_period").value, "Günlük")
             app.radio(key="qh_period").set_value("Haftalık").run()
