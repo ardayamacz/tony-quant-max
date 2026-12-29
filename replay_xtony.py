@@ -16,6 +16,40 @@ def book_path(root, day):
     return root / "replay_v1" / (day + ".json.gz")
 
 
+def recheck_path(root, day):
+    return book_path(root, day).with_name(day + "-recheck.json.gz")
+
+
+def unverified(book):
+    return {r["symbol"] for r in book["rows"] if "not_fresh" in r["failed"]}
+
+
+def validate_extension(first, second):
+    if (second["previous"] != digest(first)
+            or any(first[k] != second[k] for k in ("window", "thb", "weights", "rules", "universe", "benchmark"))
+            or instant(second["generated_utc"]) <= instant(first["generated_utc"])
+            or not unverified(second) < unverified(first)):
+        raise ValueError("unlinked replay recheck")
+    return second
+
+
+def latest(root, day):
+    first = verify(read(book_path(root, day)), day)
+    extra = recheck_path(root, day)
+    if not extra.exists():
+        return first
+    return validate_extension(first, verify(read(extra), day))
+
+
+def needs_panel(root, day, ref):
+    if recheck_path(root, day).exists() or not missing(root, day):
+        return False
+    if not book_path(root, day).exists():
+        return True
+    first = latest(root, day)
+    return bool(ref and ref["matched"] > first["fresh_equities"] and ref["bulletin"] == first["thb"])
+
+
 def missing(root, day):
     if (root / "feedback_v1" / f"prediction-{day}.json.gz").exists():
         return False
@@ -72,6 +106,7 @@ def verify(book, day):
             or book["url"] != source(day) or len(book["thb"]) != 64
             or book["requested"] != len(set(tickers)) or len(rows) != len(set(tickers))
             or digest(tickers) != book["universe"]
+            or book["fresh_equities"] != len(rows) - len(unverified(book))
             or book["fresh_equities"] < .9 * len(rows)
             or [n for n, _ in ranked] != list(range(1, book["eligible_count"] + 1))
             or [s for _, s in ranked[:book["rules"]["max_candidates"]]]
@@ -80,11 +115,22 @@ def verify(book, day):
     return book
 
 
-def save(root, day, symbols, benchmark, frames, bulletin):
+def save(root, day, symbols, benchmark, frames, market):
     path = book_path(root, day)
-    if path.exists() or not missing(root, day):
+    if recheck_path(root, day).exists() or not missing(root, day):
         return
-    book = reconstruct(day, symbols, benchmark, frames, bulletin, utc())
+    if market["day"] != day or market["url"] != source(day):
+        raise ValueError("wrong price session")
+    book = reconstruct(day, symbols, benchmark, frames, market["digest"], utc())
+    # Separate price evidence for comparing the preceding list on this closed day.
+    quote = frames[benchmark].loc[day]
+    book["prices"] = dict(market, benchmark=[float(quote.open), float(quote.close)],
+                          bars={s: market["bars"][s] for s in symbols if s in market["bars"]})
+    if path.exists():
+        first = verify(read(path), day)
+        book["previous"] = digest(first)
+        validate_extension(first, book)
+        path = recheck_path(root, day)
     freeze(path, verify(book, day))
     print("RETROSPECTIVE_REPLAY", day, book["fresh_equities"], book["eligible_count"],
           [c["symbol"] for c in book["candidates"][:5]])
@@ -98,7 +144,9 @@ def staged_replay(root):
     ref = scan.get("recovered_reference") or {}
     if not path.is_file() or ref.get("recovery") != "INTRADAY_ONLY" or not missing(root, day):
         return
-    book = verify(read(path), day)
+    book = latest(root, day)
+    if book.get("previous"):
+        path = recheck_path(root, day)
     if (ref["session"] != day or ref["bulletin"] != book["thb"]
             or ref["benchmark"] != book["benchmark"] or ref["requested"] != book["requested"]
             or scan["prior_session"] != day or path.is_symlink() or path.parent.is_symlink()):

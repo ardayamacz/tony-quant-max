@@ -115,9 +115,47 @@ class TestIntraday(unittest.TestCase):
                 self.assertEqual(intraday_reference(root, old, now, get), ref)
             get.assert_called_once()
             self.assertEqual(staged_replay(out), book_path(out, day))
-            self.assertEqual(read(book_path(out, day)), book)
+            stored = read(book_path(out, day))
+            self.assertEqual(stored.pop("prices")["day"], day)
+            self.assertEqual(stored, book)
             self.assertFalse((out / "feedback_v1").exists())
             self.assertEqual(json.loads((out / "archive.json").read_text()), {"actual": {}})
             (out / "archive.json").write_text(json.dumps({"actual": {day: {}}}))
             self.assertIsNone(staged_replay(out))
+
+    def test_retry_and_additive_replay_never_overwrite_initial_panel(self):
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+        from datetime import timedelta
+        from replay_xtony import save, book_path, latest, needs_panel, validate_extension
+        from feedback_store import digest
+        now, market, feed = self.daily_fixture()
+        day = market["day"]
+        market["digest"] = "b" * 64
+        syms = [f"S{i}.IS" for i in range(10)]
+        market["bars"] = {s: market["bars"]["A.IS"] for s in syms}
+        group = pd.concat({"XU100.IS": feed["XU100.IS"], **{s: feed["A.IS"] for s in syms[:-1]}}, axis=1)
+        get = Mock(side_effect=[group, feed["A.IS"]])
+        panel = {}
+        ref = recovery_baseline(now, syms, "XU100.IS", market, get, panel=panel)
+        self.assertEqual(ref["matched"], 10)
+        self.assertIs(get.call_args.kwargs["threads"], False)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "archive.json").write_text('{"actual":{}}')
+            (root / "history.json").write_text('{"baskets":[]}')
+            with patch("replay_xtony.utc", side_effect=[now.isoformat(), (now+timedelta(minutes=5)).isoformat()]):
+                save(root, day, syms, "XU100.IS", {s:f for s,f in panel.items() if s!=syms[-1]}, market)
+                before = book_path(root, day).read_bytes()
+                original = latest(root, day)
+                self.assertTrue(needs_panel(root, day, ref))
+                save(root, day, syms, "XU100.IS", panel, market)
+            self.assertFalse(needs_panel(root, day, ref))
+            self.assertEqual(book_path(root, day).read_bytes(), before)
+            second = latest(root, day)
+            self.assertEqual(second["previous"], digest(original))
+            self.assertEqual(second["fresh_equities"], 10)
+            with self.assertRaises(ValueError):
+                validate_extension(original, dict(second, thb="x" * 64))
 if __name__=="__main__":unittest.main()

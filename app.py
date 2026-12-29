@@ -213,7 +213,7 @@ def candidate_view(r, intraday=False, archived=False, history_data=None, archive
         return
     focus = rows if intraday else rows[:5]
     if not intraday:
-        st.html(watch_grid(focus))
+        st.html(watch_grid(focus, archived_day=r.get("session") if archived else None))
     choices = {x["symbol"]: x for x in focus}
     topics = ["Seçim gerekçesi", "Teknik görünüm", "Grafik ve göstergeler", "Diğer zaman aralıkları"]
     if not archived:
@@ -332,7 +332,7 @@ def render_radar_section(expected, health, history, archive):
                 reference = r.get("recovered_reference") or {}
                 if reference.get("recovery") == "INTRADAY_ONLY" and reference.get("session") == r.get("prior_session"):
                     st.caption(f"{short_date(reference['session'])} kapanışında {reference.get('matched')}/{reference.get('requested')} "
-                               "hisse BIST bülteniyle eşleşti. Bu kontrol yalnızca seans içi taramada kullanıldı.")
+                               "hisse BIST bülteniyle eşleşti. Bu kontrol günlük karar kaydı oluşturmaz.")
                 candidate_view(r, intraday=True, history_data=history, archive_data=archive)
             events = read("intraday_events.json").get("events", [])
             current = [e for e in events if e.get("session") == now.date().isoformat()]
@@ -345,18 +345,31 @@ def render_radar_section(expected, health, history, archive):
     else:
         st.subheader("Geçmiş öneriler")
         actual = dict(archive.get("actual", {}))
-        replay = archive.get("replay", {})
+        replay = dict(archive.get("replay", {}))
         for rec in history.get("baskets", []):
             actual.setdefault(rec["session"], {"session": rec["session"], "generated_utc": rec.get("generated_utc"), "regime": rec.get("regime"), "candidates": rec.get("evidence") or [{"symbol": s} for s in rec["symbols"]], "origin": "FROZEN_COHORT", "status": "CANDIDATES"})
         days = st.selectbox("Arşiv aralığı", [7, 14, 30, 90], index=0, format_func=lambda n: f"Bugün ve önceki {n} gün")
         dates = [(now.date() - timedelta(days=i)).isoformat() for i in range(days + 1)]
+        # Only the historical picker may join the separate, fixed reconstructions.
+        import replay_xtony
+        recovered = set()
+        for d in dates:
+            path = replay_xtony.book_path(ROOT, d)
+            if d in actual or d > expected or not path.is_file():
+                continue
+            try:
+                replay[d] = replay_xtony.latest(ROOT, d)
+                recovered.add(d)
+            except (OSError, EOFError, ValueError, KeyError, TypeError, IndexError):
+                replay.pop(d, None)
+                st.warning(f"{short_date(d)} simülasyonunun bütünlüğü teyit edilemedi.")
         def arch_label(dt_val):
             if dt_val in actual:
                 return short_date(dt_val) + " · Gerçek radar kaydı"
             if dt_val in replay:
                 return short_date(dt_val) + " · Geçmiş simülasyon"
             return short_date(dt_val) + " · Kayıt yok"
-        default = next((i for i, d in enumerate(dates) if d in actual), 0)
+        default = next((i for i, d in enumerate(dates) if d in actual or d in recovered), 0)
         dt = st.selectbox("Tarih seç", dates, index=default, format_func=arch_label)
         with st.expander("Arşiv takvimi"):
             dataframe([{"Tarih": d, "Durum": arch_label(d).split(" · ",1)[1],
@@ -369,9 +382,15 @@ def render_radar_section(expected, health, history, archive):
         else:
             if dt in actual:
                 st.success("Gerçek, tarihli XTONY radar kaydı. Liste sonradan geçmişe dönük değiştirilmez.")
+            elif dt in recovered:
+                st.warning("Geçmiş simülasyon · O gün yayımlanmış bir liste bulunmuyor. Bu sıralama ileri testin ve başarı oranının dışında.")
+                st.caption(f"Son fiyat tarihi {short_date(dt)} · {record['fresh_equities']}/{record['requested']} hisse "
+                           f"BIST bülteniyle eşleşti · {record['eligible_count']} aday · BIST 100 {pct(record['market_return'])}")
+                st.caption("Tablodaki değişim, seçim gününün kapanış hareketidir. Geçmiş fiyatlarda sonradan düzeltme yapılmış olabilir.")
             else:
                 st.warning("Geçmiş simülasyon bugünkü evren ve revize edilmiş fiyatları kullanır. Başarı hesabına girmez.")
-            st.caption(f"Seans · {short_date(dt)} · Kayıt {local_time(record.get('generated_utc'))} TSİ · BIST 100: {pct(record.get('market_return'))}")
+            if dt not in recovered:
+                st.caption(f"Seans · {short_date(dt)} · Kayıt {local_time(record.get('generated_utc'))} TSİ · BIST 100 {pct(record.get('market_return'))}")
             if record.get("later_selection"):
                 record = record["later_selection"]
                 st.caption("İlk boş rapordan sonra aynı seanstaki ilk gerçek seçim.")

@@ -118,6 +118,7 @@ def recovery_baseline(now, symbols, benchmark, market, download, *, panel=None):
     start = (date.fromisoformat(day) - timedelta(days=130)).isoformat()
     tickers = [benchmark, *symbols]
     daily = {}
+    received = set()
     deadline = time.monotonic() + 190
     for i in range(0, len(tickers), 25):
         if time.monotonic() > deadline:
@@ -137,6 +138,7 @@ def recovery_baseline(now, symbols, benchmark, market, download, *, panel=None):
                 f = prior_daily(data, day) if len(batch)==1 else None
             if f is None:
                 continue
+            received.add(sym)
             if sym == benchmark:
                 expected = [day]
                 for _ in range(61):
@@ -146,6 +148,24 @@ def recovery_baseline(now, symbols, benchmark, market, download, *, panel=None):
             elif (benchmark in daily and f.index.equals(daily[benchmark].index)
                   and confirmed(f, day, market["bars"].get(sym))):
                 daily[sym] = f
+    # Retry missing downloads serially to avoid simultaneous provider cache writes.
+    if benchmark in daily:
+        retry = [s for s in symbols if s not in received and s in market["bars"]]
+        for s in retry[:8]:
+            if time.monotonic() > deadline:
+                break
+            try:
+                data = download([s], start=start, end=now.date().isoformat(), interval="1d",
+                                auto_adjust=False, group_by="ticker", threads=False, progress=False,
+                                timeout=6, ignore_tz=True, actions=False)
+                if data is None or data.empty:
+                    continue
+                f = prior_daily(data[s] if isinstance(data.columns, pd.MultiIndex) else data, day)
+                if (f is not None and f.index.equals(daily[benchmark].index)
+                        and confirmed(f, day, market["bars"][s])):
+                    daily[s] = f
+            except Exception as exc:
+                print("Prior close retry failed", s, type(exc).__name__)
     n = len(daily) - int(benchmark in daily)
     if benchmark not in daily or n < .9 * len(symbols):
         raise ValueError(f"Unverified intraday reference {day}: {n}/{len(symbols)} matched")
@@ -185,9 +205,9 @@ def intraday_reference(root, base, now, download):
                 and last.get("reference_hash") == digest([symbols, ref])):
             cached = ref
     # An optional replay never replaces the cached reference used for today's scan.
-    from replay_xtony import book_path, missing, save
+    from replay_xtony import needs_panel, save
     try:
-        needed = not book_path(folder, day).exists() and missing(folder, day)
+        needed = needs_panel(folder, day, cached)
     except (OSError, ValueError, KeyError) as exc:
         print("::warning::Replay archive unavailable", type(exc).__name__)
         needed = False
@@ -195,10 +215,11 @@ def intraday_reference(root, base, now, download):
         return cached
     panel = {}
     try:
-        fresh = recovery_baseline(now, symbols, benchmark, bulletin(day), download, panel=panel)
+        market = bulletin(day)
+        fresh = recovery_baseline(now, symbols, benchmark, market, download, panel=panel)
         if needed and (not cached or cached["bulletin"] == fresh["bulletin"]):
             try:
-                save(folder, day, symbols, benchmark, panel, fresh["bulletin"])
+                save(folder, day, symbols, benchmark, panel, market)
             except Exception as exc:
                 print("::warning::Historical replay unavailable", type(exc).__name__, str(exc)[:140])
         return cached or fresh
