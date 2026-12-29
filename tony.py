@@ -236,7 +236,7 @@ def main():
     import quality_v22
     report['version']='2.3'
     report['audit']=quality_v22.quality_audit(db, __import__('sys').modules[__name__], report)
-        if a.universe=='all':
+    if a.universe=='all':
         mk=bulletins.get(expected)
         if mk and mk.get("day")==expected:
             used_1h_syms={r["symbol"] for r in report["fetch_log"] if r["status"]=="ok" and "1h " in r.get("detail","")}
