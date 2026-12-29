@@ -203,6 +203,12 @@ def live_snapshot(p,day,valid_symbols):
         y=x[x[k].notna()].sort_values([k,"daily_excess","symbol"],ascending=[False,False,True]).head(15)
         out[k]=[{"symbol":r["symbol"],"score":round(float(r[k]),2),"components":{c:round(float(r[c]),2) if pd.notna(r[c]) else None for c in WEIGHTS["BALANCED"]},"close":float(r["close"]),"factor":float(r["factor"])} for _,r in y.iterrows()]
     return out
+
+
+class _PartialQuoteConflict(ValueError):
+    """A retry disagreed with prices already used for this dated result."""
+
+
 def _measure_score(snap, db, core, execution, bm, previous=None):
     """Read each stock once. Retrying never changes a quote already used by another rule."""
     from lab_xtony import quote
@@ -212,9 +218,12 @@ def _measure_score(snap, db, core, execution, bm, previous=None):
     evidence=dict(snapshot=digest(snap),index=[bm["open"],bm["close"]],members={})
     if previous is not None:
         prior=previous.get("evidence",{})
-        if (previous["day"]!=execution or previous["market"]!=market or
-            (prior and (prior["index"]!=evidence["index"] or prior["snapshot"]!=evidence["snapshot"]))):
+        if previous["day"]!=execution or (prior and prior["snapshot"]!=evidence["snapshot"]):
             raise ValueError("score source or benchmark changed")
+        if previous["market"]!=market or (prior and prior["index"]!=evidence["index"]):
+            raise _PartialQuoteConflict(
+                f"{execution} score source or benchmark changed: "
+                f"index {prior.get('index')} vs {evidence['index']}, return {previous['market']} vs {market}")
         evidence["members"].update(prior.get("members",{}))
     known=evidence["members"]
     factors={}
@@ -244,7 +253,8 @@ def _measure_score(snap, db, core, execution, bm, previous=None):
                 continue
             prices=[q["open"],q["close"]]
             if s in known and known[s]!=prices:
-                raise ValueError("previously measured score price changed")
+                raise _PartialQuoteConflict(
+                    f"{execution} previously measured score price changed: {s} {known[s]} vs {prices}")
             known[s]=prices
         returns[name]=None
         if all(s in known for s in symbols):
@@ -311,6 +321,7 @@ def forward(root,db,core,b,day):
     from lab_xtony import quote
     snapshots=[json.loads(p.read_text()) for p in sorted(root.glob("score-*.json"))]
     records=[];seen=set()
+    conflicts=[]
     for snap in snapshots:
         if snap["session"]>=day:continue
         # Missing or timezone-free publication stamps cannot establish precedence.
@@ -324,10 +335,18 @@ def forward(root,db,core,b,day):
         execution=next_session(date.fromisoformat(max(pub,snap["session"])))
         if execution>day:continue
         bm=quote(b,execution,index=True)
-        o=_score_result(root,snap,db,core,execution,bm,day)
+        try:
+            o=_score_result(root,snap,db,core,execution,bm,day)
+        except _PartialQuoteConflict as exc:
+            # A stale partial must not prevent independent later dates from
+            # being written. Never return a report that omits the conflict.
+            conflicts.append(str(exc))
+            continue
         if o and o["returns"].get("BASE") is not None and execution not in seen:
             records.append(o)
             seen.add(execution)
+    if conflicts:
+        raise _PartialQuoteConflict(" | ".join(conflicts))
     scores={}
     for name in ("BASE",*WEIGHTS,"REGIME","MACRO",*CHALLENGERS):
         pairs=[(r["returns"][name],r["returns"]["BASE"]) for r in records if r["returns"].get(name) is not None and r["returns"].get("BASE") is not None]

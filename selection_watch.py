@@ -251,10 +251,15 @@ def aggregate(pairs):
                 joint_bss=1-sum(x[0] for x in scores)/denom if denom else None)
 
 
+class _PartialQuoteConflict(ValueError):
+    """Unresolved historical quotes block aggregation, not another day's evidence."""
+
+
 def resolve(root, history, through):
     folder=root/SHADOW
     observations=observations_by_source(history)
     pending,late,checked,pairs=[],[],set(),[]
+    conflicts=[]
     for file in sorted(folder.glob("picks-*.json")):
         rec=load(file)
         verify(rec)
@@ -269,15 +274,29 @@ def resolve(root, history, through):
             raise ValueError("settlement or source changed")
         # A late quote may extend a partial record, but must never rewrite
         # prices, the index, or a basket already measured for this session.
-        for prior in folder.glob("partial-"+day+"-*.json"):
+        issues=[]
+        for prior in sorted(folder.glob("partial-"+day+"-*.json")):
             previous=load(prior)
-            if (out is None or previous["record_hash"]!=out["record_hash"] or
-                previous["target"]!=out["target"] or
-                not math.isclose(previous["benchmark"],out["benchmark"],abs_tol=1e-12) or
-                any(s not in out["net"] or not math.isclose(v,out["net"][s],abs_tol=1e-12)
-                    for s,v in previous["net"].items()) or
-                any(out["rules"].get(k)!=v for k,v in previous["rules"].items())):
+            if (previous["record_hash"]!=rec["record_hash"] or previous["target"]!=rec["target"]
+                    or rec["target"]>through):
                 raise ValueError("partial settlement or source changed")
+            if out is None:
+                issues.append("missing source")
+                continue
+            if previous["target"]!=out["target"] or previous["record_hash"]!=out["record_hash"]:
+                raise ValueError("partial settlement or source changed")
+            if not math.isclose(previous["benchmark"],out["benchmark"],abs_tol=1e-12):
+                issues.append(f"index {previous['benchmark']} vs {out['benchmark']}")
+            for s,v in previous["net"].items():
+                if s not in out["net"] or not math.isclose(v,out["net"][s],abs_tol=1e-12):
+                    issues.append(f"{s} {v} vs {out['net'].get(s)}")
+            if any(out["rules"].get(k)!=v for k,v in previous["rules"].items()):
+                if not issues:
+                    raise ValueError(f"partial settlement or source changed: {day} rules")
+                issues.append("rules differ")
+        if issues:
+            conflicts.append(rec["target"]+" "+", ".join(issues))
+            continue
         if out is None:
             (late if rec["target"]<=through else pending).append(rec["target"])
         else:
@@ -286,6 +305,8 @@ def resolve(root, history, through):
                 target=folder/("partial-"+day+"-"+str(len(out["net"]))+".json")
             write(target,out)
             pairs.append((rec,out))
+    if conflicts:
+        raise _PartialQuoteConflict("partial settlement or source changed: "+" | ".join(conflicts))
     return dict(frozen=len(checked),pending=pending,incomplete=late,**aggregate(pairs))
 
 
@@ -294,7 +315,14 @@ def daily(root,radar,now=None,ref=REF,*,preview=False):
     now=now or datetime.now(timezone.utc)
     day=radar["session"]
     history=load(root/"history.json")
-    progress=resolve(root,history,min(day,completed_session(now))) if not preview else aggregate([])
+    conflict=None
+    try:
+        progress=resolve(root,history,min(day,completed_session(now))) if not preview else aggregate([])
+    except _PartialQuoteConflict as exc:
+        # The current signal has its own dated sources, clock and validation.
+        # Preserve it if valid, then surface the conflict to the closing job.
+        conflict=exc
+        progress=None
     report=dict(session=day,version=VERSION,champion_promoted=0,forward=progress)
     frozen=root/SHADOW/("picks-"+day+".json")
     if frozen.exists() and not preview:
@@ -314,8 +342,11 @@ def daily(root,radar,now=None,ref=REF,*,preview=False):
         rec=propose(radar,score,cohort,month_model(root,day),now,ref,preview)
         if not preview:
             write(frozen,rec)
-            report["forward"]=resolve(root,history,day)
+            if conflict is None:
+                report["forward"]=resolve(root,history,day)
         report.update(status="RETROSPECTIVE_PREVIEW" if preview else "FROZEN",signal=rec)
+    if conflict is not None:
+        raise conflict
     if not preview:
         write(root/"shadow_monitor.json",report,replace=True)
     return report

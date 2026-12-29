@@ -289,6 +289,38 @@ class Forward(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"partial settlement"):
             sw.resolve(self.root,x,ENTRY)
 
+    def test_old_index_conflict_preserves_independent_new_signal_only(self):
+        self.run_signal()
+        history=self.partial_history({"D"})
+        sw.resolve(self.root,history,ENTRY)
+        partial=next(self.folder.glob("partial-*"))
+        untouched=partial.read_bytes()
+        monitor=(self.root/"shadow_monitor.json").read_bytes()
+        h=history["baskets"][0]["horizons"]["1"]
+        h["verified_index"]["close"]=99.
+        stamp=ENTRY+"T16:56:00+00:00"
+        history["baskets"].append(dict(self.hist["baskets"][0],session=ENTRY,generated_utc=stamp))
+        sw.write(self.root/"history.json",history,replace=True)
+        cohort=dict(self.cohort,session=ENTRY,published=stamp)
+        sw.write(self.root/"league.json",{"cohorts":[self.cohort,cohort]},replace=True)
+        sw.write(self.root/"score_research"/("score-"+ENTRY+".json"),dict(self.score,session=ENTRY,published=stamp))
+        current=dict(self.radar,session=ENTRY,generated_utc=stamp)
+        new_file=self.folder/("picks-"+ENTRY+".json")
+        with self.assertRaisesRegex(ValueError,"coverage"):
+            sw.daily(self.root,dict(current,fresh_equities=1),CLOSE,self.root)
+        self.assertFalse(new_file.exists())
+        for _ in range(2):
+            with self.assertRaisesRegex(ValueError,ENTRY+" index"):
+                sw.daily(self.root,current,CLOSE,self.root)
+            self.assertEqual(partial.read_bytes(),untouched)
+            self.assertEqual((self.root/"shadow_monitor.json").read_bytes(),monitor)
+            self.assertFalse((self.folder/("result-"+DAY+".json")).exists())
+            sw.verify(sw.load(new_file))
+        self.assertEqual(sw.load(new_file)["source_utc"],stamp)
+        h["verified_index"]["close"]=100.
+        sw.write(self.root/"history.json",history,replace=True)
+        self.assertEqual(sw.daily(self.root,current,CLOSE,self.root)["forward"]["incomplete"],[ENTRY])
+
     def test_partial_price_and_membership_must_reconcile(self):
         self.run_signal()
         h=self.partial_history({"D"})
@@ -539,6 +571,22 @@ class ScoreSettlement(unittest.TestCase):
         self.quotes.update(A=self.bars(98.),B=self.bars(92.))
         with self.assertRaisesRegex(ValueError,"changed"):
             self.check("2026-12-22")
+
+    def test_old_index_conflict_keeps_next_dated_score_but_blocks_totals(self):
+        self.check()
+        partial=self.root/("result-"+DAY+".json")
+        before=partial.read_bytes()
+        self.index.loc[ENTRY,"close"]=98.
+        sw.write(self.root/("score-"+ENTRY+".json"),dict(self.snap,session=ENTRY,
+                                                          published=ENTRY+"T17:15:00+00:00"))
+        for _ in range(2):
+            with self.assertRaisesRegex(ValueError,ENTRY+" score source or benchmark changed"):
+                self.check("2026-12-22")
+            self.assertEqual(partial.read_bytes(),before)
+            self.assertEqual(sw.load(self.root/("result-"+ENTRY+".json"))["day"],"2026-12-22")
+            self.assertFalse(list(self.root.glob("late-*")))
+        self.index.loc[ENTRY,"close"]=99.
+        self.assertEqual(self.check("2026-12-22")["observed"],2)
 
     def test_shared_quotes_are_read_once_and_snapshot_drift_is_rejected(self):
         self.quotes["B"]=self.bars(92.)
