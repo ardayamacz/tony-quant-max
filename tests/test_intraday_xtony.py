@@ -73,4 +73,51 @@ class TestIntraday(unittest.TestCase):
         self.assertEqual(feed["A.IS"]["Close"].iloc[-1],161.)
         self.assertIsNone(prior_daily(feed["A.IS"].iloc[:-1],m["day"]))
         self.assertIsNone(prior_daily(pd.concat([feed,feed.iloc[[-1]]])["A.IS"],m["day"]))
+
+    def test_replay_uses_full_prior_panel_and_never_creates_a_forecast(self):
+        import json
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        from unittest.mock import patch
+        from feedback_store import read, digest
+        from replay_xtony import reconstruct, verify, book_path, staged_replay
+        now, market, feed = self.daily_fixture()
+        day = market["day"]
+        market["digest"] = "a" * 64
+        feed.loc[pd.Timestamp(now.date())] = 9999.
+        panel = {}
+        ref = recovery_baseline(now, ["A.IS"], "XU100.IS", market, Mock(return_value=feed), panel=panel)
+        stamp = now.isoformat()
+        args = [day, ["A.IS"], "XU100.IS", panel, market["digest"], stamp]
+        book = verify(reconstruct(*args), day)
+        self.assertEqual(book["candidates"][0]["close_try"], 161.)
+        self.assertEqual(book["rows"][0]["rank"], 1)
+        self.assertFalse(book["forward"])
+        with self.assertRaises(ValueError):
+            verify(dict(book, origin="TRUE_FORWARD"), day)
+        panel["A.IS"].loc[str(now.date())] = 1.
+        with self.assertRaises(ValueError):
+            reconstruct(*args)
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            out = root / "output" / "xtony"
+            out.mkdir(parents=True)
+            (root / "universe_all.json").write_text('{"symbols":["A.IS"]}')
+            (root / "config.json").write_text('{"benchmark":"XU100.IS"}')
+            (out / "archive.json").write_text('{"actual":{}}')
+            (out / "history.json").write_text('{"baskets":[]}')
+            (out / "intraday.json").write_text(json.dumps(dict(session=str(now.date()), prior_session=day,
+                recovered_reference=ref, reference_hash=digest([["A.IS"], ref]))))
+            get = Mock(return_value=feed)
+            old = dict(ref, session=prior_session(date.fromisoformat(day)))
+            with patch("bist_daily.download", return_value=market), patch("replay_xtony.utc", return_value=stamp):
+                self.assertEqual(intraday_reference(root, old, now, get), ref)
+                self.assertEqual(intraday_reference(root, old, now, get), ref)
+            get.assert_called_once()
+            self.assertEqual(staged_replay(out), book_path(out, day))
+            self.assertEqual(read(book_path(out, day)), book)
+            self.assertFalse((out / "feedback_v1").exists())
+            self.assertEqual(json.loads((out / "archive.json").read_text()), {"actual": {}})
+            (out / "archive.json").write_text(json.dumps({"actual": {day: {}}}))
+            self.assertIsNone(staged_replay(out))
 if __name__=="__main__":unittest.main()

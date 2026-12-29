@@ -106,7 +106,7 @@ def prior_daily(frame, day):
     return f
 
 
-def recovery_baseline(now, symbols, benchmark, market, download):
+def recovery_baseline(now, symbols, benchmark, market, download, *, panel=None):
     """An intraday reference only. Never create a past decision, close, event or account."""
     import time
     from bist_daily import source
@@ -157,6 +157,8 @@ def recovery_baseline(now, symbols, benchmark, market, download):
     if base["status"] != "READY" or not base["rows"]:
         raise ValueError("Cannot verify intraday prefilter")
     base.update(recovery="INTRADAY_ONLY", bulletin=market["digest"], matched=n)
+    if panel is not None:
+        panel.update(daily)
     return base
 
 
@@ -171,7 +173,9 @@ def intraday_reference(root, base, now, download):
     benchmark = json.loads((root / "config.json").read_text())["benchmark"]
     if len(symbols) != base["requested"] or benchmark != base["benchmark"]:
         raise ValueError("Dated intraday universe mismatch")
-    old = root / "output" / "xtony" / "intraday.json"
+    folder = root / "output" / "xtony"
+    old = folder / "intraday.json"
+    cached = None
     if old.exists():
         last = json.loads(old.read_text())
         ref = last.get("recovered_reference", {})
@@ -179,8 +183,30 @@ def intraday_reference(root, base, now, download):
                 and ref.get("recovery") == "INTRADAY_ONLY" and ref.get("benchmark") == benchmark
                 and ref.get("matched",0) >= .9*len(symbols) and ref.get("status") == "READY"
                 and last.get("reference_hash") == digest([symbols, ref])):
-            return ref
-    return recovery_baseline(now, symbols, benchmark, bulletin(day), download)
+            cached = ref
+    # An optional replay never replaces the cached reference used for today's scan.
+    from replay_xtony import book_path, missing, save
+    try:
+        needed = not book_path(folder, day).exists() and missing(folder, day)
+    except (OSError, ValueError, KeyError) as exc:
+        print("::warning::Replay archive unavailable", type(exc).__name__)
+        needed = False
+    if cached and not needed:
+        return cached
+    panel = {}
+    try:
+        fresh = recovery_baseline(now, symbols, benchmark, bulletin(day), download, panel=panel)
+        if needed and (not cached or cached["bulletin"] == fresh["bulletin"]):
+            try:
+                save(folder, day, symbols, benchmark, panel, fresh["bulletin"])
+            except Exception as exc:
+                print("::warning::Historical replay unavailable", type(exc).__name__, str(exc)[:140])
+        return cached or fresh
+    except Exception as exc:
+        if not cached:
+            raise
+        print("::warning::Replay download failed", type(exc).__name__)
+        return cached
 
 
 def main():

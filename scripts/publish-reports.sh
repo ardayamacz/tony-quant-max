@@ -5,6 +5,21 @@ if git diff --cached --quiet; then
   echo "No changed reports."
   exit 0
 fi
+# A missed close may produce a separate, hashed simulation during intraday recovery.
+replays=output/xtony/replay_v1
+if [[ -d "$replays" ]] && ! git diff --cached --quiet -- output/xtony/intraday.json; then
+  if replay=$(python replay_xtony.py); then
+    if [[ "$replay" =~ ^output/xtony/replay_v1/[0-9]{4}-[0-9]{2}-[0-9]{2}\.json\.gz$ ]]; then
+      git add -f -- "$replay"
+    fi
+  else
+    echo "::warning::Skipping unverified historical replay"
+  fi
+fi
+if ! git diff --cached --quiet --no-renames --diff-filter=MDTUXB -- "$replays"; then
+  echo "::error::An existing historical simulation changed."
+  exit 1
+fi
 # Only the current views may move. Previous bytes of both ledgers and all
 # dated snapshots must already be present in the checked-out parent tree.
 horizons=output/xtony/horizon_shadow_v1
