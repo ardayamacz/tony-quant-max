@@ -264,7 +264,7 @@ def main():
         report['short_history_scan'].sort(key=lambda r:r['momentum_20'],reverse=True)
     if a.mode=='live' and (not report['quality']['benchmark_fresh'] or (len(ok-set(bad)-{CFG['benchmark']}) < .9*len(CFG['symbols']))):
         # Fail before producing a new dated snapshot or advancing any forward ledger.
-        raise SystemExit(f"STALE_OR_PARTIAL: expected {expected}, benchmark {benchmark_day}, fresh {len(ok)}")
+        raise SystemExit(f"STALE_OR_PARTIAL: expected {expected}, benchmark {benchmark_day}, fresh {len(ok)}, bf={report['quality']['benchmark_fresh']}, bad={len(bad)}, bench_bad={CFG['benchmark'] in bad}, sample={sorted(bad)[:10]}")
     if a.universe!='all' and a.mode=='live':
         import macro_v23,ml_v23
         report['macro']=macro_v23.collect(db)
