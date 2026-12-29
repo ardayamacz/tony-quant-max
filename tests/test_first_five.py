@@ -1,10 +1,11 @@
 """Use frozen fixture dates, including after further forward records arrive."""
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from feedback_store import read
-from first_five import item, late_check, report, snapshot, stats
+from first_five import compare_closes, exit_detail, item, late_check, report, result_day, snapshot, stats
 
 ROOT = Path(__file__).resolve().parents[1] / "output" / "xtony"
 ASOF = {"day": "2026-12-25", "seen": "2026-12-26T07:47:10.462705+00:00",
@@ -12,6 +13,38 @@ ASOF = {"day": "2026-12-25", "seen": "2026-12-26T07:47:10.462705+00:00",
 
 
 class FirstFive(unittest.TestCase):
+    def test_latest_matured_even_when_unpublished(self):
+        records = report(ROOT, ASOF, "2026-12-28")
+        self.assertEqual(result_day(records, "2026-12-25"), "2026-12-24")
+        self.assertEqual(result_day(records, "2026-12-28"), "2026-12-25")
+        self.assertEqual(result_day({"d": {"target": "tomorrow"}}, "today"), "d")
+
+    def test_bulletin_is_separate_from_first_check(self):
+        day = ASOF["day"]
+        market = read(ROOT / "feedback_v1" / f"market-{day}.json.gz")
+        selected = snapshot(read(ROOT / "feedback_v1" / f"prediction-{day}.json.gz")["rows"])
+        rows = [dict(symbol=r["symbol"], close_try=r["features"]["close_try"],
+                     reference_matched=False) for r in selected]
+        stamp = "2026-12-25T17:00:21+00:00"
+        latest = dict(session=day, generated_utc=stamp, candidates=rows)
+        health = dict(as_of=day, radar_generated=stamp, checked_utc="2026-12-25T17:00:53+00:00")
+        check = compare_closes(latest, health, market)
+        self.assertEqual(check, dict(total=5, initial=0, matched=5, missing=0, conflicts=0))
+        self.assertFalse(any(r["reference_matched"] for r in rows))
+        self.assertIsNone(compare_closes(latest, dict(health, radar_generated="different"), market))
+        self.assertIsNone(compare_closes(latest, health, dict(market, day="2026-12-24")))
+        self.assertIsNone(compare_closes(latest, health, dict(market, seen=stamp)))
+        bars = dict(market["bars"])
+        del bars[rows[0]["symbol"]]
+        bars[rows[1]["symbol"]] = {"c": 100000}
+        checked = compare_closes(latest, health, dict(market, bars=bars))
+        self.assertEqual(checked, dict(total=5, initial=0, matched=3, missing=1, conflicts=1))
+
+    def test_exit_evidence_is_specific(self):
+        self.assertIn("hacmi", exit_detail(dict(cv=0)))
+        self.assertIn("eşleşmedi", exit_detail(dict(cv=500, cc=3, c=4)))
+        self.assertIn("alış", exit_detail(dict(cv=500, cc=4, c=4, bid=0)))
+
     def test_order_and_no_promotion(self):
         group = [dict(rank=i, selected=i <= 3, symbol=f"T{i}.IS") for i in range(1, 7)]
         self.assertEqual(snapshot(group[::-1]), group[:5])
@@ -74,11 +107,15 @@ class FirstFive(unittest.TestCase):
             self.assertEqual(list(folder.iterdir()), [folder / name])
             self.assertEqual((folder / name).read_bytes(), src)
 
-    def test_five_results_screen(self):
+    @patch("bist_daily.download", side_effect=OSError("offline"))
+    def test_five_results_screen(self, bulletin):
         from streamlit.testing.v1 import AppTest
         app = AppTest.from_file(str(ROOT.parents[1] / "app.py"), default_timeout=25).run()
         app.radio(key="xt_navigation").set_value("Portföyler").run()
         self.assertFalse(app.exception)
         self.assertTrue(any("İlk 5" in h.value for h in app.subheader))
         self.assertTrue(app.selectbox(key="five_day").options)
+        if bulletin.called:
+            self.assertTrue(any("birlikte doğrulanamadı" in c.value for c in app.caption))
+            self.assertTrue(all(v == "—" for v in app.dataframe[0].value["Net"]))
         self.assertLessEqual(len(app.dataframe[0].value), 5)

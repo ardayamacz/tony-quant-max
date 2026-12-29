@@ -14,7 +14,7 @@ from ui_kit_xtony import number, pct, short_date
 from ui_release import ready
 
 st.set_page_config(page_title="XTONY · Borsa İstanbul", layout="wide")
-UI_VERSION = "9.12.0"
+UI_VERSION = "9.12.1"
 if not ready(UI_VERSION):
     st.warning("Ekran güncellemesi sürüyor. Bileşenler eşleşince sayfayı yenileyin.")
     st.stop()
@@ -299,6 +299,7 @@ def render_radar_section(expected, health, history, archive):
         else:
             if r.get("session") != expected or r.get("status") not in ("CANDIDATES", "NO_QUALIFYING_CANDIDATES"):
                 st.warning(f"{short_date(expected)} raporu bekleniyor. Son kayıt · {short_date(r.get('session'))}")
+                st.caption("Önceki seçimler için Görünüm menüsünden Geçmiş listeler’i aç. Ölçülen getiriler Sonuçlar’da.")
             else:
                 fresh = health.get("fresh") if verified_report(health, r, expected) else r.get("fresh_equities")
                 st.caption(f"{short_date(expected)} · BIST 100 {pct(r.get('market_return'))} · "
@@ -524,7 +525,11 @@ def render_system_section(health, expected):
             warnings = "".join(f"<li>{escape(warning_label(msg))}</li>" for msg in health["warnings"])
             st.html(f'<ul class="qh qh-warnings">{warnings}</ul>')
         ref = health.get("reference", {})
-        st.caption(f"{ref.get('matched',0)} harici kapanış eşleşmesi · {ref.get('mismatched',0)} uyuşmazlık")
+        if ref.get("matched") is not None and ref.get("mismatched") is not None:
+            st.caption(f"İlk kontrol · Tüm piyasa · {ref['matched']} harici kapanış eşleşmesi · "
+                       f"{ref['mismatched']} uyuşmazlık")
+        else:
+            st.caption("İlk kontrolün harici kapanış sayıları eksik.")
         audit = health.get("recheck")
         if audit:
             st.caption(f"İkinci kontrol · {audit['fresh']}/{health['requested']} güncel hisse · "
@@ -532,6 +537,9 @@ def render_system_section(health, expected):
         latest = read("latest.json")
         if latest:
             st.caption("Son radar raporu · " + local_time(latest.get("generated_utc")) + " TSİ")
+            if health.get("as_of") and health["as_of"] <= expected:
+                from first_five import show_closes
+                show_closes(ROOT, latest, health, local_time)
     with st.expander("Araştırma verisinin teknik kontrolleri"):
         checks((read("shadow_monitor.json") or read("selection_preview.json")).get("signal"))
     usage = read("usage.json")

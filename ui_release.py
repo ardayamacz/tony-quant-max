@@ -4,7 +4,7 @@ from importlib import import_module, reload
 from threading import RLock
 
 _lock = RLock()
-_views = ("feedback_view", "decision_watch_view", "terminal_home", "learning_view")
+_views = ("feedback_view", "decision_watch_view", "terminal_home", "learning_view", "first_five")
 
 
 def ready(version):

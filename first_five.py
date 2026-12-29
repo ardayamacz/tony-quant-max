@@ -2,6 +2,76 @@
 from collections import defaultdict
 from pathlib import Path
 
+UI_VERSION = "9.12.1"
+
+
+def compare_closes(latest, health, market):
+    """Separate first-publication coverage from an archived THB check on that close."""
+    from math import isclose, isfinite
+    from feedback_store import instant
+    from bist_daily import source
+    day = latest["session"]
+    stamp = instant(health["checked_utc"])
+    if (day != health["as_of"] or day != market["day"] or market["url"] != source(day)
+            or latest["generated_utc"] != health["radar_generated"]
+            or instant(latest["generated_utc"]) > stamp or instant(market["seen"]) <= stamp):
+        return None
+    rows = latest["candidates"]
+    if not rows or len({r["symbol"] for r in rows}) != len(rows):
+        return None
+    counts = dict(total=len(rows), initial=0, matched=0, missing=0, conflicts=0)
+    for r in rows:
+        if type(r["reference_matched"]) is not bool:
+            raise ValueError("invalid publication flag")
+        counts["initial"] += int(r["reference_matched"])
+        a = r["close_try"]
+        b = market["bars"].get(r["symbol"], {}).get("c")
+        if not all(v is not None and isfinite(v) and v > 0 for v in (a, b)):
+            counts["missing"] += 1
+        elif isclose(a, b, abs_tol=.0005, rel_tol=.00001):
+            counts["matched"] += 1
+        else:
+            counts["conflicts"] += 1
+    return counts
+
+
+def show_closes(root, latest, health, local_time):
+    import streamlit as st
+    from feedback_store import read
+    from ui_kit_xtony import short_date
+    path = Path(root) / "feedback_v1" / f"market-{health['as_of']}.json.gz"
+    if not path.is_file():
+        return
+    try:
+        market = read(path)
+        check = compare_closes(latest, health, market)
+    except (OSError, EOFError, ValueError, KeyError, TypeError):
+        st.warning("Adayların bülten kontrolü doğrulanamadı.")
+        return
+    if check:
+        n = check["total"]
+        st.markdown(f"**{short_date(health['as_of'])} · Adayların kapanış teyidi**")
+        st.write(f"İlk kontrol · {local_time(health['checked_utc'])} TSİ · {check['initial']}/{n} eşleşme")
+        st.write(f"Sonraki kontrol · {local_time(market['seen'])} TSİ · {check['matched']}/{n} eşleşme")
+        if check["conflicts"] or check["missing"]:
+            st.warning(f"{check['conflicts']} fiyat uyuşmazlığı · {check['missing']} eksik fiyat")
+        st.caption(f"[BIST bülteni]({market['url']}) sonradan kayda girdi. İlk karar ve ileri test sayacı korundu.")
+
+
+def result_day(records, expected):
+    # Prefer the latest matured list, even if its close can only be checked provisionally.
+    return next((d for d, v in records.items() if v["target"] <= expected), next(iter(records)))
+
+
+def exit_detail(bar):
+    if not bar.get("cv"):
+        return "Kapanış seansında işlem hacmi yok."
+    if bar.get("cc") != bar.get("c"):
+        return "Kapanış seansı fiyatı gün sonu fiyatıyla eşleşmedi."
+    if not bar.get("bid"):
+        return "Kapanışta bekleyen alış emri görünmüyor."
+    return "Çıkış teyidi yetersiz."
+
 
 def snapshot(rows):
     """Preserve the stored order. Invalid or absent ranks never get filled."""
@@ -122,11 +192,9 @@ def show(root, read, expected):
         st.info("Henüz tarihli liste yok.")
         return
     if summary["day"] < expected:
-        st.warning(f"Son rapor {short_date(summary['day'])}. {short_date(expected)} kapanışı eksik.")
+        st.warning(f"Son yayımlanan liste {short_date(summary['day'])}. {short_date(expected)} kapanış raporu eksik.")
     dates = list(records)
-    default = next((d for d in dates if any(r["hit"] is not None for r in records[d]["rows"])), dates[0])
-    if default != dates[0] and records[dates[0]]["target"] <= expected:
-        st.caption(f"{short_date(dates[0])} listesinin kayıtlı sonucu eksik. Tarihi seçerek kapanış bültenini kontrol edebilirsin.")
+    default = result_day(records, expected)
     day = st.selectbox("Liste tarihi", dates, index=dates.index(default),
                        format_func=short_date, key="five_day")
     group = records[day]
@@ -137,6 +205,7 @@ def show(root, read, expected):
     if not rows:
         st.info("Bu tarihte seçim kriterlerini geçen hisse yok.")
         return
+    provisional = None
     if (group["target"] <= expected and group["source"] != "LATE"
             and all(r["status"] == "MISSING" for r in rows)
             and not (Path(root) / "feedback_v1" / f"outcome-{day}-01.json.gz").exists()):
@@ -145,16 +214,23 @@ def show(root, read, expected):
             with st.spinner("Tarihli BIST bülteni ve endeks kontrol ediliyor…"):
                 market = fetch(group["target"])
                 rows = late_check(root, day, group, expected, market)
-            st.info("Geçici fiyat kontrolü · Bu rakamlar kayıtlı performansa veya ileri sayaca eklenmedi.")
-            st.caption(f"[BIST bülteni]({market['url']}) · XU100 açılış/kapanış (Yahoo Finance) "
-                       f"{market['benchmark'][0]:.2f} / {market['benchmark'][1]:.2f} · "
-                       f"Kontrol {market['seen'][:16].replace('T',' ')} UTC · Bülten özeti {market['digest'][:12]}")
+            provisional = market
         except Exception:
             logging.exception("Late price verification unavailable")
-            st.caption("Bülten ve endeks birlikte doğrulanamadı. Geçici getiri gösterilmiyor.")
+            st.caption("Bülten ve endeks birlikte doğrulanamadı. Kayıtlı sonuçlar için önceki bir liste tarihini seç.")
+    if provisional:
+        from feedback_store import instant
+        from market_rules import TZ
+        checked = instant(provisional['seen']).astimezone(TZ).strftime("%d.%m.%Y %H:%M")
+        st.info("Geçici fiyat kontrolü · Bu rakamlar kayıtlı performansa veya ileri sayaca eklenmedi.")
+        st.caption(f"[BIST bülteni]({provisional['url']}) · XU100 açılış/kapanış (Yahoo Finance) "
+                   f"{provisional['benchmark'][0]:.2f} / {provisional['benchmark'][1]:.2f} · "
+                   f"Kontrol {checked} TSİ · Bülten özeti {provisional['digest'][:12]}")
     reasons = {"PENDING": "Bekliyor", "MISSING": "Veri eksik", "LOCKED": "Tek fiyat",
                "GROSS_SETTLEMENT": "Brüt takas", "CAPACITY": "Hacim yetersiz",
-               "INSUFFICIENT_EVIDENCE": "Veri yetersiz", "EXIT_UNVERIFIED": "Çıkış belirsiz"}
+               "INSUFFICIENT_EVIDENCE": "Veri yetersiz", "EXIT_UNVERIFIED": "Çıkış belirsiz",
+               "OPEN_UNVERIFIED": "Açılış belirsiz", "INVALID_PATH": "Fiyat geçersiz",
+               "MISSING_INDEX": "Endeks eksik", "DISCONTINUITY": "Fiyat kesintisi"}
     def label(r):
         if r["hit"] is None:
             return reasons.get(r["status"], "Doğrulanamadı")
@@ -164,11 +240,17 @@ def show(root, read, expected):
                 if r["excess"] is not None else "—", "Sonuç": label(r)}
                for r in rows], hide_index=True, width="stretch", height=42 + 36*len(rows))
     parts = []
-    for title, subset in (("İlk 3", rows[:3]), ("Takip", rows[3:])):
+    for title, subset in (("İlk 3", rows[:3]), ("Takip", rows[3:]),
+                          ("Toplam", rows if len(rows) > 3 else [])):
         hits, n, avg = stats(subset)
         if subset:
             parts.append(f"**{title}** · {hits}/{n} isabet · Ort. {pct(avg)}" if n else f"**{title}** · Sonuç yok")
     st.markdown("　/　".join(parts))
+    if provisional:
+        for r in rows:
+            if r["status"] == "EXIT_UNVERIFIED":
+                reason = exit_detail(provisional["bars"][r["symbol"]])
+                st.caption(f"{r['symbol'].removesuffix('.IS')} · {reason} Getiriye ve isabete katılmadı.")
     st.caption("İsabet için net getiri pozitif olmalı ve BIST 100’ü geçmeli. "
                "Açılıştan kapanışa iki yönde binde bir gider ve 10.000 TL işlem kapasitesi dikkate alınır. "
                "Eksik ve kısıtlı gözlemler ortalamaya girmez. Getiriler fiyat simülasyonudur.")

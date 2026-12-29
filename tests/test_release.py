@@ -1,6 +1,7 @@
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 from datetime import datetime
 import pandas as pd
@@ -109,7 +110,8 @@ class Release(unittest.TestCase):
             with self.assertRaises(ValueError):
                 validate_intraday(Path(t), now)
 
-    def test_screen_navigation(self):
+    @patch("bist_daily.download", side_effect=OSError("offline"))
+    def test_screen_navigation(self, bulletin):
         from streamlit.testing.v1 import AppTest
 
         app = AppTest.from_file(str(tony.ROOT / "app.py"), default_timeout=20).run()

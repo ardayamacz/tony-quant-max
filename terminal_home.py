@@ -383,6 +383,8 @@ def dashboard(expected, health, latest, read, *, root=None, now=None):
         previous = latest.get("session")
         label = f" Son yayımlanan liste {short_date(previous)}." if previous and previous < expected else ""
         st.warning(f"{missing} kapanışı henüz doğrulanmadı.{label}")
+        if label:
+            st.caption("Son listenin hisse bazında getirileri ve eksik fiyatları için Sonuçlar’ı aç.")
     archive = choice == "Günlük" and not current_close(latest, expected)
     st.button("Son listeyi arşivde aç" if archive else "Hisseleri incele", on_click=open_radar,
               args=("Öneri Arşivi" if archive else "Kapanış Radarı",),
@@ -443,4 +445,4 @@ def portfolio_summary(league, history, completed):
                 st.caption("Bu seansta seçim yok.")
 
 
-UI_VERSION = "9.12.0"
+UI_VERSION = "9.12.1"

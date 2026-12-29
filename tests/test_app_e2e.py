@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 from streamlit.testing.v1 import AppTest
 
@@ -12,7 +13,8 @@ PAGES = [
 
 
 class TestAppE2E(unittest.TestCase):
-    def test_all_terminal_sections_render_without_exception(self):
+    @patch("bist_daily.download", side_effect=OSError("offline"))
+    def test_all_terminal_sections_render_without_exception(self, bulletin):
         at = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"), default_timeout=15)
         at.run()
         self.assertFalse(at.exception, f"Default page raised: {at.exception}")

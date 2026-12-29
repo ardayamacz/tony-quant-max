@@ -128,8 +128,10 @@ chart_view(snap['candidates'][0],snap['session'])
 
     def test_default_chart_matches_uncached_and_invalidates(self):
         import gzip
+        from tempfile import TemporaryDirectory
         from chart_xtony import (
             CACHE,
+            prepare_cache,
             chart_key,
             figure,
             calculate,
@@ -140,15 +142,24 @@ chart_view(snap['candidates'][0],snap['session'])
         from feedback_store import digest
 
         snap = source("latest.json")
-        if not CACHE.exists() or not snap.get("candidates"):
-            self.skipTest("No cached chart for this close")
-        cache = json.loads(gzip.decompress(CACHE.read_bytes()))
-        self.assertEqual(digest(cache["specs"]), cache["sha256"])
+        if not snap.get("candidates"):
+            self.skipTest("No closing candidates")
         item = snap["candidates"][0]
         bars = item["ohlcv"]
         key = chart_key(item["symbol"], snap["session"], bars)
-        if key not in cache["specs"]:
-            self.skipTest("Run chart_xtony.py to refresh the disposable view")
+        cache = None
+        if CACHE.exists():
+            cache = json.loads(gzip.decompress(CACHE.read_bytes()))
+            self.assertEqual(digest(cache["specs"]), cache["sha256"])
+        if not cache or key not in cache["specs"]:
+            # A change of view code invalidates its old cache. Exercise the real
+            # writer and compare its output without touching the published file.
+            with TemporaryDirectory() as tmp:
+                target = Path(tmp) / CACHE.name
+                prepare_cache(snap, target)
+                cache = json.loads(gzip.decompress(target.read_bytes()))
+            self.assertEqual(digest(cache["specs"]), cache["sha256"])
+        self.assertIn(key, cache["specs"])
         self.assertNotEqual(key, chart_key(item["symbol"], snap["session"], bars[:-1]))
         frame = calculate(pd.DataFrame(bars).set_index("day")).tail(90)
         f = figure(frame, item["symbol"], "Mum", "Lineer", DEFAULT_OVER, DEFAULT_SUB)

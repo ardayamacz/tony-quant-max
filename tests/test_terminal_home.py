@@ -107,7 +107,8 @@ class SnapshotTests(unittest.TestCase):
 
 
 class NavigationTests(unittest.TestCase):
-    def test_portfolio_detail_to_actual_journal(self):
+    @patch("bist_daily.download", side_effect=OSError("offline"))
+    def test_portfolio_detail_to_actual_journal(self, bulletin):
         a = AppTest.from_file(APP,default_timeout=25).run()
         a.radio(key="xt_navigation").set_value("Portföyler").run()
         self.assertFalse(a.exception)
