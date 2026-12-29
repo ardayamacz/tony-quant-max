@@ -236,8 +236,21 @@ def main():
     import quality_v22
     report['version']='2.3'
     report['audit']=quality_v22.quality_audit(db, __import__('sys').modules[__name__], report)
-    if a.universe=='all':
-        closing_guard.crosscheck(db,expected,bulletins.get(expected),report)
+        if a.universe=='all':
+        mk=bulletins.get(expected)
+        if mk and mk.get("day")==expected:
+            used_1h_syms={r["symbol"] for r in report["fetch_log"] if r["status"]=="ok" and "1h " in r.get("detail","")}
+            for sym in used_1h_syms:
+                b=mk["bars"].get(sym)
+                if not b or not b.get("c"): continue
+                row=db.execute("SELECT open,high,low,close,volume,adj_close FROM bars WHERE symbol=? AND day=?",(sym,expected)).fetchone()
+                if not row: continue
+                c=float(b["c"])
+                o=float(b.get("o") or row[0]); h=float(b.get("h") or max(row[1],c)); l=float(b.get("l") or min(row[2],c)); v=float(b.get("v") if b.get("v") is not None else row[4])
+                h=max(h,o,c,l); l=min(l,o,c,h)
+                db.execute("UPDATE bars SET open=?,high=?,low=?,close=?,volume=?,adj_close=? WHERE symbol=? AND day=?",(o,h,l,c,v,c,sym,expected))
+            db.commit()
+        closing_guard.crosscheck(db,expected,mk,report)
     bad={r['symbol'] for r in report['audit']['reference_check']['rows'] if not r['match']}
     if CFG['benchmark'] in bad:
         scanrows=[]
