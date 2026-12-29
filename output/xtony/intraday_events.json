@@ -679,6 +679,42 @@
       "regime": "UP",
       "daily_return": 0.005494500096186128,
       "daily_excess": 0.004783784401336533
+    },
+    {
+      "session": "2026-12-29",
+      "symbol": "RTALB.IS",
+      "first_seen_utc": "2026-12-29T11:47:49.150695+00:00",
+      "bar_end": "2026-12-29T14:30:00+03:00",
+      "score": 87.5,
+      "regime": "UP",
+      "daily_return": 0.06220101424864777,
+      "daily_excess": 0.03500082154130135,
+      "reference_hash": "5c8e9b80cc052cb518f229200e1c0fd9cc0416fd792f8ebebe63b943e6888253",
+      "reference_session": "2026-12-28"
+    },
+    {
+      "session": "2026-12-29",
+      "symbol": "DMRGD.IS",
+      "first_seen_utc": "2026-12-29T11:47:49.150695+00:00",
+      "bar_end": "2026-12-29T14:30:00+03:00",
+      "score": 62.5,
+      "regime": "UP",
+      "daily_return": 0.05405405708284139,
+      "daily_excess": 0.026853864375494974,
+      "reference_hash": "5c8e9b80cc052cb518f229200e1c0fd9cc0416fd792f8ebebe63b943e6888253",
+      "reference_session": "2026-12-28"
+    },
+    {
+      "session": "2026-12-29",
+      "symbol": "CELHA.IS",
+      "first_seen_utc": "2026-12-29T11:47:49.150695+00:00",
+      "bar_end": "2026-12-29T14:30:00+03:00",
+      "score": 50.0,
+      "regime": "UP",
+      "daily_return": 0.03732309387414001,
+      "daily_excess": 0.010122901166793596,
+      "reference_hash": "5c8e9b80cc052cb518f229200e1c0fd9cc0416fd792f8ebebe63b943e6888253",
+      "reference_session": "2026-12-28"
     }
   ]
 }
