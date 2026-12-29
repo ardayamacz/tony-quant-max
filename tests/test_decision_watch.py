@@ -208,7 +208,12 @@ class Research(TestCase):
         self.assertEqual(x["orders"], 12)
         self.assertEqual([y["symbol"] for y in x["excluded"]], ["DMRGD.IS"] * 2)
         self.assertIsNone(watch.cash_check(account, cohorts, {}, END)["net"])
-        account["orders"][-1]["exit"] += 1
+        # Future appends must be invisible to the 21–25 Dec control. Exercise a
+        # measured (non-gross-settlement) exit inside that fixed window instead.
+        order, = [o for o in account["orders"] if o["day"] == END and o["symbol"] == "MHRGY.IS"]
+        account["orders"].append(dict(order, day=NEXT, exit=order["exit"] + 1))
+        self.assertEqual(watch.cash_check(account, cohorts, self.markets, END), x)
+        order["exit"] += 1
         self.assertEqual(
             watch.cash_check(account, cohorts, self.markets, END)["status"], "PRICE_CONFLICT"
         )
