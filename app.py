@@ -8,7 +8,7 @@ from zoneinfo import ZoneInfo
 import streamlit as st
 from table_view import dataframe, local_dates
 
-from market_rules import completed_session, intraday_open
+from market_rules import completed_session, intraday_open, prior_session
 from ui_kit_v982 import inject_theme, render_kpi_strip
 from ui_kit_xtony import number, pct, short_date
 from ui_release import ready
@@ -61,6 +61,20 @@ def local_time(value):
         return short_date(stamp.date()) + stamp.strftime(" %H:%M")
     except (ValueError, TypeError):
         return "—"
+
+
+def current_intraday(r, clock):
+    if not isinstance(r, dict) or not intraday_open(clock):
+        return False
+    try:
+        bar = datetime.fromisoformat(r.get("bar_end"))
+        age = (clock - bar).total_seconds()
+    except (ValueError, TypeError):
+        return False
+    return (r.get("status") in ("CANDIDATES", "NO_QUALIFYING_CANDIDATES")
+            and r.get("session") == clock.date().isoformat()
+            and r.get("prior_session") == prior_session(clock.date())
+            and bar.astimezone(TZ).date() == clock.date() and 0 <= age <= 2700)
 
 
 def delta_summary(rows, current_session, history_data, archive_data):
@@ -310,15 +324,15 @@ def render_radar_section(expected, health, history, archive):
             st.info("Seans içi radar raporu henüz yok.")
         else:
             end = r.get("bar_end")
-            try:
-                age = (now - datetime.fromisoformat(end)).total_seconds()
-            except (ValueError, TypeError):
-                age = 1e9
-            valid = r.get("status") in ("CANDIDATES", "NO_QUALIFYING_CANDIDATES") and r.get("session") == now.date().isoformat() and intraday_open(now) and 0 <= age <= 2700
-            st.caption(f"15 dk tamamlanmış bar: {local_time(end)} · Ön filtreli evren: {r.get('prefiltered', 0)} · Saatlik, gecikmeli tarama")
+            valid = current_intraday(r, now)
+            st.caption(f"Son 15 dakikalık dönem · {local_time(end)} · Ön filtreden geçen {r.get('prefiltered', 0)} hisse · Gecikmeli tarama")
             if not valid:
                 st.warning("Güncel seans içi veri yok veya seans kapalı.")
             else:
+                reference = r.get("recovered_reference") or {}
+                if reference.get("recovery") == "INTRADAY_ONLY" and reference.get("session") == r.get("prior_session"):
+                    st.caption(f"{short_date(reference['session'])} kapanışında {reference.get('matched')}/{reference.get('requested')} "
+                               "hisse BIST bülteniyle eşleşti. Bu kontrol yalnızca seans içi taramada kullanıldı.")
                 candidate_view(r, intraday=True, history_data=history, archive_data=archive)
             events = read("intraday_events.json").get("events", [])
             current = [e for e in events if e.get("session") == now.date().isoformat()]
@@ -576,6 +590,11 @@ def main():
     health, latest = read("health.json"), read("latest.json")
     page = header(expected, health, latest)
     if page == "Genel Bakış":
+        if intraday_open(now):
+            radar = read("intraday.json")
+            if current_intraday(radar, now):
+                st.caption(f"Seans içi · {local_time(radar['bar_end'])} · {len(radar.get('candidates') or [])} aday "
+                           "· Gecikmeli liste için Hisseler → Seans içi")
         dashboard(expected, health, latest, read, root=ROOT, now=now)
         return
     elif page == "Hisse Radar":

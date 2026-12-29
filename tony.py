@@ -41,64 +41,83 @@ def reuse_prices(conn,sym,expected,since):
     """Only use the BIST 100 rows from a verified fresh fetch in this job."""
     if conn is None:return None
     row=conn.execute("SELECT status,detail FROM fetch_log WHERE symbol=? AND created>=? ORDER BY rowid DESC LIMIT 1",(sym,since)).fetchone()
-    if not row or row[0]!="ok" or not row[1].endswith("last "+expected):return None
+    if not row or row[0]!="ok" or not row[1] or "1h " in row[1] or not row[1].endswith("last "+expected):return None
     frame=load(conn,sym).loc[CFG["start"]:expected]
     if frame.empty or frame.index[-1]!=expected or not frame.source.str.startswith("Yahoo Finance").all():return None
     return frame[["open","high","low","close","volume","adj_close"]]
 
-def backfill_from_intraday(yf, sym, f, expected, end):
-    """Yahoo 1d barı eksikse (None) aynı günün 1h mumlarından günlük bar üret."""
-    if f.empty or f.index[-1] >= expected:
-        return f, False
-    h = yf.Ticker(sym).history(
-        start=expected, end=end, interval='1h',
-        auto_adjust=False, actions=False, timeout=15
-    )
-    if h.empty:
-        return f, False
-    idx = pd.to_datetime(h.index)
-    if idx.tz is None:
-        idx = idx.tz_localize('UTC')
-    idx = idx.tz_convert(TZ)
-    h = h.copy()
-    h.index = idx
-    day = h.loc[h.index.strftime('%Y-%m-%d') == expected]
-    day = day.dropna(subset=['Open', 'High', 'Low', 'Close'])
-    if len(day) < 6:
-        return f, False
-    close = float(day['Close'].iloc[-1])
-    vol = float(pd.to_numeric(day['Volume'], errors='coerce').fillna(0).sum())
-    row = pd.DataFrame(
-        [[float(day['Open'].iloc[0]), float(day['High'].max()),
-          float(day['Low'].min()), close, vol, close]],
-        columns=['open', 'high', 'low', 'close', 'volume', 'adj_close'],
-        index=[expected],
-    )
-    bar = normalize(row)
-    if bar.empty:
-        return f, False
-    return pd.concat([f, bar]).loc[lambda x: ~x.index.duplicated(keep='last')].sort_index(), True
+def hourly_diagnostic(ticker, expected, end):
+    """Hourly quotes are not closing-auction or adjusted-price evidence."""
+    h = ticker.history(start=expected, end=end, interval="1h",
+                       auto_adjust=False, actions=False, timeout=5)
+    if h.empty or not isinstance(h.index, pd.DatetimeIndex) or h.index.tz is None:
+        return "unavailable"
+    idx = h.index.tz_convert(TZ)
+    day = h.loc[idx.strftime("%Y-%m-%d") == expected].sort_index()
+    day = day.dropna(subset=["Open", "High", "Low", "Close"])
+    if day.empty or not day.index.is_unique:
+        return "unavailable"
+    return f"{len(day)} bars, end quote {day['Close'].iloc[-1]:.4f}"
+
+
+def daily_retry(ticker, f, expected, end):
+    """Only append an actual daily quote on the same adjusted series."""
+    from market_rules import prior_session
+    prior = prior_session(date.fromisoformat(expected))
+    if f.empty or f.index[-1] != prior:
+        return f
+    raw = ticker.history(start=prior, end=end, interval="1d",
+                         auto_adjust=False, actions=False, timeout=6)
+    if len(raw) != 2 or not raw.index.is_unique:
+        return f
+    short = normalize(raw)
+    if list(short.index) != [prior, expected]:
+        return f
+    if not all(math.isclose(f.at[prior, key], short.at[prior, key], rel_tol=1e-5, abs_tol=0.0005)
+               for key in ("open", "high", "low", "close", "adj_close")):
+        return f
+    return pd.concat([f, short.loc[[expected]]])
+
 
 def ingest(db,expected,cache=None,since=None):
     import yfinance as yf
     end=(date.fromisoformat(expected)+timedelta(days=1)).isoformat()
-    successful=0; started=time.monotonic()
+    successful=0
+    started=time.monotonic()
+    diagnostics=retries=0
     for sym in [CFG['benchmark']]+CFG['symbols']:
         if time.monotonic()-started>CFG.get('max_ingest_seconds',240):
             db.execute('INSERT INTO fetch_log VALUES (?,?,?,?)',(utc(),sym,'skipped','Time budget exceeded'));db.commit();continue
         try:
             f=reuse_prices(cache,sym,expected,since)
-            cached=f is not None
-            used_1h=False
-            if not cached:
-                f=normalize(yf.Ticker(sym).history(start=CFG['start'],end=end,auto_adjust=False,actions=False,timeout=15)).loc[:expected]
-                f,used_1h=backfill_from_intraday(yf,sym,f,expected,end)
-            if f.empty: raise ValueError('empty data')
-            store(db,sym,f,'Yahoo Finance via yfinance (unofficial)'); successful+=1; tag='cache ' if cached else ('1h ' if used_1h else ''); status,detail='ok',f'{tag}{len(f)} bars; last {f.index[-1]}'
-        except Exception as e: status,detail='error',str(e)[:500]
-        db.execute('INSERT INTO fetch_log VALUES (?,?,?,?)',(utc(),sym,status,detail));db.commit();print(sym,status,detail)
-
+            tag="cache " if f is not None else ""
+            if f is None:
+                ticker=yf.Ticker(sym)
+                f=normalize(ticker.history(start=CFG['start'],end=end,auto_adjust=False,actions=False,timeout=15)).loc[:expected]
+                if not f.empty and f.index[-1] < expected and retries < 10:
+                    try:
+                        retries+=1
+                        f=daily_retry(ticker,f,expected,end)
+                        if f.index[-1] == expected:
+                            tag="retry 1d "
+                        elif diagnostics < 3:
+                            # A diagnostic sample cannot become a session or enter the cache.
+                            diagnostics+=1
+                            tag="1h diagnostic only ("+hourly_diagnostic(ticker,expected,end)+") "
+                    except Exception as exc:
+                        tag=f"daily gap ({type(exc).__name__}) "
+            if f.empty:
+                raise ValueError("empty data")
+            store(db,sym,f,"Yahoo Finance via yfinance (unofficial)")
+            successful+=1
+            status,detail="ok",f"{tag}{len(f)} bars; last {f.index[-1]}"
+        except Exception as e:
+            status,detail="error",str(e)[:500]
+        db.execute("INSERT INTO fetch_log VALUES (?,?,?,?)",(utc(),sym,status,detail))
+        db.commit()
+        print(sym,status,detail)
     return successful
+
 
 def demo(db):
     rng=np.random.default_rng(CFG['seed']); days=pd.bdate_range('2018-01-01','2025-12-31'); common=rng.normal(.0003,.012,len(days))
@@ -178,6 +197,16 @@ def research(db):
 def paper_state():
     return {'initial_capital':CFG['capital'],'status':'NOT_STARTED_NO_APPROVED_STRATEGY','positions':[],'limits':{k:CFG[k] for k in ['position_limit','trade_risk','weekly_loss_limit','drawdown_limit','max_positions']}}
 
+def require_publication_window(root, day, now):
+    """A later rescan needs an existing decision. Never backdate the first one."""
+    from market_rules import next_session
+    target = next_session(date.fromisoformat(day))
+    original = root / "feedback_v1" / f"prediction-{day}.json.gz"
+    if now.astimezone(TZ).date().isoformat() >= target and not original.is_file():
+        raise SystemExit(f"KAYIT YOK | {day} için ilk yayın süresi geçti. "
+                         f"{target} seansına geriye dönük tahmin yazılmadı.")
+
+
 def main():
     import contextlib
     p=argparse.ArgumentParser();p.add_argument('mode',choices=['demo','live','report']);p.add_argument('--db');p.add_argument('--out');p.add_argument('--universe',choices=['bist100','all'],default='bist100');p.add_argument('--reuse-db');p.add_argument('--since');a=p.parse_args();
@@ -193,7 +222,10 @@ def main():
         demo(db)
     elif a.mode=='live':
         if db.execute("SELECT COUNT(*) FROM bars WHERE source LIKE 'SYNTHETIC%'").fetchone()[0]:raise SystemExit('Refusing to mix live and demo data')
-        expected=completed_session(datetime.now(TZ))
+        now=datetime.now(TZ)
+        expected=completed_session(now)
+        if a.universe=="all":
+            require_publication_window(ROOT/"output"/"xtony",expected,now)
         cache=None
         if a.reuse_db:
             if a.universe!="all" or not a.since:raise SystemExit("Reuse requires a run start and all-universe mode")
@@ -237,20 +269,8 @@ def main():
     report['version']='2.3'
     report['audit']=quality_v22.quality_audit(db, __import__('sys').modules[__name__], report)
     if a.universe=='all':
-        mk=bulletins.get(expected)
-        if mk and mk.get("day")==expected:
-            used_1h_syms={r["symbol"] for r in report["fetch_log"] if r["status"]=="ok" and ("1h " in r.get("detail","") or "cache " in r.get("detail","")) and r["symbol"]!=CFG["benchmark"]}
-            for sym in used_1h_syms:
-                b=mk["bars"].get(sym)
-                if not b or not b.get("c"): continue
-                row=db.execute("SELECT open,high,low,close,volume,adj_close FROM bars WHERE symbol=? AND day=?",(sym,expected)).fetchone()
-                if not row: continue
-                c=float(b["c"])
-                o=float(b.get("o") or row[0]); h=float(b.get("h") or max(row[1],c)); l=float(b.get("l") or min(row[2],c)); v=float(b.get("v") if b.get("v") is not None else row[4])
-                h=max(h,o,c,l); l=min(l,o,c,h)
-                db.execute("UPDATE bars SET open=?,high=?,low=?,close=?,volume=?,adj_close=? WHERE symbol=? AND day=?",(o,h,l,c,v,c,sym,expected))
-            db.commit()
-        closing_guard.crosscheck(db,expected,mk,report)
+        # Reference rows must stay independent of daily, retried and cached quotes.
+        closing_guard.crosscheck(db,expected,bulletins.get(expected),report)
     bad={r['symbol'] for r in report['audit']['reference_check']['rows'] if not r['match']}
     if CFG['benchmark'] in bad:
         scanrows=[]

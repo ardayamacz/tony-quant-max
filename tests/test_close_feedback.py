@@ -2,6 +2,7 @@
 
 import json
 import sys
+from datetime import datetime
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
@@ -10,6 +11,7 @@ from unittest.mock import Mock, patch
 import pandas as pd
 
 import tony
+from closing_guard import crosscheck
 
 
 class FreezeReached(Exception):
@@ -23,7 +25,10 @@ class CloseFeedback(TestCase):
     def test_empty_selection_with_shadow_warning(self):
         self.check_handoff("NO_QUALIFYING_CANDIDATES", [], shadow_warning=True)
 
-    def check_handoff(self, status, candidates, shadow_warning=False):
+    def test_cached_quote_cannot_be_overwritten_to_match_reference(self):
+        self.check_handoff("CANDIDATES", [], mismatch=True)
+
+    def check_handoff(self, status, candidates, shadow_warning=False, mismatch=False):
         day = "2026-12-28"
         symbol = "TEST.IS"
         config = dict(tony.CFG, symbols=[symbol])
@@ -35,8 +40,18 @@ class CloseFeedback(TestCase):
             "combo_replay_xtony feedback_xtony selection_watch"
         )
         modules = {name: Mock(name=name) for name in names.split()}
-        modules["closing_guard"].before_scan.return_value = ({}, [], [], {})
-        modules["quality_v22"].quality_audit.return_value = {"reference_check": {"rows": []}}
+        market = dict(day=day, url="fixture", bars={symbol: {"c": 90 if mismatch else 100}})
+        modules["closing_guard"].before_scan.return_value = ({day: market}, [], [], {})
+        modules["closing_guard"].crosscheck.side_effect = crosscheck
+        ref = dict(rows=[], matched=0, mismatched=0, missing=1)
+        modules["quality_v22"].quality_audit.return_value = {"reference_check": ref}
+        clock = datetime(2026, 12, 28, 20, tzinfo=tony.TZ)
+        def ingest(conn, *args):
+            conn.execute("INSERT INTO bars VALUES (?,?,?,?,?,?,?,?,?,?)",
+                         (symbol, day, 99, 102, 98, 100, 500, 95, "Yahoo Finance", tony.utc()))
+            conn.execute("INSERT INTO fetch_log VALUES (?,?,?,?)",
+                         (tony.utc(), symbol, "ok", "cache 2 bars; last " + day))
+            return 2
         modules["xtony"].radar.return_value = radar
         modules["xtony"].markdown.return_value = ""
         modules["model_xtony"].run.return_value = {}
@@ -59,17 +74,25 @@ class CloseFeedback(TestCase):
             with (
                 patch.dict(sys.modules, modules),
                 patch.object(sys, "argv", argv),
+                patch.object(tony, "datetime", wraps=datetime) as mocked_time,
                 patch.multiple(tony, ROOT=root, CFG=config,
                                completed_session=Mock(return_value=day),
-                               ingest=Mock(return_value=2),
+                               ingest=ingest,
                                fresh_symbols=Mock(return_value={symbol, config["benchmark"]}),
                                load=Mock(return_value=pd.DataFrame({"close": [1.], "volume": [10]}, index=[day])),
                                scan=Mock(return_value=[])),
                 patch("builtins.print"),
-                self.assertRaises(FreezeReached),
+                self.assertRaises(SystemExit if mismatch else FreezeReached) as caught,
             ):
+                mocked_time.now.side_effect = lambda tz: clock.astimezone(tz)
                 tony.main()
 
+            self.assertEqual(ref["rows"][0]["provider_close"], 100)
+            self.assertEqual(ref["mismatched"], int(mismatch))
+            if mismatch:
+                self.assertIn("bad=1", str(caught.exception))
+                freeze.assert_not_called()
+                return
             modules["league_xtony"].update.assert_called_once()
             freeze.assert_called_once()
             folder, actual, report, raw, passed = freeze.call_args.args
@@ -79,3 +102,69 @@ class CloseFeedback(TestCase):
             self.assertIs(raw, modules["xtony"].radar.call_args.kwargs["decisions"])
             self.assertEqual(report["quality"]["benchmark_last_bar"], day)
             self.assertEqual((folder / "shadow_error.json").exists(), shadow_warning)
+
+
+class DailySourceTests(TestCase):
+    def setUp(self):
+        self.prior, self.day, self.end = "2026-12-25", "2026-12-28", "2026-12-29"
+        self.quotes = pd.DataFrame({
+            "Open": [99., 100.], "High": [102., 103.], "Low": [98., 99.],
+            "Close": [100., 102.], "Adj Close": [95., 96.9], "Volume": [200., 400.]
+        }, index=pd.DatetimeIndex([self.prior, self.day], tz=tony.TZ))
+        self.base = tony.normalize(self.quotes.iloc[:1])
+        self.ticker = Mock()
+        self.db = tony.connect(":memory:")
+        self.addCleanup(self.db.close)
+
+    def retry(self, quotes):
+        self.ticker.history.return_value = quotes
+        return tony.daily_retry(self.ticker, self.base, self.day, self.end)
+
+    def test_only_real_daily_extension_keeps_adjustment(self):
+        actual = self.retry(self.quotes)
+        pd.testing.assert_frame_equal(actual, tony.normalize(self.quotes))
+        self.assertEqual(self.ticker.history.call_args.kwargs["interval"], "1d")
+
+    def test_rejects_revised_incomplete_or_duplicate_daily_series(self):
+        revision = self.quotes.copy()
+        revision.iloc[0, 4] = 100.
+        extra = pd.concat([self.quotes, self.quotes.iloc[-1:]])
+        for values in (revision, self.quotes.iloc[:1], extra, self.quotes.iloc[1:]):
+            self.assertIs(self.retry(values), self.base)
+
+    def test_hourly_quotes_cannot_manufacture_fresh_benchmark_or_equity(self):
+        hours = pd.concat([self.quotes.iloc[1:]] * 8)
+        hours.index = pd.date_range(self.day + " 10:00", periods=8, freq="h", tz=tony.TZ)
+        fake = Mock()
+        fake.Ticker.return_value = self.ticker
+        self.ticker.history.side_effect = lambda **kw: (
+            hours if kw.get("interval") == "1h" else self.quotes.iloc[:1])
+        with patch.dict(sys.modules, {"yfinance": fake}), patch.dict(tony.CFG, symbols=["TEST.IS"]), patch("builtins.print"):
+            tony.ingest(self.db, self.day)
+        logs = [dict(zip(["symbol", "status", "detail"], row)) for row in
+                self.db.execute("SELECT symbol, status, detail FROM fetch_log")]
+        self.assertEqual(len(logs), 2)
+        self.assertTrue(all("1h diagnostic only (8 bars" in r["detail"] for r in logs))
+        self.assertFalse(tony.fresh_symbols(logs, self.day))
+        self.assertEqual(self.db.execute("SELECT MAX(day) FROM bars").fetchone()[0], self.prior)
+
+    def test_old_hourly_cache_cannot_be_reused(self):
+        sym = "TEST.IS"
+        tony.store(self.db, sym, tony.normalize(self.quotes), "Yahoo Finance")
+        for tag, ok in (("1h ", False), ("retry 1d ", True)):
+            self.db.execute("INSERT INTO fetch_log VALUES (?,?,?,?)",
+                            (tony.utc(), sym, "ok", tag + "2 bars; last " + self.day))
+            frame = tony.reuse_prices(self.db, sym, self.day, "")
+            self.assertEqual(frame is not None, ok)
+
+    def test_no_late_first_forecast_but_preserve_rescans(self):
+        close = datetime(2026, 12, 28, 19, 30, tzinfo=tony.TZ)
+        late = datetime(2026, 12, 29, 0, 0, tzinfo=tony.TZ)
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            tony.require_publication_window(root, self.day, close)
+            with self.assertRaisesRegex(SystemExit, "KAYIT YOK"):
+                tony.require_publication_window(root, self.day, late)
+            (root / "feedback_v1").mkdir()
+            (root / "feedback_v1" / f"prediction-{self.day}.json.gz").touch()
+            tony.require_publication_window(root, self.day, late)
