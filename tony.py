@@ -239,7 +239,7 @@ def main():
     if a.universe=='all':
         mk=bulletins.get(expected)
         if mk and mk.get("day")==expected:
-            used_1h_syms={r["symbol"] for r in report["fetch_log"] if r["status"]=="ok" and "1h " in r.get("detail","")}
+                        used_1h_syms={r["symbol"] for r in report["fetch_log"] if r["status"]=="ok" and ("1h " in r.get("detail","") or "cache " in r.get("detail","")) and r["symbol"]!=CFG["benchmark"]}
             for sym in used_1h_syms:
                 b=mk["bars"].get(sym)
                 if not b or not b.get("c"): continue
