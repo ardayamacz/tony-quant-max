@@ -383,6 +383,34 @@ def check_evidence(root, day):
     return gaps
 
 
+def closing_gaps(root, day, gaps):
+    """Separate the documented missed publication from new or unexplained gaps.
+
+    Only call after check_evidence has validated all available decisions and plans.
+    A replay is never accepted as a prediction, fill or outcome.
+    """
+    from feedback_store import digest, read as frozen
+    from replay_xtony import book_path, latest, missing, recheck_path
+
+    missed = "2026-12-28"
+    incident = missed + " decision"
+    src = root / "feedback_v1"
+    if (day <= missed or incident not in gaps
+            or not (src / f"prediction-{day}.json.gz").is_file()
+            or not (src / f"market-{missed}.json.gz").is_file()
+            or not book_path(root, missed).is_file()
+            or not recheck_path(root, missed).is_file()
+            or not missing(root, missed)):
+        return gaps, []
+    replay = latest(root, missed)
+    # Pin the linked pair reviewed after run 52570850997. A new or edited
+    # simulation, even for this date, must never waive a publication alarm.
+    if (digest(replay) != "f08c254a72e02935835fa0b0002e04d84a56ccace2151c418406885e3aeb6f1d"
+            or replay["thb"] != frozen(src / f"market-{missed}.json.gz")["digest"]):
+        return gaps, []
+    return [g for g in gaps if g != incident], [incident]
+
+
 def audit(root, day, strict=True):
     from discovery_xtony import fingerprint
     from league_xtony import DEFINITIONS
@@ -516,9 +544,12 @@ def audit(root, day, strict=True):
     for path in root.glob("*_error.json"):
         if read(path).get("session") == day:
             warnings.append(path.name)
-    gaps = check_evidence(root, day)
+    all_gaps = check_evidence(root, day)
+    gaps, historical = closing_gaps(root, day, all_gaps)
     if gaps:
         warnings.append("KAYIT YOK | " + ", ".join(gaps))
+    if historical:
+        warnings.append("28 Aralık 2026 kararı eksik. Geçmiş simülasyon ileri teste dahil edilmedi.")
     if (root / "feedback.json").exists():
         feedback = read(root/"feedback.json")
         if feedback["day"] != day or feedback.get("issues"):
@@ -567,6 +598,8 @@ def audit(root, day, strict=True):
         "status": "PARTIAL" if warnings else "OK",
         "warnings": warnings,
         "ledger_gaps": gaps,
+        "historical_gaps": historical,
+        "all_ledger_gaps": all_gaps,
         "fresh": n,
         "unavailable": stale,
         "requested": rad["requested"],

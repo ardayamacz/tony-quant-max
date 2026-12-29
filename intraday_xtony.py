@@ -230,27 +230,79 @@ def intraday_reference(root, base, now, download):
         return cached
 
 
+def fetch_intraday(base, now, download):
+    """Retry gaps once, serially. Only the benchmark's completed interval counts."""
+    import time
+    index=base["benchmark"]
+    tickers=[index]+[x["symbol"] for x in base["rows"]]
+    frames,errors,retried={},[],[]
+    limited=False
+
+    def request(batch, retry=False):
+        nonlocal limited
+        try:
+            data=download(batch,period="5d",interval="15m",auto_adjust=False,
+                          group_by="ticker",threads=False if retry else 4,
+                          progress=False,timeout=5 if retry else 12,ignore_tz=False)
+            if data is None or data.empty:
+                raise ValueError("Empty batch")
+            result={}
+            for symbol in batch:
+                if isinstance(data.columns,pd.MultiIndex):
+                    if symbol in data.columns.get_level_values(0):
+                        result[symbol]=data[symbol].dropna(how="all")
+                elif len(batch)==1:
+                    result[symbol]=data.dropna(how="all")
+            return result
+        except Exception as exc:
+            errors.append(str(exc)[:200])
+            msg=(type(exc).__name__+str(exc)).lower().replace(" ","")
+            limited="ratelimit" in msg or "429" in msg or "toomanyrequests" in msg
+            return {}
+
+    for i in range(0,len(tickers),25):
+        frames.update(request(tickers[i:i+25]))
+        if limited:
+            break
+    deadline=time.monotonic()+35
+
+    def retry(symbol, stamp=None):
+        if limited or len(retried)>=10 or time.monotonic()>=deadline:
+            return
+        retried.append(symbol)
+        fresh=request([symbol],True).get(symbol)
+        bars=completed(fresh,now)
+        if bars.empty or (stamp is not None and stamp not in bars.index):
+            return
+        if pd.Timestamp(now)-bars.index[-1]>pd.Timedelta(minutes=60):
+            return
+        frames[symbol]=fresh
+
+    benchmark=completed(frames.get(index),now)
+    if benchmark.empty or pd.Timestamp(now)-benchmark.index[-1]>pd.Timedelta(minutes=60):
+        retry(index)
+        benchmark=completed(frames.get(index),now)
+    if not benchmark.empty and pd.Timestamp(now)-benchmark.index[-1]<=pd.Timedelta(minutes=60):
+        stamp=benchmark.index[-1]
+        for symbol in tickers[1:]:
+            if stamp not in completed(frames.get(symbol),now).index:
+                retry(symbol,stamp)
+    return frames,errors,retried
+
+
 def main():
     import yfinance as yf
     p=ROOT/"output"/"xtony"/"intraday_baseline.json"
     base=json.loads(p.read_text()) if p.exists() else {}
-    now=datetime.now(TZ);frames={};errors=[]
+    now=datetime.now(TZ);frames={};errors=[];retried=[]
     expected=prior_session(now.date())
     base=intraday_reference(ROOT,base,now,yf.download)
     if base.get("recovery")=="INTRADAY_ONLY":
         print("Prior close for intraday only", expected, base["matched"], "/", base["requested"])
     if intraday_open(now) and base.get("status")=="READY" and base.get("session")==expected:
-        tickers=[base["benchmark"]]+[x["symbol"] for x in base["rows"]]
-        for i in range(0,len(tickers),25):
-            batch=tickers[i:i+25]
-            try:
-                data=yf.download(batch,period="5d",interval="15m",auto_adjust=False,group_by="ticker",threads=4,progress=False,timeout=12,ignore_tz=False)
-                if data is None or data.empty:raise ValueError("Empty batch")
-                for s in batch:
-                    if isinstance(data.columns,pd.MultiIndex) and s in data.columns.get_level_values(0):frames[s]=data[s].dropna(how="all")
-                    elif len(batch)==1 and not isinstance(data.columns,pd.MultiIndex):frames[s]=data.dropna(how="all")
-            except Exception as e:errors.append(str(e)[:200])
-    r=scan_snapshot(base,frames,datetime.now(TZ));r["errors"]=errors
+        frames,errors,retried=fetch_intraday(base,now,yf.download)
+    r=scan_snapshot(base,frames,datetime.now(TZ))
+    r.update(errors=errors,retried=retried)
     if base.get("recovery")=="INTRADAY_ONLY":
         from feedback_store import digest
         symbols=json.loads((ROOT / "universe_all.json").read_text())["symbols"]

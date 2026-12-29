@@ -3,7 +3,7 @@ from datetime import date, datetime
 from unittest.mock import Mock
 from zoneinfo import ZoneInfo
 import pandas as pd
-from intraday_xtony import completed,scan_snapshot,recovery_baseline,prior_daily,intraday_reference
+from intraday_xtony import completed,scan_snapshot,recovery_baseline,prior_daily,intraday_reference,fetch_intraday
 from market_rules import prior_session
 from bist_daily import source
 
@@ -30,6 +30,33 @@ class TestIntraday(unittest.TestCase):
     def test_timestamp_alignment(self):
         base,frames,now=self.fixtures();frames["A.IS"]=frames["A.IS"].iloc[:2]
         self.assertEqual(scan_snapshot(base,frames,now)["candidates"],[])
+
+    def test_retry_only_missing_and_misaligned_bars_serially(self):
+        base,frames,now=self.fixtures()
+        bulk=pd.concat({"XU100.IS":frames["XU100.IS"],"A.IS":frames["A.IS"].iloc[:2]},axis=1)
+        download=Mock(side_effect=[bulk,frames["A.IS"],pd.concat({"B.IS":frames["B.IS"]},axis=1)])
+        actual,errors,retries=fetch_intraday(base,now,download)
+        self.assertEqual((retries,errors),(["A.IS","B.IS"],[]))
+        self.assertTrue(all(c.kwargs["threads"] is False for c in download.call_args_list[1:]))
+        self.assertEqual(scan_snapshot(base,actual,now),scan_snapshot(base,frames,now))
+
+    def test_locked_cache_retry_requires_fresh_benchmark_and_same_interval(self):
+        base,frames,now=self.fixtures()
+        download=Mock(side_effect=[RuntimeError("database is locked"),frames["XU100.IS"],
+                                  frames["A.IS"].iloc[-1:],frames["B.IS"]])
+        actual,errors,retries=fetch_intraday(base,now,download)
+        self.assertEqual(retries,["XU100.IS","A.IS","B.IS"])
+        self.assertEqual(errors,["database is locked"])
+        self.assertEqual(scan_snapshot(base,actual,now)["fresh_equities"],1)
+        self.assertNotIn("A.IS",actual)
+
+    def test_throttling_or_missing_benchmark_stops_retries(self):
+        base,frames,now=self.fixtures()
+        for missing,count in ((RuntimeError("429"),1),(pd.DataFrame(),2)):
+            download=Mock(side_effect=[missing,pd.DataFrame()])
+            actual,errors,_=fetch_intraday(base,now,download)
+            self.assertEqual(download.call_count,count)
+            self.assertEqual(scan_snapshot(base,actual,now)["status"],"NO_FRESH_DATA")
 
     def daily_fixture(self):
         _,_,now=self.fixtures()

@@ -59,6 +59,34 @@ def read(path):
     return blob["data"]
 
 
+def original_index(root, day, through, received, prior_return, prior_pair=None):
+    """Recover the original benchmark only for an exact one-decimal reprint.
+
+    Never round returns, infer prices from a return, or correct an equity.
+    A different quote, date, direction or missing corroboration stays a conflict.
+    """
+    from bist_daily import source
+    from math import isfinite
+
+    path = root / "feedback_v1" / f"market-{day}.json.gz"
+    if day >= through or not path.is_file():
+        return None
+    book = read(path)
+    pair = book.get("benchmark")
+    if (book.get("day") != day or book.get("url") != source(day)
+            or not day <= instant(book["seen"]).astimezone(TZ).date().isoformat() <= through
+            or not pair or len(pair) != 2 or not all(isfinite(x) and x > 0 for x in pair)
+            or (prior_pair is not None and prior_pair != pair)
+            or pair[1] / pair[0] - 1 != prior_return
+            or received == pair or received != [round(x, 1) for x in pair]
+            or min(received) <= 0
+            or (received[1] - received[0]) * (pair[1] - pair[0]) <= 0):
+        return None
+    print("Benchmark precision", day, "retained", pair, "received", received,
+          "ledger", digest(book))
+    return pair
+
+
 def freeze(path, data):
     """Atomic create, never replace. A concurrent identical writer is harmless."""
     path.parent.mkdir(exist_ok=True, parents=True)

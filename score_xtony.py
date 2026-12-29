@@ -309,6 +309,13 @@ def _score_result(root,snap,db,core,execution,bm,as_of):
             raise ValueError("late score session or evidence changed")
         out=newer
     if bm is not None and None in out["returns"].values():
+        prior=out.get("evidence",{}).get("index")
+        received=[bm["open"],bm["close"]]
+        if prior and prior!=received:
+            from feedback_store import original_index
+            pair=original_index(root.parent,execution,as_of,received,out["market"],prior)
+            if pair is not None:
+                bm=dict(bm,open=pair[0],close=pair[1])
         newer=_measure_score(snap,db,core,execution,bm,out)
         if newer["returns"]!=out["returns"] or newer["evidence"]!=out.get("evidence"):
             newer["measured_on"]=as_of

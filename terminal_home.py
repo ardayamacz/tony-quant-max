@@ -404,6 +404,25 @@ def pending_close(expected, root, read, *, cards=False):
     st.caption("Hisselerin sonraki seanstaki getirilerini Sonuçlar’da görebilirsin.")
 
 
+def pending_note(watch, summary, candidates):
+    """Show the target of a verified, unscored forward list only."""
+    day=watch.get("day")
+    rows=watch.get("latest") or []
+    forward=summary.get("forward") or {}
+    if (not day or not rows or summary.get("evidence")!="TRUE_FORWARD"
+            or type(forward.get("paired")) is not int or forward["paired"]<0
+            or any(not watch.get(k) or watch[k]!=summary.get(k) for k in ("day","run","seen"))
+            or day not in forward.get("pending",[])
+            or [r.get("symbol") for r in rows]!=[r.get("symbol") for r in candidates[:3]]):
+        return ""
+    from feedback_store import window
+    target=window(day,1)[0]
+    if any(r.get("target")!=target for r in rows):
+        return ""
+    return (f'{short_date(day, False)} kapanışında kaydedildi · {short_date(target, False)} sonucu bekleniyor. '
+            f'İleri testte eşleşen gün sayısı {forward["paired"]}/60.')
+
+
 def dashboard(expected, health, latest, read, *, root=None, now=None):
     from decision_watch_view import account_card, alerts, verified
 
@@ -424,6 +443,9 @@ def dashboard(expected, health, latest, read, *, root=None, now=None):
         candidates = latest.get("candidates") or []
         if candidates:
             st.html(watch_grid(candidates))
+            note = pending_note(watch, read("feedback.json"), candidates)
+            if note:
+                st.caption(note)
         else:
             st.caption("Bu kapanışta kriterleri geçen hisse yok.")
     else:
@@ -488,4 +510,4 @@ def portfolio_summary(league, history, completed):
                 st.caption("Bu seansta seçim yok.")
 
 
-UI_VERSION = "9.12.2"
+UI_VERSION = "9.12.3"

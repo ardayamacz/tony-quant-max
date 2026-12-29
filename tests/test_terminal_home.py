@@ -13,6 +13,28 @@ APP = str(Path(__file__).resolve().parents[1] / "app.py")
 
 
 class SnapshotTests(unittest.TestCase):
+    def test_pending_decision_requires_matching_rank_date_and_run(self):
+        from terminal_home import pending_note
+        from decision_watch_view import account_card
+        day="2026-12-29"
+        rows=[dict(symbol=s,target="2026-12-30") for s in ("A","B")]
+        watch=dict(day=day,latest=rows,run="1",seen="t")
+        summary=dict(watch,evidence="TRUE_FORWARD",forward=dict(paired=0,pending=[day]))
+        note=pending_note(watch,summary,rows)
+        self.assertIn("30 Ara",note)
+        self.assertIn("0/60",note)
+        self.assertFalse(pending_note(watch,dict(summary,run="2"),rows))
+        self.assertFalse(pending_note(watch,dict(summary,evidence="ARCHIVED_DECISION"),rows))
+        self.assertFalse(pending_note(watch,summary,rows[::-1]))
+        self.assertFalse(pending_note(watch,dict(summary,forward=dict(pending=[])),rows))
+        cash=dict(start="2026-12-23",end=day,status="MISSING",balance=99999,
+                  daily=[dict(day="2026-12-"+d) for d in ("23","24","25","28")])
+        card=account_card(dict(watch,cash=cash))
+        self.assertIn("4/5 seans",card)
+        self.assertIn("29 Ara",card)
+        self.assertNotIn("TL",card)
+        self.assertNotIn("%",card)
+
     def test_same_day_different_report_is_not_verified(self):
         day = "2026-12-18"
         close = dict(session=day, status="CANDIDATES", generated_utc="a")

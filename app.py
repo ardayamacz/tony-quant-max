@@ -14,7 +14,7 @@ from ui_kit_xtony import number, pct, short_date
 from ui_release import ready
 
 st.set_page_config(page_title="XTONY · Borsa İstanbul", layout="wide")
-UI_VERSION = "9.12.2"
+UI_VERSION = "9.12.3"
 if not ready(UI_VERSION):
     st.warning("Ekran güncellemesi sürüyor. Bileşenler eşleşince sayfayı yenileyin.")
     st.stop()
@@ -523,6 +523,32 @@ def render_portfolios_section(expected):
         paper_view(read("paper_experimental.json"))
 
 
+def system_warnings(health):
+    """Use short descriptions here. Keep technical messages in the audit details."""
+    from study_view import warning_label
+    messages = []
+    for raw in health.get("warnings", []):
+        label = warning_label(raw)
+        if raw in ("shadow_error.json", "score_research_error.json", "feedback_error.json"):
+            continue
+        if " bloke portföy | " in raw and "EXIT_UNVERIFIED" in raw:
+            import re
+            tickers = sorted(set(re.findall(r"EXIT_UNVERIFIED ([A-Z0-9]+)\.IS", raw)))
+            if tickers and all(v.startswith("EXIT_UNVERIFIED ") for v in raw.split(" | ")[1:]):
+                label = f'{", ".join(tickers)} çıkışları teyit edilemedi. {len(health.get("blocked", []))} sanal portföy bekliyor.'
+        elif raw.startswith("KAYIT YOK | ") and raw.endswith(" decision") and "," not in raw:
+            label = short_date(raw.split(" | ")[1].split()[0]) + " kararı eksik. İleri teste katılmadı."
+        elif raw == "Five-session paper reconciliation incomplete":
+            label = "Beş seanslık hesap tamamlanmadı. Net getiri bekliyor."
+        elif raw.startswith("Sürekli tarihli TLREF KAYIT YOK"):
+            label = "Aynı dönem için TLREF karşılaştırması eksik."
+        elif " pay KAYIT YOK | " in raw and health.get("unavailable"):
+            continue
+        if label not in messages:
+            messages.append(label)
+    return messages
+
+
 def render_system_section(health, expected):
     st.subheader("Veri kontrolleri")
     from selection_watch_view import checks
@@ -549,9 +575,9 @@ def render_system_section(health, expected):
             tags = "".join(f"<span>{escape(symbol.removesuffix('.IS'))}</span>"
                            for symbol in health["unavailable"])
             st.html(f'<div class="qh qh-tags" aria-label="Eksik semboller">{tags}</div>')
-        if health.get("warnings"):
-            from study_view import warning_label
-            warnings = "".join(f"<li>{escape(warning_label(msg))}</li>" for msg in health["warnings"])
+        labels = system_warnings(health)
+        if labels:
+            warnings = "".join(f"<li>{escape(msg)}</li>" for msg in labels)
             st.html(f'<ul class="qh qh-warnings">{warnings}</ul>')
         ref = health.get("reference", {})
         if ref.get("matched") is not None and ref.get("mismatched") is not None:
@@ -570,6 +596,8 @@ def render_system_section(health, expected):
                 from first_five import show_closes
                 show_closes(ROOT, latest, health, local_time)
     with st.expander("Araştırma verisinin teknik kontrolleri"):
+        if health.get("warnings"):
+            st.text("\n".join(health["warnings"]))
         checks((read("shadow_monitor.json") or read("selection_preview.json")).get("signal"))
     usage = read("usage.json")
     if usage:

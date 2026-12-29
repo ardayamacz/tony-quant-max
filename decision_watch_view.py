@@ -56,6 +56,14 @@ def benchmark_gap(read, w):
 
 def account_card(w, gap=None):
     a = w.get("cash", {})
+    if a.get("status") == "MISSING" and a.get("end") == w.get("day") and a.get("start"):
+        from feedback_store import window
+        days = [a["start"], *window(a["start"], 4)]
+        known = [r.get("day") for r in a.get("daily", [])]
+        if days[-1] == a["end"] and len(known) < 5 and known == days[:len(known)]:
+            return (f'<div class="qh-card"><div class="qh-head">Sanal hesap · {len(known)}/5 seans</div>'
+                    f'<p>{short(days[len(known)])} hesabı eksik. Beş seanslık net getiri hesaplanmadı.</p>'
+                    '<small>Eksik gün sıfır getiri sayılmadı.</small></div>')
     if a.get("status") != "PROXY" or a.get("end") != w.get("day"):
         return '<div class="qh-card"><div class="qh-head">Sanal hesap · 5 seans</div><p>Güncel hesap doğrulanamadı. Eksik seanslar getiriye katılmadı.</p></div>'
     relative = ""
@@ -89,7 +97,8 @@ def alerts(w):
     )
     if not lines:
         return ""
-    return f'<div class="qh qh-watch" role="note">{lines}</div>'
+    return (f'<div class="qh qh-watch" role="note">{lines}'
+            f'<span>{short(w.get("day"))} işlem kısıtları · Hedef seansta yeniden kontrol edilir.</span></div>')
 
 
 def source(r):
@@ -274,4 +283,4 @@ def show(read, w):
     )
 
 
-UI_VERSION = "9.12.2"
+UI_VERSION = "9.12.3"

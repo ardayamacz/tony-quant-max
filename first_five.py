@@ -2,7 +2,7 @@
 from collections import defaultdict
 from pathlib import Path
 
-UI_VERSION = "9.12.2"
+UI_VERSION = "9.12.3"
 
 
 def compare_closes(latest, health, market):

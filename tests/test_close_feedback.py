@@ -1,6 +1,7 @@
 """Offline regression for the full-universe close and the frozen forecast."""
 
 import json
+import shutil
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -12,6 +13,41 @@ import pandas as pd
 
 import tony
 from closing_guard import crosscheck
+
+
+class ClosingGapTests(TestCase):
+    def test_only_linked_missed_decision_can_be_historical(self):
+        from feedback_store import freeze
+        from ops_xtony import closing_gaps
+        from replay_xtony import latest, recheck_path
+
+        old="2026-12-28 decision"
+        current="2026-12-29"
+        other=["2026-12-25 outcome 1","2026-12-28 THB/BIST100",current+" intent"]
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            source=Path(__file__).resolve().parents[1]/"output"/"xtony"
+            shutil.copytree(source/"replay_v1",root/"replay_v1")
+            (root/"archive.json").write_text('{"actual":{}}')
+            (root/"history.json").write_text('{"baskets":[]}')
+            missed="2026-12-28"
+            replay=latest(root,missed)
+            folder=root/"feedback_v1"
+            freeze(folder/("market-"+missed+".json.gz"),dict(digest=replay["thb"]))
+            gaps=[old,*other]
+            self.assertEqual(closing_gaps(root,missed,gaps),(gaps,[]))
+            self.assertEqual(closing_gaps(root,current,gaps),(gaps,[]))
+            freeze(folder/("prediction-"+current+".json.gz"),dict(day=current))
+            self.assertEqual(closing_gaps(root,current,gaps),(other,[old]))
+            self.assertEqual(closing_gaps(root,current,[old]),([],[old]))
+            self.assertEqual(closing_gaps(root,current,other),(other,[]))
+            (root/"archive.json").write_text('{"actual":{"2026-12-28":{}}}')
+            self.assertEqual(closing_gaps(root,current,gaps),(gaps,[]))
+            (root/"archive.json").write_text('{"actual":{}}')
+            recheck_path(root,missed).unlink()
+            self.assertEqual(closing_gaps(root,current,gaps),(gaps,[]))
+            freeze(recheck_path(root,missed),dict(replay,edited=True))
+            self.assertEqual(closing_gaps(root,current,gaps),(gaps,[]))
 
 
 class FreezeReached(Exception):
@@ -119,6 +155,23 @@ class DailySourceTests(TestCase):
     def retry(self, quotes):
         self.ticker.history.return_value = quotes
         return tony.daily_retry(self.ticker, self.base, self.day, self.end)
+
+    def test_final_bulletin_retry_uses_daily_window_and_drops_future_quotes(self):
+        from closing_guard import retry_price
+        fake=Mock()
+        fake.Ticker.return_value=self.ticker
+        quotes=pd.concat([self.quotes,self.quotes.iloc[-1:]])
+        quotes.index=pd.DatetimeIndex([self.prior,self.day,self.end],tz=tony.TZ)
+        self.ticker.history.return_value=quotes
+        with patch.dict(sys.modules,{"yfinance":fake}),patch.dict(tony.CFG,start=self.prior):
+            daily=retry_price(tony,"A",self.day)
+            self.assertEqual(list(daily.index),[self.prior,self.day])
+            options=self.ticker.history.call_args.kwargs
+            self.assertEqual((options["interval"],options["period"]),("1d","2y"))
+            self.assertFalse(options["auto_adjust"])
+            self.ticker.history.return_value=pd.concat([quotes,quotes.iloc[-1:]])
+            with self.assertRaisesRegex(ValueError,"ambiguous"):
+                retry_price(tony,"A",self.day)
 
     def test_only_real_daily_extension_keeps_adjustment(self):
         actual = self.retry(self.quotes)

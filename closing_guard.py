@@ -91,16 +91,14 @@ def events_before(events, day, cutoff):
 
 
 def retry_price(core, sym, day):
-    from datetime import timedelta
-
+    """Use a different daily request from ingest; keep the exact original window."""
     import yfinance as yf
 
-    end = (date.fromisoformat(day) + timedelta(days=1)).isoformat()
-    return core.normalize(
-        yf.Ticker(sym).history(
-            start=core.CFG["start"], end=end, auto_adjust=False, actions=False, timeout=5
-        )
-    ).loc[:day]
+    raw = yf.Ticker(sym).history(period="2y", interval="1d", auto_adjust=False,
+                                 actions=False, timeout=5, raise_errors=True)
+    if not raw.index.is_unique or not raw.index.is_monotonic_increasing:
+        raise ValueError("ambiguous daily retry")
+    return core.normalize(raw).loc[core.CFG["start"]:day]
 
 
 def confirmed(f, day, b):
@@ -161,6 +159,9 @@ def recover(db, core, day, market, logs, priority, fetch=retry_price):
         try:
             f = fetch(core, sym, day)
             if not confirmed(f, day, b):
+                attempt.update(last_bar=str(f.index[-1]) if len(f) else None,
+                               reason="DAILY_BAR_MISSING" if day not in f.index
+                               else "UNVERIFIED_SERIES_OR_OHLC")
                 continue
         except Exception as exc:
             attempt.update(status="RETRY_FAILED", error=type(exc).__name__)

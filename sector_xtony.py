@@ -68,7 +68,10 @@ def collect(db,core,rad):
                 continue
             try:
                 out["retried"].append(sym)
-                df=yf.Ticker(sym).history(**options,timeout=5,actions=False,raise_errors=True)
+                # Avoid repeating the same cached start/end request. aligned()
+                # still requires every benchmark session and the exact close.
+                df=yf.Ticker(sym).history(period="3mo",interval="1d",auto_adjust=False,
+                                         timeout=5,actions=False,raise_errors=True)
                 result=aligned(df,b,session)
                 via="same_provider_retry"
             except Exception as e:

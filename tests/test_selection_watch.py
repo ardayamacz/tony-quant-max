@@ -289,6 +289,33 @@ class Forward(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"partial settlement"):
             sw.resolve(self.root,x,ENTRY)
 
+    def test_rounded_index_keeps_first_shadow_result_with_dated_evidence_only(self):
+        from feedback_store import freeze
+        from bist_daily import source
+        self.run_signal()
+        book=self.partial_history({"D"})
+        quote=book["baskets"][0]["horizons"]["1"]["verified_index"]
+        quote.update(open=11116.4501953125,close=11073.509765625)
+        sw.resolve(self.root,book,ENTRY)
+        original=next(self.folder.glob("partial-*"))
+        before=original.read_bytes()
+        pair=[quote["open"],quote["close"]]
+        quote.update(open=11116.5,close=11073.5)
+        later="2026-12-22"
+        with self.assertRaisesRegex(ValueError,"index"):
+            sw.resolve(self.root,book,later)
+        freeze(self.root/"feedback_v1"/("market-"+ENTRY+".json.gz"),
+               dict(day=ENTRY,url=source(ENTRY),benchmark=pair,seen=CLOSE.isoformat()))
+        with self.assertRaisesRegex(ValueError,"index"):
+            sw.resolve(self.root,book,ENTRY)
+        result=sw.resolve(self.root,book,later)
+        self.assertEqual(result["incomplete"],[ENTRY])
+        self.assertEqual(original.read_bytes(),before)
+        quote["close"]=11073.6
+        with self.assertRaisesRegex(ValueError,"index"):
+            sw.resolve(self.root,book,later)
+        self.assertEqual(original.read_bytes(),before)
+
     def test_old_index_conflict_preserves_independent_new_signal_only(self):
         self.run_signal()
         history=self.partial_history({"D"})
@@ -571,6 +598,30 @@ class ScoreSettlement(unittest.TestCase):
         self.quotes.update(A=self.bars(98.),B=self.bars(92.))
         with self.assertRaisesRegex(ValueError,"changed"):
             self.check("2026-12-22")
+
+    def test_score_rounding_requires_original_pair_and_cannot_mask_an_equity_revision(self):
+        from feedback_store import freeze
+        from bist_daily import source
+        self.root=self.root/"score_research"
+        sw.write(self.root/("score-"+DAY+".json"),self.snap)
+        self.index.loc[ENTRY,["open","close"]]=[100.041,99.009]
+        self.check()
+        first=self.root/("result-"+DAY+".json")
+        before=first.read_bytes()
+        self.index.loc[ENTRY,["open","close"]]=[100.,99.]
+        self.quotes["B"]=self.bars(92.)
+        with self.assertRaisesRegex(ValueError,"benchmark changed"):
+            self.check("2026-12-22")
+        freeze(self.root.parent/"feedback_v1"/("market-"+ENTRY+".json.gz"),
+               dict(day=ENTRY,url=source(ENTRY),benchmark=[100.041,99.009],seen=CLOSE.isoformat()))
+        self.quotes["A"]=self.bars(98.)
+        with self.assertRaisesRegex(ValueError,"price changed"):
+            self.check("2026-12-22")
+        self.quotes["A"]=self.bars(103.)
+        self.assertEqual(self.check("2026-12-22")["scores"]["DEFENSIVE"]["common"],1)
+        update=sw.load(next(self.root.glob("late-*")))
+        self.assertEqual(update["evidence"]["index"],[100.041,99.009])
+        self.assertEqual(first.read_bytes(),before)
 
     def test_old_index_conflict_keeps_next_dated_score_but_blocks_totals(self):
         self.check()

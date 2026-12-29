@@ -130,6 +130,7 @@ def evaluate_cohort(rec, benchmark, load, as_of):
             "member_returns": returns,
         }
         if n == 1:
+            result[key]["verified_index"] = {"open": float(a.open), "close": float(a.close)}
             i = benchmark.index.get_loc(start)
             if i > 0 and finite_positive(benchmark.adj_close.iloc[i - 1]):
                 result[key]["market_close_return"] = float(

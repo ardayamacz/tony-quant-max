@@ -270,12 +270,25 @@ def resolve(root, history, through):
         target=folder/("result-"+day+".json")
         source=observations.get((day,rec["source_utc"]))
         out=evaluate(rec,[source] if source else [],through)
+        partials=sorted(folder.glob("partial-"+day+"-*.json"))
+        # A reprint may display fewer decimals than the original market book.
+        # Re-evaluate all comparisons against the same corroborated index.
+        if out and partials and source[1].get("verified_index"):
+            basket,h,returns=source
+            index=h["verified_index"]
+            received=[index["open"],index["close"]]
+            original=load(partials[0])["benchmark"]
+            if out["benchmark"]!=original and out["benchmark"]==received[1]/received[0]-1:
+                from feedback_store import original_index
+                pair=original_index(root,rec["target"],through,received,original)
+                if pair is not None:
+                    out=evaluate(rec,[(basket,dict(h,benchmark=original),returns)],through)
         if target.exists() and load(target)!=out:
             raise ValueError("settlement or source changed")
         # A late quote may extend a partial record, but must never rewrite
         # prices, the index, or a basket already measured for this session.
         issues=[]
-        for prior in sorted(folder.glob("partial-"+day+"-*.json")):
+        for prior in partials:
             previous=load(prior)
             if (previous["record_hash"]!=rec["record_hash"] or previous["target"]!=rec["target"]
                     or rec["target"]>through):
