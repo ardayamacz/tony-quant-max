@@ -1,8 +1,11 @@
 import unittest
-from datetime import datetime
+from datetime import date, datetime
+from unittest.mock import Mock
 from zoneinfo import ZoneInfo
 import pandas as pd
-from intraday_xtony import completed,scan_snapshot
+from intraday_xtony import completed,scan_snapshot,recovery_baseline,prior_daily,intraday_reference
+from market_rules import prior_session
+from bist_daily import source
 
 class TestIntraday(unittest.TestCase):
     def fixtures(self):
@@ -27,4 +30,47 @@ class TestIntraday(unittest.TestCase):
     def test_timestamp_alignment(self):
         base,frames,now=self.fixtures();frames["A.IS"]=frames["A.IS"].iloc[:2]
         self.assertEqual(scan_snapshot(base,frames,now)["candidates"],[])
+
+    def daily_fixture(self):
+        _,_,now=self.fixtures()
+        day=prior_session(now.date())
+        days=[day]
+        for _ in range(61):
+            days.append(prior_session(date.fromisoformat(days[-1])))
+        dates=pd.to_datetime(days[::-1])
+        def daily(close):
+            return pd.DataFrame({"Open":close,"High":[v+1 for v in close],"Low":[v-1 for v in close],
+                "Close":close,"Adj Close":close,"Volume":1_000_000},index=dates)
+        index=daily([100-i*.1 for i in range(62)])
+        stock=daily([100+i for i in range(62)])
+        feed=pd.concat({"XU100.IS":index,"A.IS":stock},axis=1)
+        bar=dict(o=161.,h=162.,l=160.,c=161.,prev=160.,action="",suspended=False,v=1_000_000)
+        return now,dict(day=day,url=source(day),bars={"A.IS":bar},digest="test"),feed
+
+    def test_recovery_requires_previous_session_and_no_future_input(self):
+        now,m,feed=self.daily_fixture()
+        feed.loc[pd.Timestamp(now.date())]=9999.
+        fetch=Mock(return_value=feed)
+        rec=recovery_baseline(now,["A.IS"],"XU100.IS",m,fetch)
+        self.assertEqual(rec["session"],m["day"])
+        self.assertEqual(rec["recovery"],"INTRADAY_ONLY")
+        self.assertEqual(rec["matched"],1)
+        self.assertEqual(rec["rows"][0]["prior_close"],161.)
+        self.assertEqual(fetch.call_args.kwargs["end"],now.date().isoformat())
+        self.assertEqual(fetch.call_args.kwargs["interval"],"1d")
+        self.assertIs(intraday_reference(None,rec,now,fetch),rec)
+        fetch.assert_called_once()
+
+    def test_recovery_rejects_changed_close_and_bad_timestamps(self):
+        now,m,feed=self.daily_fixture()
+        fetch=Mock(return_value=feed)
+        with self.assertRaises(ValueError):
+            recovery_baseline(now,["A.IS"],"XU100.IS",dict(m,day="2026-12-14"),fetch)
+        fetch.assert_not_called()
+        m["bars"]["A.IS"]["c"]=158.
+        with self.assertRaisesRegex(ValueError,"0/1"):
+            recovery_baseline(now,["A.IS"],"XU100.IS",m,fetch)
+        self.assertEqual(feed["A.IS"]["Close"].iloc[-1],161.)
+        self.assertIsNone(prior_daily(feed["A.IS"].iloc[:-1],m["day"]))
+        self.assertIsNone(prior_daily(pd.concat([feed,feed.iloc[[-1]]])["A.IS"],m["day"]))
 if __name__=="__main__":unittest.main()

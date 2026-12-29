@@ -1,7 +1,8 @@
 """XTONY delayed intraday radar, using only completed 15-minute bars.
 Prior-close filter is fixed from last completed session. No live trade signal."""
 import json,math
-from datetime import datetime
+from datetime import date, datetime, timedelta
+from types import SimpleNamespace
 from pathlib import Path
 from zoneinfo import ZoneInfo
 import pandas as pd
@@ -81,12 +82,116 @@ def scan_snapshot(base,frames,now):
     if out["fresh_equities"]==0:out["status"]="NO_FRESH_DATA"
     return out
 
+def prior_daily(frame, day):
+    """Discard the current session before checking historical series or computing filters."""
+    if frame is None or frame.empty:
+        return None
+    cols = ["Open", "High", "Low", "Close", "Volume", "Adj Close"]
+    if not set(cols) <= set(frame):
+        return None
+    f = frame[cols].copy()
+    idx = pd.to_datetime(f.index)
+    if idx.tz is not None:
+        idx = idx.tz_convert(TZ)
+    f.index = idx.strftime("%Y-%m-%d")
+    f = f.loc[f.index <= day].dropna(how="all")
+    if f.empty or not f.index.is_unique or not f.index.is_monotonic_increasing or f.index[-1] != day:
+        return None
+    f = f.tail(62).apply(pd.to_numeric, errors="coerce")
+    f.columns = ["open", "high", "low", "close", "volume", "adj_close"]
+    if (len(f) != 62 or not np.isfinite(f.to_numpy()).all() or (f.volume < 0).any()
+            or (f[["low", "adj_close"]].to_numpy() <= 0).any()
+            or not (f.open.between(f.low, f.high) & f.close.between(f.low, f.high)).all()):
+        return None
+    return f
+
+
+def recovery_baseline(now, symbols, benchmark, market, download):
+    """An intraday reference only. Never create a past decision, close, event or account."""
+    import time
+    from bist_daily import source
+    from closing_guard import confirmed
+    day = prior_session(now.date())
+    if (not intraday_open(now) or market["day"] != day or market["url"] != source(day)
+            or not symbols or benchmark in symbols or len(set(symbols)) != len(symbols)):
+        raise ValueError("Invalid prior session or universe")
+    start = (date.fromisoformat(day) - timedelta(days=130)).isoformat()
+    tickers = [benchmark, *symbols]
+    daily = {}
+    deadline = time.monotonic() + 190
+    for i in range(0, len(tickers), 25):
+        if time.monotonic() > deadline:
+            raise TimeoutError("Previous close verification timed out")
+        batch = tickers[i:i+25]
+        data = download(batch, start=start, end=now.date().isoformat(), interval="1d",
+                        auto_adjust=False, group_by="ticker", threads=4, progress=False,
+                        timeout=10, ignore_tz=True, actions=False)
+        if data is None or data.empty:
+            continue
+        for sym in batch:
+            if isinstance(data.columns, pd.MultiIndex):
+                if sym not in data.columns.get_level_values(0):
+                    continue
+                f = prior_daily(data[sym], day)
+            else:
+                f = prior_daily(data, day) if len(batch)==1 else None
+            if f is None:
+                continue
+            if sym == benchmark:
+                expected = [day]
+                for _ in range(61):
+                    expected.append(prior_session(date.fromisoformat(expected[-1])))
+                if list(f.index) == expected[::-1]:
+                    daily[sym] = f
+            elif (benchmark in daily and f.index.equals(daily[benchmark].index)
+                  and confirmed(f, day, market["bars"].get(sym))):
+                daily[sym] = f
+    n = len(daily) - int(benchmark in daily)
+    if benchmark not in daily or n < .9 * len(symbols):
+        raise ValueError(f"Unverified intraday reference {day}: {n}/{len(symbols)} matched")
+    core = SimpleNamespace(CFG=dict(benchmark=benchmark, symbols=symbols), load=lambda db,s: db[s])
+    report = dict(quality=dict(benchmark_last_bar=day, benchmark_fresh=True),
+                  generated_utc=datetime.now(ZoneInfo("UTC")).isoformat(), mode="INTRADAY_ONLY",
+                  fetch_log=[dict(symbol=s, status="ok") for s in daily])
+    base = baseline(daily, core, report)
+    if base["status"] != "READY" or not base["rows"]:
+        raise ValueError("Cannot verify intraday prefilter")
+    base.update(recovery="INTRADAY_ONLY", bulletin=market["digest"], matched=n)
+    return base
+
+
+def intraday_reference(root, base, now, download):
+    from bist_daily import download as bulletin
+    from feedback_store import digest
+    day = prior_session(now.date())
+    if (not intraday_open(now) or not base.get("session") or base["session"] >= day
+            or base.get("status") != "READY"):
+        return base
+    symbols = json.loads((root / "universe_all.json").read_text())["symbols"]
+    benchmark = json.loads((root / "config.json").read_text())["benchmark"]
+    if len(symbols) != base["requested"] or benchmark != base["benchmark"]:
+        raise ValueError("Dated intraday universe mismatch")
+    old = root / "output" / "xtony" / "intraday.json"
+    if old.exists():
+        last = json.loads(old.read_text())
+        ref = last.get("recovered_reference", {})
+        if (last.get("session") == now.date().isoformat() and ref.get("session") == day
+                and ref.get("recovery") == "INTRADAY_ONLY" and ref.get("benchmark") == benchmark
+                and ref.get("matched",0) >= .9*len(symbols) and ref.get("status") == "READY"
+                and last.get("reference_hash") == digest([symbols, ref])):
+            return ref
+    return recovery_baseline(now, symbols, benchmark, bulletin(day), download)
+
+
 def main():
     import yfinance as yf
     p=ROOT/"output"/"xtony"/"intraday_baseline.json"
     base=json.loads(p.read_text()) if p.exists() else {}
     now=datetime.now(TZ);frames={};errors=[]
     expected=prior_session(now.date())
+    base=intraday_reference(ROOT,base,now,yf.download)
+    if base.get("recovery")=="INTRADAY_ONLY":
+        print("Prior close for intraday only", expected, base["matched"], "/", base["requested"])
     if intraday_open(now) and base.get("status")=="READY" and base.get("session")==expected:
         tickers=[base["benchmark"]]+[x["symbol"] for x in base["rows"]]
         for i in range(0,len(tickers),25):
@@ -99,6 +204,10 @@ def main():
                     elif len(batch)==1 and not isinstance(data.columns,pd.MultiIndex):frames[s]=data.dropna(how="all")
             except Exception as e:errors.append(str(e)[:200])
     r=scan_snapshot(base,frames,datetime.now(TZ));r["errors"]=errors
+    if base.get("recovery")=="INTRADAY_ONLY":
+        from feedback_store import digest
+        symbols=json.loads((ROOT / "universe_all.json").read_text())["symbols"]
+        r.update(recovered_reference=base, reference_hash=digest([symbols,base]))
     p.parent.mkdir(parents=True,exist_ok=True)
     events_path=p.parent/"intraday_events.json"
     events=json.loads(events_path.read_text()) if events_path.exists() else {"events":[]}
@@ -108,7 +217,10 @@ def main():
         key=(r["session"],item["symbol"])
         item["new_today"]=key not in seen
         if key not in seen:
-            events["events"].append({"session":r["session"],"symbol":item["symbol"],"first_seen_utc":r["generated_utc"],"bar_end":r["bar_end"],"score":item["score"],"regime":r["regime"],"daily_return":item["daily_return"],"daily_excess":item["daily_excess"]})
+            event={"session":r["session"],"symbol":item["symbol"],"first_seen_utc":r["generated_utc"],"bar_end":r["bar_end"],"score":item["score"],"regime":r["regime"],"daily_return":item["daily_return"],"daily_excess":item["daily_excess"]}
+            if "reference_hash" in r:
+                event.update(reference_hash=r["reference_hash"], reference_session=base["session"])
+            events["events"].append(event)
             seen.add(key)
     # Preserve the first confirmed event across reruns and calendar years.
     events_path.write_text(json.dumps(events,ensure_ascii=False,indent=2,allow_nan=False))
