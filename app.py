@@ -14,14 +14,14 @@ from ui_kit_xtony import number, pct, short_date
 from ui_release import ready
 
 st.set_page_config(page_title="XTONY · Borsa İstanbul", layout="wide")
-UI_VERSION = "9.12.1"
+UI_VERSION = "9.12.2"
 if not ready(UI_VERSION):
     st.warning("Ekran güncellemesi sürüyor. Bileşenler eşleşince sayfayı yenileyin.")
     st.stop()
 
 # Bind the current functions only after the version check on long-lived workers.
 from terminal_home import (candidate_brief, dashboard, header, period_details, period_picker, period_report,
-                           portfolio_summary, stock_grid, verified_report, watch_grid)
+                           pending_close, portfolio_summary, stock_grid, verified_report, watch_grid)
 
 inject_theme()
 
@@ -294,20 +294,16 @@ def render_radar_section(expected, health, history, archive):
                 period_details(book, now)
             return
         r = read("latest.json")
-        if not r:
-            st.info("Kapanış radarı raporu henüz yok.")
-        else:
-            if r.get("session") != expected or r.get("status") not in ("CANDIDATES", "NO_QUALIFYING_CANDIDATES"):
-                st.warning(f"{short_date(expected)} raporu bekleniyor. Son kayıt · {short_date(r.get('session'))}")
-                st.caption("Önceki seçimler için Görünüm menüsünden Geçmiş listeler’i aç. Ölçülen getiriler Sonuçlar’da.")
-            else:
-                fresh = health.get("fresh") if verified_report(health, r, expected) else r.get("fresh_equities")
-                st.caption(f"{short_date(expected)} · BIST 100 {pct(r.get('market_return'))} · "
-                           f"{fresh}/{r.get('requested')} hisse güncel · {len(r.get('candidates', []))} aday")
-                candidate_view(r, intraday=False, history_data=history, archive_data=archive)
-                if not r.get("candidates"):
-                    with st.expander("Seçim kuralları ve veri sınırları"):
-                        show_rules(r)
+        if r.get("session") != expected or r.get("status") not in ("CANDIDATES", "NO_QUALIFYING_CANDIDATES"):
+            pending_close(expected, ROOT, read)
+            return
+        fresh = health.get("fresh") if verified_report(health, r, expected) else r.get("fresh_equities")
+        st.caption(f"{short_date(expected)} · BIST 100 {pct(r.get('market_return'))} · "
+                   f"{fresh}/{r.get('requested')} hisse güncel · {len(r.get('candidates', []))} aday")
+        candidate_view(r, intraday=False, history_data=history, archive_data=archive)
+        if not r.get("candidates"):
+            with st.expander("Seçim kuralları ve veri sınırları"):
+                show_rules(r)
     elif active == views[1]:
         r = read("intraday.json")
         if not r:

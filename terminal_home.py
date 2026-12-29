@@ -150,7 +150,7 @@ def result_card(row):
         <small>Eşit ağırlıklı sepet · %0,20 işlem maliyeti dahil</small></div>"""
 
 
-def watch_grid(rows):
+def watch_grid(rows, *, archived_day=None):
     """Daily display only. No replacement if the first three include a restricted name."""
     shown = rows[:5]
     if not shown:
@@ -166,10 +166,12 @@ def watch_grid(rows):
                     f'<td class="{tone(change)}">{pct(change)}</td>'
                     f'<td>{number(row.get("score"), 1)}</td></tr>')
     title = "İlk 5 hisse" if len(shown) == 5 else f"{len(shown)} aday"
+    subtitle = ("Arşiv · " + short_date(archived_day)) if archived_day else "Günlük kapanış"
+    measure = "Seçim günü" if archived_day else "Günlük"
     return (f'<div class="qh qh-five"><div class="qh-head">{title}'
-            '<small>Günlük kapanış</small></div>'
+            f'<small>{subtitle}</small></div>'
             '<table aria-label="Günlük ilk beş"><thead><tr><th>Hisse</th><th>Grup</th>'
-            '<th>Kapanış ₺</th><th>Günlük</th><th>Puan</th></tr></thead>'
+            f'<th>Kapanış ₺</th><th>{measure}</th><th>Puan</th></tr></thead>'
             f'<tbody>{"".join(body)}</tbody></table>'
             '<p>İlk 3 ana seçim. 4 ve 5 yalnızca takipte. Günlük değişim, seçim öncesi fiyat hareketidir.</p></div>')
 
@@ -356,6 +358,52 @@ def period_details(book, now):
                            f"{book['kind']}-{book['span']['first']}.csv",mime="text/csv")
 
 
+def archived_home(root, read, expected):
+    """Use the sealed report, never a stale latest.json, replay or rescan."""
+    from datetime import date
+    from first_five import snapshot
+    from feedback_store import instant, read as frozen
+    if not root:
+        return None
+    try:
+        summary = read("feedback.json")
+        day = date.fromisoformat(summary["day"]).isoformat()
+        if day >= expected:
+            return None
+        p = frozen(Path(root) / "feedback_v1" / f"prediction-{day}.json.gz")
+        if (p["day"] != day or p["strategy"] != "BASE-3" or p["run"] != summary["run"]
+                or p["evidence"] != summary["evidence"]
+                or p["evidence"] not in ("TRUE_FORWARD", "ARCHIVED_DECISION")
+                or completed_session(instant(p["cutoff"])) != day
+                or not instant(p["cutoff"]) <= instant(p["recorded"]) <= instant(summary["seen"])):
+            return None
+        rows = [dict(symbol=r["symbol"], score=r["score"], close_try=r["features"]["close_try"],
+                     daily_return=r["features"]["daily_return"]) for r in snapshot(p["rows"])]
+        return dict(session=day, market_return=p["market"], candidates=rows)
+    except (OSError, EOFError, KeyError, ValueError, TypeError, AttributeError):
+        logging.warning("Cannot link archived dashboard to a sealed close", exc_info=True)
+        return None
+
+
+def pending_close(expected, root, read, *, cards=False):
+    from decision_watch_view import verified, account_card
+    past = archived_home(root, read, expected)
+    if not past:
+        st.warning(f"{short_date(expected)} kapanışı henüz doğrulanmadı. Sonuçlar bölümünde kayıt durumunu inceleyebilirsin.")
+        return
+    day = past["session"]
+    st.warning(f"{short_date(expected)} kapanış raporu eksik. Aşağıda {short_date(day)} tarihli son kayıt gösteriliyor.")
+    if past["candidates"]:
+        st.html(watch_grid(past["candidates"], archived_day=day))
+    else:
+        st.info(f"{short_date(day)} arşivinde seçim kriterlerini geçen hisse yok.")
+    if cards:
+        market = market_card(past, index_frame(past))
+        account = account_card(verified(read, day))
+        st.html(f'<div class="qh qh-hero">{market}{account}</div>')
+    st.caption("Hisselerin sonraki seanstaki getirilerini Sonuçlar’da görebilirsin.")
+
+
 def dashboard(expected, health, latest, read, *, root=None, now=None):
     from decision_watch_view import account_card, alerts, verified
 
@@ -379,12 +427,7 @@ def dashboard(expected, health, latest, read, *, root=None, now=None):
         else:
             st.caption("Bu kapanışta kriterleri geçen hisse yok.")
     else:
-        missing = short_date(expected)
-        previous = latest.get("session")
-        label = f" Son yayımlanan liste {short_date(previous)}." if previous and previous < expected else ""
-        st.warning(f"{missing} kapanışı henüz doğrulanmadı.{label}")
-        if label:
-            st.caption("Son listenin hisse bazında getirileri ve eksik fiyatları için Sonuçlar’ı aç.")
+        pending_close(expected, root, read, cards=True)
     archive = choice == "Günlük" and not current_close(latest, expected)
     st.button("Son listeyi arşivde aç" if archive else "Hisseleri incele", on_click=open_radar,
               args=("Öneri Arşivi" if archive else "Kapanış Radarı",),
@@ -445,4 +488,4 @@ def portfolio_summary(league, history, completed):
                 st.caption("Bu seansta seçim yok.")
 
 
-UI_VERSION = "9.12.1"
+UI_VERSION = "9.12.2"

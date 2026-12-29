@@ -41,6 +41,26 @@ class SnapshotTests(unittest.TestCase):
             fetch.assert_not_called()
             self.assertNotIn("OLD", str(st.html.call_args_list))
 
+    def test_missing_close_keeps_dated_evidence_on_screen(self):
+        from terminal_home import archived_home, pending_close
+        from feedback_store import read as frozen
+        root = Path(APP).parent / "output/xtony"
+        pred = frozen(root / "feedback_v1/prediction-2026-12-25.json.gz")
+        summary = dict(day=pred["day"], run=pred["run"], evidence=pred["evidence"], seen=pred["recorded"])
+        def read(name):
+            return summary if name == "feedback.json" else {}
+        self.assertIsNone(archived_home(root, read, pred["day"]))
+        self.assertIsNone(archived_home(root, lambda _: dict(summary, run="other"), "2026-12-28"))
+        with patch("terminal_home.st") as ui, patch("terminal_home.index_frame", return_value=None):
+            pending_close("2026-12-28", root, read, cards=True)
+            self.assertIn("28 Ara 2026", ui.warning.call_args.args[0])
+            grid = ui.html.call_args_list[0].args[0]
+            self.assertIn("Arşiv · 25 Ara 2026", grid)
+            for symbol in ("RTALB","MHRGY","EFOR","ENERY","USHOL"):
+                self.assertIn(symbol, grid)
+            self.assertNotIn("AHGAZ", grid)
+            self.assertIn("BIST 100", ui.html.call_args_list[1].args[0])
+
     def test_score_is_not_treated_as_probability_or_sorted_by_performance(self):
         html = stock_grid([dict(symbol="<A>.IS",score=71,daily_return=-.06),
                            dict(symbol="STK.IS",score=19,daily_return=.09)])
@@ -156,6 +176,11 @@ class NavigationTests(unittest.TestCase):
         import json
         latest = json.loads((Path(APP).parent / "output/xtony/latest.json").read_bytes())
         archived = not current_close(latest, completed_session(datetime.now(TZ)))
+        if archived and latest.get("session") == "2026-12-25":
+            body = "".join(x.proto.body for x in a.get("html") if "<style>" not in x.proto.body)
+            self.assertIn("Arşiv · 25 Ara 2026", body)
+            self.assertIn("USHOL", body)
+            self.assertIn("100.632,80", body)
         self.assertEqual([b.label for b in a.button],
                          ["Son listeyi arşivde aç" if archived else "Hisseleri incele"])
         self.assertEqual(len(a.toggle) + len(a.expander), 0)

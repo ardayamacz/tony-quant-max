@@ -274,4 +274,4 @@ def show(read, w):
     )
 
 
-UI_VERSION = "9.12.1"
+UI_VERSION = "9.12.2"
