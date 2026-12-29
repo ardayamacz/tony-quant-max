@@ -46,6 +46,39 @@ def reuse_prices(conn,sym,expected,since):
     if frame.empty or frame.index[-1]!=expected or not frame.source.str.startswith("Yahoo Finance").all():return None
     return frame[["open","high","low","close","volume","adj_close"]]
 
+def backfill_from_intraday(yf, sym, f, expected, end):
+    """Yahoo 1d barı eksikse (None) aynı günün 1h mumlarından günlük bar üret."""
+    if f.empty or f.index[-1] >= expected:
+        return f, False
+    h = yf.Ticker(sym).history(
+        start=expected, end=end, interval='1h',
+        auto_adjust=False, actions=False, timeout=15
+    )
+    if h.empty:
+        return f, False
+    idx = pd.to_datetime(h.index)
+    if idx.tz is None:
+        idx = idx.tz_localize('UTC')
+    idx = idx.tz_convert(TZ)
+    h = h.copy()
+    h.index = idx
+    day = h.loc[h.index.strftime('%Y-%m-%d') == expected]
+    day = day.dropna(subset=['Open', 'High', 'Low', 'Close'])
+    if len(day) < 6:
+        return f, False
+    close = float(day['Close'].iloc[-1])
+    vol = float(pd.to_numeric(day['Volume'], errors='coerce').fillna(0).sum())
+    row = pd.DataFrame(
+        [[float(day['Open'].iloc[0]), float(day['High'].max()),
+          float(day['Low'].min()), close, vol, close]],
+        columns=['open', 'high', 'low', 'close', 'volume', 'adj_close'],
+        index=[expected],
+    )
+    bar = normalize(row)
+    if bar.empty:
+        return f, False
+    return pd.concat([f, bar]).loc[lambda x: ~x.index.duplicated(keep='last')].sort_index(), True
+
 def ingest(db,expected,cache=None,since=None):
     import yfinance as yf
     end=(date.fromisoformat(expected)+timedelta(days=1)).isoformat()
@@ -56,10 +89,12 @@ def ingest(db,expected,cache=None,since=None):
         try:
             f=reuse_prices(cache,sym,expected,since)
             cached=f is not None
+            used_1h=False
             if not cached:
                 f=normalize(yf.Ticker(sym).history(start=CFG['start'],end=end,auto_adjust=False,actions=False,timeout=15)).loc[:expected]
+                f,used_1h=backfill_from_intraday(yf,sym,f,expected,end)
             if f.empty: raise ValueError('empty data')
-            store(db,sym,f,'Yahoo Finance via yfinance (unofficial)'); successful+=1; status,detail='ok',('cache ' if cached else '')+f'{len(f)} bars; last {f.index[-1]}'
+            store(db,sym,f,'Yahoo Finance via yfinance (unofficial)'); successful+=1; tag='cache ' if cached else ('1h ' if used_1h else ''); status,detail='ok',f'{tag}{len(f)} bars; last {f.index[-1]}'
         except Exception as e: status,detail='error',str(e)[:500]
         db.execute('INSERT INTO fetch_log VALUES (?,?,?,?)',(utc(),sym,status,detail));db.commit();print(sym,status,detail)
 
