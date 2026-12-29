@@ -1,0 +1,384 @@
+{
+  "day": "2026-12-29",
+  "source": "2026-12-29T17:09:04.403393+00:00",
+  "regime": {
+    "above20": 0.3720508166969147,
+    "above50": 0.14953271028037382,
+    "above150": 0.06772009029345373,
+    "above200": 0.06878306878306878,
+    "adv": 489.0,
+    "dec": 64.0,
+    "n": 565.0,
+    "new_high": 48.0,
+    "new_low": 25.0,
+    "n20": 551.0,
+    "n50": 535.0,
+    "n150": 443.0,
+    "n200": 378.0,
+    "atr_pct": 0.045454547524294904,
+    "adx": 30.75126904995115,
+    "bbw": 0.18529309823623405,
+    "vol_pct": 0.3,
+    "state": "MEAN_REVERT_CHOP",
+    "raw": "MEAN_REVERT_CHOP",
+    "duration": 31,
+    "confidence": 1.0,
+    "macro": null,
+    "sector": null
+  },
+  "system": {
+    "429": false,
+    "timeout": false,
+    "bad_json": false,
+    "stale_cache": false,
+    "missing": false,
+    "reconciliation": false,
+    "drift": false,
+    "duplicate": false,
+    "calendar": false
+  },
+  "portfolio": {
+    "observations": 0,
+    "expectancy": null,
+    "drawdown": 0.0
+  },
+  "rows": [
+    {
+      "symbol": "RTALB.IS",
+      "selection": 93.75,
+      "timing": {
+        "c": 4.590000152587891,
+        "h": 4.590000152587891,
+        "l": 4.139999866485596,
+        "v": 279912971.0,
+        "atr": 0.302857117993491,
+        "prior_high": 4.179999828338623,
+        "prior_low": 1.7599999904632568,
+        "vol": 0.06285051315851133,
+        "volume_base": 65928568.35,
+        "momentum": 1.5219780331345487,
+        "ema5": 3.9124520257702162,
+        "ema10": 3.4006381529754752,
+        "ema20": 2.880480208143633,
+        "ema50": 2.4635919787338247,
+        "ema150": 2.672389217323987,
+        "ema200": 2.8146980568623494,
+        "trend": true,
+        "compression": 0.3156557731745409,
+        "spans": 6,
+        "leadership": "LEADER",
+        "extended": true,
+        "failed": false,
+        "climax": true,
+        "pullback": 35.0,
+        "entry": 0,
+        "vcb": false
+      },
+      "risk": {
+        "system": [],
+        "portfolio": [],
+        "stock": [
+          "rr"
+        ],
+        "allowed": false
+      },
+      "adv": 73387127.16377372,
+      "rr": -0.9025165111205548,
+      "signal_close": 4.590000152587891
+    },
+    {
+      "symbol": "DMRGD.IS",
+      "selection": 56.25,
+      "timing": {
+        "c": 9.199999809265137,
+        "h": 9.199999809265137,
+        "l": 7.900000095367432,
+        "v": 18841793.0,
+        "atr": 0.7571427822113037,
+        "prior_high": 9.800000190734863,
+        "prior_low": 5.889999866485596,
+        "vol": 0.0637940145831456,
+        "volume_base": 32490022.1,
+        "momentum": 0.30867703196212926,
+        "ema5": 8.88351327778907,
+        "ema10": 8.471963103737515,
+        "ema20": 7.97129079404553,
+        "ema50": 7.75550594324949,
+        "ema150": 8.093866131235618,
+        "ema200": 7.882598713345048,
+        "trend": true,
+        "compression": 0.12260949542668322,
+        "spans": 6,
+        "leadership": "LEADER",
+        "extended": false,
+        "failed": false,
+        "climax": false,
+        "pullback": 75.0,
+        "entry": 85.0,
+        "vcb": false
+      },
+      "risk": {
+        "system": [],
+        "portfolio": [],
+        "stock": [
+          "atr_pct",
+          "rr"
+        ],
+        "allowed": false
+      },
+      "adv": 173105212.44413614,
+      "rr": 0.5283022749618167,
+      "signal_close": 9.199999809265137
+    }
+  ],
+  "picks": [],
+  "target": "2026-12-30",
+  "capital": 100000,
+  "fee": 0.001,
+  "policy": "ENTRY50_RISK30_V1",
+  "macro": null,
+  "recorded": "2026-12-29T17:10:07.153035+00:00",
+  "kind": "SHADOW",
+  "prediction": "f62b60c337365e878657b0220f5bf9e4ec0f0e30880738e10ef873ae0dccf776",
+  "market": "7c84ffe651b318d3bf72c5f2f2affc7c30ca5465be4ef41b5ebcd7b43cfea3db",
+  "race": {
+    "run": "52570850997",
+    "snapshot": "82f4f9c5c76512254c6b6f31692f66a12eb71150002a1f94123836c45cc339b9",
+    "model": "e9480610708d372765ce7b06f3b356ff3fb9f0ffc00ae53572572f5f9bc0d2b4",
+    "universe": "2257383e648bed4e5b82772dc8c1fce80bd8c005baf84e91705b4f08e6bc4f16",
+    "policy": {
+      "capital": 100000,
+      "cap": 0.1,
+      "fee": 0.001,
+      "top": 3,
+      "seed": 20261226,
+      "entry": "NEXT_OPEN",
+      "exit": "CLOSE",
+      "stop": false,
+      "embargo": 1,
+      "missing": "NO_SUBSTITUTION",
+      "minimum_training": 60,
+      "cash": 0.0,
+      "slippage_bps": 0
+    },
+    "picks": {
+      "BASE": [
+        "RTALB.IS",
+        "DMRGD.IS"
+      ],
+      "EQUAL": [
+        "RTALB.IS",
+        "DMRGD.IS"
+      ],
+      "RS": [
+        "RTALB.IS",
+        "DMRGD.IS"
+      ],
+      "EXCESS": [
+        "RTALB.IS",
+        "DMRGD.IS"
+      ],
+      "PULLBACK": [
+        "RTALB.IS",
+        "DMRGD.IS"
+      ],
+      "REGIME": [
+        "RTALB.IS",
+        "DMRGD.IS"
+      ],
+      "ADAPT": [
+        "RTALB.IS",
+        "DMRGD.IS"
+      ],
+      "RIDGE": [
+        "RTALB.IS",
+        "DMRGD.IS"
+      ],
+      "LTR": [
+        "RTALB.IS",
+        "DMRGD.IS"
+      ],
+      "LOGIT": [
+        "RTALB.IS",
+        "DMRGD.IS"
+      ],
+      "TREES": [
+        "RTALB.IS",
+        "DMRGD.IS"
+      ],
+      "HIST": [
+        "RTALB.IS",
+        "DMRGD.IS"
+      ],
+      "ENSEMBLE": [
+        "RTALB.IS",
+        "DMRGD.IS"
+      ],
+      "CASH": []
+    }
+  },
+  "transitions": {
+    "VOL_EXPANSION→VOL_EXPANSION": 54,
+    "VOL_EXPANSION→MEAN_REVERT_CHOP": 4,
+    "MEAN_REVERT_CHOP→MEAN_REVERT_CHOP": 119,
+    "MEAN_REVERT_CHOP→QUIET_TREND": 1,
+    "QUIET_TREND→QUIET_TREND": 21,
+    "QUIET_TREND→MEAN_REVERT_CHOP": 1,
+    "MEAN_REVERT_CHOP→VOL_EXPANSION": 3
+  },
+  "origin": "Yahoo daily + THB",
+  "observations": 0,
+  "forward": {
+    "paired": 0,
+    "down": 0,
+    "pending": [
+      "2026-12-29"
+    ],
+    "incomplete": {},
+    "models": {
+      "BASE": {
+        "evidence": "TRUE_FORWARD",
+        "paired": 0,
+        "changed": 0,
+        "down": 0,
+        "regimes": [],
+        "mean_delta": null,
+        "ci": null,
+        "p_adjusted": null
+      },
+      "EQUAL": {
+        "evidence": "TRUE_FORWARD",
+        "paired": 0,
+        "changed": 0,
+        "down": 0,
+        "regimes": [],
+        "mean_delta": null,
+        "ci": null,
+        "p_adjusted": null
+      },
+      "RS": {
+        "evidence": "TRUE_FORWARD",
+        "paired": 0,
+        "changed": 0,
+        "down": 0,
+        "regimes": [],
+        "mean_delta": null,
+        "ci": null,
+        "p_adjusted": null
+      },
+      "EXCESS": {
+        "evidence": "TRUE_FORWARD",
+        "paired": 0,
+        "changed": 0,
+        "down": 0,
+        "regimes": [],
+        "mean_delta": null,
+        "ci": null,
+        "p_adjusted": null
+      },
+      "PULLBACK": {
+        "evidence": "TRUE_FORWARD",
+        "paired": 0,
+        "changed": 0,
+        "down": 0,
+        "regimes": [],
+        "mean_delta": null,
+        "ci": null,
+        "p_adjusted": null
+      },
+      "REGIME": {
+        "evidence": "TRUE_FORWARD",
+        "paired": 0,
+        "changed": 0,
+        "down": 0,
+        "regimes": [],
+        "mean_delta": null,
+        "ci": null,
+        "p_adjusted": null
+      },
+      "ADAPT": {
+        "evidence": "TRUE_FORWARD",
+        "paired": 0,
+        "changed": 0,
+        "down": 0,
+        "regimes": [],
+        "mean_delta": null,
+        "ci": null,
+        "p_adjusted": null
+      },
+      "RIDGE": {
+        "evidence": "TRUE_FORWARD",
+        "paired": 0,
+        "changed": 0,
+        "down": 0,
+        "regimes": [],
+        "mean_delta": null,
+        "ci": null,
+        "p_adjusted": null
+      },
+      "LOGIT": {
+        "evidence": "TRUE_FORWARD",
+        "paired": 0,
+        "changed": 0,
+        "down": 0,
+        "regimes": [],
+        "mean_delta": null,
+        "ci": null,
+        "p_adjusted": null
+      },
+      "TREES": {
+        "evidence": "TRUE_FORWARD",
+        "paired": 0,
+        "changed": 0,
+        "down": 0,
+        "regimes": [],
+        "mean_delta": null,
+        "ci": null,
+        "p_adjusted": null
+      },
+      "HIST": {
+        "evidence": "TRUE_FORWARD",
+        "paired": 0,
+        "changed": 0,
+        "down": 0,
+        "regimes": [],
+        "mean_delta": null,
+        "ci": null,
+        "p_adjusted": null
+      },
+      "LTR": {
+        "evidence": "TRUE_FORWARD",
+        "paired": 0,
+        "changed": 0,
+        "down": 0,
+        "regimes": [],
+        "mean_delta": null,
+        "ci": null,
+        "p_adjusted": null
+      },
+      "ENSEMBLE": {
+        "evidence": "TRUE_FORWARD",
+        "paired": 0,
+        "changed": 0,
+        "down": 0,
+        "regimes": [],
+        "mean_delta": null,
+        "ci": null,
+        "p_adjusted": null
+      },
+      "CASH": {
+        "evidence": "TRUE_FORWARD",
+        "paired": 0,
+        "changed": 0,
+        "down": 0,
+        "regimes": [],
+        "mean_delta": null,
+        "ci": null,
+        "p_adjusted": null
+      }
+    },
+    "days": [],
+    "champion": "BASE-3",
+    "promoted": false
+  }
+}

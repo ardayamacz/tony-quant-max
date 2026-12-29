@@ -1,7 +1,7 @@
 {
-  "day": "2026-12-25",
-  "seen": "2026-12-26T07:47:10.462705+00:00",
-  "run": "51818123764",
+  "day": "2026-12-29",
+  "seen": "2026-12-29T17:10:06.078568+00:00",
+  "run": "52570850997",
   "schema": 1,
   "parts": [
     {
@@ -46,6 +46,18 @@
       "day": "2026-12-21",
       "h": 3,
       "origin": "7bc245db1da7e19c5fb8b60ce368f3eee9fddfac119592f9a4d4496cfcda5eae",
+      "counts": {
+        "completed_rows": 575
+      },
+      "complete": true
+    },
+    {
+      "file": "2026-12-21-05-56d9ec98360ca075.jsonl.gz",
+      "sha256": "56d9ec98360ca0755181f51069784559314402a9e3e2000727a61a1926350b90",
+      "count": 575,
+      "day": "2026-12-21",
+      "h": 5,
+      "origin": "b5230e3580e256e0ac76293974330cbe5bc3a36272e80fee397ec8fc25a2861f",
       "counts": {
         "completed_rows": 575
       },
@@ -99,6 +111,18 @@
       "complete": true
     },
     {
+      "file": "2026-12-22-05-abee1b348e1aa552.jsonl.gz",
+      "sha256": "abee1b348e1aa552e41d8284c55f80fe73eced931abf5c0db11dbfa7f1fd772c",
+      "count": 575,
+      "day": "2026-12-22",
+      "h": 5,
+      "origin": "236a429e43df38bb43ee79b2aa022b8410d6f6c146f06ec44a5cebd1f9ccd66b",
+      "counts": {
+        "completed_rows": 575
+      },
+      "complete": true
+    },
+    {
       "file": "2026-12-23-01-ce0ab77c2f508258.jsonl.gz",
       "sha256": "ce0ab77c2f5082581892d0ec4f80ee7931c369fe96c89434dafd08dc982fee7b",
       "count": 575,
@@ -133,6 +157,18 @@
       "complete": true
     },
     {
+      "file": "2026-12-23-03-3a5b16ea88895ee2.jsonl.gz",
+      "sha256": "3a5b16ea88895ee2cc71cd63a5256dcd69dd492c4694871e48dd2720e7e11495",
+      "count": 575,
+      "day": "2026-12-23",
+      "h": 3,
+      "origin": "cff19e14ec5ed8bac1105fa945f06cb738dcda9e9677e6395f3a19274eca2208",
+      "counts": {
+        "completed_rows": 575
+      },
+      "complete": true
+    },
+    {
       "file": "2026-12-24-01-37f3cfaf9cce9f95.jsonl.gz",
       "sha256": "37f3cfaf9cce9f958983a4d9c1438395b7cbbbc4cb769f6a21df9cf18782c781",
       "count": 575,
@@ -153,24 +189,83 @@
         "selected": 1
       },
       "complete": true
+    },
+    {
+      "file": "2026-12-24-02-f17c0e804be1de81.jsonl.gz",
+      "sha256": "f17c0e804be1de813663d7b3fb7581119043166aa18ee3876877e3b52d5e734b",
+      "count": 575,
+      "day": "2026-12-24",
+      "h": 2,
+      "origin": "ad9c095dbc1cd42e5e03854429f880616a7bc78310bc3038d6b44245db75723a",
+      "counts": {
+        "completed_rows": 575
+      },
+      "complete": true
+    },
+    {
+      "file": "2026-12-24-03-b96c185c2cb1df87.jsonl.gz",
+      "sha256": "b96c185c2cb1df87f4169fe576d4c309eee7b5c6331835f543d8407e136b62d8",
+      "count": 575,
+      "day": "2026-12-24",
+      "h": 3,
+      "origin": "b42c289c2a3c3d2157751597f84d9c6746f2b7f0fb08c32b641762a0eee0987a",
+      "counts": {
+        "completed_rows": 575
+      },
+      "complete": true
+    },
+    {
+      "file": "2026-12-25-01-94922bf7ace868c3.jsonl.gz",
+      "sha256": "94922bf7ace868c391596ca3b1867214fa81ba3cec89e3cbe5250e0d78bee236",
+      "count": 575,
+      "day": "2026-12-25",
+      "h": 1,
+      "origin": "16298440a7a9dd0992a8a26420a5e8d62636b0cdfe624fd4f632bf8956137258",
+      "counts": {
+        "completed_rows": 575,
+        "INSUFFICIENT_EVIDENCE": 383,
+        "CAPACITY": 96,
+        "EXECUTION": 51,
+        "FN_CANDIDATE": 10,
+        "unselected": 34,
+        "order_size_ok": 36,
+        "TN": 23,
+        "DATA": 9,
+        "TP": 2,
+        "selected": 3,
+        "FP": 1
+      },
+      "complete": true
+    },
+    {
+      "file": "2026-12-25-02-8946bb4845072880.jsonl.gz",
+      "sha256": "8946bb484507288036e13cc5dba3ae270a4505a7cb8966543abf98d9035f727e",
+      "count": 575,
+      "day": "2026-12-25",
+      "h": 2,
+      "origin": "d55cd6457ab448a2974f2e6c7b1d725e0eada9464e38c1dc74c64de2ebc77a58",
+      "counts": {
+        "completed_rows": 575
+      },
+      "complete": true
     }
   ],
-  "predictions": 2875,
+  "predictions": 3450,
   "counts": {
-    "completed_rows": 5175,
-    "INSUFFICIENT_EVIDENCE": 1357,
-    "FN_CANDIDATE": 50,
-    "unselected": 126,
-    "order_size_ok": 122,
-    "TN": 63,
-    "EXECUTION": 203,
-    "TP": 7,
-    "selected": 9,
-    "CAPACITY": 576,
-    "DATA": 42,
-    "FP": 2
+    "completed_rows": 9200,
+    "INSUFFICIENT_EVIDENCE": 1740,
+    "FN_CANDIDATE": 60,
+    "unselected": 160,
+    "order_size_ok": 158,
+    "TN": 86,
+    "EXECUTION": 254,
+    "TP": 9,
+    "selected": 12,
+    "CAPACITY": 672,
+    "DATA": 51,
+    "FP": 3
   },
-  "pending_or_missing": 12075,
-  "digest": "b38b830ffe265f42ef12c10a133a1fe671ad9f56cec262bd75962c87cfc11e83",
+  "pending_or_missing": 11500,
+  "digest": "6fccf87a185187fd0c18418a938e1be884e7b6d48382ed3f75d6c503bfac4257",
   "issues": []
 }

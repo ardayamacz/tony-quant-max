@@ -1,0 +1,102 @@
+{
+  "version": "selection-v1",
+  "kind": "FORWARD_SHADOW",
+  "session": "2026-12-29",
+  "target": "2026-12-30",
+  "source_utc": "2026-12-29T17:09:04.403393+00:00",
+  "created": "2026-12-29T17:10:03.372473+00:00",
+  "inputs": [
+    {
+      "day": "2026-12-29",
+      "symbol": "RTALB.IS",
+      "BASE": 93.75,
+      "daily_excess": 0.058911310378159776,
+      "market": 0.039174895623486305,
+      "resilience": 61.51,
+      "relative": 100.0,
+      "trend": 100.0,
+      "risk": 43.2,
+      "liquidity": 43.28,
+      "volume": 100.0
+    },
+    {
+      "day": "2026-12-29",
+      "symbol": "DMRGD.IS",
+      "BASE": 56.25,
+      "daily_excess": 0.04190613396820897,
+      "market": 0.039174895623486305,
+      "resilience": 45.51,
+      "relative": 100.0,
+      "trend": 100.0,
+      "risk": 31.99,
+      "liquidity": 61.92,
+      "volume": 5.33
+    }
+  ],
+  "model_hash": "f8086761bae00561b90faf1c78e507282f64588d9cc9b54f8ea41d65090ace7e",
+  "votes": {
+    "accounts": 103,
+    "active": 91,
+    "distinct": 3,
+    "by_symbol": {
+      "RTALB.IS": {
+        "raw": 83,
+        "distinct": 2
+      },
+      "DMRGD.IS": {
+        "raw": 77,
+        "distinct": 2
+      }
+    }
+  },
+  "context": {
+    "count": 2,
+    "matched": 0,
+    "mismatched": 0,
+    "missing": 2,
+    "rows": [],
+    "sectors": {}
+  },
+  "picks": {
+    "BASE": [
+      "RTALB.IS",
+      "DMRGD.IS"
+    ],
+    "CONTEXT": [
+      "RTALB.IS",
+      "DMRGD.IS"
+    ],
+    "ADAPT": [
+      "RTALB.IS",
+      "DMRGD.IS"
+    ],
+    "TAIL": [
+      "RTALB.IS",
+      "DMRGD.IS"
+    ],
+    "SELECTIVE": [],
+    "DISTINCT": [
+      "RTALB.IS",
+      "DMRGD.IS"
+    ]
+  },
+  "forecasts": [
+    {
+      "symbol": "RTALB.IS",
+      "prob": 0.4966929584698067,
+      "tail": 0.35745350206422455,
+      "prior": 0.4663615560640732,
+      "tail_prior": 0.18993135011441648
+    },
+    {
+      "symbol": "DMRGD.IS",
+      "prob": 0.40640767103180214,
+      "tail": 0.3360494620301649,
+      "prior": 0.4663615560640732,
+      "tail_prior": 0.18993135011441648
+    }
+  ],
+  "regime": "UP",
+  "champion_promoted": 0,
+  "record_hash": "cb8408adc79dcb508e291902a15ba438967c5fd8c6840007e7d912590dd9dd45"
+}

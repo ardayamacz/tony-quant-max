@@ -167,7 +167,7 @@
         },
         "20": {
           "status": "PENDING",
-          "sessions_elapsed": 8
+          "sessions_elapsed": 10
         },
         "2": {
           "status": "OBSERVED",
@@ -214,12 +214,68 @@
           ]
         },
         "10": {
-          "status": "PENDING",
-          "sessions_elapsed": 8
+          "status": "OBSERVED",
+          "entry": "2026-12-16",
+          "end": "2026-12-29",
+          "net_proxy": -0.06506911547351864,
+          "benchmark": 0.05104320448031352,
+          "excess": -0.11611231995383216,
+          "positive_fraction": 0.375,
+          "members": 8,
+          "member_returns": [
+            {
+              "symbol": "HRKET.IS",
+              "net_proxy": -0.1460007557254459,
+              "entry_open": 7.96999979019165,
+              "exit_close": 6.820000171661377
+            },
+            {
+              "symbol": "ENERY.IS",
+              "net_proxy": 0.07697165872228884,
+              "entry_open": 16.049999237060547,
+              "exit_close": 17.31999969482422
+            },
+            {
+              "symbol": "EGEGY.IS",
+              "net_proxy": -0.1307421298496091,
+              "entry_open": 21.239999771118164,
+              "exit_close": 18.5
+            },
+            {
+              "symbol": "ENTRA.IS",
+              "net_proxy": 0.017742624914863336,
+              "entry_open": 4.550000190734863,
+              "exit_close": 4.639999866485596
+            },
+            {
+              "symbol": "HKTM.IS",
+              "net_proxy": -0.10057552864325814,
+              "entry_open": 13.0600004196167,
+              "exit_close": 11.770000457763672
+            },
+            {
+              "symbol": "KGYO.IS",
+              "net_proxy": -0.24965578487077256,
+              "entry_open": 6.769999980926514,
+              "exit_close": 5.090000152587891
+            },
+            {
+              "symbol": "AHGAZ.IS",
+              "net_proxy": 0.0566958372462556,
+              "entry_open": 48.119998931884766,
+              "exit_close": 50.95000076293945
+            },
+            {
+              "symbol": "CELHA.IS",
+              "net_proxy": -0.04498884558247118,
+              "entry_open": 32.5,
+              "exit_close": 31.100000381469727
+            }
+          ]
         },
         "15": {
           "status": "PENDING",
-          "sessions_elapsed": 8
+          "sessions_elapsed": 10
         }
       }
     },
@@ -1283,15 +1339,15 @@
         },
         "10": {
           "status": "PENDING",
-          "sessions_elapsed": 7
+          "sessions_elapsed": 9
         },
         "15": {
           "status": "PENDING",
-          "sessions_elapsed": 7
+          "sessions_elapsed": 9
         },
         "20": {
           "status": "PENDING",
-          "sessions_elapsed": 7
+          "sessions_elapsed": 9
         }
       }
     },
@@ -1885,15 +1941,15 @@
         },
         "10": {
           "status": "PENDING",
-          "sessions_elapsed": 6
+          "sessions_elapsed": 8
         },
         "15": {
           "status": "PENDING",
-          "sessions_elapsed": 6
+          "sessions_elapsed": 8
         },
         "20": {
           "status": "PENDING",
-          "sessions_elapsed": 6
+          "sessions_elapsed": 8
         }
       }
     },
@@ -3118,25 +3174,70 @@
           ]
         },
         "5": {
-          "status": "INCOMPLETE",
+          "status": "OBSERVED",
           "entry": "2026-12-21",
           "end": "2026-12-25",
-          "missing_count": 1,
-          "missing_symbols": [
-            "BAHKM.IS"
+          "net_proxy": 0.005337211068748864,
+          "benchmark": 0.0004065407895925688,
+          "excess": 0.004930670279156295,
+          "positive_fraction": 0.5714285714285714,
+          "members": 7,
+          "member_returns": [
+            {
+              "symbol": "HRKET.IS",
+              "net_proxy": -0.15793581418581415,
+              "entry_open": 8.0,
+              "exit_close": 6.75
+            },
+            {
+              "symbol": "BAHKM.IS",
+              "net_proxy": -0.06768927275256387,
+              "entry_open": 197.5,
+              "exit_close": 184.5
+            },
+            {
+              "symbol": "DMRGD.IS",
+              "net_proxy": 0.26932959739703555,
+              "entry_open": 7.429999828338623,
+              "exit_close": 9.449999809265137
+            },
+            {
+              "symbol": "HKTM.IS",
+              "net_proxy": -0.08471804066179944,
+              "entry_open": 13.029999732971191,
+              "exit_close": 11.949999809265137
+            },
+            {
+              "symbol": "KLSYN.IS",
+              "net_proxy": 0.025932484645090792,
+              "entry_open": 14.649999618530273,
+              "exit_close": 15.0600004196167
+            },
+            {
+              "symbol": "KRGYO.IS",
+              "net_proxy": 0.02619418547120067,
+              "entry_open": 3.5399999618530273,
+              "exit_close": 3.640000104904175
+            },
+            {
+              "symbol": "USHOL.IS",
+              "net_proxy": 0.0262473375680925,
+              "entry_open": 53.0,
+              "exit_close": 54.5
+            }
           ]
         },
         "10": {
           "status": "PENDING",
-          "sessions_elapsed": 5
+          "sessions_elapsed": 7
         },
         "15": {
           "status": "PENDING",
-          "sessions_elapsed": 5
+          "sessions_elapsed": 7
         },
         "20": {
           "status": "PENDING",
-          "sessions_elapsed": 5
+          "sessions_elapsed": 7
         }
       }
     },
@@ -4557,20 +4658,64 @@
           ]
         },
         "5": {
-          "status": "PENDING",
-          "sessions_elapsed": 4
+          "status": "OBSERVED",
+          "entry": "2026-12-22",
+          "end": "2026-12-28",
+          "net_proxy": 0.022161851950025513,
+          "benchmark": -0.00421996251935719,
+          "excess": 0.026381814469382703,
+          "positive_fraction": 0.8333333333333334,
+          "members": 6,
+          "member_returns": [
+            {
+              "symbol": "ENERY.IS",
+              "net_proxy": 0.07933007742875331,
+              "entry_open": 15.829999923706055,
+              "exit_close": 17.1200008392334
+            },
+            {
+              "symbol": "HRKET.IS",
+              "net_proxy": -0.16528523304065268,
+              "entry_open": 8.1899995803833,
+              "exit_close": 6.849999904632568
+            },
+            {
+              "symbol": "AHGAZ.IS",
+              "net_proxy": 0.07661174888500799,
+              "entry_open": 46.720001220703125,
+              "exit_close": 50.400001525878906
+            },
+            {
+              "symbol": "DMRGD.IS",
+              "net_proxy": 0.07916103620352155,
+              "entry_open": 7.869999885559082,
+              "exit_close": 8.510000228881836
+            },
+            {
+              "symbol": "KLSYN.IS",
+              "net_proxy": 0.05960703381779653,
+              "entry_open": 14.579999923706055,
+              "exit_close": 15.479999542236328
+            },
+            {
+              "symbol": "KRGYO.IS",
+              "net_proxy": 0.0035464484057263768,
+              "entry_open": 3.5999999046325684,
+              "exit_close": 3.619999885559082
+            }
+          ]
         },
         "10": {
           "status": "PENDING",
-          "sessions_elapsed": 4
+          "sessions_elapsed": 6
         },
         "15": {
           "status": "PENDING",
-          "sessions_elapsed": 4
+          "sessions_elapsed": 6
         },
         "20": {
           "status": "PENDING",
-          "sessions_elapsed": 4
+          "sessions_elapsed": 6
         }
       }
     },
@@ -5939,29 +6084,124 @@
           ]
         },
         "3": {
-          "status": "INCOMPLETE",
+          "status": "OBSERVED",
           "entry": "2026-12-23",
           "end": "2026-12-25",
-          "missing_count": 1,
-          "missing_symbols": [
-            "BAHKM.IS"
+          "net_proxy": 0.035403101853511636,
+          "benchmark": 0.010604820291837846,
+          "excess": 0.02479828156167379,
+          "positive_fraction": 0.5714285714285714,
+          "members": 7,
+          "member_returns": [
+            {
+              "symbol": "OZYSR.IS",
+              "net_proxy": -0.05595975325023139,
+              "entry_open": 17.200000762939453,
+              "exit_close": 16.270000457763672
+            },
+            {
+              "symbol": "ENERY.IS",
+              "net_proxy": 0.042890539113565884,
+              "entry_open": 16.229999542236328,
+              "exit_close": 16.959999084472656
+            },
+            {
+              "symbol": "AHGAZ.IS",
+              "net_proxy": 0.03742414725745391,
+              "entry_open": 48.099998474121094,
+              "exit_close": 50.0
+            },
+            {
+              "symbol": "DMRGD.IS",
+              "net_proxy": 0.17011392056647234,
+              "entry_open": 8.0600004196167,
+              "exit_close": 9.449999809265137
+            },
+            {
+              "symbol": "BAHKM.IS",
+              "net_proxy": -0.015340274698563472,
+              "entry_open": 187.0,
+              "exit_close": 184.5
+            },
+            {
+              "symbol": "ENTRA.IS",
+              "net_proxy": -0.0019980019980018193,
+              "entry_open": 4.579999923706055,
+              "exit_close": 4.579999923706055
+            },
+            {
+              "symbol": "USHOL.IS",
+              "net_proxy": 0.07069113598388599,
+              "entry_open": 50.79999923706055,
+              "exit_close": 54.5
+            }
           ]
         },
         "5": {
-          "status": "PENDING",
-          "sessions_elapsed": 3
+          "status": "OBSERVED",
+          "entry": "2026-12-23",
+          "end": "2026-12-29",
+          "net_proxy": 0.0016815706202300312,
+          "benchmark": 0.04733101461416944,
+          "excess": -0.04564944399393941,
+          "positive_fraction": 0.5714285714285714,
+          "members": 7,
+          "member_returns": [
+            {
+              "symbol": "OZYSR.IS",
+              "net_proxy": -0.042034157873977684,
+              "entry_open": 17.200000762939453,
+              "exit_close": 16.510000228881836
+            },
+            {
+              "symbol": "ENERY.IS",
+              "net_proxy": 0.06502740532097517,
+              "entry_open": 16.229999542236328,
+              "exit_close": 17.31999969482422
+            },
+            {
+              "symbol": "AHGAZ.IS",
+              "net_proxy": 0.05713522188518172,
+              "entry_open": 48.099998474121094,
+              "exit_close": 50.95000076293945
+            },
+            {
+              "symbol": "DMRGD.IS",
+              "net_proxy": 0.13915852521770078,
+              "entry_open": 8.0600004196167,
+              "exit_close": 9.199999809265137
+            },
+            {
+              "symbol": "BAHKM.IS",
+              "net_proxy": -0.11247200367169696,
+              "entry_open": 187.0,
+              "exit_close": 166.3000030517578
+            },
+            {
+              "symbol": "ENTRA.IS",
+              "net_proxy": 0.011076247733760924,
+              "entry_open": 4.579999923706055,
+              "exit_close": 4.639999866485596
+            },
+            {
+              "symbol": "USHOL.IS",
+              "net_proxy": -0.10612024427033373,
+              "entry_open": 50.79999923706055,
+              "exit_close": 45.5
+            }
+          ]
         },
         "10": {
           "status": "PENDING",
-          "sessions_elapsed": 3
+          "sessions_elapsed": 5
         },
         "15": {
           "status": "PENDING",
-          "sessions_elapsed": 3
+          "sessions_elapsed": 5
         },
         "20": {
           "status": "PENDING",
-          "sessions_elapsed": 3
+          "sessions_elapsed": 5
         }
       }
     },
@@ -7270,33 +7510,116 @@
           "market_close_return": 0.0132463910249081
         },
         "2": {
-          "status": "INCOMPLETE",
+          "status": "OBSERVED",
           "entry": "2026-12-24",
           "end": "2026-12-25",
-          "missing_count": 1,
-          "missing_symbols": [
-            "BAHKM.IS"
+          "net_proxy": 0.04115943183400633,
+          "benchmark": 0.005174057096174023,
+          "excess": 0.03598537473783231,
+          "positive_fraction": 0.8333333333333334,
+          "members": 6,
+          "member_returns": [
+            {
+              "symbol": "MHRGY.IS",
+              "net_proxy": 0.11613282890685861,
+              "entry_open": 2.450000047683716,
+              "exit_close": 2.740000009536743
+            },
+            {
+              "symbol": "ENERY.IS",
+              "net_proxy": 0.023963234683364476,
+              "entry_open": 16.530000686645508,
+              "exit_close": 16.959999084472656
+            },
+            {
+              "symbol": "DMRGD.IS",
+              "net_proxy": 0.12275227607870387,
+              "entry_open": 8.399999618530273,
+              "exit_close": 9.449999809265137
+            },
+            {
+              "symbol": "AHGAZ.IS",
+              "net_proxy": 0.018369385716324738,
+              "entry_open": 49.0,
+              "exit_close": 50.0
+            },
+            {
+              "symbol": "BAHKM.IS",
+              "net_proxy": -0.05670403939508473,
+              "entry_open": 195.1999969482422,
+              "exit_close": 184.5
+            },
+            {
+              "symbol": "KLSYN.IS",
+              "net_proxy": 0.02244290501387103,
+              "entry_open": 14.699999809265137,
+              "exit_close": 15.0600004196167
+            }
           ]
         },
         "3": {
-          "status": "PENDING",
-          "sessions_elapsed": 2
+          "status": "OBSERVED",
+          "entry": "2026-12-24",
+          "end": "2026-12-28",
+          "net_proxy": 0.01866062982472381,
+          "benchmark": 0.0024326968354286826,
+          "excess": 0.01622793298929513,
+          "positive_fraction": 0.8333333333333334,
+          "members": 6,
+          "member_returns": [
+            {
+              "symbol": "MHRGY.IS",
+              "net_proxy": 0.1405736703797389,
+              "entry_open": 2.450000047683716,
+              "exit_close": 2.799999952316284
+            },
+            {
+              "symbol": "ENERY.IS",
+              "net_proxy": 0.03362337166472895,
+              "entry_open": 16.530000686645508,
+              "exit_close": 17.1200008392334
+            },
+            {
+              "symbol": "DMRGD.IS",
+              "net_proxy": 0.01107114489459149,
+              "entry_open": 8.399999618530273,
+              "exit_close": 8.510000228881836
+            },
+            {
+              "symbol": "AHGAZ.IS",
+              "net_proxy": 0.0265163718802226,
+              "entry_open": 49.0,
+              "exit_close": 50.400001525878906
+            },
+            {
+              "symbol": "BAHKM.IS",
+              "net_proxy": -0.15077796848835734,
+              "entry_open": 195.1999969482422,
+              "exit_close": 166.10000610351562
+            },
+            {
+              "symbol": "KLSYN.IS",
+              "net_proxy": 0.05095718861741827,
+              "entry_open": 14.699999809265137,
+              "exit_close": 15.479999542236328
+            }
+          ]
         },
         "5": {
           "status": "PENDING",
-          "sessions_elapsed": 2
+          "sessions_elapsed": 4
         },
         "10": {
           "status": "PENDING",
-          "sessions_elapsed": 2
+          "sessions_elapsed": 4
         },
         "15": {
           "status": "PENDING",
-          "sessions_elapsed": 2
+          "sessions_elapsed": 4
         },
         "20": {
           "status": "PENDING",
-          "sessions_elapsed": 2
+          "sessions_elapsed": 4
         }
       }
     },
@@ -9152,10 +9475,9 @@
           "status": "INCOMPLETE",
           "entry": "2026-12-25",
           "end": "2026-12-25",
-          "missing_count": 2,
+          "missing_count": 1,
           "missing_symbols": [
-            "RTALB.IS",
-            "BAHKM.IS"
+            "RTALB.IS"
           ],
           "verified_members": [
             {
@@ -9175,6 +9497,12 @@
               "net_proxy": 0.05426710105803423,
               "entry_open": 14.1899995803833,
               "exit_close": 14.989999771118164
+            },
+            {
+              "symbol": "BAHKM.IS",
+              "net_proxy": -0.1104764800416973,
+              "entry_open": 207.0,
+              "exit_close": 184.5
             },
             {
               "symbol": "DGNMO.IS",
@@ -9202,33 +9530,43 @@
             }
           ],
           "verified_index": {
-            "open": 11116.4501953125,
-            "close": 11073.509765625
+            "open": 11116.5,
+            "close": 11073.5
           }
         },
         "2": {
-          "status": "PENDING",
-          "sessions_elapsed": 1
+          "status": "INCOMPLETE",
+          "entry": "2026-12-25",
+          "end": "2026-12-28",
+          "missing_count": 1,
+          "missing_symbols": [
+            "RTALB.IS"
+          ]
         },
         "3": {
-          "status": "PENDING",
-          "sessions_elapsed": 1
+          "status": "INCOMPLETE",
+          "entry": "2026-12-25",
+          "end": "2026-12-29",
+          "missing_count": 1,
+          "missing_symbols": [
+            "RTALB.IS"
+          ]
         },
         "5": {
           "status": "PENDING",
-          "sessions_elapsed": 1
+          "sessions_elapsed": 3
         },
         "10": {
           "status": "PENDING",
-          "sessions_elapsed": 1
+          "sessions_elapsed": 3
         },
         "15": {
           "status": "PENDING",
-          "sessions_elapsed": 1
+          "sessions_elapsed": 3
         },
         "20": {
           "status": "PENDING",
-          "sessions_elapsed": 1
+          "sessions_elapsed": 3
         }
       }
     },
@@ -10493,6 +10831,588 @@
       },
       "horizons": {
         "1": {
+          "status": "OBSERVED",
+          "entry": "2026-12-28",
+          "end": "2026-12-28",
+          "net_proxy": -0.005894696637333978,
+          "benchmark": -0.0019341139160793386,
+          "excess": -0.003960582721254639,
+          "positive_fraction": 0.6666666666666666,
+          "members": 6,
+          "member_returns": [
+            {
+              "symbol": "RTALB.IS",
+              "net_proxy": -0.0019980019980019303,
+              "entry_open": 4.179999828338623,
+              "exit_close": 4.179999828338623
+            },
+            {
+              "symbol": "MHRGY.IS",
+              "net_proxy": 0.01985603543468817,
+              "entry_open": 2.740000009536743,
+              "exit_close": 2.799999952316284
+            },
+            {
+              "symbol": "EFOR.IS",
+              "net_proxy": 0.04109035757072177,
+              "entry_open": 15.75,
+              "exit_close": 16.43000030517578
+            },
+            {
+              "symbol": "ENERY.IS",
+              "net_proxy": 0.006230595051038179,
+              "entry_open": 16.979999542236328,
+              "exit_close": 17.1200008392334
+            },
+            {
+              "symbol": "USHOL.IS",
+              "net_proxy": -0.10653321032506813,
+              "entry_open": 54.79999923706055,
+              "exit_close": 49.060001373291016
+            },
+            {
+              "symbol": "AHGAZ.IS",
+              "net_proxy": 0.005986044442618077,
+              "entry_open": 50.0,
+              "exit_close": 50.400001525878906
+            }
+          ],
+          "market_close_return": -0.0027272493170632517
+        },
+        "2": {
+          "status": "OBSERVED",
+          "entry": "2026-12-28",
+          "end": "2026-12-29",
+          "net_proxy": 0.007178088262533948,
+          "benchmark": 0.03716501299662056,
+          "excess": -0.029986924734086613,
+          "positive_fraction": 0.8333333333333334,
+          "members": 6,
+          "member_returns": [
+            {
+              "symbol": "RTALB.IS",
+              "net_proxy": 0.0958922275680767,
+              "entry_open": 4.179999828338623,
+              "exit_close": 4.590000152587891
+            },
+            {
+              "symbol": "MHRGY.IS",
+              "net_proxy": 0.03806773329526347,
+              "entry_open": 2.740000009536743,
+              "exit_close": 2.8499999046325684
+            },
+            {
+              "symbol": "EFOR.IS",
+              "net_proxy": 0.04552590266875978,
+              "entry_open": 15.75,
+              "exit_close": 16.5
+            },
+            {
+              "symbol": "ENERY.IS",
+              "net_proxy": 0.017985557527996354,
+              "entry_open": 16.979999542236328,
+              "exit_close": 17.31999969482422
+            },
+            {
+              "symbol": "USHOL.IS",
+              "net_proxy": -0.17136694267723052,
+              "entry_open": 54.79999923706055,
+              "exit_close": 45.5
+            },
+            {
+              "symbol": "AHGAZ.IS",
+              "net_proxy": 0.016964051192337903,
+              "entry_open": 50.0,
+              "exit_close": 50.95000076293945
+            }
+          ]
+        },
+        "3": {
+          "status": "PENDING",
+          "sessions_elapsed": 2
+        },
+        "5": {
+          "status": "PENDING",
+          "sessions_elapsed": 2
+        },
+        "10": {
+          "status": "PENDING",
+          "sessions_elapsed": 2
+        },
+        "15": {
+          "status": "PENDING",
+          "sessions_elapsed": 2
+        },
+        "20": {
+          "status": "PENDING",
+          "sessions_elapsed": 2
+        }
+      }
+    },
+    {
+      "factors": {
+        "RTALB.IS": 1.0,
+        "DMRGD.IS": 1.0
+      },
+      "session": "2026-12-29",
+      "generated_utc": "2026-12-29T17:09:04.403393+00:00",
+      "regime": "UP",
+      "symbols": [
+        "RTALB.IS",
+        "DMRGD.IS"
+      ],
+      "evidence": [
+        {
+          "daily_return": 0.09808620600164608,
+          "daily_excess": 0.058911310378159776,
+          "relative_20": 1.491879086555603,
+          "momentum_20": 1.5219780331345487,
+          "down_hit_rate": 0.5,
+          "down_sessions": 32,
+          "down_excess": 0.020721347214474425,
+          "median_turnover_try": 73387127.16377372,
+          "volume_ratio": 4.245700733466633,
+          "close_try": 4.590000152587891,
+          "bars_available": 62,
+          "symbol": "RTALB.IS",
+          "reference_matched": true,
+          "score_points": {
+            "daily_excess": 25.0,
+            "relative_20": 25.0,
+            "down_hit_rate": 18.75,
+            "down_excess": 15.0,
+            "volume_ratio": 10.0
+          },
+          "score": 93.75,
+          "reasons": [
+            "Pozitif günlük getiri",
+            "Günlük ve 20 seans göreli güç",
+            "Geçmiş düşüş seanslarında dayanıklılık",
+            "Medyan işlem cirosu eşiği"
+          ],
+          "diagnostics": {
+            "as_of": "2026-12-29",
+            "matrix": {
+              "families": [
+                {
+                  "family": "Trend",
+                  "vote": 1,
+                  "checks": {
+                    "Fiyat / SMA50": 1,
+                    "EMA20 / EMA50": 1,
+                    "Supertrend": 1
+                  },
+                  "available": 3
+                },
+                {
+                  "family": "Momentum",
+                  "vote": 1,
+                  "checks": {
+                    "RSI14 / 50": 1,
+                    "MACD histogram": 1,
+                    "ROC10": 1
+                  },
+                  "available": 3
+                },
+                {
+                  "family": "Hacim / akış",
+                  "vote": 1,
+                  "checks": {
+                    "CMF20": 1,
+                    "OBV 5 bar eğimi": 1,
+                    "MFI14 / 50": 1
+                  },
+                  "available": 3
+                },
+                {
+                  "family": "Fiyat yapısı",
+                  "vote": 1,
+                  "checks": {
+                    "20 günlük orta bant": 1,
+                    "Ichimoku Tenkan / Kijun": 1
+                  },
+                  "available": 2
+                }
+              ],
+              "positive": 4,
+              "negative": 0,
+              "neutral": 0,
+              "available": 4,
+              "agreement": 1.0,
+              "note": "Equal group votes, not independent statistical evidence. Correlated indicators are grouped; price structure and trend may still overlap."
+            },
+            "levels": {
+              "support": [
+                {
+                  "price": 3.180000066757202,
+                  "touches": 1,
+                  "distance_pct": -30.71895509710856
+                },
+                {
+                  "price": 2.9333333174387612,
+                  "touches": 3,
+                  "distance_pct": -36.0929581715827
+                },
+                {
+                  "price": 2.7300000190734863,
+                  "touches": 3,
+                  "distance_pct": -40.522877378679745
+                }
+              ],
+              "resistance": [],
+              "atr": 0.25783002897549995,
+              "note": "Confirmed pivot clusters within 0.5 ATR, adjusted price; not stop/target recommendations."
+            },
+            "patterns": [
+              "20 seans zirve kırılımı"
+            ],
+            "risk": {
+              "20": {
+                "observations": 20,
+                "beta": 0.3223402195067745,
+                "correlation": 0.07329062020641934,
+                "down_beta": null,
+                "annual_vol": 0.9977209655412812,
+                "down_observations": 9
+              },
+              "60": {
+                "observations": 60,
+                "beta": 0.4255872876778035,
+                "correlation": 0.12495570508500159,
+                "down_beta": -0.08539705028650732,
+                "annual_vol": 0.883766575519293,
+                "down_observations": 32
+              },
+              "120": {
+                "observations": 120,
+                "beta": 0.6796833166053132,
+                "correlation": 0.22924993945164038,
+                "down_beta": 0.5003744011359912,
+                "annual_vol": 0.7422433386768879,
+                "down_observations": 65
+              }
+            },
+            "summary": [
+              "4/4 ölçülebilen gösterge ailesi pozitif; 0 negatif.",
+              "Tespit edilen geometriler: 20 seans zirve kırılımı.",
+              "En yakın geçmiş destek kümesi 3.18.",
+              "60 seans beta 0.43; bu geçmiş duyarlılık ölçüsüdür."
+            ],
+            "method": "Rule-based descriptive summary; no LLM, probability, target or order. Does not affect XTONY ranking."
+          }
+        },
+        {
+          "daily_return": 0.08108102959169528,
+          "daily_excess": 0.04190613396820897,
+          "relative_20": 0.2785780853831836,
+          "momentum_20": 0.30867703196212926,
+          "down_hit_rate": 0.5,
+          "down_sessions": 32,
+          "down_excess": 0.009289969905210402,
+          "median_turnover_try": 173105212.44413614,
+          "volume_ratio": 0.5799255211956288,
+          "close_try": 9.199999809265137,
+          "bars_available": 62,
+          "symbol": "DMRGD.IS",
+          "reference_matched": true,
+          "score_points": {
+            "daily_excess": 12.5,
+            "relative_20": 12.5,
+            "down_hit_rate": 18.75,
+            "down_excess": 7.5,
+            "volume_ratio": 5.0
+          },
+          "score": 56.25,
+          "reasons": [
+            "Pozitif günlük getiri",
+            "Günlük ve 20 seans göreli güç",
+            "Geçmiş düşüş seanslarında dayanıklılık",
+            "Medyan işlem cirosu eşiği"
+          ],
+          "diagnostics": {
+            "as_of": "2026-12-29",
+            "matrix": {
+              "families": [
+                {
+                  "family": "Trend",
+                  "vote": 1,
+                  "checks": {
+                    "Fiyat / SMA50": 1,
+                    "EMA20 / EMA50": 1,
+                    "Supertrend": 1
+                  },
+                  "available": 3
+                },
+                {
+                  "family": "Momentum",
+                  "vote": 1,
+                  "checks": {
+                    "RSI14 / 50": 1,
+                    "MACD histogram": 1,
+                    "ROC10": 1
+                  },
+                  "available": 3
+                },
+                {
+                  "family": "Hacim / akış",
+                  "vote": 1,
+                  "checks": {
+                    "CMF20": 1,
+                    "OBV 5 bar eğimi": 1,
+                    "MFI14 / 50": 1
+                  },
+                  "available": 3
+                },
+                {
+                  "family": "Fiyat yapısı",
+                  "vote": 1,
+                  "checks": {
+                    "20 günlük orta bant": 1,
+                    "Ichimoku Tenkan / Kijun": 1
+                  },
+                  "available": 2
+                }
+              ],
+              "positive": 4,
+              "negative": 0,
+              "neutral": 0,
+              "available": 4,
+              "agreement": 1.0,
+              "note": "Equal group votes, not independent statistical evidence. Correlated indicators are grouped; price structure and trend may still overlap."
+            },
+            "levels": {
+              "support": [
+                {
+                  "price": 8.949999809265137,
+                  "touches": 1,
+                  "distance_pct": -2.7173913606849176
+                },
+                {
+                  "price": 7.945000052452087,
+                  "touches": 4,
+                  "distance_pct": -13.641301987301823
+                },
+                {
+                  "price": 7.453333377838135,
+                  "touches": 3,
+                  "distance_pct": -18.985505083032383
+                }
+              ],
+              "resistance": [
+                {
+                  "price": 9.900000095367432,
+                  "touches": 2,
+                  "distance_pct": 7.6086989197253985
+                },
+                {
+                  "price": 10.324999809265137,
+                  "touches": 2,
+                  "distance_pct": 12.228261123082152
+                },
+                {
+                  "price": 11.039999961853027,
+                  "touches": 1,
+                  "distance_pct": 20.00000207320507
+                }
+              ],
+              "atr": 0.6864377956200974,
+              "note": "Confirmed pivot clusters within 0.5 ATR, adjusted price; not stop/target recommendations."
+            },
+            "patterns": [
+              "Boğa yutan"
+            ],
+            "risk": {
+              "20": {
+                "observations": 20,
+                "beta": 2.771879083276529,
+                "correlation": 0.6209220396109362,
+                "down_beta": null,
+                "annual_vol": 1.012698586328587,
+                "down_observations": 9
+              },
+              "60": {
+                "observations": 60,
+                "beta": 0.7567492460193704,
+                "correlation": 0.2318285851401457,
+                "down_beta": -0.3474479783907403,
+                "annual_vol": 0.8470129043060113,
+                "down_observations": 32
+              },
+              "120": {
+                "observations": 120,
+                "beta": 0.8304698268266126,
+                "correlation": 0.26299608389336243,
+                "down_beta": 0.17966298186001378,
+                "annual_vol": 0.790539372455498,
+                "down_observations": 65
+              }
+            },
+            "summary": [
+              "4/4 ölçülebilen gösterge ailesi pozitif; 0 negatif.",
+              "Tespit edilen geometriler: Boğa yutan.",
+              "En yakın geçmiş destek kümesi 8.95.",
+              "En yakın geçmiş direnç kümesi 9.90.",
+              "60 seans beta 0.76; bu geçmiş duyarlılık ölçüsüdür."
+            ],
+            "method": "Rule-based descriptive summary; no LLM, probability, target or order. Does not affect XTONY ranking."
+          }
+        }
+      ],
+      "rules": {
+        "min_daily_return": 0.0,
+        "min_relative_20": 0.0,
+        "min_median_turnover_try": 10000000,
+        "min_down_sessions": 10,
+        "min_down_hit_rate": 0.45,
+        "lookback": 60,
+        "max_candidates": 15,
+        "max_abs_adjusted_move": 0.25,
+        "round_trip_cost_bps": 20
+      },
+      "eligible_count": 2,
+      "selection_audit": {
+        "weights": {
+          "daily_excess": 0.25,
+          "relative_20": 0.25,
+          "down_hit_rate": 0.25,
+          "down_excess": 0.15,
+          "volume_ratio": 0.1
+        },
+        "rejected": {
+          "down_hit_rate": 24,
+          "daily_excess": 356,
+          "relative_20": 105,
+          "not_positive_today": 77,
+          "not_fresh": 8,
+          "corporate_action_or_anomaly": 2,
+          "liquidity": 1
+        },
+        "single_gate": [
+          {
+            "symbol": "ENERY.IS",
+            "gate": "daily_excess",
+            "daily_return": 0.01168217557165585,
+            "daily_excess": -0.027492720051830455,
+            "relative_20": 0.14334274896609012,
+            "down_hit_rate": 0.625,
+            "down_excess": 0.009418476519193364,
+            "volume_ratio": 1.8590797642203
+          },
+          {
+            "symbol": "BRSAN.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.0421818181818181,
+            "daily_excess": 0.0030069225583317927,
+            "relative_20": 0.0008363052196154186,
+            "down_hit_rate": 0.28125,
+            "down_excess": 0.002588284427307009,
+            "volume_ratio": 1.681976090241466
+          },
+          {
+            "symbol": "AHGAZ.IS",
+            "gate": "daily_excess",
+            "daily_return": 0.01091268294462533,
+            "daily_excess": -0.028262212678860976,
+            "relative_20": 0.09711344065434302,
+            "down_hit_rate": 0.59375,
+            "down_excess": 0.008934206553621378,
+            "volume_ratio": 0.6885392988649848
+          },
+          {
+            "symbol": "EFOR.IS",
+            "gate": "daily_excess",
+            "daily_return": 0.00426048043359839,
+            "daily_excess": -0.034914415189887915,
+            "relative_20": 0.37058020231932987,
+            "down_hit_rate": 0.5,
+            "down_excess": 0.016987116449060088,
+            "volume_ratio": 0.9664688581239087
+          },
+          {
+            "symbol": "BASGZ.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.07113709899940379,
+            "daily_excess": 0.031962203375917486,
+            "relative_20": 0.06727268367205985,
+            "down_hit_rate": 0.21875,
+            "down_excess": 0.00012889230606438762,
+            "volume_ratio": 0.6565544147851277
+          },
+          {
+            "symbol": "ORGE.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.04645890722645252,
+            "daily_excess": 0.007284011602966212,
+            "relative_20": 0.011050971778145513,
+            "down_hit_rate": 0.21875,
+            "down_excess": 0.0005291611239249087,
+            "volume_ratio": 1.0969863420989059
+          },
+          {
+            "symbol": "BLUME.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.059244845144956315,
+            "daily_excess": 0.02006994952147001,
+            "relative_20": 0.08734610760134731,
+            "down_hit_rate": 0.375,
+            "down_excess": 0.0017804247758135272,
+            "volume_ratio": 0.7646021013072151
+          },
+          {
+            "symbol": "METEN.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.08097167828627438,
+            "daily_excess": 0.04179678266278808,
+            "relative_20": 0.02004856817581202,
+            "down_hit_rate": 0.28125,
+            "down_excess": 0.006545642753520049,
+            "volume_ratio": 3.7082031037724534
+          },
+          {
+            "symbol": "OZYSR.IS",
+            "gate": "daily_excess",
+            "daily_return": 0.009168680497197768,
+            "daily_excess": -0.030006215126288538,
+            "relative_20": 0.11167146734406619,
+            "down_hit_rate": 0.5625,
+            "down_excess": 0.017344309040629825,
+            "volume_ratio": 1.7463482474738805
+          },
+          {
+            "symbol": "DZGYO.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.09950251175753522,
+            "daily_excess": 0.06032761613404891,
+            "relative_20": 0.23456492209723168,
+            "down_hit_rate": 0.4375,
+            "down_excess": 0.0071204904621032655,
+            "volume_ratio": 2.890016661725253
+          },
+          {
+            "symbol": "MHRGY.IS",
+            "gate": "daily_excess",
+            "daily_return": 0.017857126131349377,
+            "daily_excess": -0.02131776949213693,
+            "relative_20": 0.4239826091168497,
+            "down_hit_rate": 0.5,
+            "down_excess": 0.013137274355606222,
+            "volume_ratio": 1.0458920797825326
+          },
+          {
+            "symbol": "DGNMO.IS",
+            "gate": "down_hit_rate",
+            "daily_return": 0.06666663510297854,
+            "daily_excess": 0.02749173947949224,
+            "relative_20": 0.3103644762294926,
+            "down_hit_rate": 0.4375,
+            "down_excess": 0.02215161546290984,
+            "volume_ratio": 0.8495593198998475
+          }
+        ],
+        "below_cap": []
+      },
+      "horizons": {
+        "1": {
           "status": "PENDING",
           "sessions_elapsed": 0
         },
@@ -10526,67 +11446,67 @@
   "limitations": "Equal-weight basket from next session open to close, 20 bps round-trip; compounded only on observed common sessions, missing days excluded. Multi-day cohorts overlap, not independent or compounded into index. No executable fills, no validated strategy. 60 observed sessions required before preliminary evaluation.",
   "performance": {
     "base": 100,
-    "cohorts": 9,
-    "observed_sessions": 7,
+    "cohorts": 10,
+    "observed_sessions": 8,
     "stats": {
       "1": {
-        "observed": 7,
+        "observed": 8,
         "pending_or_incomplete": 2,
         "duplicates_excluded": 0,
-        "mean_net_proxy": 0.011093328523138666,
-        "mean_excess": 0.01181013219229153,
-        "positive_basket_fraction": 0.5714285714285714,
+        "mean_net_proxy": 0.008969825378079586,
+        "mean_excess": 0.009838792828098259,
+        "positive_basket_fraction": 0.5,
         "direction_basis": "OPEN_TO_CLOSE",
-        "down_market_observations": 3,
-        "positive_in_down_market_fraction": 0.6666666666666666
+        "down_market_observations": 4,
+        "positive_in_down_market_fraction": 0.5
       },
       "2": {
-        "observed": 6,
-        "pending_or_incomplete": 3,
+        "observed": 8,
+        "pending_or_incomplete": 2,
         "duplicates_excluded": 0,
-        "mean_net_proxy": 0.0014903204463462838,
-        "mean_excess": -0.002441879316062249,
-        "positive_basket_fraction": 0.5,
+        "mean_net_proxy": 0.007159930346827247,
+        "mean_excess": -0.0010816032365784743,
+        "positive_basket_fraction": 0.625,
         "direction_basis": null,
         "down_market_observations": null,
         "positive_in_down_market_fraction": null
       },
       "3": {
-        "observed": 5,
-        "pending_or_incomplete": 4,
+        "observed": 7,
+        "pending_or_incomplete": 3,
         "duplicates_excluded": 0,
-        "mean_net_proxy": 0.0021317249607745886,
-        "mean_excess": -0.0037749621771245813,
-        "positive_basket_fraction": 0.4,
+        "mean_net_proxy": 0.009246050926015483,
+        "mean_excess": 0.003164486237906573,
+        "positive_basket_fraction": 0.5714285714285714,
         "direction_basis": null,
         "down_market_observations": null,
         "positive_in_down_market_fraction": null
       },
       "5": {
-        "observed": 3,
-        "pending_or_incomplete": 6,
+        "observed": 6,
+        "pending_or_incomplete": 4,
         "duplicates_excluded": 0,
-        "mean_net_proxy": 0.031775468858996174,
-        "mean_excess": 0.020474129266473396,
-        "positive_basket_fraction": 0.6666666666666666,
+        "mean_net_proxy": 0.020751173369332153,
+        "mean_excess": 0.007847571425669964,
+        "positive_basket_fraction": 0.8333333333333334,
         "direction_basis": null,
         "down_market_observations": null,
         "positive_in_down_market_fraction": null
       },
       "10": {
-        "observed": 0,
+        "observed": 1,
         "pending_or_incomplete": 9,
         "duplicates_excluded": 0,
-        "mean_net_proxy": null,
-        "mean_excess": null,
-        "positive_basket_fraction": null,
+        "mean_net_proxy": -0.06506911547351864,
+        "mean_excess": -0.11611231995383216,
+        "positive_basket_fraction": 0.0,
         "direction_basis": null,
         "down_market_observations": null,
         "positive_in_down_market_fraction": null
       },
       "15": {
         "observed": 0,
-        "pending_or_incomplete": 9,
+        "pending_or_incomplete": 10,
         "duplicates_excluded": 0,
         "mean_net_proxy": null,
         "mean_excess": null,
@@ -10597,7 +11517,7 @@
       },
       "20": {
         "observed": 0,
-        "pending_or_incomplete": 9,
+        "pending_or_incomplete": 10,
         "duplicates_excluded": 0,
         "mean_net_proxy": null,
         "mean_excess": null,
@@ -10656,6 +11576,13 @@
         "BIST 100": 99.45760399755281,
         "net_proxy": 0.04883778321242279,
         "benchmark": 0.0070785414758012255
+      },
+      {
+        "day": "2026-12-28",
+        "XTONY": 107.19013617452673,
+        "BIST 100": 99.26524166160124,
+        "net_proxy": -0.005894696637333978,
+        "benchmark": -0.0019341139160793386
       }
     ],
     "method": "Equal-weight basket from next session open to close, 20 bps round-trip; compounded only on observed common sessions, missing days excluded. Multi-day cohorts overlap, not independent or compounded into index. No executable fills, no validated strategy. 60 observed sessions required before preliminary evaluation."
