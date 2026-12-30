@@ -9,6 +9,7 @@ from decimal import Decimal
 from pathlib import Path
 
 import bist_daily
+import daily_score as scoring
 from feedback_store import digest, freeze, instant, measure, read, records, utc, window
 from market_rules import FEE, TZ, completed_session, prior_session
 
@@ -121,10 +122,13 @@ def evaluate(s, bars, market, *, previous=0, source_rsi=None):
     return row
 
 
+def priority(x):
+    return (x["hot"], not x["cross"], -x["volume_ratio"], -x["week"], x["symbol"])
+
+
 def rank(rows):
     passed = sorted((x for x in rows if not x["failed"]),
-                    key=lambda x: (x["hot"], not x["cross"], -x["volume_ratio"],
-                                   -x["week"], x["symbol"]))
+                    key=priority)
     for i, x in enumerate(passed, 1):
         x["rank"] = i
     return [x["symbol"] for x in passed[:RULES["limit"]]]
@@ -168,7 +172,7 @@ def streaks(root, day):
         if not path.exists():
             break
         doc = read(path)
-        if doc["evidence"] != "FORWARD_SCREEN" or doc["day"] != d or doc["model"] != VERSION:
+        if doc["evidence"] != "FORWARD_SCREEN" or doc["day"] != d or doc["model"] not in (VERSION,scoring.MODEL):
             raise ValueError("technical date or version mismatch")
         for s in doc["picks"]:
             if counts[s] == i:
@@ -176,7 +180,7 @@ def streaks(root, day):
     return counts
 
 
-def screen(root, pred, panel, *, forward=False, stamp=None):
+def screen(root, pred, panel, *, forward=False, stamp=None, measures=None):
     day, market = pred["day"], pred["market"]
     ds = dates(day)
     missing = [d for d in ds if d not in panel]
@@ -186,9 +190,13 @@ def screen(root, pred, panel, *, forward=False, stamp=None):
             or completed_session(clock) < day or instant(pred["recorded"]) > clock
             or any(k not in ds or v["day"] != k or instant(v["seen"]) > clock for k, v in panel.items())):
         raise ValueError("unpaired technical inputs")
-    if forward and (pred["evidence"] != "TRUE_FORWARD" or
+    if forward and (day < scoring.START or pred["evidence"] != "TRUE_FORWARD" or
                     clock.astimezone(TZ).date().isoformat() != day or missing):
         raise ValueError("late or incomplete technical screen")
+    if forward:
+        from daily_measures import validate
+        validate(measures, day, pred["target"], clock)
+        blocked = set(measures["blocked"])
     prior = streaks(root, day)
     rows = []
     for base in pred["rows"]:
@@ -201,20 +209,27 @@ def screen(root, pred, panel, *, forward=False, stamp=None):
             rsi = None
         x = evaluate(s, bars, market, previous=prior[s], source_rsi=rsi)
         x.update(id=base["id"], base_issue=problem, base_selected=base["selected"])
+        if forward:
+            scoring.gate(x,bars,blocked)
         rows.append(x)
-    picks = rank(rows)
+    picks = scoring.order(rows,priority,RULES["limit"]) if forward else rank(rows)
     coverage = sum("sma8" in x for x in rows)
     if forward and coverage < .80 * len(rows):
         raise ValueError("insufficient verified technical series")
-    return dict(model=VERSION, rules=RULES, day=day, target=pred["target"], recorded=seen,
+    output = dict(model=scoring.MODEL if forward else VERSION, rules=RULES,
+                day=day, target=pred["target"], recorded=seen,
                 evidence="FORWARD_SCREEN" if forward else "PREVIEW", source=digest(pred),
                 sources={d: digest(b) for d,b in panel.items()}, missing=missing,
                 market=market, threshold=market+RULES["market_offset"], universe=len(rows),
                 fresh=sum("daily" in x for x in rows), complete=coverage, eligible=sum("rank" in x for x in rows),
                 exclusions=dict(Counter(k for x in rows for k in x["failed"])), picks=picks, rows=rows)
+    if forward:
+        output.update(scoring=scoring.POLICY,measures=measures)
+        scoring.verify(output,priority)
+    return output
 
 
-def prepare(root, day, *, forward=False, fetch=bist_daily.download, save=True):
+def prepare(root, day, *, forward=False, fetch=None, save=True, history=None):
     root = Path(root)
     prefix = "picks" if forward else "preview"
     path = root / "technical_v1" / f"{prefix}-{day}.json.gz"
@@ -223,13 +238,44 @@ def prepare(root, day, *, forward=False, fetch=bist_daily.download, save=True):
         raise ValueError("decision day mismatch")
     if path.exists():
         doc = read(path)
-        if doc["day"] != day or doc["source"] != digest(pred) or doc["model"] != VERSION:
+        if doc["day"] != day or doc["source"] != digest(pred) or doc["model"] not in (VERSION,scoring.MODEL):
             raise ValueError("technical linkage")
+        if doc["model"] == scoring.MODEL:
+            scoring.verify(doc,priority)
         return doc
-    panel = load_panel(root, day, fetch, save=save)
-    doc = screen(root, pred, panel, forward=forward)
-    if save and not doc["missing"] and doc["complete"] >= doc["universe"]*.8:
-        freeze(path, doc)
+    if not forward:
+        if save:
+            raise ValueError("no new historical preview")
+        return screen(root,pred,load_panel(root,day,fetch,save=False))
+    from daily_measures import collect
+    now = instant(utc())
+    if (day < scoring.START or completed_session(now)!=day
+            or now.astimezone(TZ).date().isoformat()!=day or pred["evidence"]!="TRUE_FORWARD"):
+        raise ValueError("no backfill")
+    panel = load_panel(root,day,fetch,save=False)
+    if len(panel)!=21:
+        raise ValueError("KAYIT YOK: incomplete price history")
+    measures = collect(day,pred["target"])
+    doc = screen(root,pred,panel,forward=True,measures=measures)
+    if history:
+        for row in doc["rows"]:
+            if not row["selected"]:
+                continue
+            try:
+                frame=history(row["symbol"]).tail(280)
+                if str(frame.index[-1])!=day or abs(float(frame.close.iloc[-1])-row["close"])>.005:
+                    continue
+                series=[dict(day=str(d),**{k:float(v[k]) for k in
+                         ("open","high","low","close","adj_close","volume")}) for d,v in frame.iterrows()]
+                if (frame.index.is_unique and frame.index.is_monotonic_increasing
+                        and all(math.isfinite(v) and v>=0 for b in series for k,v in b.items() if k!="day")):
+                    row["ohlcv"]=series
+            except (KeyError,ValueError,IndexError,TypeError,AttributeError):
+                continue
+    if save:
+        freeze(path,doc)
+        if read(path)!=doc:
+            raise ValueError("combined write check")
     return doc
 
 
@@ -267,17 +313,49 @@ def settle(root, through, stamp=None):
                           recorded=stamp, rows=result))
 
 
-def daily(root, day):
+def daily(root, day, history=None):
     # Prior result errors cannot delay or suppress an independent close and vice versa.
     try:
-        doc = prepare(root, day, forward=True)
+        doc = prepare(root, day, forward=True,history=history)
         print("Technical screen", day, doc["complete"], doc["picks"])
     finally:
         settle(root, day)
+    return doc
+
+
+def verify_archive(root):
+    from daily_measures import validate
+    folder = root / "technical_v1"
+    count = 0
+    for f in sorted(folder.glob("*.json.gz")):
+        doc=read(f)
+        if f.name != f"{f.name.split('-')[0]}-{doc['day']}.json.gz":
+            raise ValueError("technical archive date mismatch")
+        if f.name.startswith("picks-") and doc["model"]==scoring.MODEL:
+            day=doc["day"]
+            clock=instant(doc["recorded"])
+            validate(doc["measures"],day,doc["target"],clock)
+            pred=read(root/"feedback_v1"/f"prediction-{day}.json.gz")
+            panel=load_panel(root,day)
+            replay=screen(root,pred,panel,forward=True,stamp=doc["recorded"],measures=doc["measures"])
+            plain=dict(doc,rows=[{k:v for k,v in x.items() if k!="ohlcv"} for x in doc["rows"]])
+            if digest(replay)!=digest(plain):
+                raise ValueError("score replay mismatch")
+        if f.name.startswith("result-"):
+            pick=read(folder/f"picks-{doc['day']}.json.gz")
+            if (doc["screen"]!=digest(pick) or doc["target"]!=pick["target"] or
+                    doc["market"]!=digest(read(root/"feedback_v1"/f"market-{doc['target']}.json.gz"))):
+                raise ValueError("technical settlement linkage")
+        count+=1
+    return count
 
 
 if __name__ == "__main__":
     latest = json.loads((ROOT / "latest.json").read_text())
+    path = ROOT / "technical_v1" / f"preview-{latest['session']}.json.gz"
+    if not path.exists():
+        print("Historical preview generation disabled")
+        raise SystemExit(0)
     result = prepare(ROOT, latest["session"])
     print("Retrospective technical preview", result["day"], result["fresh"], result["complete"],
           result["eligible"], result["picks"], result["missing"])

@@ -14,7 +14,7 @@ from ui_kit_xtony import number, pct, short_date
 from ui_release import ready
 
 st.set_page_config(page_title="XTONY · Borsa İstanbul", layout="wide")
-UI_VERSION = "9.13.1"
+UI_VERSION = "9.14.0"
 if not ready(UI_VERSION):
     st.warning("Ekran güncellemesi sürüyor. Bileşenler eşleşince sayfayı yenileyin.")
     st.stop()
@@ -293,10 +293,10 @@ def show_rules(report):
 
 def render_radar_section(expected, health, history, archive):
     import pandas as pd
-    views = ["Kapanış Radarı", "Seans İçi Fırsat", "Öneri Arşivi", "Seçim günlüğü"]
-    labels = dict(zip(views, ["Kapanış listesi", "Seans içi · gecikmeli", "Geçmiş listeler", "İşlem günlüğü"]))
+    views = ["Kapanış Radarı", "Öneri Arşivi", "Seçim günlüğü"]
+    labels = dict(zip(views, ["Günlük tarama", "Geçmiş listeler", "İşlem günlüğü"]))
     active = st.selectbox("Görünüm", views, key="v982_radar", format_func=labels.get)
-    if active == views[3]:
+    if active == views[2]:
         from radar_review_view import render
         render(history, archive, read)
         return
@@ -313,17 +313,6 @@ def render_radar_section(expected, health, history, archive):
             return
         from technical_view import daily
         daily(ROOT,expected,detail=True,company=company_view)
-    elif active == views[1]:
-        from technical_view import overview, details
-        t = read("intraday.json").get("technical") or {}
-        if not current_intraday(t, now):
-            st.warning("Güncel teknik tarama yok veya seans kapalı. Eski liste gösterilmiyor.")
-            if t.get("bar_end"):
-                st.caption(f'Son veri {local_time(t["bar_end"])} TSİ · {t.get("fresh",0)}/{t.get("prefiltered",0)} fiyat')
-            return
-        st.caption(f'{local_time(t["bar_end"])} TSİ · Gecikmeli 15 dakikalık veri · Kapanış kararı değildir.')
-        overview(t)
-        details(t,company_view)
     else:
         st.subheader("BASE-3 · Kontrol arşivi")
         actual = dict(archive.get("actual", {}))
@@ -624,13 +613,6 @@ def main():
     health, latest = read("health.json"), read("latest.json")
     page = header(expected, health, latest)
     if page == "Genel Bakış":
-        if intraday_open(now):
-            radar = read("intraday.json").get("technical") or {}
-            if current_intraday(radar, now):
-                names = " · ".join(s.removesuffix(".IS") for s in radar["picks"]) or "Aday yok"
-                st.caption(f'Seans içi · {local_time(radar["bar_end"])} TSİ · Gecikmeli · {names} · Hisseler → Seans içi')
-            else:
-                st.caption("Yeni seans içi fiyatlar bekleniyor. Kapanış verileri aşağıda.")
         dashboard(expected, health, latest, read, root=ROOT, now=now)
         return
     elif page == "Hisse Radar":

@@ -721,6 +721,8 @@ if __name__ == "__main__":
         print("Snapshot SHA-256", evidence_archive(root, seal=True))
     elif "verify" in sys.argv:
         print("Snapshot SHA-256", evidence_archive(root))
+        from technical_radar import verify_archive
+        print("Daily SHA-256 verified",verify_archive(root))
         from horizon_shadow import verify as verify_horizons
         print("SHADOW archive verified", verify_horizons(root))
         frozen = read(root / "latest.json")["session"]

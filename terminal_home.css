@@ -264,3 +264,23 @@
  .stApp .qh-five table :is(th,td):last-child {display:none}
  .stApp .qh-five table :is(th,td):nth-child(4) {padding-right:8px}
 }
+
+/* Keep the single daily ranking within the viewport, without table scrolling. */
+.stApp .qh-daily .qh-head small {text-align:right}
+.stApp .qh-daily table {width:100%;table-layout:auto}
+.stApp .qh-daily table :is(th,td):nth-child(2) {text-align:right}
+.stApp .qh-pick .qh-score {font-size:20px;white-space:nowrap;color:#65e4bb}
+@media(max-width:760px){
+ .stApp .qh-daily .qh-extra {display:none}
+ .stApp .qh-daily table :is(th,td) {padding:8px 4px; font-size:12px}
+ .stApp .qh-daily table thead th {font-size:11px}
+ .stApp .qh-daily .qh-head {padding:10px 9px;font-size:16px}
+ .stApp .qh-daily .qh-head small {font-size:11px}
+ .stApp .qh-daily tbody th span {width:12px}
+}
+@media(max-width:420px){
+ .stApp .qh-daily table :is(th,td) {padding-inline:3px;font-size:11px}
+ .stApp .qh-daily table thead th {font-size:10px}
+ .stApp .qh-daily tbody th span {display:none}
+ .stApp .qh-daily tbody tr b {padding:2px 3px}
+}

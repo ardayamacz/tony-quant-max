@@ -21,7 +21,7 @@ def parse(raw, day, target):
     records = []
     for tr in re.findall(r'<tr\b[^>]*>(.*?)</tr>',table,re.I|re.S):
         text = " ".join(html.unescape(re.sub(r"<[^>]+>", " ",tr)).split())
-        dates = re.findall(r"\b\d{2}\.\d{2}\.\d{4}\b",text)
+        dates = re.findall(r"\b\d{1,2}\.\d{1,2}\.\d{4}\b",text)
         if not dates:
             if "EVET" in text or "Dönem " in text:
                 raise ValueError("missing restriction dates")

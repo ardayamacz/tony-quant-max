@@ -60,6 +60,7 @@ def parse(raw, day):
                 "CLOSING SESSION PRICE",
             ]
             idx = [header.index(k) for k in fields]
+            method = header.index("TRADING METHOD") if "TRADING METHOD" in header else None
             for row in rows:
                 if not row:
                     continue
@@ -85,6 +86,7 @@ def parse(raw, day):
                     gross=gross == "1",
                     suspended=suspended == "1",
                     action=action,
+                    method=row[method].strip() if method is not None else None,
                 )
     return dict(day=day, url=url, digest=sha256(raw).hexdigest(), bars=bars)
 

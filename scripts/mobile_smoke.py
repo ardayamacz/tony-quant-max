@@ -14,6 +14,7 @@ with sync_playwright() as p:
             viewport=dict(width=w, height=h), is_mobile=w < 450, device_scale_factor=1
         )
         pg = ctx.new_page()
+        pg.set_default_timeout(9000)
         pg.route(
             "**/*",
             lambda route: (
@@ -24,10 +25,10 @@ with sync_playwright() as p:
         )
         pg.goto("http://127.0.0.1:8517")
         pg.locator(".qh-hero").wait_for(timeout=25000)
-        pg.locator(".qh-table").wait_for()
+        pg.locator(".qh-daily table").wait_for()
 
         def verify(name):
-            stats = pg.evaluate("""()=>{let a=document.querySelector('[data-testid=stMain]'),tbl=document.querySelector('.qh-table');
+            stats = pg.evaluate("""()=>{let a=document.querySelector('[data-testid=stMain]'),tbl=document.querySelector('.qh-daily table');
           return {version:document.querySelector('.qh-version')?.innerText, page:document.documentElement.scrollWidth,main:a.scrollWidth,table:tbl?[tbl.scrollWidth,tbl.clientWidth]:null,errors:document.querySelectorAll('[data-testid=stException]').length}}""")
             results.append([name, w, stats])
             print(results[-1], flush=True)
@@ -43,7 +44,9 @@ with sync_playwright() as p:
         pg.get_by_text("Hisseleri incele", exact=True).wait_for()
         verify("home")
         assert pg.locator(".st-key-xt_radar_open").count() == 1
-        if pg.locator(".qh-table tbody tr").count() <= 6:
+        assert pg.locator(".qh-daily table").count() == 1
+        scored = "Puan / 100" in pg.locator(".qh-daily thead").inner_text()
+        if pg.locator(".qh-daily table tbody tr").count() <= 5:
             btn = pg.locator(".st-key-xt_radar_open button").bounding_box()
             assert btn["y"] + btn["height"] <= h, btn
         picker = pg.locator(".st-key-qh_period")
@@ -56,18 +59,19 @@ with sync_playwright() as p:
             assert ("EMA 5/20" if name == "weekly" else "EMA 20/50") in header.inner_text()
             verify(name)
         picker.get_by_text("Günlük", exact=True).click()
-        pg.locator(".qh-title").wait_for(timeout=10000)
+        pg.locator(".qh-daily").wait_for(timeout=10000)
         pg.get_by_text("Hisseleri incele", exact=True).click()
         score = pg.locator(".qh-pick .qh-score")
-        score.wait_for()
-        assert score.evaluate("e => parseFloat(getComputedStyle(e).fontSize)") >= 18
+        if scored:
+            score.wait_for()
+            assert score.evaluate("e => parseFloat(getComputedStyle(e).fontSize)") >= 18
         pg.get_by_text("Detaylar ve CSV", exact=True).wait_for()
         pg.locator(".st-key-qh_topic [role=combobox]").first.wait_for()
         pg.wait_for_timeout(650)
         verify("radar")
         details = pg.get_by_text("Detaylar ve CSV", exact=True)
         details.click()
-        pg.get_by_text("CSV indir", exact=True).wait_for()
+        pg.get_by_text("Tüm taramayı indir", exact=True).wait_for()
         details.click()
         pg.locator(".st-key-qh_topic [role=combobox]").first.click(timeout=6000)
         pg.get_by_text("Grafik ve göstergeler", exact=True).last.click(timeout=10000)
@@ -75,25 +79,23 @@ with sync_playwright() as p:
         pg.locator(".js-plotly-plot").first.scroll_into_view_if_needed()
         pg.wait_for_timeout(650)
         verify("chart")
-        for menu, title in [
-            ("Araştırma", "Seçimler işe yarıyor mu?"),
-            ("Portföy", "Ana sanal hesap"),
+        for menu, selector, name in [
+            ("Sonuçlar", ".st-key-qh_folio", "account"),
+            ("Diğer", ".st-key-qh_research", "research"),
         ]:
             nav.get_by_text(menu, exact=True).click()
-            pg.get_by_text(title, exact=True).first.wait_for()
+            pg.locator(selector).wait_for()
             pg.wait_for_timeout(450)
-            if menu == "Portföy":
-                verify("account")
             table = pg.locator('[data-testid="stDataFrame"]:visible').first
-            table.hover()
-            pg.wait_for_timeout(350)
-            verify("research" if menu == "Araştırma" else "portfolio")
-            toolbar = pg.locator('[data-testid="stElementToolbar"]:visible')
-            assert toolbar.count() == 0, toolbar.first.evaluate(
-                "e => e.parentElement.parentElement.outerHTML.slice(0, 420)"
-            )
-        nav.get_by_text("Sistem", exact=True).click()
-        pg.get_by_text("Veri kapsamı", exact=True).wait_for()
+            if table.count():
+                table.hover()
+                pg.wait_for_timeout(350)
+                toolbar = pg.locator('[data-testid="stElementToolbar"]:visible')
+                assert toolbar.count() == 0
+            verify(name)
+        pg.locator(".st-key-xt_more [role=combobox]").first.click()
+        pg.get_by_text("Veri durumu ve hatalar", exact=True).last.click()
+        pg.get_by_text("Veri kontrolleri", exact=True).first.wait_for()
         pg.wait_for_timeout(400)
         verify("system")
         ctx.close()
