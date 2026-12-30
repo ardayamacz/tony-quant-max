@@ -290,61 +290,48 @@ def fetch_intraday(base, now, download):
     return frames,errors,retried
 
 
+def price_update(root, now, download):
+    """Only refresh prices of the single, already sealed daily selection."""
+    from daily_score import MODEL, priority, verify
+    from feedback_store import read, digest
+    day=prior_session(now.date())
+    out=dict(session=now.date().isoformat(),prior_session=day,model=MODEL,
+             generated_utc=now.astimezone(ZoneInfo("UTC")).isoformat(),
+             status="PENDING",quotes={},candidates=[])
+    path=root/"technical_v1"/f"picks-{day}.json.gz"
+    if not intraday_open(now) or not path.exists():
+        return out
+    doc=read(path)
+    verify(doc,priority)
+    if doc["day"]!=day or doc["target"]!=out["session"]:
+        raise ValueError("unmatched price update")
+    if not doc["picks"]:
+        return out
+    request=dict(benchmark="XU100.IS",rows=[dict(symbol=s) for s in doc["picks"]])
+    frames,errors,_=fetch_intraday(request,now,download)
+    benchmark=completed(frames.get(request["benchmark"]),now)
+    if benchmark.empty:
+        return out
+    stamp=benchmark.index[-1]
+    end=stamp+timedelta(minutes=15)
+    if now-end>timedelta(minutes=45):
+        return out
+    for symbol in doc["picks"]:
+        quotes=completed(frames.get(symbol),now)
+        if stamp in quotes.index:
+            out["quotes"][symbol]=float(quotes.loc[stamp])
+    if out["quotes"]:
+        out.update(status="PRICE_UPDATE",source=digest(doc),bar_end=end.isoformat(),errors=errors)
+    return out
+
+
 def main():
     import yfinance as yf
-    p=ROOT/"output"/"xtony"/"intraday_baseline.json"
-    base=json.loads(p.read_text()) if p.exists() else {}
-    now=datetime.now(TZ);frames={};errors=[];retried=[]
-    expected=prior_session(now.date())
-    base=intraday_reference(ROOT,base,now,yf.download)
-    if base.get("recovery")=="INTRADAY_ONLY":
-        print("Prior close for intraday only", expected, base["matched"], "/", base["requested"])
-    technical=None
-    legacy=base.get("status")=="READY" and base.get("session")==expected
-    if intraday_open(now):
-        try:
-            import technical_live
-            technical=technical_live.inputs(p.parent,now)
-        except Exception as e:
-            print("::warning::Technical input unavailable",type(e).__name__,str(e)[:100])
-        if technical or legacy:
-            names=[x["symbol"] for x in base["rows"]] if legacy else []
-            if technical:
-                names.extend(technical["history"])
-            request=dict(benchmark=technical["benchmark"] if technical else base["benchmark"],
-                         rows=[dict(symbol=s) for s in dict.fromkeys(names)])
-            frames,errors,retried=fetch_intraday(request,now,yf.download)
-    asof=datetime.now(TZ)
-    r=scan_snapshot(base,frames,asof)
-    if technical:
-        try:
-            retry=None if any("429" in e or "rate limit" in e.lower() for e in errors) else yf.download
-            t=technical_live.live_scan(technical,frames,asof,download=retry)
-            r["technical"]=t
-            print("Technical intraday", t.get("bar_end"), t.get("fresh"), "/", t.get("prefiltered"), t.get("picks"), t.get("repaired_5m"), t.get("missing"))
-        except Exception as e:
-            print("::warning::Technical intraday unavailable",type(e).__name__,str(e)[:100])
-    r.update(errors=errors,retried=retried)
-    if base.get("recovery")=="INTRADAY_ONLY":
-        from feedback_store import digest
-        symbols=json.loads((ROOT / "universe_all.json").read_text())["symbols"]
-        r.update(recovered_reference=base, reference_hash=digest([symbols,base]))
-    p.parent.mkdir(parents=True,exist_ok=True)
-    events_path=p.parent/"intraday_events.json"
-    events=json.loads(events_path.read_text()) if events_path.exists() else {"events":[]}
-    # Record first observed entry for each session and candidate, not a historical backfill.
-    seen={(e["session"],e["symbol"]) for e in events["events"]}
-    for item in r["candidates"]:
-        key=(r["session"],item["symbol"])
-        item["new_today"]=key not in seen
-        if key not in seen:
-            event={"session":r["session"],"symbol":item["symbol"],"first_seen_utc":r["generated_utc"],"bar_end":r["bar_end"],"score":item["score"],"regime":r["regime"],"daily_return":item["daily_return"],"daily_excess":item["daily_excess"]}
-            if "reference_hash" in r:
-                event.update(reference_hash=r["reference_hash"], reference_session=base["session"])
-            events["events"].append(event)
-            seen.add(key)
-    # Preserve the first confirmed event across reruns and calendar years.
-    events_path.write_text(json.dumps(events,ensure_ascii=False,indent=2,allow_nan=False))
-    (p.parent/"intraday.json").write_text(json.dumps(r,ensure_ascii=False,indent=2,allow_nan=False))
-    print(r["status"],r["fresh_equities"],len(r["candidates"]))
-if __name__=="__main__":main()
+    root=ROOT/"output"/"xtony"
+    update=price_update(root,datetime.now(TZ),yf.download)
+    (root/"intraday.json").write_text(json.dumps(update,ensure_ascii=False,indent=2,allow_nan=False))
+    print(update["status"],len(update["quotes"]))
+
+
+if __name__=="__main__":
+    main()

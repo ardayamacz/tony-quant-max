@@ -619,6 +619,18 @@ def audit(root, day, strict=True):
 def validate_intraday(root, now):
     x = read(root / "intraday.json")
     require(x["session"] == now.date().isoformat(), "Old intraday report")
+    if x["status"] in ("PRICE_UPDATE","PENDING"):
+        import daily_score
+        from feedback_store import read as sealed
+        from market_rules import prior_session
+        require(not x.get("candidates") and not x.get("technical"),"Unexpected daily list")
+        if x["status"] == "PENDING":
+            require(not x["quotes"],"Unconfirmed quotes")
+            return x
+        doc=sealed(root/"technical_v1"/f"picks-{prior_session(now.date())}.json.gz")
+        daily_score.verify(doc,daily_score.priority)
+        daily_score.checked_prices(x,doc,now)
+        return x
     technical = x.get("technical") or {}
     if technical.get("status") in ("CANDIDATES","NO_QUALIFYING_CANDIDATES"):
         from technical_radar import RULES, VERSION
@@ -718,6 +730,8 @@ if __name__ == "__main__":
     elif "weekly" in sys.argv:
         print("Weekly checked", check_weekly(root, day))
     elif "seal" in sys.argv:
+        from technical_radar import verify_archive
+        verify_archive(root, only_day=day)
         print("Snapshot SHA-256", evidence_archive(root, seal=True))
     elif "verify" in sys.argv:
         print("Snapshot SHA-256", evidence_archive(root))

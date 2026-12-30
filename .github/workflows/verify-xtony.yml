@@ -20,6 +20,20 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install -q -r requirements.txt playwright
+      - uses: actions/checkout@v6
+        if: always()
+        with:
+          ref: 70a4f296550fe75f431d6f7c6cc5e2ea4fd7b24b
+          path: prior
+          persist-credentials: false
+      - name: Compare before and after in the same environment
+        if: always()
+        run: |
+          echo BEFORE
+          (cd prior && PYTHONPATH=. python scripts/benchmark_app.py)
+          echo AFTER
+          python scripts/benchmark_app.py
+          mv prior "$RUNNER_TEMP/before"
       - run: python -m compileall -q . && python -m unittest discover -s tests -v && python ops_xtony.py verify
       - name: Coverage of public market controls
         if: always()
@@ -59,16 +73,3 @@ jobs:
           trap 'kill $pid || true; tail -50 /tmp/app.log' EXIT
           for i in {1..20}; do curl -sf http://127.0.0.1:8517/_stcore/health && break; sleep 1; done
           CHROMIUM=$(which google-chrome) python scripts/mobile_smoke.py "$RUNNER_TEMP/mobile.json"
-      - uses: actions/checkout@v6
-        if: always()
-        with:
-          ref: 70a4f296550fe75f431d6f7c6cc5e2ea4fd7b24b
-          path: prior
-          persist-credentials: false
-      - name: Compare before and after in the same environment
-        if: always()
-        run: |
-          echo BEFORE
-          (cd prior && PYTHONPATH=. python scripts/benchmark_app.py)
-          echo AFTER
-          python scripts/benchmark_app.py

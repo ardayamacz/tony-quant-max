@@ -1,4 +1,4 @@
-"""Independent technical screen. Never rewrite BASE decisions or use later prices."""
+"""Single daily close ranking. Never rewrite BASE decisions or use later prices."""
 import json
 import math
 import statistics as stats
@@ -10,6 +10,7 @@ from pathlib import Path
 
 import bist_daily
 import daily_score as scoring
+from daily_score import priority
 from feedback_store import digest, freeze, instant, measure, read, records, utc, window
 from market_rules import FEE, TZ, completed_session, prior_session
 
@@ -122,10 +123,6 @@ def evaluate(s, bars, market, *, previous=0, source_rsi=None):
     return row
 
 
-def priority(x):
-    return (x["hot"], not x["cross"], -x["volume_ratio"], -x["week"], x["symbol"])
-
-
 def rank(rows):
     passed = sorted((x for x in rows if not x["failed"]),
                     key=priority)
@@ -214,7 +211,8 @@ def screen(root, pred, panel, *, forward=False, stamp=None, measures=None):
         rows.append(x)
     picks = scoring.order(rows,priority,RULES["limit"]) if forward else rank(rows)
     coverage = sum("sma8" in x for x in rows)
-    if forward and coverage < .80 * len(rows):
+    if forward and (not rows or coverage < .80 * len(rows) or
+                    sum("METHOD_MISSING" in x["failed"] for x in rows) > .20 * len(rows)):
         raise ValueError("insufficient verified technical series")
     output = dict(model=scoring.MODEL if forward else VERSION, rules=RULES,
                 day=day, target=pred["target"], recorded=seen,
@@ -252,7 +250,7 @@ def prepare(root, day, *, forward=False, fetch=None, save=True, history=None):
     if (day < scoring.START or completed_session(now)!=day
             or now.astimezone(TZ).date().isoformat()!=day or pred["evidence"]!="TRUE_FORWARD"):
         raise ValueError("no backfill")
-    panel = load_panel(root,day,fetch,save=False)
+    panel = load_panel(root,day,None if save else fetch,save=False)
     if len(panel)!=21:
         raise ValueError("KAYIT YOK: incomplete price history")
     measures = collect(day,pred["target"])
@@ -323,11 +321,13 @@ def daily(root, day, history=None):
     return doc
 
 
-def verify_archive(root):
+def verify_archive(root, *, only_day=None):
     from daily_measures import validate
     folder = root / "technical_v1"
     count = 0
     for f in sorted(folder.glob("*.json.gz")):
+        if only_day and not f.name.endswith(f"-{only_day}.json.gz"):
+            continue
         doc=read(f)
         if f.name != f"{f.name.split('-')[0]}-{doc['day']}.json.gz":
             raise ValueError("technical archive date mismatch")

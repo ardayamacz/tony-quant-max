@@ -125,3 +125,64 @@ class ScoreTests(unittest.TestCase):
         self.assertEqual(len([x for x in rows if x["decision_codes"]==["RANK_LIMIT"]]),19)
         self.assertEqual(fixture_path.read_bytes(),before)
         print("TEST same eligible",len(rows),old["picks"],picks)
+
+    def test_intraday_never_selects_or_changes_a_score(self):
+        from datetime import datetime
+        from market_rules import TZ
+        from intraday_xtony import price_update
+        import pandas as pd
+        now=datetime(2026,12,31,11,36,tzinfo=TZ)
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            with patch("intraday_xtony.fetch_intraday") as fetch:
+                self.assertEqual(price_update(root,now,None)["status"],"PENDING")
+                fetch.assert_not_called()
+                bars=sample()
+                r=scan.evaluate("TEST.IS",bars,.02)
+                scoring.gate(r,bars,set())
+                doc=dict(day="2026-12-30",target="2026-12-31",model=scoring.MODEL,
+                         evidence="FORWARD_SCREEN",universe=1,eligible=1,measures=dict(blocked=[]),
+                         scoring=scoring.POLICY,rows=[r],picks=scoring.order([r],scan.priority))
+                path=root/"technical_v1"/"picks-2026-12-30.json.gz"
+                scan.freeze(path,doc)
+                data=pd.DataFrame(dict(Close=[102.,111.]),index=pd.date_range(
+                    "2026-12-31 11:15",tz=TZ,freq="15min",periods=2))
+                fetch.return_value=({"XU100.IS":data,"TEST.IS":data,"OTHER.IS":data},[],[])
+                result=price_update(root,now,None)
+                self.assertEqual(fetch.call_args.args[0]["rows"],[{"symbol":"TEST.IS"}])
+                self.assertNotIn("picks",result)
+                self.assertEqual(scoring.checked_prices(result,doc,now),{"TEST.IS":102.})
+                self.assertEqual(scan.read(path),doc)
+                bad=dict(result,quotes={"OTHER.IS":123.})
+                with self.assertRaises(ValueError):
+                    scoring.checked_prices(bad,doc,now)
+                with self.assertRaises(ValueError):
+                    scoring.checked_prices(result,doc,now.replace(hour=13))
+
+    def test_signed_replay_rejects_tampering_even_with_a_new_hash(self):
+        d="2026-12-30"
+        stamp=d+"T18:13:00+00:00"
+        p,m=fixture()
+        p.update(day=d,target="2026-12-31",recorded=stamp)
+        panel={dt:dict(book,day=dt) for dt,book in zip(scan.dates(d),m.values())}
+        active=["AAA.IS","BBB.IS","CCC.IS","DDD.IS","EEE.IS"]
+        evidence=dict(day=d,target=p["target"],blocked=active,sources=[
+            dict(url=measures.SOURCES[0],seen=stamp,sha256="b"*64,active=active)])
+        with tempfile.TemporaryDirectory() as tmp,patch("technical_radar.load_panel",return_value=panel):
+            root=Path(tmp)
+            scan.freeze(root/"feedback_v1"/f"prediction-{d}.json.gz",p)
+            doc=scan.screen(root,p,panel,forward=True,stamp=stamp,measures=evidence)
+            path=root/"technical_v1"/f"picks-{d}.json.gz"
+            scan.freeze(path,doc)
+            self.assertEqual(scan.verify_archive(root),1)
+            panel[d]["bars"]["T.IS"]["gross"]=True
+            with self.assertRaisesRegex(ValueError,"replay"):
+                scan.verify_archive(root)
+
+    def test_high_above_eight_cannot_hide_behind_a_lower_close(self):
+        for high,expected in [(108.,[]),(108.1,["INTRADAY_ABOVE8"])]:
+            b=sample()
+            b[-1].update(h=high)
+            row=scan.evaluate("ABC.IS",b,.02)
+            scoring.gate(row,b,set())
+            self.assertEqual(row["failed"],expected)

@@ -387,6 +387,12 @@ def archived_home(root, read, expected):
 
 def pending_close(expected, root, read, *, cards=False):
     from decision_watch_view import verified, account_card
+    from daily_score import START
+    if expected >= START:
+        st.warning(f"KAYIT YOK · {short_date(expected)} kapanışı henüz doğrulanmadı.")
+        if cards:
+            st.html('<div class="qh">' + account_card(verified(read, expected)) + '</div>')
+        return
     past = archived_home(root, read, expected)
     if not past:
         st.warning(f"{short_date(expected)} kapanışı henüz doğrulanmadı. Sonuçlar bölümünde kayıt durumunu inceleyebilirsin.")

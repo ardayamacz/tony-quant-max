@@ -7,6 +7,10 @@ POLICY = dict(base=70, cmf=12, aroon=10, pivot=8, cmf_window=10, cmf_limit=.15,
               aroon_window=14, aroon_limit=50, precision=2)
 
 
+def priority(x):
+    return (x["hot"], not x["cross"], -x["volume_ratio"], -x["week"], x["symbol"])
+
+
 def factors(bars):
     """Current and past bars only. Aroon ties use the most recent high/low."""
     import numpy as np
@@ -33,6 +37,8 @@ def gate(row, bars, blocked):
     """Collect all vetoes. Unknown trading restrictions must never imply permission."""
     b = bars[-1] or {}
     reasons = row["failed"]
+    if "daily" in row and b["h"] > b["prev"] * 1.08 + 1e-8 and "above8" not in reasons:
+        reasons.append("INTRADAY_ABOVE8")
     if b.get("gross"):
         reasons.append("GROSS_SETTLEMENT")
     if b.get("method") == "TF" or (b.get("h") and b["h"] == b.get("l")):
@@ -46,7 +52,7 @@ def gate(row, bars, blocked):
     values = factors(bars) if "sma8" in row else None
     if values is None and "sma8" in row:
         reasons.append("FACTOR_MISSING")
-    row.update(factors=values,base_score=None,yeni_faktor_score=None,birlesik_score=None,
+    row.update(method=b.get("method"),factors=values,base_score=None,yeni_faktor_score=None,birlesik_score=None,
                points=None,selected=False,decision_codes=[k.upper() for k in reasons])
 
 
@@ -77,7 +83,7 @@ def order(rows, base_key, limit=5):
 
 def verify(doc, base_key):
     """Cheap read-side verification of the score math, veto codes and ordering."""
-    if doc["model"]!=MODEL or doc["scoring"]!=POLICY or doc["evidence"]!="FORWARD_SCREEN":
+    if doc["day"]<START or doc["model"]!=MODEL or doc["scoring"]!=POLICY or doc["evidence"]!="FORWARD_SCREEN":
         raise ValueError("score version")
     rows = doc["rows"]
     if len(rows)!=doc["universe"] or len({x["symbol"] for x in rows})!=len(rows):
@@ -91,6 +97,27 @@ def verify(doc, base_key):
             if (row["selected"] or row.get("rank") or row["decision_codes"]!=[s.upper() for s in row["failed"]]
                     or any(row[k] is not None for k in ("base_score","yeni_faktor_score","birlesik_score","points"))):
                 raise ValueError("excluded security scored")
-        elif (row!=test or row["gross"] or not math.isfinite(row["birlesik_score"])
+        elif (row!=test or row["gross"] or row["method"] not in ("SI","PY")
+              or row["symbol"] in doc["measures"]["blocked"] or not math.isfinite(row["birlesik_score"])
               or not 0<=row["birlesik_score"]<=100):
             raise ValueError("score mismatch")
+
+
+def checked_prices(snapshot, doc, now):
+    """A delayed price may annotate a sealed pick. It cannot create or reorder one."""
+    from datetime import datetime
+    from feedback_store import digest
+    from market_rules import intraday_open, prior_session, TZ
+    end = datetime.fromisoformat(snapshot["bar_end"])
+    quotes = snapshot["quotes"]
+    if (snapshot["status"] != "PRICE_UPDATE" or snapshot["model"] != MODEL
+            or not intraday_open(now) or doc["model"] != MODEL
+            or snapshot["session"] != doc["target"] or doc["target"] != now.date().isoformat()
+            or snapshot["prior_session"] != doc["day"] or doc["day"] != prior_session(now.date())
+            or snapshot["source"] != digest(doc) or snapshot.get("candidates")
+            or any(k in snapshot for k in ("picks","rows","technical"))
+            or end.astimezone(TZ).date() != now.date() or not 0 <= (now-end).total_seconds() <= 2700
+            or not quotes or not set(quotes).issubset(doc["picks"])
+            or not all(math.isfinite(v) and v > 0 for v in quotes.values())):
+        raise ValueError("unmatched intraday quote")
+    return quotes

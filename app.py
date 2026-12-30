@@ -312,7 +312,8 @@ def render_radar_section(expected, health, history, archive):
             pending_close(expected, ROOT, read)
             return
         from technical_view import daily
-        daily(ROOT,expected,detail=True,company=company_view)
+        daily(ROOT,expected,detail=True,company=company_view,
+              update=read("intraday.json") if intraday_open(now) else None,now=now)
     else:
         st.subheader("BASE-3 · Kontrol arşivi")
         actual = dict(archive.get("actual", {}))

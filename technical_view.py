@@ -5,7 +5,8 @@ from html import escape
 import streamlit as st
 
 from feedback_store import digest, read, window
-from technical_radar import VERSION, RULES, priority
+from technical_radar import VERSION, RULES
+from daily_score import priority
 import daily_score as scoring
 from ui_kit_xtony import pct, number, short_date, tone
 
@@ -14,6 +15,7 @@ REASON = {
     "VBTS":"VBTS veya işlem tedbiri", "GROSS_SETTLEMENT":"brüt takas",
     "SINGLE_PRICE":"tek fiyat veya kilitli işlem", "METHOD_MISSING":"işlem yöntemi teyitsiz",
     "VBTS_PENDING":"tedbir listesi bekleniyor", "FACTOR_MISSING":"puan girdisi eksik",
+    "INTRADAY_ABOVE8":"gün içinde %8 artış sınırını aştı",
     "above8":"günlük artış %8’i aştı", "below5":"günlük kayıp %5’i aştı",
     "ceiling":"tavana dokundu", "market":"BIST 100 − 1 puan eşiğinin altında",
     "hot_week":"5 seansta en az %30 artış", "momentum":"5 seanslık getiri pozitif değil",
@@ -120,7 +122,7 @@ def explain(x):
         st.warning("Bültende brüt takas var. Aynı gün alım ve satım varsayımıyla sonuç hesaplanamaz.")
 
 
-def details(doc, company=None):
+def details(doc, company=None, update=None, now=None):
     import pandas as pd
     rows = ordered(doc)
     if rows:
@@ -136,6 +138,13 @@ def details(doc, company=None):
         topic=b.selectbox("İnceleme",topics,key="qh_topic")
         if topic==topics[0]:
             explain(choices[chosen])
+            if update and update.get("status")=="PRICE_UPDATE" and now:
+                try:
+                    price=scoring.checked_prices(update,doc,now).get(chosen)
+                    if price:
+                        st.caption(f'Gecikmeli fiyat · {update["bar_end"][11:16]} · {number(price)} TL')
+                except (KeyError,ValueError,TypeError):
+                    logging.warning("Unmatched price update suppressed")
         elif topic==topics[1]:
             import chart_xtony
             try:
@@ -157,7 +166,7 @@ def details(doc, company=None):
                  "olanlar, ardından yeni yukarı kesişimler öne çıkar. Devamında 20 seansa göre hacim oranı, "
                  "5 seanslık getiri ve hisse kodu sıralamayı belirler. Beş kez üst üste seçilen hisse bir seans dinlenir.")
         if doc["model"]==scoring.MODEL:
-            st.write("Temel sıra 70 puana çevrilir. İlk 70, son 0 puan alır. Tek aday varsa 70 alır. "
+            st.write("Gün içinde %8’i aşanlar elenir. Temel sıra 70 puana çevrilir. İlk 70, son 0 puan alır. Tek aday varsa 70 alır. "
                      "CMF(10) −0,15 ile +0,15 arasında 0–12, Aroon(14) farkı −50 ile +50 arasında 0–10 puandır. "
                      "Bu aralıkların dışında puan uç değerde kalır. Önceki seansın pivotu ile R1 arasında 8 puan verilir, "
                      "R2’ye kadar sıfıra iner. Pivot altında puan yoktur. Tedbirli, brüt takastaki ve tek fiyatlı paylar elenir. "
@@ -179,7 +188,7 @@ def details(doc, company=None):
                            f'teknik-{doc["day"]}.csv',"text/csv",key="technical_csv")
 
 
-def daily(root, day, *, detail=False, company=None):
+def daily(root, day, *, detail=False, company=None, update=None, now=None):
     try:
         doc = published(root,day)
         if not doc:
@@ -187,7 +196,7 @@ def daily(root, day, *, detail=False, company=None):
             return
         overview(doc)
         if detail:
-            details(doc,company)
+            details(doc,company,update,now)
     except (ValueError,KeyError,TypeError,OSError,EOFError,IndexError):
         logging.exception("Technical publication")
         st.warning("Teknik kaydın bütünlüğü doğrulanamadı. Adaylar için veri kontrolü gerekiyor.")
