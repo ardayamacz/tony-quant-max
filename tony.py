@@ -364,10 +364,11 @@ def main():
                 except Exception as e:
                     marker.write_text(json.dumps({"session":radar['session'],"error":type(e).__name__}))
                     print('::warning::Feedback analysis failed',type(e).__name__,str(e)[:160])
+                publication=None
                 technical_marker=xtony_dir/'technical_error.json'
                 try:
                     import technical_radar
-                    technical_radar.daily(xtony_dir,radar["session"])
+                    publication=technical_radar.daily(xtony_dir,radar["session"],lambda s:load(db,s))
                     technical_marker.unlink(missing_ok=True)
                 except Exception as e:
                     technical_marker.write_text(json.dumps({"session":radar["session"],"error":type(e).__name__}))
@@ -395,7 +396,8 @@ def main():
                     print('::warning::Shadow desk failed',type(e).__name__,str(e)[:160])
                 try:
                     from chart_xtony import prepare_cache
-                    prepare_cache(radar, xtony_dir/'chart_cache.json.gz')
+                    charts=[x for x in (publication or {}).get("rows",[]) if x.get("selected") and x.get("ohlcv")]
+                    prepare_cache(dict(radar,candidates=radar["candidates"]+charts),xtony_dir/'chart_cache.json.gz')
                 except Exception as e:
                     print('::warning::Chart cache unavailable, using live calculation',type(e).__name__)
             replay_path=xtony_dir/'combo_replay.json'

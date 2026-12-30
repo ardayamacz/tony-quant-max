@@ -2,6 +2,7 @@
 
 import json, resource, statistics, subprocess, sys, time, math
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 
 def child():

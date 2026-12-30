@@ -6,10 +6,16 @@ import streamlit as st
 
 from feedback_store import digest, read, window
 from technical_radar import VERSION, RULES
+from daily_score import priority
+import daily_score as scoring
 from ui_kit_xtony import pct, number, short_date, tone
 
-UI_VERSION = "9.13.1"
+UI_VERSION = "9.14.0"
 REASON = {
+    "VBTS":"VBTS veya işlem tedbiri", "GROSS_SETTLEMENT":"brüt takas",
+    "SINGLE_PRICE":"tek fiyat veya kilitli işlem", "METHOD_MISSING":"işlem yöntemi teyitsiz",
+    "VBTS_PENDING":"tedbir listesi bekleniyor", "FACTOR_MISSING":"puan girdisi eksik",
+    "INTRADAY_ABOVE8":"gün içinde %8 artış sınırını aştı",
     "above8":"günlük artış %8’i aştı", "below5":"günlük kayıp %5’i aştı",
     "ceiling":"tavana dokundu", "market":"BIST 100 − 1 puan eşiğinin altında",
     "hot_week":"5 seansta en az %30 artış", "momentum":"5 seanslık getiri pozitif değil",
@@ -40,7 +46,9 @@ def published(root, day):
             doc = read(f)
             pred = read(root/"feedback_v1"/f"prediction-{day}.json.gz")
             picks = ordered(doc)
-            if (doc["day"] != day or doc["model"] != VERSION or doc["rules"] != RULES
+            if doc["model"] == scoring.MODEL:
+                scoring.verify(doc,priority)
+            if (doc["day"] != day or doc["model"] not in (VERSION,scoring.MODEL) or doc["rules"] != RULES
                     or doc["evidence"] != kind or doc["target"] != window(day,1)[0]
                     or doc["source"] != digest(pred) or doc["market"] != pred["market"]
                     or doc["missing"] or len(doc["sources"]) != 21
@@ -52,58 +60,47 @@ def published(root, day):
 
 
 def grid(doc):
-    preview = doc["evidence"] == "PREVIEW"
-    live = doc["evidence"] == "INTRADAY"
-    label = "Seans içi" if live else ("Geriye dönük deneme" if preview else "Kapanış listesi")
-    rows = []
+    combined = doc.get("model")==scoring.MODEL
+    body = []
     for x in ordered(doc):
-        trend = "Yeni kesişim" if x["cross"] else "8 > 20"
-        rsi_color = ' class="minus"' if x["hot"] else ''
-        rows.append(f'<tr><th scope="row"><span>{x["rank"]}</span>{escape(symbol(x["symbol"]))}</th>'
-                    f'<td><b>{trend}</b></td><td>{number(x["close"])}</td>'
-                    f'<td class="{tone(x["daily"])}">{pct(x["daily"])}</td>'
-                    f'<td class="{tone(x["week"])}">{pct(x["week"])}</td>'
-                    f'<td{rsi_color}>{number(x["rsi14"],1)}</td><td>{number(x["volume_ratio"])}×</td></tr>')
-    title = "Teknik tarama · İlk 5" if len(rows)==5 else f"Teknik tarama · {len(rows)} aday"
-    if live:
-        note = "Gecikmeli fiyat. Biriken hacim önceki 20 tam seansın ortalamasına bölünür. Liste kapanışta değişebilir."
-    elif preview:
-        note = "Bu liste kapanıştan sonra deneme amacıyla hesaplandı. İleri teste ve başarı oranına katılmadı."
-    else:
-        note = f'{short_date(doc["target"])} için kaydedildi. Yüzdeler seçim öncesindeki fiyat hareketini gösterir.'
-    head = ("Hisse","SMA 8/20","Fiyat ₺" if live else "Kapanış ₺","Günlük","5 seans","RSI 14","Hacim")
-    return (f'<div class="qh qh-five"><div class="qh-head">{title}'
+        score = f'<td><b>{number(x["birlesik_score"])}</b></td>' if combined else ""
+        signal = "Yeni kesişim" if x["cross"] else "8 > 20"
+        body.append(f'<tr><th scope="row"><span>{x["rank"]}</span>{escape(symbol(x["symbol"]))}</th>{score}'
+                    f'<td>{number(x["close"])}</td><td class="{tone(x["daily"])}">{pct(x["daily"])}</td>'
+                    f'<td class="qh-extra">{signal}</td><td class="qh-extra">{number(x["rsi14"],1)}</td>'
+                    f'<td>{number(x["volume_ratio"])}×</td></tr>')
+    title = "İlk 5" if len(body)==5 else f"{len(body)} aday"
+    label = "Birleşik puan" if combined else "Eski kayıt"
+    if doc["evidence"]=="PREVIEW":
+        label = "Geriye dönük deneme"
+    score = '<th>Puan / 100</th>' if combined else ""
+    return (f'<div class="qh qh-five qh-daily"><div class="qh-head">{title}'
             f'<small>{short_date(doc["day"],False)} · {label}</small></div>'
-            '<div style="overflow-x:auto"><table aria-label="Teknik tarama"><thead><tr>'
-            + "".join(f'<th>{h}</th>' for h in head)
-            + f'</tr></thead><tbody>{"".join(rows)}</tbody></table></div><p>{note}</p></div>')
+            f'<table aria-label="Günlük tarama"><thead><tr><th>Hisse</th>{score}'
+            '<th>Fiyat ₺</th><th>Günlük</th><th class="qh-extra">SMA 8/20</th>'
+            '<th class="qh-extra">RSI 14</th><th>Hacim</th></tr></thead>'
+            f'<tbody>{"".join(body)}</tbody></table></div>')
 
 
 def overview(doc):
-    live = doc["evidence"] == "INTRADAY"
     if doc["picks"]:
         st.html(grid(doc))
     else:
         st.info("Koşulların tamamını geçen hisse yok. Liste boş bırakıldı.")
-    coverage = (f'{doc["fresh"]}/{doc["prefiltered"]} gecikmeli fiyat' if live else
-                f'{doc["fresh"]}/{doc["universe"]} güncel fiyat · {doc["complete"]} geçerli seri')
-    st.caption(f'{coverage} · BIST 100 {pct(doc["market"])} · Alt eşik {pct(doc["threshold"])} · '
-               f'{doc["eligible"]} hisse geçti')
-    if live:
-        if doc.get("repaired_5m"):
-            st.caption("Tam 5 dakikalık seriyle doğrulandı · " + ", ".join(map(symbol,doc["repaired_5m"])))
-        if doc.get("missing"):
-            st.caption("Eksik veya tutarsız seans içi veri · " + ", ".join(map(symbol,doc["missing"])))
-    else:
-        blocked = [x for x in doc["rows"] if x["base_selected"] and x["failed"]]
-        if blocked:
-            def explanation(x):
-                reasons = [REASON[k] for k in x["failed"][:3]]
-                return symbol(x["symbol"]) + " (" + ", ".join(reasons) + ")"
-            st.caption("BASE-3’te seçilip teknik taramada elenenler · " + " · ".join(map(explanation,blocked)))
+    suffix = ("Deneme, ileri teste girmez." if doc["evidence"]=="PREVIEW" else
+              f'{short_date(doc["target"],False)} için kaydedildi.')
+    st.caption(f'{doc["fresh"]}/{doc["universe"]} fiyat · {doc["complete"]} tam seri · '
+               f'Alt eşik {pct(doc["threshold"])} · {doc["eligible"]} uygun · {suffix}')
 
 
 def explain(x):
+    if x.get("birlesik_score") is not None:
+        pts=x["points"]
+        parts=" · ".join(f"{n} {number(pts[k])}/{top}" for n,k,top in
+                         (("Temel","base",70),("CMF","cmf",12),("Aroon","aroon",10),("Pivot","pivot",8)))
+        st.html(f'<div class="qh qh-card qh-pick"><div class="qh-head">{escape(symbol(x["symbol"]))}'
+                f'<span class="qh-score">{number(x["birlesik_score"])} / 100</span></div>'
+                f'<small>{parts}</small></div>')
     if x["failed"]:
         st.write("Elendi · " + " · ".join(REASON[k] for k in x["failed"]))
     elif x["rank"]>5:
@@ -121,11 +118,11 @@ def explain(x):
                    f' · Hacim {number(x["volume_ratio"])}× · Medyan işlem tutarı {number(x["median"],0)} TL')
         if x["hot"]:
             st.warning("RSI en az 70. Bu hisse sıralamada daha düşük öncelik aldı.")
-    if x.get("gross"):
+    if x.get("gross") and "GROSS_SETTLEMENT" not in x["failed"]:
         st.warning("Bültende brüt takas var. Aynı gün alım ve satım varsayımıyla sonuç hesaplanamaz.")
 
 
-def details(doc, company=None):
+def details(doc, company=None, update=None, now=None):
     import pandas as pd
     rows = ordered(doc)
     if rows:
@@ -141,6 +138,13 @@ def details(doc, company=None):
         topic=b.selectbox("İnceleme",topics,key="qh_topic")
         if topic==topics[0]:
             explain(choices[chosen])
+            if update and update.get("status")=="PRICE_UPDATE" and now:
+                try:
+                    price=scoring.checked_prices(update,doc,now).get(chosen)
+                    if price:
+                        st.caption(f'Gecikmeli fiyat · {update["bar_end"][11:16]} · {number(price)} TL')
+                except (KeyError,ValueError,TypeError):
+                    logging.warning("Unmatched price update suppressed")
         elif topic==topics[1]:
             import chart_xtony
             try:
@@ -161,6 +165,12 @@ def details(doc, company=None):
         st.write("8 günlük basit ortalama 20 günlüğün üzerinde olmalı. Önce RSI 14 değeri 70’in altında "
                  "olanlar, ardından yeni yukarı kesişimler öne çıkar. Devamında 20 seansa göre hacim oranı, "
                  "5 seanslık getiri ve hisse kodu sıralamayı belirler. Beş kez üst üste seçilen hisse bir seans dinlenir.")
+        if doc["model"]==scoring.MODEL:
+            st.write("Gün içinde %8’i aşanlar elenir. Temel sıra 70 puana çevrilir. İlk 70, son 0 puan alır. Tek aday varsa 70 alır. "
+                     "CMF(10) −0,15 ile +0,15 arasında 0–12, Aroon(14) farkı −50 ile +50 arasında 0–10 puandır. "
+                     "Bu aralıkların dışında puan uç değerde kalır. Önceki seansın pivotu ile R1 arasında 8 puan verilir, "
+                     "R2’ye kadar sıfıra iner. Pivot altında puan yoktur. Tedbirli, brüt takastaki ve tek fiyatlı paylar elenir. "
+                     "Eşitlikte temel sıra korunur. Puan bir olasılık değildir.")
         universe={x["symbol"]:x for x in doc["rows"]}
         other=st.selectbox("Herhangi bir hissenin sırasını veya elenme nedenini bul",sorted(universe),
                           format_func=symbol,index=None,placeholder="Hisse kodu ara",key="tech_why")
@@ -170,19 +180,23 @@ def details(doc, company=None):
               "Günlük":pct(x.get("daily")),"5 seans":pct(x.get("week")), "SMA8":x.get("sma8"),
               "SMA20":x.get("sma20"),"RSI14":x.get("rsi14"),"Hacim katı":x.get("volume_ratio"),
               "Elenme":", ".join(REASON[k] for k in x["failed"])} for x in doc["rows"]])
+        if doc["model"]==scoring.MODEL:
+            table.insert(2,"Birleşik puan",[x["birlesik_score"] for x in doc["rows"]])
+            table["Kod"]=[",".join(x["decision_codes"]) for x in doc["rows"]]
+            table.sort_values(["Sıra","Hisse"],inplace=True)
         st.download_button("Tüm taramayı indir",table.to_csv(index=False).encode("utf-8-sig"),
                            f'teknik-{doc["day"]}.csv',"text/csv",key="technical_csv")
 
 
-def daily(root, day, *, detail=False, company=None):
+def daily(root, day, *, detail=False, company=None, update=None, now=None):
     try:
         doc = published(root,day)
         if not doc:
-            st.warning("Bu kapanışın teknik taraması henüz doğrulanmadı. Önceki adaylar taşınmadı.")
+            st.warning("KAYIT YOK · Kapanış verisi veya tedbir teyidi bekleniyor. Önceki liste taşınmadı.")
             return
         overview(doc)
         if detail:
-            details(doc,company)
+            details(doc,company,update,now)
     except (ValueError,KeyError,TypeError,OSError,EOFError,IndexError):
         logging.exception("Technical publication")
         st.warning("Teknik kaydın bütünlüğü doğrulanamadı. Adaylar için veri kontrolü gerekiyor.")
@@ -209,7 +223,7 @@ def quality(root, day):
 
 def outcomes(root, expected):
     """Read sealed technical picks only. Keep incomplete/capacity-limited rows out of the denominator."""
-    st.subheader("Teknik ilk 5 · İleri izleme")
+    st.subheader("Günlük ilk 5 · İleri izleme")
     folder = root/"technical_v1"
     days = sorted([f.name[6:16] for f in folder.glob("picks-????-??-??.json.gz")
                    if f.name[6:16] <= expected], reverse=True)

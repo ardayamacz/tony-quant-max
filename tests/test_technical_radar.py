@@ -12,7 +12,7 @@ STAMP = DAY+'T18:00:00+00:00'
 
 
 def series(values):
-    return [dict(prev=p, c=c, v=200_000, o=c, h=c+.1, l=c-.1, suspended=False,
+    return [dict(prev=p, c=c, method='SI', v=200_000, o=c, h=c+.1, l=c-.1, suspended=False,
                  action='', gross=False, av=5000, cv=3000, cc=c, ao=c, bid=1000)
             for p, c in zip([values[0]]+values, values)]
 
@@ -115,24 +115,32 @@ class Technical(unittest.TestCase):
             screen(self.root,p,m,stamp=STAMP,forward=True)
 
     def test_attempt_immutable_daily_and_result_linkage(self):
+        from daily_measures import SOURCES
+        day,nxt="2026-12-30","2026-12-31"
+        stamp=day+"T18:00:00+00:00"
         p,m=fixture()
+        p.update(day=day,target=nxt,recorded=stamp)
+        m={d:dict(x,day=d,url=bist_daily.source(d)) for d,x in zip(dates(day),m.values())}
+        active=[s+".IS" for s in ("AAA","BBB","CCC","DDD","EEE")]
+        measures=dict(day=day,target=nxt,blocked=active,sources=[
+            dict(seen=stamp,sha256="0"*64,url=SOURCES[0],active=active)])
         f=self.root/'feedback_v1'
-        freeze(f/f'prediction-{DAY}.json.gz',p)
-        with patch('technical_radar.load_panel',return_value=m), patch('technical_radar.utc',return_value=STAMP):
-            preview=prepare(self.root,DAY)
-            settle(self.root,NEXT)
+        freeze(f/f'prediction-{day}.json.gz',p)
+        with patch('technical_radar.load_panel',return_value=m), patch('technical_radar.utc',return_value=stamp), patch('daily_measures.collect',return_value=measures):
+            preview=prepare(self.root,day,save=False)
+            settle(self.root,nxt)
             self.assertFalse(any(self.folder.glob('result*')))
-            doc=prepare(self.root,DAY,forward=True)
+            doc=prepare(self.root,day,forward=True)
             self.assertEqual(doc['picks'],preview['picks'])
-            self.assertEqual(prepare(self.root,DAY,forward=True),doc)
-        close=NEXT+'T18:00:00+00:00'
-        market=dict(day=NEXT, url=bist_daily.source(NEXT),bars={'T.IS':series([101,105])[-1]},
+            self.assertEqual(prepare(self.root,day,forward=True),doc)
+        close=nxt+'T18:00:00+00:00'
+        market=dict(day=nxt, url=bist_daily.source(nxt),bars={'T.IS':series([101,105])[-1]},
                     benchmark=[100,101],seen=close)
-        freeze(f/f'market-{NEXT}.json.gz',market)
-        settle(self.root,NEXT,stamp=NEXT+'T12:00:00+00:00')
+        freeze(f/f'market-{nxt}.json.gz',market)
+        settle(self.root,nxt,stamp=nxt+'T12:00:00+00:00')
         self.assertFalse(any(self.folder.glob('result*')))
-        settle(self.root,NEXT,stamp=close)
-        res=read(self.folder/f'result-{DAY}.json.gz')['rows'][0]
+        settle(self.root,nxt,stamp=close)
+        res=read(self.folder/f'result-{day}.json.gz')['rows'][0]
         self.assertEqual(res["status"],"PROXY")
         self.assertTrue(res['pick'])
         self.assertLess(res['net'],0)
