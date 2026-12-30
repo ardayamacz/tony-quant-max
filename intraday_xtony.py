@@ -299,9 +299,30 @@ def main():
     base=intraday_reference(ROOT,base,now,yf.download)
     if base.get("recovery")=="INTRADAY_ONLY":
         print("Prior close for intraday only", expected, base["matched"], "/", base["requested"])
-    if intraday_open(now) and base.get("status")=="READY" and base.get("session")==expected:
-        frames,errors,retried=fetch_intraday(base,now,yf.download)
-    r=scan_snapshot(base,frames,datetime.now(TZ))
+    technical=None
+    legacy=base.get("status")=="READY" and base.get("session")==expected
+    if intraday_open(now):
+        try:
+            import technical_live
+            technical=technical_live.inputs(p.parent,now)
+        except Exception as e:
+            print("::warning::Technical input unavailable",type(e).__name__,str(e)[:100])
+        if technical or legacy:
+            names=[x["symbol"] for x in base["rows"]] if legacy else []
+            if technical:
+                names.extend(technical["history"])
+            request=dict(benchmark=technical["benchmark"] if technical else base["benchmark"],
+                         rows=[dict(symbol=s) for s in dict.fromkeys(names)])
+            frames,errors,retried=fetch_intraday(request,now,yf.download)
+    asof=datetime.now(TZ)
+    r=scan_snapshot(base,frames,asof)
+    if technical:
+        try:
+            t=technical_live.live_scan(technical,frames,asof)
+            r["technical"]=t
+            print("Technical intraday", t.get("bar_end"), t.get("fresh"), "/", t.get("prefiltered"), t.get("picks"))
+        except Exception as e:
+            print("::warning::Technical intraday unavailable",type(e).__name__,str(e)[:100])
     r.update(errors=errors,retried=retried)
     if base.get("recovery")=="INTRADAY_ONLY":
         from feedback_store import digest

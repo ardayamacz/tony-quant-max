@@ -364,6 +364,14 @@ def main():
                 except Exception as e:
                     marker.write_text(json.dumps({"session":radar['session'],"error":type(e).__name__}))
                     print('::warning::Feedback analysis failed',type(e).__name__,str(e)[:160])
+                technical_marker=xtony_dir/'technical_error.json'
+                try:
+                    import technical_radar
+                    technical_radar.daily(xtony_dir,radar["session"])
+                    technical_marker.unlink(missing_ok=True)
+                except Exception as e:
+                    technical_marker.write_text(json.dumps({"session":radar["session"],"error":type(e).__name__}))
+                    print("::warning::Technical close not confirmed",type(e).__name__,str(e)[:140])
                 desk_marker=xtony_dir/'research_v1'/'desk_error.json'
                 try:
                     from selection_watch import write as save_reference

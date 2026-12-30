@@ -1,5 +1,8 @@
 name: XTONY intraday
 on:
+  push:
+    branches: [main]
+    paths: ['technical_live.py']
   workflow_dispatch:
   schedule:
     - cron: '35 7-14 * * 1-5'
