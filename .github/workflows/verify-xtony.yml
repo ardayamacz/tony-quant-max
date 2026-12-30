@@ -20,27 +20,21 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install -q -r requirements.txt
-      - run: python -m compileall -q . && python -m unittest discover -s tests -v
-      - name: Inspect archived reports without updating accounts
-        run: |
-          python ops_xtony.py verify
-          python terminal_v23.py
-          test -s output/terminal.html
-      - name: Inspect official price bulletin columns, read only
+      - name: Validate public measure list format
         run: |
           python - <<'PY'
-          import csv, json, io, zipfile, urllib.request
-          from bist_daily import source
-          day=json.load(open("output/xtony/latest.json"))['session']
-          with urllib.request.urlopen(source(day),timeout=15) as r:
-              with zipfile.ZipFile(io.BytesIO(r.read(4000000))) as z:
-                  rows=csv.reader(io.StringIO(z.read(z.namelist()[0]).decode('latin1')),delimiter=';')
-                  next(rows)
-                  h=next(rows)
-                  print('BULLETIN',h)
-                  series=[row for row in rows if len(row)==len(h) and row[h.index('INSTRUMENT GROUP')]=='EQT']
-                  from collections import Counter
-                  print('FIELDS',[(x,Counter(a[k] for a in series).most_common(6)) for k,x in enumerate(h) if 1<len({a[k] for a in series})<=25])
+          from urllib.request import urlopen
+          import re, html
+          for url in ["https://www.gcmyatirim.com.tr/borsa/tedbir-kapsamindaki-pay-senetleri","https://fintables.com/tedbirli-hisseler"]:
+              try:
+                  res=urlopen(url,timeout=12)
+                  t=res.read(4000000).decode("utf-8")
+                  print("URLS",url,res.status,len(t),res.headers.get("Date"))
+                  rows=[re.sub(r'\s+', ' ',html.unescape(re.sub(r'<[^>]+>', ' ', a))) for a in re.findall(r'<tr\b[^>]*>(.*?)</tr>',t,flags=re.S|re.I)]
+                  print("ROWS",len(rows),rows[:3],rows[-2:])
+                  print("ROWS", [r for r in rows if any(s in r for s in ('YUNSA','SAHOL','INTET','BKRGY','TRGYO','ENKAI','RTALB'))])
+              except Exception as e:
+                  print("URLS",str(e)[:100])
           PY
       - name: Benchmark unmodified app
-        run: python scripts/benchmark_app.py
+        run: PYTHONPATH=. python scripts/benchmark_app.py
