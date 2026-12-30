@@ -2,10 +2,11 @@
   "month": "2026-12",
   "status": "ESTIMATE",
   "note": "Completed-run wall-clock estimate only, excludes other repositories, retries, runner billing multipliers and actual account allowance. Not a guarantee of free use.",
-  "estimated_rounded_wall_minutes": 350,
-  "completed_runs": 171,
+  "estimated_rounded_wall_minutes": 389,
+  "completed_runs": 195,
   "daily_utc": {
-    "2026-12-29": 81,
+    "2026-12-30": 31,
+    "2026-12-29": 89,
     "2026-12-28": 19,
     "2026-12-27": 8,
     "2026-12-26": 15,
@@ -21,51 +22,51 @@
     "2026-12-16": 56,
     "2026-12-15": 75
   },
-  "failed_runs": 26,
+  "failed_runs": 29,
   "truncated": false,
   "processes": [
     {
       "module": "tony.py",
-      "seconds": 41.12,
-      "cpu_seconds": 26.68,
-      "max_rss_mib": 365.0,
+      "seconds": 45.52,
+      "cpu_seconds": 17.91,
+      "max_rss_mib": 367.0,
       "returncode": 0
     },
     {
       "module": "tony.py",
-      "seconds": 135.12,
-      "cpu_seconds": 75.57,
-      "max_rss_mib": 426.1,
+      "seconds": 125.6,
+      "cpu_seconds": 49.68,
+      "max_rss_mib": 432.9,
       "returncode": 0
     }
   ],
-  "tracked_data_bytes": 54546822,
-  "files": 165,
+  "tracked_data_bytes": 56552845,
+  "files": 201,
   "largest": {
-    "data/market.sqlite": 44998656,
-    "output/xtony/league.json": 2955164,
-    "output/market/report.json": 650230,
-    "output/all/report.json": 524688,
-    "output/xtony/archive.json": 415181,
-    "output/xtony/history.json": 404624
+    "data/market.sqlite": 45330432,
+    "output/xtony/league.json": 3020306,
+    "output/market/report.json": 650350,
+    "output/all/report.json": 524371,
+    "output/xtony/archive.json": 461634,
+    "output/xtony/latest.json": 460904
   },
   "requests_by_report": {
     "market": {
-      "session": "2026-12-29",
-      "reports_generated": "2026-12-29T17:07:49.419056+00:00",
+      "session": "2026-12-30",
+      "reports_generated": "2026-12-30T17:03:36.317793+00:00",
       "ticker_attempts": 101,
       "reused": 0
     },
     "all": {
-      "session": "2026-12-29",
-      "reports_generated": "2026-12-29T17:09:04.403393+00:00",
+      "session": "2026-12-30",
+      "reports_generated": "2026-12-30T17:05:00.770901+00:00",
       "ticker_attempts": 475,
       "reused": 101
     }
   },
   "http_request_count": null,
   "billing_verified": false,
-  "run_id": "52570850997",
-  "generated_utc": "2026-12-29T17:10:22.691675+00:00",
-  "size_delta_bytes": 3498371
+  "run_id": "52797824033",
+  "generated_utc": "2026-12-30T17:05:58.630091+00:00",
+  "size_delta_bytes": 2006023
 }
