@@ -619,6 +619,30 @@ def audit(root, day, strict=True):
 def validate_intraday(root, now):
     x = read(root / "intraday.json")
     require(x["session"] == now.date().isoformat(), "Old intraday report")
+    technical = x.get("technical") or {}
+    if technical.get("status") in ("CANDIDATES","NO_QUALIFYING_CANDIDATES"):
+        from technical_radar import RULES, VERSION
+        from market_rules import prior_session
+        end = datetime.fromisoformat(technical["bar_end"])
+        require(technical["model"] == VERSION and technical["session"] == x["session"]
+                and technical["prior_session"] == prior_session(now.date())
+                and end.astimezone(TZ).date() == now.date()
+                and 0 <= (now-end).total_seconds() <= 2700, "Stale technical intraday data")
+        require(technical["fresh"] >= .9 * technical["prefiltered"] > 0
+                and technical["fresh"] + len(technical["missing"]) == technical["prefiltered"],
+                "Technical price coverage")
+        rows = sorted(technical["rows"], key=lambda r:r["rank"])
+        require(len(rows) == min(technical["eligible"],RULES["limit"])
+                and len(set(technical["picks"])) == len(rows)
+                and [r["symbol"] for r in rows] == technical["picks"]
+                and all(r["rank"] == i and not r["failed"] and r["symbol"] not in technical["missing"]
+                        for i,r in enumerate(rows,1)), "Technical candidate integrity")
+        # A clean, independent technical report must survive a BASE-only no-data session.
+        if x.get("status") == "NO_FRESH_DATA" and not x.get("candidates"):
+            print("::warning::BASE intraday comparison missing, technical quotes verified")
+            return technical
+    elif "technical" in x:
+        print("::warning::Incomplete technical intraday data, suppressing list")
     require(
         x["status"] in ("CANDIDATES", "NO_QUALIFYING_CANDIDATES")
         or not intraday_open(now),

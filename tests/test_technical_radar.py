@@ -183,3 +183,48 @@ class Live(unittest.TestCase):
                 book=inputs(Path(root),datetime(2026,12,30,11,tzinfo=TZ))
                 self.assertIn("T.IS",book['history'])
                 self.assertEqual(book['benchmark_close'],102)
+
+    def smaller(self):
+        import pandas as pd
+        from market_rules import TZ
+        times=pd.date_range('2026-12-30 10:00',periods=7,freq="5min",tz=TZ)
+        return pd.DataFrame({"Open":[100.]*7,"High":[102.]*6+[110.],
+            "Low":[100.]*7,"Close":[100.]*5+[101.,110.],"Volume":[90_000]*7},index=times)
+
+    def test_missing_interval_can_use_only_complete_smaller_bars(self):
+        from technical_live import live_scan
+        from unittest.mock import Mock
+        self.frames["T"]=self.frames["T"].iloc[1:]
+        download=Mock(return_value=self.smaller())
+        t=live_scan(self.book,self.frames,self.now,download=download)
+        self.assertEqual((t["picks"],t["repaired_5m"],t["missing"]),(["T"],["T"],{}))
+        self.assertEqual(download.call_args.kwargs["interval"],"5m")
+        for bad in (self.smaller().iloc[1:],self.smaller().assign(Close=100.)):
+            t=live_scan(self.book,self.frames,self.now,download=Mock(return_value=bad))
+            self.assertEqual(t["missing"],{"T":"missing_intervals"})
+            self.assertFalse(t["picks"])
+
+    def test_known_high_is_never_replaced_by_incomplete_source(self):
+        from technical_live import live_scan
+        from unittest.mock import Mock
+        self.frames["T"].iloc[0,1]=110
+        self.frames["T"]=self.frames["T"].iloc[:1]
+        t=live_scan(self.book,self.frames,self.now,download=Mock(return_value=self.smaller()))
+        self.assertFalse(t["picks"])
+        self.assertEqual(t["missing"],{"T":"missing_intervals"})
+
+    def test_technical_publication_checks_are_independent_of_old_down_filter(self):
+        import json
+        from ops_xtony import validate_intraday
+        from technical_live import live_scan
+        t=live_scan(self.book,self.frames,self.now)
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td)
+            f=root/"intraday.json"
+            record=dict(session=NEXT,status="NO_FRESH_DATA",candidates=[],technical=t)
+            f.write_text(json.dumps(record))
+            self.assertEqual(validate_intraday(root,self.now)['picks'],["T"])
+            t["picks"]=["unverified"]
+            f.write_text(json.dumps(record))
+            with self.assertRaises(ValueError):
+                validate_intraday(root,self.now)

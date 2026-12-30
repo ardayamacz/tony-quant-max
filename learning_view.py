@@ -4,7 +4,7 @@ import streamlit as st
 from table_view import dataframe
 from ui_kit_xtony import number, short_date, pct
 
-UI_VERSION = "9.13.0"
+UI_VERSION = "9.13.1"
 HOME = "research_v1/"
 OFF = HOME + "offline/"
 LABELS = {

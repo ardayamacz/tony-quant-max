@@ -318,9 +318,10 @@ def main():
     r=scan_snapshot(base,frames,asof)
     if technical:
         try:
-            t=technical_live.live_scan(technical,frames,asof)
+            retry=None if any("429" in e or "rate limit" in e.lower() for e in errors) else yf.download
+            t=technical_live.live_scan(technical,frames,asof,download=retry)
             r["technical"]=t
-            print("Technical intraday", t.get("bar_end"), t.get("fresh"), "/", t.get("prefiltered"), t.get("picks"))
+            print("Technical intraday", t.get("bar_end"), t.get("fresh"), "/", t.get("prefiltered"), t.get("picks"), t.get("repaired_5m"), t.get("missing"))
         except Exception as e:
             print("::warning::Technical intraday unavailable",type(e).__name__,str(e)[:100])
     r.update(errors=errors,retried=retried)

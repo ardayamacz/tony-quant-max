@@ -12,7 +12,7 @@ from market_rules import prior_session
 from ui_kit_xtony import short_date
 from indicators_xtony import calculate,GROUPS,OVERLAYS,ema,rsi,wma
 
-UI_VERSION = "9.13.0"
+UI_VERSION = "9.13.1"
 
 DEFAULT_OVER = ["SMA 20","SMA 50","Bollinger Upper","Bollinger Lower"]
 DEFAULT_SUB = ["Volume","RSI 14","MACD","MACD Signal","MACD Hist"]

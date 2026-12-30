@@ -8,7 +8,7 @@ from feedback_store import digest, read, window
 from technical_radar import VERSION, RULES
 from ui_kit_xtony import pct, number, short_date, tone
 
-UI_VERSION = "9.13.0"
+UI_VERSION = "9.13.1"
 REASON = {
     "above8":"günlük artış %8’i aştı", "below5":"günlük kayıp %5’i aştı",
     "ceiling":"tavana dokundu", "market":"BIST 100 − 1 puan eşiğinin altında",
@@ -89,13 +89,18 @@ def overview(doc):
                 f'{doc["fresh"]}/{doc["universe"]} güncel fiyat · {doc["complete"]} geçerli seri')
     st.caption(f'{coverage} · BIST 100 {pct(doc["market"])} · Alt eşik {pct(doc["threshold"])} · '
                f'{doc["eligible"]} hisse geçti')
-    if not live:
+    if live:
+        if doc.get("repaired_5m"):
+            st.caption("Tam 5 dakikalık seriyle doğrulandı · " + ", ".join(map(symbol,doc["repaired_5m"])))
+        if doc.get("missing"):
+            st.caption("Eksik veya tutarsız seans içi veri · " + ", ".join(map(symbol,doc["missing"])))
+    else:
         blocked = [x for x in doc["rows"] if x["base_selected"] and x["failed"]]
         if blocked:
             def explanation(x):
                 reasons = [REASON[k] for k in x["failed"][:3]]
                 return symbol(x["symbol"]) + " (" + ", ".join(reasons) + ")"
-            st.caption("BASE-3 kontrolünden elenenler · " + " · ".join(map(explanation,blocked)))
+            st.caption("BASE-3’te seçilip teknik taramada elenenler · " + " · ".join(map(explanation,blocked)))
 
 
 def explain(x):
@@ -196,7 +201,8 @@ def quality(root, day):
         for k in ("no_volume","missing","invalid","action","history"):
             names = [symbol(x["symbol"]) for x in doc["rows"] if k in x["failed"]]
             if names:
-                st.caption(f"{REASON[k].capitalize()} ({len(names)}) · " + ", ".join(names))
+                title = "İşlem hacmi yok" if k=="no_volume" else REASON[k].capitalize()
+                st.caption(f"{title} ({len(names)}) · " + ", ".join(names))
     except (ValueError,KeyError,TypeError,OSError,EOFError,IndexError):
         st.warning("Teknik veri kontrolü okunamadı.")
 

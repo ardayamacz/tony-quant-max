@@ -501,4 +501,4 @@ def portfolio_summary(league, history, completed):
                 st.caption("Bu seansta seçim yok.")
 
 
-UI_VERSION = "9.13.0"
+UI_VERSION = "9.13.1"

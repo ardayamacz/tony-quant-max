@@ -268,9 +268,12 @@ def settle(root, through, stamp=None):
 
 
 def daily(root, day):
-    settle(root, day)
-    doc = prepare(root, day, forward=True)
-    print("Technical screen", day, doc["complete"], doc["picks"])
+    # Prior result errors cannot delay or suppress an independent close and vice versa.
+    try:
+        doc = prepare(root, day, forward=True)
+        print("Technical screen", day, doc["complete"], doc["picks"])
+    finally:
+        settle(root, day)
 
 
 if __name__ == "__main__":
