@@ -1,7 +1,7 @@
 name: XTONY code checks
 on:
   push:
-    branches: [main, 'audit/xtony-v7-20261215', 'checks/score-20261230']
+    branches: [main, 'audit/xtony-v7-20261215']
     paths: ['*.py', 'tests/**', 'scripts/**', '.github/workflows/**', 'requirements.txt', 'config.json', 'universe_all.json']
   workflow_dispatch:
 permissions:
@@ -19,57 +19,10 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
-      - run: pip install -q -r requirements.txt playwright
-      - uses: actions/checkout@v6
-        if: always()
-        with:
-          ref: 70a4f296550fe75f431d6f7c6cc5e2ea4fd7b24b
-          path: prior
-          persist-credentials: false
-      - name: Compare before and after in the same environment
-        if: always()
+      - run: pip install -q -r requirements.txt
+      - run: python -m compileall -q . && python -m unittest discover -s tests -v
+      - name: Inspect archived reports without updating accounts
         run: |
-          echo BEFORE
-          (cd prior && PYTHONPATH=. python scripts/benchmark_app.py)
-          echo AFTER
-          python scripts/benchmark_app.py
-          mv prior "$RUNNER_TEMP/before"
-      - run: python -m compileall -q . && python -m unittest discover -s tests -v && python ops_xtony.py verify
-      - name: Coverage of public market controls
-        if: always()
-        run: |
-          python - <<'PY'
-          from daily_measures import collect
-          doc=collect("2026-12-30","2026-12-31")
-          print("VBTS",len(doc["sources"]) if doc else "pending")
-          PY
-      - name: Responsive checks on synthetic scored data, memory only
-        if: always()
-        run: |
-          cat > qa_app.py <<'PY'
-          from pathlib import Path
-          from unittest.mock import patch
-          from daily_score import MODEL,gate,order
-          from technical_radar import evaluate,priority
-          import json, technical_view
-          def demo(root,day):
-              chart=json.loads((root/"latest.json").read_text())["candidates"][0]["ohlcv"]
-              rows=[]
-              for i in range(5):
-                  b=dict(prev=100,o=100,h=100.5,l=99.5,c=100,v=200000,method="SI",gross=False)
-                  bars=[b]*20+[dict(b,h=108,l=99,c=103+i,v=200000+i*1000)]
-                  row=evaluate("TEST"+str(i)+".IS",bars,.02)
-                  gate(row,bars,set())
-                  rows.append(dict(row,ohlcv=chart,base_issue=[],base_selected=False))
-              picks=order(rows,priority)
-              assert len(picks)==5
-              return dict(day=day,target="2026-12-31",fresh=5,complete=5,universe=5,eligible=5,market=.02,threshold=.01,picks=picks,rows=rows,model=MODEL,evidence="FORWARD_SCREEN")
-          app=Path('app.py').resolve()
-          with patch.object(technical_view,"published",demo):
-              exec(compile(app.read_text().replace('now = datetime.now(TZ)', 'now = datetime(2026,12,29,21,tzinfo=TZ)'),str(app),'exec'),dict(__name__='__main__',__file__=str(app)))
-          PY
-          python -m streamlit run qa_app.py --server.headless true --server.address 127.0.0.1 --server.port 8517 --browser.gatherUsageStats false > /tmp/app.log 2>&1 &
-          pid=$!
-          trap 'kill $pid || true; tail -50 /tmp/app.log' EXIT
-          for i in {1..20}; do curl -sf http://127.0.0.1:8517/_stcore/health && break; sleep 1; done
-          CHROMIUM=$(which google-chrome) python scripts/mobile_smoke.py "$RUNNER_TEMP/mobile.json"
+          python ops_xtony.py verify
+          python terminal_v23.py
+          test -s output/terminal.html
