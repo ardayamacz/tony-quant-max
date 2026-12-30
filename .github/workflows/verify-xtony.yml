@@ -1,7 +1,7 @@
 name: XTONY code checks
 on:
   push:
-    branches: [main, 'audit/xtony-v7-20261215']
+    branches: [main, 'audit/xtony-v7-20261215', 'checks/score-20261230']
     paths: ['*.py', 'tests/**', 'scripts/**', '.github/workflows/**', 'requirements.txt', 'config.json', 'universe_all.json']
   workflow_dispatch:
 permissions:
@@ -26,3 +26,21 @@ jobs:
           python ops_xtony.py verify
           python terminal_v23.py
           test -s output/terminal.html
+      - name: Inspect official price bulletin columns, read only
+        run: |
+          python - <<'PY'
+          import csv, json, io, zipfile, urllib.request
+          from bist_daily import source
+          day=json.load(open("output/xtony/latest.json"))['session']
+          with urllib.request.urlopen(source(day),timeout=15) as r:
+              with zipfile.ZipFile(io.BytesIO(r.read(4000000))) as z:
+                  rows=csv.reader(io.StringIO(z.read(z.namelist()[0]).decode('latin1')),delimiter=';')
+                  next(rows)
+                  h=next(rows)
+                  print('BULLETIN',h)
+                  series=[row for row in rows if len(row)==len(h) and row[h.index('INSTRUMENT GROUP')]=='EQT']
+                  from collections import Counter
+                  print('FIELDS',[(x,Counter(a[k] for a in series).most_common(6)) for k,x in enumerate(h) if 1<len({a[k] for a in series})<=25])
+          PY
+      - name: Benchmark unmodified app
+        run: python scripts/benchmark_app.py
