@@ -19,20 +19,13 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
-      - name: Validate public measure list format
+      - name: Check public restriction coverage without writing a decision
         run: |
           python - <<'PY'
-          from urllib.request import urlopen
-          import re, html
-          for url in ["https://gedik.com/analiz/hisse-senetleri/tedbir-kapsamindaki-pay-senetleri","https://rotaborsa.com/tedbirli-hisseler/","https://bistscanner.com.tr/arastirmalar/vbts","https://www.borsaendeksi.com/tedbirli-hisseler/","https://www.arztakip.com/tedbirli-hisseler","https://e-borsa.net/market/restricted"]:
-              print('URLS',url)
-              try:
-                  res=urlopen(url,timeout=12)
-                  t=res.read(4000000).decode("utf-8")
-                  print("URLS",url,res.status,len(t),res.headers.get("Date"))
-                  rows=[re.sub(r'\s+', ' ',html.unescape(re.sub(r'<[^>]+>', ' ', a))) for a in re.findall(r'<tr\b[^>]*>(.*?)</tr>',t,flags=re.S|re.I)]
-                  print("ROWS",len(rows),str(rows[:3])[:325],str(rows[-2:])[:160])
-                  print("ROWS", [r for r in rows if any(s in r for s in ('YUNSA','SAHOL','INTET','BKRGY','TRGYO','ENKAI','RTALB'))])
-              except Exception as e:
-                  print("URLS",str(e)[:100])
+          import daily_measures as m
+          from datetime import datetime
+          from market_rules import TZ,next_session
+          now=datetime.now(TZ)
+          book=m.collect(now.date().isoformat(),next_session(now.date()))
+          print('VBTS',len(book['sources']),len(book['blocked']),'RTALB.IS' in book['blocked'])
           PY
