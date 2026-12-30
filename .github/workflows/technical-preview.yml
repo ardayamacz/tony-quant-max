@@ -1,0 +1,31 @@
+name: Technical close preview
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/technical-preview.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: tony-data
+  cancel-in-progress: false
+jobs:
+  preview:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Check the last full close with official bulletins
+        run: python technical_radar.py
+      - name: Publish only the separate preview and its dated sources
+        run: |
+          git config user.name 'tony-research[bot]'
+          git config user.email 'tony-research[bot]@users.noreply.github.com'
+          git add -f output/xtony/technical_v1
+          bash scripts/publish-reports.sh 'Archive technical preview without changing the decision history'

@@ -22,6 +22,12 @@ if ! git diff --cached --quiet --no-renames --diff-filter=MDTUXB -- "$replays"; 
 fi
 # Only the current views may move. Previous bytes of both ledgers and all
 # dated snapshots must already be present in the checked-out parent tree.
+technical=output/xtony/technical_v1
+if ! git diff --cached --quiet --no-renames --diff-filter=MDTUXB -- "$technical" ||
+   ! git diff --quiet -- "$technical"; then
+  echo "::error::Append-only technical record changed or not staged."
+  exit 1
+fi
 horizons=output/xtony/horizon_shadow_v1
 if ! git diff --cached --quiet -- "$horizons"; then
   if ! git diff --cached --quiet --no-renames --diff-filter=MDTUXB -- "$horizons" ||
