@@ -1,105 +1,105 @@
 {
   "name": "XTONY intraday",
   "mode": "DELAYED_15_MIN",
-  "generated_utc": "2026-12-30T11:18:06.777605+00:00",
+  "generated_utc": "2026-12-30T12:15:50.433346+00:00",
   "session": "2026-12-30",
   "prior_session": "2026-12-29",
   "status": "CANDIDATES",
   "requested": 575,
   "prefiltered": 11,
   "fresh_equities": 11,
-  "market_return": 0.0038079906107744144,
+  "market_return": 0.003755656162504728,
   "regime": "UP",
-  "bar_end": "2026-12-30T14:00:00+03:00",
+  "bar_end": "2026-12-30T15:00:00+03:00",
   "candidates": [
     {
       "symbol": "RTALB.IS",
       "prior_close": 4.590000152587891,
       "prior19_factor": 2.593220453135393,
-      "relative_20": 1.8103640676759658,
+      "relative_20": 1.8104181374983055,
       "down_hit_rate": 0.5,
       "down_excess": 0.020721347214474425,
       "median_turnover_try": 77360298.36218494,
       "down_sessions": 32,
       "daily_return": 0.098039170872668,
-      "daily_excess": 0.09423118026189359,
+      "daily_excess": 0.09428351471016327,
       "price": 5.039999961853027,
       "score": 85.42,
-      "new_today": false
-    },
-    {
-      "symbol": "OZYSR.IS",
-      "prior_close": 16.510000228881836,
-      "prior19_factor": 1.1331503482973149,
-      "relative_20": 0.12007876934500672,
-      "down_hit_rate": 0.5625,
-      "down_excess": 0.017344309040629825,
-      "median_turnover_try": 26141023.490341187,
-      "down_sessions": 32,
-      "daily_return": 0.021199295979260624,
-      "daily_excess": 0.01739130536848621,
-      "price": 16.860000610351562,
-      "score": 66.67,
       "new_today": false
     },
     {
       "symbol": "MHRGY.IS",
       "prior_close": 2.8499999046325684,
       "prior19_factor": 1.3701923121009354,
-      "relative_20": 0.3571372976457141,
+      "relative_20": 0.3812298069633766,
       "down_hit_rate": 0.5,
       "down_excess": 0.013137274355606222,
       "median_turnover_try": 20771731.86515534,
       "down_sessions": 32,
-      "daily_return": 0.017543927160695638,
-      "daily_excess": 0.013735936549921224,
-      "price": 2.9000000953674316,
+      "daily_return": 0.03508777066574664,
+      "daily_excess": 0.031332114503241915,
+      "price": 2.950000047683716,
       "score": 64.58,
-      "new_today": false
-    },
-    {
-      "symbol": "ENERY.IS",
-      "prior_close": 17.31999969482422,
-      "prior19_factor": 1.162416116661126,
-      "relative_20": 0.13337629589200972,
-      "down_hit_rate": 0.625,
-      "down_excess": 0.009418476519193364,
-      "median_turnover_try": 344031062.7302532,
-      "down_sessions": 32,
-      "daily_return": 0.006928455043175186,
-      "daily_excess": 0.0031204644324007713,
-      "price": 17.440000534057617,
-      "score": 56.67,
       "new_today": false
     },
     {
       "symbol": "QUICK.IS",
       "prior_close": 56.849998474121094,
       "prior19_factor": 1.1775062119201865,
-      "relative_20": 0.1580183250004512,
+      "relative_20": 0.18706986264754089,
       "down_hit_rate": 0.46875,
       "down_excess": 0.009195822187213855,
       "median_turnover_try": 62730066.4019928,
       "down_sessions": 32,
-      "daily_return": 0.014951667750796815,
-      "daily_excess": 0.011143677140022401,
-      "price": 57.70000076293945,
-      "score": 43.33,
+      "daily_return": 0.03957783747389598,
+      "daily_excess": 0.035822181311391255,
+      "price": 59.099998474121094,
+      "score": 55.0,
+      "new_today": false
+    },
+    {
+      "symbol": "OZYSR.IS",
+      "prior_close": 16.510000228881836,
+      "prior19_factor": 1.1331503482973149,
+      "relative_20": 0.11876012412392889,
+      "down_hit_rate": 0.5625,
+      "down_excess": 0.017344309040629825,
+      "median_turnover_try": 26141023.490341187,
+      "down_sessions": 32,
+      "daily_return": 0.019987881231447124,
+      "daily_excess": 0.016232225068942396,
+      "price": 16.84000015258789,
+      "score": 55.0,
+      "new_today": false
+    },
+    {
+      "symbol": "ENERY.IS",
+      "prior_close": 17.31999969482422,
+      "prior19_factor": 1.162416116661126,
+      "relative_20": 0.13208805307839477,
+      "down_hit_rate": 0.625,
+      "down_excess": 0.009418476519193364,
+      "median_turnover_try": 344031062.7302532,
+      "down_sessions": 32,
+      "daily_return": 0.005773694181969935,
+      "daily_excess": 0.002018038019465207,
+      "price": 17.420000076293945,
+      "score": 50.83,
       "new_today": false
     },
     {
       "symbol": "AHGAZ.IS",
       "prior_close": 50.95000076293945,
       "prior19_factor": 1.11293145743771,
-      "relative_20": 0.083483115674851,
+      "relative_20": 0.08353718549719069,
       "down_hit_rate": 0.59375,
       "down_excess": 0.008934206553621378,
       "median_turnover_try": 142967668.09073067,
       "down_sessions": 32,
       "daily_return": 0.006869449830816832,
-      "daily_excess": 0.0030614592200424173,
+      "daily_excess": 0.0031137936683121037,
       "price": 51.29999923706055,
-      "score": 33.33,
+      "score": 39.17,
       "new_today": false
     }
   ],
@@ -116,8 +116,8 @@
     "session": "2026-12-30",
     "prior_session": "2026-12-29",
     "evidence": "INTRADAY",
-    "market": 0.0038079906107744144,
-    "threshold": -0.006192009389225586,
+    "market": 0.003755656162504728,
+    "threshold": -0.006244343837495272,
     "universe": 575,
     "prefiltered": 149,
     "fresh": 146,
@@ -133,6 +133,9 @@
     ],
     "repaired_5m": [],
     "rejected": {
+      "A1CAP.IS": [
+        "above8"
+      ],
       "AAGYO.IS": [
         "momentum"
       ],
@@ -162,6 +165,9 @@
       "DGNMO.IS": [
         "market"
       ],
+      "DMRGD.IS": [
+        "market"
+      ],
       "EDATA.IS": [
         "trend"
       ],
@@ -185,9 +191,6 @@
         "momentum"
       ],
       "GARAN.IS": [
-        "market"
-      ],
-      "GLYHO.IS": [
         "market"
       ],
       "GSRAY.IS": [
@@ -274,6 +277,9 @@
       "TTRAK.IS": [
         "momentum"
       ],
+      "TUPRS.IS": [
+        "market"
+      ],
       "VBTYZ.IS": [
         "trend"
       ],
@@ -281,42 +287,19 @@
         "momentum"
       ],
       "ZRGYO.IS": [
-        "market",
-        "trend"
+        "market"
       ]
     },
-    "eligible": 100,
-    "bar_end": "2026-12-30T14:00:00+03:00",
+    "eligible": 98,
+    "bar_end": "2026-12-30T15:00:00+03:00",
     "picks": [
+      "YATAS.IS",
       "BJKAS.IS",
-      "A1CAP.IS",
       "KPEKS.IS",
       "KZBGY.IS",
-      "YATAS.IS"
+      "RAYSG.IS"
     ],
     "rows": [
-      {
-        "symbol": "A1CAP.IS",
-        "failed": [],
-        "consecutive": 0,
-        "close": 2.79,
-        "daily": 0.073076923077,
-        "high": 2.85,
-        "ceiling": 2.86,
-        "cap_source": "tick_estimate",
-        "gross": false,
-        "week": 0.207792207792,
-        "week_base": 2.31,
-        "median": 45062137.5,
-        "volume_ratio": 1.2334105991313062,
-        "sma8": 2.46125,
-        "sma20": 2.4535,
-        "cross": true,
-        "rsi14": 55.48287016130211,
-        "rsi_source": "THB21",
-        "hot": false,
-        "rank": 2
-      },
       {
         "symbol": "BJKAS.IS",
         "failed": [],
@@ -330,33 +313,33 @@
         "week": 0.217391304348,
         "week_base": 0.92,
         "median": 32653989.299999997,
-        "volume_ratio": 1.3865227126722386,
+        "volume_ratio": 1.444472829843287,
         "sma8": 0.9850000000000001,
         "sma20": 0.9845,
         "cross": true,
         "rsi14": 61.49373683132222,
         "rsi_source": "THB21",
         "hot": false,
-        "rank": 1
+        "rank": 2
       },
       {
         "symbol": "KPEKS.IS",
         "failed": [],
         "consecutive": 0,
-        "close": 50.2,
-        "daily": 0.024071807426,
+        "close": 49.92,
+        "daily": 0.018359853121,
         "high": 51.3,
         "ceiling": 53.9,
         "cap_source": "tick_estimate",
         "gross": false,
-        "week": 0.200956937799,
+        "week": 0.194258373206,
         "week_base": 41.8,
         "median": 74539922.10000001,
-        "volume_ratio": 1.0612924090824278,
-        "sma8": 44.5875,
-        "sma20": 43.524,
+        "volume_ratio": 1.097321663729712,
+        "sma8": 44.5525,
+        "sma20": 43.51,
         "cross": true,
-        "rsi14": 60.25911678097288,
+        "rsi14": 59.755828085323,
         "rsi_source": "THB21",
         "hot": false,
         "rank": 3
@@ -365,49 +348,73 @@
         "symbol": "KZBGY.IS",
         "failed": [],
         "consecutive": 0,
-        "close": 1.1,
-        "daily": 0.028037383178,
+        "close": 1.11,
+        "daily": 0.03738317757,
         "high": 1.12,
         "ceiling": 1.17,
         "cap_source": "tick_estimate",
         "gross": false,
-        "week": 0.111111111111,
+        "week": 0.121212121212,
         "week_base": 0.99,
         "median": 14591007.115,
-        "volume_ratio": 0.9960588503923257,
-        "sma8": 1.0350000000000001,
-        "sma20": 1.034,
+        "volume_ratio": 1.0142692460881644,
+        "sma8": 1.0362500000000001,
+        "sma20": 1.0345,
         "cross": true,
-        "rsi14": 55.424294905395925,
+        "rsi14": 56.89879883071866,
         "rsi_source": "THB21",
         "hot": false,
         "rank": 4
       },
       {
-        "symbol": "YATAS.IS",
+        "symbol": "RAYSG.IS",
         "failed": [],
         "consecutive": 0,
-        "close": 18.6,
-        "daily": 0.018062397373,
-        "high": 18.65,
-        "ceiling": 20.08,
+        "close": 91.4,
+        "daily": 0.04876649455,
+        "high": 91.45,
+        "ceiling": 95.85,
         "cap_source": "tick_estimate",
         "gross": false,
-        "week": 0.07204610951,
-        "week_base": 17.35,
-        "median": 11632405.86,
-        "volume_ratio": 0.8618954054426778,
-        "sma8": 17.77,
-        "sma20": 17.7635,
+        "week": 0.103198551599,
+        "week_base": 82.85,
+        "median": 10738033.125,
+        "volume_ratio": 0.9428259236790888,
+        "sma8": 84.4,
+        "sma20": 83.935,
         "cross": true,
-        "rsi14": 57.309943281548,
+        "rsi14": 53.16942063155545,
         "rsi_source": "THB21",
         "hot": false,
         "rank": 5
+      },
+      {
+        "symbol": "YATAS.IS",
+        "failed": [],
+        "consecutive": 0,
+        "close": 18.81,
+        "daily": 0.029556650246,
+        "high": 18.85,
+        "ceiling": 20.08,
+        "cap_source": "tick_estimate",
+        "gross": false,
+        "week": 0.084149855908,
+        "week_base": 17.35,
+        "median": 11632405.86,
+        "volume_ratio": 1.682110060052151,
+        "sma8": 17.79625,
+        "sma20": 17.774,
+        "cross": true,
+        "rsi14": 59.348800808217206,
+        "rsi_source": "THB21",
+        "hot": false,
+        "rank": 1
       }
     ],
     "status": "CANDIDATES"
   },
   "errors": [],
-  "retried": []
+  "retried": [
+    "OZYSR.IS"
+  ]
 }
