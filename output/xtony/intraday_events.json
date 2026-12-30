@@ -755,6 +755,16 @@
       "regime": "UP",
       "daily_return": 0.02286724866579526,
       "daily_excess": 0.01864713491197878
+    },
+    {
+      "session": "2026-12-30",
+      "symbol": "ENERY.IS",
+      "first_seen_utc": "2026-12-30T09:22:22.332408+00:00",
+      "bar_end": "2026-12-30T12:15:00+03:00",
+      "score": 48.0,
+      "regime": "UP",
+      "daily_return": 0.00635107461257256,
+      "daily_excess": 0.0026947262567846852
     }
   ]
 }
