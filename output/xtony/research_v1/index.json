@@ -1,7 +1,7 @@
 {
-  "day": "2026-12-29",
-  "seen": "2026-12-29T17:10:06.078568+00:00",
-  "run": "52570850997",
+  "day": "2026-12-30",
+  "seen": "2026-12-30T17:05:40.858715+00:00",
+  "run": "52797824033",
   "schema": 1,
   "parts": [
     {
@@ -169,6 +169,18 @@
       "complete": true
     },
     {
+      "file": "2026-12-23-05-0b930f94de1c0c58.jsonl.gz",
+      "sha256": "0b930f94de1c0c589950d331521fdeabfd3b5b4dd13280888bae866c6cf137d7",
+      "count": 575,
+      "day": "2026-12-23",
+      "h": 5,
+      "origin": "937209328d2342e26ef87c3853ff68d18c3d60f99458166bcc8fb103e0f86cf5",
+      "counts": {
+        "completed_rows": 575
+      },
+      "complete": true
+    },
+    {
       "file": "2026-12-24-01-37f3cfaf9cce9f95.jsonl.gz",
       "sha256": "37f3cfaf9cce9f958983a4d9c1438395b7cbbbc4cb769f6a21df9cf18782c781",
       "count": 575,
@@ -248,24 +260,57 @@
         "completed_rows": 575
       },
       "complete": true
+    },
+    {
+      "file": "2026-12-25-03-cfc0bfc9d10d8d51.jsonl.gz",
+      "sha256": "cfc0bfc9d10d8d51b19ac4150d64b49aad09d0a6caabd1638edef0d38c7a0ca1",
+      "count": 575,
+      "day": "2026-12-25",
+      "h": 3,
+      "origin": "ef6edd147641c4187990ba7d8e611169cab841af6e077046f5640d18b91e54fb",
+      "counts": {
+        "completed_rows": 575
+      },
+      "complete": true
+    },
+    {
+      "file": "2026-12-29-01-59f29877851a85ee.jsonl.gz",
+      "sha256": "59f29877851a85eefee88058c02cac1012128aea34af14549e3f18992daa02e7",
+      "count": 575,
+      "day": "2026-12-29",
+      "h": 1,
+      "origin": "68a5340e37a369e6e36585349a099e18e84d1177e2a184e15a65812ea250caac",
+      "counts": {
+        "completed_rows": 575,
+        "FN_CANDIDATE": 260,
+        "unselected": 375,
+        "order_size_ok": 331,
+        "TN": 71,
+        "INSUFFICIENT_EVIDENCE": 60,
+        "EXECUTION": 49,
+        "CAPACITY": 128,
+        "DATA": 7,
+        "selected": 1
+      },
+      "complete": true
     }
   ],
-  "predictions": 3450,
+  "predictions": 4025,
   "counts": {
-    "completed_rows": 9200,
-    "INSUFFICIENT_EVIDENCE": 1740,
-    "FN_CANDIDATE": 60,
-    "unselected": 160,
-    "order_size_ok": 158,
-    "TN": 86,
-    "EXECUTION": 254,
+    "completed_rows": 10925,
+    "INSUFFICIENT_EVIDENCE": 1800,
+    "FN_CANDIDATE": 320,
+    "unselected": 535,
+    "order_size_ok": 489,
+    "TN": 157,
+    "EXECUTION": 303,
     "TP": 9,
-    "selected": 12,
-    "CAPACITY": 672,
-    "DATA": 51,
+    "selected": 13,
+    "CAPACITY": 800,
+    "DATA": 58,
     "FP": 3
   },
-  "pending_or_missing": 11500,
-  "digest": "6fccf87a185187fd0c18418a938e1be884e7b6d48382ed3f75d6c503bfac4257",
+  "pending_or_missing": 13225,
+  "digest": "7c24446ad04e82db6014f3657510159bc9a15633dcb21aa8a9133793eb8d89ff",
   "issues": []
 }

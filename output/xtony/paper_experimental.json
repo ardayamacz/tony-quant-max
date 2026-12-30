@@ -504,7 +504,7 @@
       "status": "HYPOTHETICAL_CLOSED"
     }
   ],
-  "status": "ACTIVE_EXPERIMENTAL",
+  "status": "BLOCKED_MISSING_DATA",
   "rules": {
     "max_positions": 3,
     "max_weight": 0.1,
@@ -516,19 +516,12 @@
     "max_prior_volume_fraction": 0.01,
     "strategy": "BASE"
   },
-  "pending": [
-    {
-      "signal_day": "2026-12-29",
-      "published": "2026-12-29T17:09:04.403393+00:00",
-      "symbols": [
-        "RTALB.IS",
-        "DMRGD.IS"
-      ],
-      "status": "WAITING_NEXT_SESSION"
-    }
-  ],
+  "pending": [],
   "broker_connected": false,
   "note": "Only hypothetical next-open entries, same-day stop or close exits. 10 bps each side. Daily OHLC cannot verify liquidity, auction fills, order queues or price limits. No overnight positions. No real orders. No approved strategy.",
-  "blocked": null,
-  "as_of": "2026-12-29"
+  "blocked": {
+    "day": "2026-12-30",
+    "reason": "AUCTION_CAPACITY RTALB.IS"
+  },
+  "as_of": "2026-12-30"
 }

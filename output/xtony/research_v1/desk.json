@@ -1,28 +1,28 @@
 {
-  "day": "2026-12-29",
-  "source": "2026-12-29T17:09:04.403393+00:00",
+  "day": "2026-12-30",
+  "source": "2026-12-30T17:05:00.770901+00:00",
   "regime": {
-    "above20": 0.3720508166969147,
-    "above50": 0.14953271028037382,
-    "above150": 0.06772009029345373,
-    "above200": 0.06878306878306878,
-    "adv": 489.0,
-    "dec": 64.0,
-    "n": 565.0,
-    "new_high": 48.0,
-    "new_low": 25.0,
-    "n20": 551.0,
+    "above20": 0.6014492753623188,
+    "above50": 0.1925233644859813,
+    "above150": 0.08126410835214447,
+    "above200": 0.07692307692307693,
+    "adv": 501.0,
+    "dec": 53.0,
+    "n": 566.0,
+    "new_high": 58.0,
+    "new_low": 2.0,
+    "n20": 552.0,
     "n50": 535.0,
     "n150": 443.0,
-    "n200": 378.0,
-    "atr_pct": 0.045454547524294904,
-    "adx": 30.75126904995115,
-    "bbw": 0.18529309823623405,
-    "vol_pct": 0.3,
+    "n200": 377.0,
+    "atr_pct": 0.0445172455332085,
+    "adx": 30.684103996954054,
+    "bbw": 0.17793305293080944,
+    "vol_pct": 0.2833333333333333,
     "state": "MEAN_REVERT_CHOP",
     "raw": "MEAN_REVERT_CHOP",
-    "duration": 31,
-    "confidence": 1.0,
+    "duration": 32,
+    "confidence": 0.6666666666666666,
     "macro": null,
     "sector": null
   },
@@ -38,40 +38,83 @@
     "calendar": false
   },
   "portfolio": {
-    "observations": 0,
-    "expectancy": null,
+    "observations": 1,
+    "expectancy": 0.0,
     "drawdown": 0.0
   },
   "rows": [
     {
       "symbol": "RTALB.IS",
-      "selection": 93.75,
+      "selection": 77.08,
       "timing": {
-        "c": 4.590000152587891,
-        "h": 4.590000152587891,
-        "l": 4.139999866485596,
-        "v": 279912971.0,
-        "atr": 0.302857117993491,
-        "prior_high": 4.179999828338623,
+        "c": 5.039999961853027,
+        "h": 5.039999961853027,
+        "l": 4.730000019073486,
+        "v": 30318264.0,
+        "atr": 0.32571424756731304,
+        "prior_high": 4.590000152587891,
         "prior_low": 1.7599999904632568,
-        "vol": 0.06285051315851133,
-        "volume_base": 65928568.35,
-        "momentum": 1.5219780331345487,
-        "ema5": 3.9124520257702162,
-        "ema10": 3.4006381529754752,
-        "ema20": 2.880480208143633,
-        "ema50": 2.4635919787338247,
-        "ema150": 2.672389217323987,
-        "ema200": 2.8146980568623494,
+        "vol": 0.061031496066803685,
+        "volume_base": 79263338.7,
+        "momentum": 1.8474576362508315,
+        "ema5": 4.2883013377978205,
+        "ema10": 3.698703936407757,
+        "ema20": 3.0861487561156062,
+        "ema50": 2.56462545859583,
+        "ema150": 2.701562949457081,
+        "ema200": 2.8316413315066113,
         "trend": true,
-        "compression": 0.3156557731745409,
+        "compression": 0.3419991849698857,
         "spans": 6,
         "leadership": "LEADER",
         "extended": true,
         "failed": false,
-        "climax": true,
+        "climax": false,
+        "pullback": 50.0,
+        "entry": 35.0,
+        "vcb": true
+      },
+      "risk": {
+        "system": [],
+        "portfolio": [],
+        "stock": [
+          "rr"
+        ],
+        "allowed": false
+      },
+      "adv": 77360298.36218494,
+      "rr": -0.921052349057668,
+      "signal_close": 5.039999961853027
+    },
+    {
+      "symbol": "MHRGY.IS",
+      "selection": 62.08,
+      "timing": {
+        "c": 2.9100000858306885,
+        "h": 2.9800000190734863,
+        "l": 2.809999942779541,
+        "v": 10091027.0,
+        "atr": 0.17999999863760813,
+        "prior_high": 2.9000000953674316,
+        "prior_low": 1.899999976158142,
+        "vol": 0.042598774173501074,
+        "volume_base": 9928659.55,
+        "momentum": 0.39903855411964395,
+        "ema5": 2.764268773976072,
+        "ema10": 2.5977470546741634,
+        "ema20": 2.393547352066497,
+        "ema50": 2.1504841529910257,
+        "ema150": null,
+        "ema200": null,
+        "trend": true,
+        "compression": 0.2109225439455049,
+        "spans": 4,
+        "leadership": "LEADER",
+        "extended": true,
+        "failed": false,
+        "climax": false,
         "pullback": 35.0,
-        "entry": 0,
+        "entry": 20.0,
         "vcb": false
       },
       "risk": {
@@ -82,32 +125,32 @@
         ],
         "allowed": false
       },
-      "adv": 73387127.16377372,
-      "rr": -0.9025165111205548,
-      "signal_close": 4.590000152587891
+      "adv": 20771731.86515534,
+      "rr": -0.03703700199609335,
+      "signal_close": 2.9100000858306885
     },
     {
-      "symbol": "DMRGD.IS",
-      "selection": 56.25,
+      "symbol": "OZYSR.IS",
+      "selection": 61.67,
       "timing": {
-        "c": 9.199999809265137,
-        "h": 9.199999809265137,
-        "l": 7.900000095367432,
-        "v": 18841793.0,
-        "atr": 0.7571427822113037,
-        "prior_high": 9.800000190734863,
-        "prior_low": 5.889999866485596,
-        "vol": 0.0637940145831456,
-        "volume_base": 32490022.1,
-        "momentum": 0.30867703196212926,
-        "ema5": 8.88351327778907,
-        "ema10": 8.471963103737515,
-        "ema20": 7.97129079404553,
-        "ema50": 7.75550594324949,
-        "ema150": 8.093866131235618,
-        "ema200": 7.882598713345048,
+        "c": 16.8799991607666,
+        "h": 16.989999771118164,
+        "l": 16.510000228881836,
+        "v": 1217053.0,
+        "atr": 0.6078571592058454,
+        "prior_high": 17.5,
+        "prior_low": 13.880000114440918,
+        "vol": 0.030685388408422127,
+        "volume_base": 2301202.3,
+        "momentum": 0.15854492205397763,
+        "ema5": 16.550085240880147,
+        "ema10": 16.24684580193262,
+        "ema20": 15.666082677966159,
+        "ema50": 14.454965211782179,
+        "ema150": 13.084736010486674,
+        "ema200": 12.77589674494792,
         "trend": true,
-        "compression": 0.12260949542668322,
+        "compression": 0.22358937698909362,
         "spans": 6,
         "leadership": "LEADER",
         "extended": false,
@@ -115,37 +158,165 @@
         "climax": false,
         "pullback": 75.0,
         "entry": 85.0,
+        "vcb": true
+      },
+      "risk": {
+        "system": [],
+        "portfolio": [],
+        "stock": [
+          "rr"
+        ],
+        "allowed": false
+      },
+      "adv": 26141023.490341187,
+      "rr": 0.6799852342979378,
+      "signal_close": 16.8799991607666
+    },
+    {
+      "symbol": "ENERY.IS",
+      "selection": 55.83,
+      "timing": {
+        "c": 17.469999313354492,
+        "h": 17.469999313354492,
+        "l": 17.360000610351562,
+        "v": 18756073.0,
+        "atr": 0.4407144955226353,
+        "prior_high": 17.3700008392334,
+        "prior_low": 14.510000228881836,
+        "vol": 0.022918821102346554,
+        "volume_base": 28485484.65,
+        "momentum": 0.1724832054108283,
+        "ema5": 17.101717419275104,
+        "ema10": 16.706954891660708,
+        "ema20": 16.15195867780376,
+        "ema50": 15.038787373264556,
+        "ema150": null,
+        "ema200": null,
+        "trend": true,
+        "compression": 0.1180841515221809,
+        "spans": 4,
+        "leadership": "LEADER",
+        "extended": true,
+        "failed": false,
+        "climax": false,
+        "pullback": 50.0,
+        "entry": 35.0,
+        "vcb": true
+      },
+      "risk": {
+        "system": [],
+        "portfolio": [],
+        "stock": [
+          "rr"
+        ],
+        "allowed": false
+      },
+      "adv": 344031062.7302532,
+      "rr": -0.15126720380505052,
+      "signal_close": 17.469999313354492
+    },
+    {
+      "symbol": "QUICK.IS",
+      "selection": 52.5,
+      "timing": {
+        "c": 58.04999923706055,
+        "h": 59.75,
+        "l": 56.95000076293945,
+        "v": 1400074.0,
+        "atr": 2.912857328142439,
+        "prior_high": 59.150001525878906,
+        "prior_low": 44.68000030517578,
+        "vol": 0.02913806060232474,
+        "volume_base": 1328390.5,
+        "momentum": 0.20236124077851425,
+        "ema5": 56.015324036969346,
+        "ema10": 53.6961201525386,
+        "ema20": 51.2065675532325,
+        "ema50": 49.45189177985459,
+        "ema150": null,
+        "ema200": null,
+        "trend": true,
+        "compression": 0.1130651566473148,
+        "spans": 4,
+        "leadership": "LEADER",
+        "extended": true,
+        "failed": true,
+        "climax": false,
+        "pullback": 60.0,
+        "entry": 20.0,
         "vcb": false
       },
       "risk": {
         "system": [],
         "portfolio": [],
         "stock": [
-          "atr_pct",
           "rr"
         ],
         "allowed": false
       },
-      "adv": 173105212.44413614,
-      "rr": 0.5283022749618167,
-      "signal_close": 9.199999809265137
+      "adv": 62730066.4019928,
+      "rr": 0.25175790524553265,
+      "signal_close": 58.04999923706055
+    },
+    {
+      "symbol": "AHGAZ.IS",
+      "selection": 40.83,
+      "timing": {
+        "c": 51.400001525878906,
+        "h": 51.54999923706055,
+        "l": 51.0,
+        "v": 2202208.0,
+        "atr": 1.347857883998326,
+        "prior_high": 51.29999923706055,
+        "prior_low": 43.959999084472656,
+        "vol": 0.028445910640024365,
+        "volume_base": 4081145.25,
+        "momentum": 0.12276109428652004,
+        "ema5": 50.387105828449265,
+        "ema10": 49.396508885933585,
+        "ema20": 48.193717051863096,
+        "ema50": 46.33866724096134,
+        "ema150": null,
+        "ema200": null,
+        "trend": true,
+        "compression": 0.07876339430553542,
+        "spans": 4,
+        "leadership": "LEADER",
+        "extended": true,
+        "failed": false,
+        "climax": false,
+        "pullback": 50.0,
+        "entry": 35.0,
+        "vcb": true
+      },
+      "risk": {
+        "system": [],
+        "portfolio": [],
+        "stock": [
+          "rr"
+        ],
+        "allowed": false
+      },
+      "adv": 142967668.09073067,
+      "rr": -0.0494623308117666,
+      "signal_close": 51.400001525878906
     }
   ],
   "picks": [],
-  "target": "2026-12-30",
+  "target": "2026-12-31",
   "capital": 100000,
   "fee": 0.001,
   "policy": "ENTRY50_RISK30_V1",
   "macro": null,
-  "recorded": "2026-12-29T17:10:07.153035+00:00",
+  "recorded": "2026-12-30T17:05:44.452651+00:00",
   "kind": "SHADOW",
-  "prediction": "f62b60c337365e878657b0220f5bf9e4ec0f0e30880738e10ef873ae0dccf776",
-  "market": "7c84ffe651b318d3bf72c5f2f2affc7c30ca5465be4ef41b5ebcd7b43cfea3db",
+  "prediction": "0f42c063a6453ba2c7554e7d69d0cd0eb0b0d7465f07991b989cf082133691aa",
+  "market": "bb69bf3217014b2cc04785c423964a44ab3ae35378b3b2d927702bd4271e93ca",
   "race": {
-    "run": "52570850997",
-    "snapshot": "82f4f9c5c76512254c6b6f31692f66a12eb71150002a1f94123836c45cc339b9",
+    "run": "52797824033",
+    "snapshot": "1dcbc609e59455889a8a28afcad9b8c7f9c3c0323aa918f481ffcc8136e82395",
     "model": "e9480610708d372765ce7b06f3b356ff3fb9f0ffc00ae53572572f5f9bc0d2b4",
-    "universe": "2257383e648bed4e5b82772dc8c1fce80bd8c005baf84e91705b4f08e6bc4f16",
+    "universe": "44265399d0e5b13ed0b010f10725f4540bb252f413dbcf1977c26ab9c3b58b44",
     "policy": {
       "capital": 100000,
       "cap": 0.1,
@@ -164,55 +335,68 @@
     "picks": {
       "BASE": [
         "RTALB.IS",
-        "DMRGD.IS"
+        "MHRGY.IS",
+        "OZYSR.IS"
       ],
       "EQUAL": [
         "RTALB.IS",
-        "DMRGD.IS"
+        "MHRGY.IS",
+        "OZYSR.IS"
       ],
       "RS": [
         "RTALB.IS",
-        "DMRGD.IS"
+        "MHRGY.IS",
+        "QUICK.IS"
       ],
       "EXCESS": [
         "RTALB.IS",
-        "DMRGD.IS"
+        "OZYSR.IS",
+        "QUICK.IS"
       ],
       "PULLBACK": [
         "RTALB.IS",
-        "DMRGD.IS"
+        "MHRGY.IS",
+        "QUICK.IS"
       ],
       "REGIME": [
         "RTALB.IS",
-        "DMRGD.IS"
+        "MHRGY.IS",
+        "QUICK.IS"
       ],
       "ADAPT": [
         "RTALB.IS",
-        "DMRGD.IS"
+        "MHRGY.IS",
+        "OZYSR.IS"
       ],
       "RIDGE": [
-        "RTALB.IS",
-        "DMRGD.IS"
+        "ENERY.IS",
+        "AHGAZ.IS",
+        "OZYSR.IS"
       ],
       "LTR": [
-        "RTALB.IS",
-        "DMRGD.IS"
+        "ENERY.IS",
+        "AHGAZ.IS",
+        "OZYSR.IS"
       ],
       "LOGIT": [
-        "RTALB.IS",
-        "DMRGD.IS"
+        "ENERY.IS",
+        "AHGAZ.IS",
+        "OZYSR.IS"
       ],
       "TREES": [
         "RTALB.IS",
-        "DMRGD.IS"
+        "ENERY.IS",
+        "OZYSR.IS"
       ],
       "HIST": [
         "RTALB.IS",
-        "DMRGD.IS"
+        "OZYSR.IS",
+        "ENERY.IS"
       ],
       "ENSEMBLE": [
-        "RTALB.IS",
-        "DMRGD.IS"
+        "ENERY.IS",
+        "AHGAZ.IS",
+        "OZYSR.IS"
       ],
       "CASH": []
     }
@@ -220,21 +404,37 @@
   "transitions": {
     "VOL_EXPANSION→VOL_EXPANSION": 54,
     "VOL_EXPANSION→MEAN_REVERT_CHOP": 4,
-    "MEAN_REVERT_CHOP→MEAN_REVERT_CHOP": 119,
+    "MEAN_REVERT_CHOP→MEAN_REVERT_CHOP": 120,
     "MEAN_REVERT_CHOP→QUIET_TREND": 1,
     "QUIET_TREND→QUIET_TREND": 21,
     "QUIET_TREND→MEAN_REVERT_CHOP": 1,
     "MEAN_REVERT_CHOP→VOL_EXPANSION": 3
   },
   "origin": "Yahoo daily + THB",
-  "observations": 0,
+  "observations": 1,
   "forward": {
     "paired": 0,
     "down": 0,
     "pending": [
-      "2026-12-29"
+      "2026-12-30"
     ],
-    "incomplete": {},
+    "incomplete": {
+      "2026-12-29": {
+        "ADAPT": "PARTIAL",
+        "BASE": "PARTIAL",
+        "ENSEMBLE": "PARTIAL",
+        "EQUAL": "PARTIAL",
+        "EXCESS": "PARTIAL",
+        "HIST": "PARTIAL",
+        "LOGIT": "PARTIAL",
+        "LTR": "PARTIAL",
+        "PULLBACK": "PARTIAL",
+        "REGIME": "PARTIAL",
+        "RIDGE": "PARTIAL",
+        "RS": "PARTIAL",
+        "TREES": "PARTIAL"
+      }
+    },
     "models": {
       "BASE": {
         "evidence": "TRUE_FORWARD",

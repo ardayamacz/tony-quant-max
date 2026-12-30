@@ -1,0 +1,54 @@
+{
+  "record_hash": "cb8408adc79dcb508e291902a15ba438967c5fd8c6840007e7d912590dd9dd45",
+  "target": "2026-12-30",
+  "benchmark": 0.0011178186644817956,
+  "net": {
+    "RTALB.IS": 0.05449267336942709,
+    "DMRGD.IS": -0.020540124716592834
+  },
+  "rules": {
+    "BASE": {
+      "net": 0.01697627432641713,
+      "active": true,
+      "joint": true,
+      "loss": 0,
+      "n": 2
+    },
+    "CONTEXT": {
+      "net": 0.01697627432641713,
+      "active": true,
+      "joint": true,
+      "loss": 0,
+      "n": 2
+    },
+    "ADAPT": {
+      "net": 0.01697627432641713,
+      "active": true,
+      "joint": true,
+      "loss": 0,
+      "n": 2
+    },
+    "TAIL": {
+      "net": 0.01697627432641713,
+      "active": true,
+      "joint": true,
+      "loss": 0,
+      "n": 2
+    },
+    "SELECTIVE": {
+      "net": 0.0,
+      "active": false,
+      "joint": false,
+      "loss": 0,
+      "n": 0
+    },
+    "DISTINCT": {
+      "net": 0.01697627432641713,
+      "active": true,
+      "joint": true,
+      "loss": 0,
+      "n": 2
+    }
+  },
+  "version": "selection-v1"
+}

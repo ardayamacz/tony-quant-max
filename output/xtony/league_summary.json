@@ -1,11 +1,11 @@
 {
   "version": "league-v1",
-  "as_of": "2026-12-29",
-  "generated_utc": "2026-12-29T17:09:04.403393+00:00",
+  "as_of": "2026-12-30",
+  "generated_utc": "2026-12-30T17:05:00.770901+00:00",
   "scoreboard": [
     {
       "strategy": "BASE",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 101059.9873687339,
       "total_net": 0.010599873687338945,
       "max_drawdown": -0.002781308793770476,
@@ -43,7 +43,10 @@
       "common_down_days": 5,
       "common_mean_difference": 0.0,
       "common_down_difference": 0.0,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 1059.987368733854,
@@ -67,7 +70,7 @@
     },
     {
       "strategy": "TREND",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 99911.94168278457,
       "total_net": -0.0008805831721543367,
       "max_drawdown": -0.0036317195802051394,
@@ -105,7 +108,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.0012726844191875604,
       "common_down_difference": -0.00024783449996736986,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": -88.05831721543973,
@@ -194,7 +200,7 @@
     },
     {
       "strategy": "MACD",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100757.57823380713,
       "total_net": 0.007575782338071324,
       "max_drawdown": -0.0034192862552575587,
@@ -232,7 +238,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.0003336466592664955,
       "common_down_difference": -0.0005300906450018017,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 757.5782338071431,
@@ -321,7 +330,7 @@
     },
     {
       "strategy": "BREAKOUT",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100585.92604544475,
       "total_net": 0.005859260454447401,
       "max_drawdown": -0.0036294783732698788,
@@ -359,7 +368,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.0005237454921443637,
       "common_down_difference": -4.836564783470276e-05,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 585.9260454447508,
@@ -383,7 +395,7 @@
     },
     {
       "strategy": "CONSENSUS",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100817.88767918543,
       "total_net": 0.00817887679185425,
       "max_drawdown": -0.002776599798734236,
@@ -421,7 +433,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.00026733974542736405,
       "common_down_difference": -0.00010101934442610094,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 817.8876791854109,
@@ -449,7 +464,7 @@
       "equity": 100260.46394171528,
       "total_net": 0.002604639417152832,
       "max_drawdown": -0.009052474322743365,
-      "days": 10,
+      "days": 11,
       "trades": 17,
       "active_days": 8,
       "down": {
@@ -458,7 +473,7 @@
         "mean_net": 0.0025216507710885128,
         "positive_rate": 0.75
       },
-      "unpublished_days": 1,
+      "unpublished_days": 2,
       "regimes": {
         "DOWN": {
           "days": 2,
@@ -489,15 +504,15 @@
         "realized": 260.4639417152989,
         "unrealized": 0.0,
         "trades": 17,
-        "sessions": 10,
+        "sessions": 11,
         "win_rate": 0.7058823529411765,
         "expectancy": 0.010651966203917446,
         "avg_win": 0.026017993787770182,
         "avg_loss": -0.02622649999732913,
         "win_loss": 0.9920497889699281,
         "profit_factor": 1.2233145349849337,
-        "daily_turnover": 0.1161037640878413,
-        "trades_per_session": 1.7,
+        "daily_turnover": 0.10549363512863641,
+        "trades_per_session": 1.5454545454545454,
         "max_drawdown": -0.009052474322743365,
         "sharpe": null,
         "sortino": null,
@@ -511,7 +526,7 @@
       "equity": 99793.52671270967,
       "total_net": -0.0020647328729032077,
       "max_drawdown": -0.010903491663531883,
-      "days": 10,
+      "days": 11,
       "trades": 14,
       "active_days": 8,
       "down": {
@@ -520,7 +535,7 @@
         "mean_net": 0.0018286390075106795,
         "positive_rate": 0.75
       },
-      "unpublished_days": 1,
+      "unpublished_days": 2,
       "regimes": {
         "DOWN": {
           "days": 2,
@@ -551,15 +566,15 @@
         "realized": -206.47328729028004,
         "unrealized": 0.0,
         "trades": 14,
-        "sessions": 10,
+        "sessions": 11,
         "win_rate": 0.7142857142857143,
         "expectancy": 0.0021325781633222203,
         "avg_win": 0.015061282879816068,
         "avg_loss": -0.030189183627912404,
         "win_loss": 0.4988966599908539,
         "profit_factor": 0.8168386601237888,
-        "daily_turnover": 0.10984040160491224,
-        "trades_per_session": 1.4,
+        "daily_turnover": 0.09982620723498342,
+        "trades_per_session": 1.2727272727272727,
         "max_drawdown": -0.010903491663531883,
         "sharpe": null,
         "sortino": null,
@@ -634,7 +649,7 @@
     },
     {
       "strategy": "IND:SMA 5",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100597.10872687392,
       "total_net": 0.005971087268739295,
       "max_drawdown": -0.0034205196993400966,
@@ -672,7 +687,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.0005110281157176204,
       "common_down_difference": -0.000531866318449592,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 597.1087268739061,
@@ -696,7 +714,7 @@
     },
     {
       "strategy": "IND:SMA 10",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100817.88767918543,
       "total_net": 0.00817887679185425,
       "max_drawdown": -0.002776599798734236,
@@ -734,7 +752,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.00026733974542736405,
       "common_down_difference": -0.00010101934442610094,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 817.8876791854109,
@@ -758,7 +779,7 @@
     },
     {
       "strategy": "IND:SMA 20",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100868.51035582731,
       "total_net": 0.008685103558273122,
       "max_drawdown": -0.0027791770507424873,
@@ -796,7 +817,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.00021146738232919523,
       "common_down_difference": -1.9725097706313476e-07,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 868.5103558273145,
@@ -820,7 +844,7 @@
     },
     {
       "strategy": "IND:SMA 50",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 101059.9873687339,
       "total_net": 0.010599873687338945,
       "max_drawdown": -0.002781308793770476,
@@ -858,7 +882,10 @@
       "common_down_days": 5,
       "common_mean_difference": 0.0,
       "common_down_difference": 0.0,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 1059.987368733854,
@@ -882,7 +909,7 @@
     },
     {
       "strategy": "IND:SMA 100",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100409.55307329545,
       "total_net": 0.004095530732954433,
       "max_drawdown": -0.0036339762755637217,
@@ -920,7 +947,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.0007175139357930386,
       "common_down_difference": -0.00017219579248497485,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 409.5530732954285,
@@ -944,7 +974,7 @@
     },
     {
       "strategy": "IND:SMA 200",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100487.66376959976,
       "total_net": 0.004876637695997665,
       "max_drawdown": -0.0035280079462685077,
@@ -982,7 +1012,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.0006314017413832702,
       "common_down_difference": -1.7328373304104084e-05,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 487.663769599787,
@@ -1006,7 +1039,7 @@
     },
     {
       "strategy": "IND:EMA 5",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 101007.36129361823,
       "total_net": 0.010073612936182252,
       "max_drawdown": -0.0027787924675074516,
@@ -1044,7 +1077,10 @@
       "common_down_days": 5,
       "common_mean_difference": -5.798261704555626e-05,
       "common_down_difference": -0.00010241608807954883,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 1007.3612936182135,
@@ -1068,7 +1104,7 @@
     },
     {
       "strategy": "IND:EMA 9",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100817.88767918543,
       "total_net": 0.00817887679185425,
       "max_drawdown": -0.002776599798734236,
@@ -1106,7 +1142,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.00026733974542736405,
       "common_down_difference": -0.00010101934442610094,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 817.8876791854109,
@@ -1130,7 +1169,7 @@
     },
     {
       "strategy": "IND:EMA 12",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100817.88767918543,
       "total_net": 0.00817887679185425,
       "max_drawdown": -0.002776599798734236,
@@ -1168,7 +1207,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.00026733974542736405,
       "common_down_difference": -0.00010101934442610094,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 817.8876791854109,
@@ -1192,7 +1234,7 @@
     },
     {
       "strategy": "IND:EMA 20",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100868.51035582731,
       "total_net": 0.008685103558273122,
       "max_drawdown": -0.0027791770507424873,
@@ -1230,7 +1272,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.00021146738232919523,
       "common_down_difference": -1.9725097706313476e-07,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 868.5103558273145,
@@ -1254,7 +1299,7 @@
     },
     {
       "strategy": "IND:EMA 26",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 101059.9873687339,
       "total_net": 0.010599873687338945,
       "max_drawdown": -0.002781308793770476,
@@ -1292,7 +1337,10 @@
       "common_down_days": 5,
       "common_mean_difference": 0.0,
       "common_down_difference": 0.0,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 1059.987368733854,
@@ -1316,7 +1364,7 @@
     },
     {
       "strategy": "IND:EMA 50",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100864.50144378019,
       "total_net": 0.008645014437801857,
       "max_drawdown": -0.0027792872035796723,
@@ -1354,7 +1402,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.00021589563133240909,
       "common_down_difference": -2.082945737669206e-07,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 864.5014437801669,
@@ -1378,7 +1429,7 @@
     },
     {
       "strategy": "IND:EMA 100",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100495.50983544906,
       "total_net": 0.004955098354490595,
       "max_drawdown": -0.0035277151761731185,
@@ -1416,7 +1467,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.0006227416371888087,
       "common_down_difference": -1.6056549973608725e-06,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 495.50983544905375,
@@ -1440,7 +1494,7 @@
     },
     {
       "strategy": "IND:EMA 200",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100401.70700744614,
       "total_net": 0.004017070074461282,
       "max_drawdown": -0.0036297422540305657,
@@ -1478,7 +1532,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.0007261818488964148,
       "common_down_difference": -0.00018793256682776428,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 401.7070074461617,
@@ -1502,7 +1559,7 @@
     },
     {
       "strategy": "IND:WMA 20",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100868.51035582731,
       "total_net": 0.008685103558273122,
       "max_drawdown": -0.0027791770507424873,
@@ -1540,7 +1597,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.00021146738232919523,
       "common_down_difference": -1.9725097706313476e-07,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 868.5103558273145,
@@ -1564,7 +1624,7 @@
     },
     {
       "strategy": "IND:HMA 20",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100700.16654128414,
       "total_net": 0.007001665412841307,
       "max_drawdown": -0.0034119548559474744,
@@ -1602,7 +1662,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.00039725076812459196,
       "common_down_difference": -0.0005291131978129249,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 700.1665412840784,
@@ -1626,7 +1689,7 @@
     },
     {
       "strategy": "IND:DEMA 20",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100693.90156691984,
       "total_net": 0.006939015669198412,
       "max_drawdown": -0.0034121460533159675,
@@ -1664,7 +1727,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.00040415636800899483,
       "common_down_difference": -0.0005304419005555339,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 693.901566919797,
@@ -1688,7 +1754,7 @@
     },
     {
       "strategy": "IND:TEMA 20",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100693.90156691984,
       "total_net": 0.006939015669198412,
       "max_drawdown": -0.0034121460533159675,
@@ -1726,7 +1792,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.00040415636800899483,
       "common_down_difference": -0.0005304419005555339,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 693.901566919797,
@@ -1750,7 +1819,7 @@
     },
     {
       "strategy": "IND:Supertrend 10/3",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100738.04562720154,
       "total_net": 0.007380456272015445,
       "max_drawdown": -0.0033138618099700645,
@@ -1788,7 +1857,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.0003544689026377945,
       "common_down_difference": -0.0005090169026004343,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 738.0456272015495,
@@ -1812,7 +1884,7 @@
     },
     {
       "strategy": "IND:Parabolic SAR",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100487.29330425314,
       "total_net": 0.0048729330425314465,
       "max_drawdown": -0.003629590852107234,
@@ -1850,7 +1922,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.0006322452646731912,
       "common_down_difference": -0.0006802103684300009,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 487.29330425316857,
@@ -1874,7 +1949,7 @@
     },
     {
       "strategy": "IND:ADX 14",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 99999.1194194813,
       "total_net": -8.805805187028781e-06,
       "max_drawdown": -0.004990380973295738,
@@ -1912,7 +1987,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.0011758047192661615,
       "common_down_difference": -0.00045395382348221156,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": -0.8805805186875659,
@@ -1936,7 +2014,7 @@
     },
     {
       "strategy": "IND:+DI 14",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 99788.24617507066,
       "total_net": -0.0021175382492933936,
       "max_drawdown": -0.010019933765727296,
@@ -1974,7 +2052,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.0014074260722564496,
       "common_down_difference": -0.00074953992945761,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": -211.7538249293657,
@@ -1998,7 +2079,7 @@
     },
     {
       "strategy": "IND:-DI 14",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 99788.24617507066,
       "total_net": -0.0021175382492933936,
       "max_drawdown": -0.010019933765727296,
@@ -2036,7 +2117,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.0014074260722564496,
       "common_down_difference": -0.00074953992945761,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": -211.7538249293657,
@@ -2060,7 +2144,7 @@
     },
     {
       "strategy": "IND:Aroon Up 25",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 101097.0378535032,
       "total_net": 0.010970378535032133,
       "max_drawdown": -0.0027802923215237696,
@@ -2098,7 +2182,10 @@
       "common_down_days": 5,
       "common_mean_difference": 4.035027088652073e-05,
       "common_down_difference": 0.00015059325974111636,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 1097.0378535031955,
@@ -2122,7 +2209,7 @@
     },
     {
       "strategy": "IND:Aroon Down 25",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 99979.50284313051,
       "total_net": -0.00020497156869492272,
       "max_drawdown": -0.005707573638093488,
@@ -2160,7 +2247,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.0011975666979222835,
       "common_down_difference": 1.7290123817903513e-05,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": -20.497156869484115,
@@ -2314,7 +2404,7 @@
     },
     {
       "strategy": "IND:MACD",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100757.57823380713,
       "total_net": 0.007575782338071324,
       "max_drawdown": -0.0034192862552575587,
@@ -2352,7 +2442,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.0003336466592664955,
       "common_down_difference": -0.0005300906450018017,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 757.5782338071431,
@@ -2376,7 +2469,7 @@
     },
     {
       "strategy": "IND:MACD Signal",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100757.57823380713,
       "total_net": 0.007575782338071324,
       "max_drawdown": -0.0034192862552575587,
@@ -2414,7 +2507,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.0003336466592664955,
       "common_down_difference": -0.0005300906450018017,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 757.5782338071431,
@@ -2438,7 +2534,7 @@
     },
     {
       "strategy": "IND:MACD Hist",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100757.57823380713,
       "total_net": 0.007575782338071324,
       "max_drawdown": -0.0034192862552575587,
@@ -2476,7 +2572,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.0003336466592664955,
       "common_down_difference": -0.0005300906450018017,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 757.5782338071431,
@@ -2569,7 +2668,7 @@
       "equity": 101317.20302690123,
       "total_net": 0.01317203026901237,
       "max_drawdown": -0.003770747356701021,
-      "days": 10,
+      "days": 11,
       "trades": 23,
       "active_days": 9,
       "down": {
@@ -2587,10 +2686,10 @@
           "positive_rate": 0.3333333333333333
         },
         "FLAT": {
-          "days": 2,
+          "days": 3,
           "trading_days": 2,
-          "mean_net": 0.003221924371827445,
-          "positive_rate": 1.0
+          "mean_net": 0.0021479495812182967,
+          "positive_rate": 0.6666666666666666
         },
         "UP": {
           "days": 4,
@@ -2609,15 +2708,15 @@
         "realized": 1317.2030269012625,
         "unrealized": 0.0,
         "trades": 23,
-        "sessions": 10,
+        "sessions": 11,
         "win_rate": 0.6521739130434783,
         "expectancy": 0.012162478290434998,
         "avg_win": 0.03248756614303818,
         "avg_loss": -0.025947061433195966,
         "win_loss": 1.252071115131152,
         "profit_factor": 2.4802763747501997,
-        "daily_turnover": 0.1331077543574288,
-        "trades_per_session": 2.3,
+        "daily_turnover": 0.12090817517290305,
+        "trades_per_session": 2.090909090909091,
         "max_drawdown": -0.003770747356701021,
         "sharpe": null,
         "sortino": null,
@@ -2692,7 +2791,7 @@
     },
     {
       "strategy": "IND:CCI 20",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100701.1467065573,
       "total_net": 0.007011467065572985,
       "max_drawdown": -0.002776374061441489,
@@ -2730,7 +2829,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.0003963010846472523,
       "common_down_difference": 1.0782190162927918e-06,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 701.1467065572697,
@@ -2754,7 +2856,7 @@
     },
     {
       "strategy": "IND:ROC 10",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100868.51035582731,
       "total_net": 0.008685103558273122,
       "max_drawdown": -0.0027791770507424873,
@@ -2792,7 +2894,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.00021146738232919523,
       "common_down_difference": -1.9725097706313476e-07,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 868.5103558273145,
@@ -2816,7 +2921,7 @@
     },
     {
       "strategy": "IND:ROC 20",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100673.58075387981,
       "total_net": 0.006735807538798211,
       "max_drawdown": -0.002779018819836887,
@@ -2854,7 +2959,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.0004267512618529497,
       "common_down_difference": 6.232809831585584e-07,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 673.5807538798176,
@@ -2878,7 +2986,7 @@
     },
     {
       "strategy": "IND:Momentum 10",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100868.51035582731,
       "total_net": 0.008685103558273122,
       "max_drawdown": -0.0027791770507424873,
@@ -2916,7 +3024,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.00021146738232919523,
       "common_down_difference": -1.9725097706313476e-07,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 868.5103558273145,
@@ -3005,7 +3116,7 @@
     },
     {
       "strategy": "IND:TSI",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100864.50144378019,
       "total_net": 0.008645014437801857,
       "max_drawdown": -0.0027792872035796723,
@@ -3043,7 +3154,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.00021589563133240909,
       "common_down_difference": -2.082945737669206e-07,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 864.5014437801669,
@@ -3197,7 +3311,7 @@
     },
     {
       "strategy": "IND:TRIX 15",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100457.71256864122,
       "total_net": 0.00457712568641222,
       "max_drawdown": -0.0035173980689127138,
@@ -3235,7 +3349,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.0006644601200317649,
       "common_down_difference": -7.717969909653011e-05,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 457.7125686412337,
@@ -3324,7 +3441,7 @@
     },
     {
       "strategy": "IND:ATR %",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100409.30018978362,
       "total_net": 0.004093001897836235,
       "max_drawdown": -0.0038562513506428253,
@@ -3362,7 +3479,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.0007188678324735341,
       "common_down_difference": -0.0001014976188702832,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 409.3001897836166,
@@ -3386,7 +3506,7 @@
     },
     {
       "strategy": "IND:Bollinger Upper",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100358.54236599065,
       "total_net": 0.0035854236599064393,
       "max_drawdown": -0.004476315752474758,
@@ -3424,7 +3544,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.0007740827810180188,
       "common_down_difference": -0.00042886617241715274,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 358.54236599067417,
@@ -3448,7 +3571,7 @@
     },
     {
       "strategy": "IND:Bollinger Mid",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100868.51035582731,
       "total_net": 0.008685103558273122,
       "max_drawdown": -0.0027791770507424873,
@@ -3486,7 +3609,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.00021146738232919523,
       "common_down_difference": -1.9725097706313476e-07,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 868.5103558273145,
@@ -3510,7 +3636,7 @@
     },
     {
       "strategy": "IND:Bollinger Lower",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 101059.9873687339,
       "total_net": 0.010599873687338945,
       "max_drawdown": -0.002781308793770476,
@@ -3548,7 +3674,10 @@
       "common_down_days": 5,
       "common_mean_difference": 0.0,
       "common_down_difference": 0.0,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 1059.987368733854,
@@ -3702,7 +3831,7 @@
     },
     {
       "strategy": "IND:Keltner Upper",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100303.71881648651,
       "total_net": 0.003037188164864979,
       "max_drawdown": -0.004057065703378715,
@@ -3740,7 +3869,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.0008354555385910024,
       "common_down_difference": -0.0005855454791713566,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 303.7188164864956,
@@ -3764,7 +3896,7 @@
     },
     {
       "strategy": "IND:Keltner Mid",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100868.51035582731,
       "total_net": 0.008685103558273122,
       "max_drawdown": -0.0027791770507424873,
@@ -3802,7 +3934,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.00021146738232919523,
       "common_down_difference": -1.9725097706313476e-07,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 868.5103558273145,
@@ -3826,7 +3961,7 @@
     },
     {
       "strategy": "IND:Keltner Lower",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 101059.9873687339,
       "total_net": 0.010599873687338945,
       "max_drawdown": -0.002781308793770476,
@@ -3864,7 +3999,10 @@
       "common_down_days": 5,
       "common_mean_difference": 0.0,
       "common_down_difference": 0.0,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 1059.987368733854,
@@ -3888,7 +4026,7 @@
     },
     {
       "strategy": "IND:Donchian Upper",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100585.92604544475,
       "total_net": 0.005859260454447401,
       "max_drawdown": -0.0036294783732698788,
@@ -3926,7 +4064,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.0005237454921443637,
       "common_down_difference": -4.836564783470276e-05,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 585.9260454447508,
@@ -3950,7 +4091,7 @@
     },
     {
       "strategy": "IND:Donchian Lower",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 101059.9873687339,
       "total_net": 0.010599873687338945,
       "max_drawdown": -0.002781308793770476,
@@ -3988,7 +4129,10 @@
       "common_down_days": 5,
       "common_mean_difference": 0.0,
       "common_down_difference": 0.0,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 1059.987368733854,
@@ -4142,7 +4286,7 @@
     },
     {
       "strategy": "IND:Volume SMA 20",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 101227.64801799771,
       "total_net": 0.012276480179977067,
       "max_drawdown": -0.003629991534264687,
@@ -4180,7 +4324,10 @@
       "common_down_days": 5,
       "common_mean_difference": 0.0001853558176069001,
       "common_down_difference": 0.00044567604326615216,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 1227.648017997698,
@@ -4269,7 +4416,7 @@
     },
     {
       "strategy": "IND:OBV",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100976.81313413286,
       "total_net": 0.009768131341328479,
       "max_drawdown": -0.002780167125847832,
@@ -4307,7 +4454,10 @@
       "common_down_days": 5,
       "common_mean_difference": -9.205569426278753e-05,
       "common_down_difference": -0.0001639191683436625,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 976.813134132808,
@@ -4331,7 +4481,7 @@
     },
     {
       "strategy": "IND:CMF 20",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100943.76244741201,
       "total_net": 0.00943762447412011,
       "max_drawdown": -0.0027765744531471626,
@@ -4369,7 +4519,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.0001282640506501398,
       "common_down_difference": -9.984491314933841e-05,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 943.7624474119953,
@@ -4393,7 +4546,7 @@
     },
     {
       "strategy": "IND:AD Line",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 101129.89402762502,
       "total_net": 0.011298940276250224,
       "max_drawdown": -0.0027788560149317743,
@@ -4431,7 +4584,10 @@
       "common_down_days": 5,
       "common_mean_difference": 7.605826886044238e-05,
       "common_down_difference": 0.0002675857252329106,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 1129.8940276249864,
@@ -4455,7 +4611,7 @@
     },
     {
       "strategy": "IND:Chaikin Osc",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100937.54468359324,
       "total_net": 0.009375446835932388,
       "max_drawdown": -0.0027767450155109508,
@@ -4493,7 +4649,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.00013608349293095203,
       "common_down_difference": 0.00026616130545673575,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 937.544683593253,
@@ -4517,7 +4676,7 @@
     },
     {
       "strategy": "IND:PVT",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 101026.08880719493,
       "total_net": 0.010260888071949248,
       "max_drawdown": -0.0027782787854180313,
@@ -4555,7 +4714,10 @@
       "common_down_days": 5,
       "common_mean_difference": -3.72030057904402e-05,
       "common_down_difference": -0.00019267329844732117,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 1026.088807194893,
@@ -4579,7 +4741,7 @@
     },
     {
       "strategy": "IND:Rolling VWAP 20",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100895.08863285683,
       "total_net": 0.00895088632856833,
       "max_drawdown": -0.002778446980463256,
@@ -4617,7 +4779,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.00018216706118910785,
       "common_down_difference": -1.0908203487147716e-06,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 895.0886328568295,
@@ -4641,7 +4806,7 @@
     },
     {
       "strategy": "IND:Pivot",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 101059.9873687339,
       "total_net": 0.010599873687338945,
       "max_drawdown": -0.002781308793770476,
@@ -4679,7 +4844,10 @@
       "common_down_days": 5,
       "common_mean_difference": 0.0,
       "common_down_difference": 0.0,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 1059.987368733854,
@@ -4703,7 +4871,7 @@
     },
     {
       "strategy": "IND:R1",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100479.26608615123,
       "total_net": 0.00479266086151231,
       "max_drawdown": -0.0034763956645559313,
@@ -4741,7 +4909,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.0006417576611675857,
       "common_down_difference": -0.00033003246532192776,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 479.26608615123087,
@@ -4765,7 +4936,7 @@
     },
     {
       "strategy": "IND:S1",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 101059.9873687339,
       "total_net": 0.010599873687338945,
       "max_drawdown": -0.002781308793770476,
@@ -4803,7 +4974,10 @@
       "common_down_days": 5,
       "common_mean_difference": 0.0,
       "common_down_difference": 0.0,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 1059.987368733854,
@@ -4831,7 +5005,7 @@
       "equity": 100456.4702500896,
       "total_net": 0.004564702500895912,
       "max_drawdown": -0.003935643192279126,
-      "days": 10,
+      "days": 11,
       "trades": 12,
       "active_days": 6,
       "down": {
@@ -4849,9 +5023,9 @@
           "positive_rate": 0.3333333333333333
         },
         "FLAT": {
-          "days": 2,
+          "days": 3,
           "trading_days": 1,
-          "mean_net": -0.001967821596139563,
+          "mean_net": -0.0013118810640930418,
           "positive_rate": 0.0
         },
         "UP": {
@@ -4871,15 +5045,15 @@
         "realized": 456.4702500895828,
         "unrealized": 0.0,
         "trades": 12,
-        "sessions": 10,
+        "sessions": 11,
         "win_rate": 0.6666666666666666,
         "expectancy": 0.010375931711399656,
         "avg_win": 0.03935106550397642,
         "avg_loss": -0.04757433587375387,
         "win_loss": 0.8271490243899733,
         "profit_factor": 1.5889958628490384,
-        "daily_turnover": 0.06866509521130905,
-        "trades_per_session": 1.2,
+        "daily_turnover": 0.06241058223785451,
+        "trades_per_session": 1.0909090909090908,
         "max_drawdown": -0.003935643192279126,
         "sharpe": null,
         "sortino": null,
@@ -4889,7 +5063,7 @@
     },
     {
       "strategy": "IND:S2",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 101059.9873687339,
       "total_net": 0.010599873687338945,
       "max_drawdown": -0.002781308793770476,
@@ -4927,7 +5101,10 @@
       "common_down_days": 5,
       "common_mean_difference": 0.0,
       "common_down_difference": 0.0,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 1059.987368733854,
@@ -4951,7 +5128,7 @@
     },
     {
       "strategy": "IND:Ichimoku Tenkan",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100895.08863285683,
       "total_net": 0.00895088632856833,
       "max_drawdown": -0.002778446980463256,
@@ -4989,7 +5166,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.00018216706118910785,
       "common_down_difference": -1.0908203487147716e-06,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 895.0886328568295,
@@ -5013,7 +5193,7 @@
     },
     {
       "strategy": "IND:Ichimoku Kijun",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100868.51035582731,
       "total_net": 0.008685103558273122,
       "max_drawdown": -0.0027791770507424873,
@@ -5051,7 +5231,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.00021146738232919523,
       "common_down_difference": -1.9725097706313476e-07,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 868.5103558273145,
@@ -5075,7 +5258,7 @@
     },
     {
       "strategy": "IND:Ichimoku Span A (unshifted)",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100868.51035582731,
       "total_net": 0.008685103558273122,
       "max_drawdown": -0.0027791770507424873,
@@ -5113,7 +5296,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.00021146738232919523,
       "common_down_difference": -1.9725097706313476e-07,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 868.5103558273145,
@@ -5137,7 +5323,7 @@
     },
     {
       "strategy": "IND:Ichimoku Span B (unshifted)",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100691.95772927187,
       "total_net": 0.006919577292718859,
       "max_drawdown": -0.002783024690465652,
@@ -5175,7 +5361,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.0004061463557574073,
       "common_down_difference": 0.00014958533069506786,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 691.9577292718832,
@@ -5199,7 +5388,7 @@
     },
     {
       "strategy": "IND:Fib 23.6",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100334.4357168112,
       "total_net": 0.003344357168111989,
       "max_drawdown": -0.003745328458830799,
@@ -5237,7 +5426,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.00080141866414322,
       "common_down_difference": -3.567140469744601e-05,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 334.4357168112183,
@@ -5261,7 +5453,7 @@
     },
     {
       "strategy": "IND:Fib 38.2",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100208.69397680441,
       "total_net": 0.0020869397680440827,
       "max_drawdown": -0.004991643523961531,
@@ -5299,7 +5491,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.0009403118030832688,
       "common_down_difference": 1.090019369189843e-05,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 208.69397680437487,
@@ -5323,7 +5518,7 @@
     },
     {
       "strategy": "IND:Fib 50",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100420.88235083058,
       "total_net": 0.004208823508305759,
       "max_drawdown": -0.003881807925693259,
@@ -5361,7 +5556,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.0007050800977187836,
       "common_down_difference": -7.692370210383714e-05,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 420.8823508306018,
@@ -5385,7 +5583,7 @@
     },
     {
       "strategy": "IND:Fib 61.8",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100864.50144378019,
       "total_net": 0.008645014437801857,
       "max_drawdown": -0.0027792872035796723,
@@ -5423,7 +5621,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.00021589563133240909,
       "common_down_difference": -2.082945737669206e-07,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 864.5014437801669,
@@ -5447,7 +5648,7 @@
     },
     {
       "strategy": "IND:Fib 78.6",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 101059.9873687339,
       "total_net": 0.010599873687338945,
       "max_drawdown": -0.002781308793770476,
@@ -5485,7 +5686,10 @@
       "common_down_days": 5,
       "common_mean_difference": 0.0,
       "common_down_difference": 0.0,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 1059.987368733854,
@@ -5574,7 +5778,7 @@
     },
     {
       "strategy": "PAIR_EMA_MACD",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100757.57823380713,
       "total_net": 0.007575782338071324,
       "max_drawdown": -0.0034192862552575587,
@@ -5612,7 +5816,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.0003336466592664955,
       "common_down_difference": -0.0005300906450018017,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 757.5782338071431,
@@ -5636,7 +5843,7 @@
     },
     {
       "strategy": "PAIR_TREND_FLOW",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100522.40752876262,
       "total_net": 0.005224075287626251,
       "max_drawdown": -0.0030620983995324202,
@@ -5674,7 +5881,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.0005944396949938548,
       "common_down_difference": -0.0004596428415600151,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 522.4075287626447,
@@ -5698,7 +5908,7 @@
     },
     {
       "strategy": "PAIR_ADX_DI",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 99473.26676334061,
       "total_net": -0.005267332366593935,
       "max_drawdown": -0.0064797006658430245,
@@ -5736,7 +5946,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.001761827139571009,
       "common_down_difference": -0.0007204311775295125,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": -526.7332366593946,
@@ -5890,7 +6103,7 @@
     },
     {
       "strategy": "PAIR_OBV_ROC",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100591.96675572771,
       "total_net": 0.005919667557277242,
       "max_drawdown": -0.0027818056569469674,
@@ -5928,7 +6141,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.0005174160743239348,
       "common_down_difference": -0.00016363031016242147,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 591.9667557277339,
@@ -5956,7 +6172,7 @@
       "equity": 99664.3217298522,
       "total_net": -0.0033567827014778784,
       "max_drawdown": -0.0033567827014778784,
-      "days": 10,
+      "days": 11,
       "trades": 8,
       "active_days": 5,
       "down": {
@@ -5974,7 +6190,7 @@
           "positive_rate": 0.0
         },
         "FLAT": {
-          "days": 2,
+          "days": 3,
           "trading_days": 0,
           "mean_net": 0.0,
           "positive_rate": 0.0
@@ -5996,15 +6212,15 @@
         "realized": -335.6782701477946,
         "unrealized": 0.0,
         "trades": 8,
-        "sessions": 10,
+        "sessions": 11,
         "win_rate": 0.375,
         "expectancy": -0.010164229134501001,
         "avg_win": 0.00416880462509134,
         "avg_loss": -0.018764049390256405,
         "win_loss": 0.22216977467859747,
         "profit_factor": 0.24668307085667773,
-        "daily_turnover": 0.05315499164237058,
-        "trades_per_session": 0.8,
+        "daily_turnover": 0.04832786854169319,
+        "trades_per_session": 0.7272727272727273,
         "max_drawdown": -0.0033567827014778784,
         "sharpe": null,
         "sortino": null,
@@ -6014,7 +6230,7 @@
     },
     {
       "strategy": "PAIR_VWAP_CMF",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100778.61281526755,
       "total_net": 0.007786128152675431,
       "max_drawdown": -0.0027782162673141153,
@@ -6052,7 +6268,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.0003107729869593623,
       "common_down_difference": -0.00010158120047694119,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 778.6128152675815,
@@ -6076,7 +6295,7 @@
     },
     {
       "strategy": "PAIR_ICHI_TSI",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100673.58075387981,
       "total_net": 0.006735807538798211,
       "max_drawdown": -0.002779018819836887,
@@ -6114,7 +6333,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.0004267512618529497,
       "common_down_difference": 6.232809831585584e-07,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 673.5807538798176,
@@ -6138,7 +6360,7 @@
     },
     {
       "strategy": "PAIR_PIVOT_MACD",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100757.57823380713,
       "total_net": 0.007575782338071324,
       "max_drawdown": -0.0034192862552575587,
@@ -6176,7 +6398,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.0003336466592664955,
       "common_down_difference": -0.0005300906450018017,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 757.5782338071431,
@@ -6200,7 +6425,7 @@
     },
     {
       "strategy": "PAIR_ATR_TREND",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100409.30018978362,
       "total_net": 0.004093001897836235,
       "max_drawdown": -0.0038562513506428253,
@@ -6238,7 +6463,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.0007188678324735341,
       "common_down_difference": -0.0001014976188702832,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 409.3001897836166,
@@ -6266,7 +6494,7 @@
       "equity": 99660.05791517478,
       "total_net": -0.003399420848252177,
       "max_drawdown": -0.003399420848252177,
-      "days": 10,
+      "days": 11,
       "trades": 6,
       "active_days": 2,
       "down": {
@@ -6284,9 +6512,9 @@
           "positive_rate": 0.0
         },
         "FLAT": {
-          "days": 2,
+          "days": 3,
           "trading_days": 1,
-          "mean_net": -0.0013661863756584403,
+          "mean_net": -0.0009107909171056269,
           "positive_rate": 0.0
         },
         "UP": {
@@ -6306,15 +6534,15 @@
         "realized": -339.9420848252148,
         "unrealized": 0.0,
         "trades": 6,
-        "sessions": 10,
+        "sessions": 11,
         "win_rate": 0.6666666666666666,
         "expectancy": -0.009509345226189184,
         "avg_win": 0.007432890502416757,
         "avg_loss": -0.04339381668340107,
         "win_loss": 0.17128916215521495,
         "profit_factor": 0.4212333776211352,
-        "daily_turnover": 0.045306670455529864,
-        "trades_per_session": 0.6,
+        "daily_turnover": 0.041194529496543966,
+        "trades_per_session": 0.5454545454545454,
         "max_drawdown": -0.003399420848252177,
         "sharpe": null,
         "sortino": null,
@@ -6324,7 +6552,7 @@
     },
     {
       "strategy": "REGIME_UP",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100064.78811972668,
       "total_net": 0.0006478811972667753,
       "max_drawdown": -0.0033621446327222193,
@@ -6362,7 +6590,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.001105379498246628,
       "common_down_difference": 0.0003630201260945043,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-30",
+        "reason": "AUCTION_CAPACITY RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 64.7881197266588,
@@ -6390,7 +6621,7 @@
       "equity": 100252.42488447382,
       "total_net": 0.0025242488447381195,
       "max_drawdown": -0.0036327310955986958,
-      "days": 10,
+      "days": 11,
       "trades": 9,
       "active_days": 3,
       "down": {
@@ -6408,9 +6639,9 @@
           "positive_rate": 0.0
         },
         "FLAT": {
-          "days": 2,
+          "days": 3,
           "trading_days": 1,
-          "mean_net": -0.0018163655477993479,
+          "mean_net": -0.0012109103651995652,
           "positive_rate": 0.0
         },
         "UP": {
@@ -6430,15 +6661,15 @@
         "realized": 252.42488447381402,
         "unrealized": 0.0,
         "trades": 9,
-        "sessions": 10,
+        "sessions": 11,
         "win_rate": 0.6666666666666666,
         "expectancy": 0.006336399601568354,
         "avg_win": 0.040255394105392764,
         "avg_loss": -0.06150158940608045,
         "win_loss": 0.6545423377531907,
         "profit_factor": 1.3221221587629168,
-        "daily_turnover": 0.05330531925539887,
-        "trades_per_session": 0.9,
+        "daily_turnover": 0.04844835189177908,
+        "trades_per_session": 0.8181818181818182,
         "max_drawdown": -0.0036327310955986958,
         "sharpe": null,
         "sortino": null,
@@ -6455,361 +6686,483 @@
   },
   "policy": "Independent 100,000 TRY accounts; up to 3 stocks selected from the actual XTONY shortlist. Same rules/cost/risk as paper-v1. Cash days explicit; missing required bars block that account. Candle strategies require next close confirmation then following open. Unavailable setups and paused days excluded from paired comparisons. Regime thresholds +/-0.25% describe known signal-session market. All negative realized sessions count as down days. Weak strategies paused prospectively after two nonoverlapping 60-common-session reviews with sufficient active/down data and negative paired results; this is an operational heuristic, not statistical proof. No winner or auto-promotion. Correlated hypotheses, multiple testing, revised OHLC and proxy fills limit interpretation.",
   "accounts_count": 103,
-  "cohort_count": 10,
+  "cohort_count": 11,
   "stock_stats_count": 1074,
   "latest_selection": {
     "BASE": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "TREND": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "RSI": [
-      "DMRGD.IS"
+      "OZYSR.IS",
+      "AHGAZ.IS"
     ],
     "MACD": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "FLOW": [
-      "RTALB.IS"
+      "MHRGY.IS",
+      "QUICK.IS"
     ],
     "BREAKOUT": [
-      "RTALB.IS"
+      "RTALB.IS",
+      "MHRGY.IS",
+      "ENERY.IS"
     ],
     "CONSENSUS": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "CANDLE": [
-      "DMRGD.IS"
+      "RTALB.IS",
+      "MHRGY.IS",
+      "ENERY.IS"
     ],
     "CANDLE_TREND": [
-      "DMRGD.IS"
+      "RTALB.IS",
+      "MHRGY.IS",
+      "ENERY.IS"
     ],
     "LOW_BETA": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "OZYSR.IS",
+      "ENERY.IS"
     ],
     "IND:SMA 5": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "IND:SMA 10": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "IND:SMA 20": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "IND:SMA 50": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "IND:SMA 100": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "IND:SMA 200": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "IND:EMA 5": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "IND:EMA 9": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "IND:EMA 12": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "IND:EMA 20": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "IND:EMA 26": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "IND:EMA 50": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "IND:EMA 100": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "IND:EMA 200": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "IND:WMA 20": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "IND:HMA 20": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "ENERY.IS"
     ],
     "IND:DEMA 20": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "IND:TEMA 20": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "IND:Supertrend 10/3": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "IND:Parabolic SAR": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "ENERY.IS"
     ],
     "IND:ADX 14": [
-      "RTALB.IS"
+      "RTALB.IS",
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "IND:+DI 14": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "IND:-DI 14": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "IND:Aroon Up 25": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "IND:Aroon Down 25": [
-      "RTALB.IS"
+      "RTALB.IS",
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "IND:RSI 14": [
-      "DMRGD.IS"
+      "OZYSR.IS",
+      "AHGAZ.IS"
     ],
     "IND:RSI 7": [
-      "DMRGD.IS"
+      "OZYSR.IS"
     ],
     "IND:MACD": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "IND:MACD Signal": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "IND:MACD Hist": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
-    "IND:Stoch K": [],
-    "IND:Stoch D": [],
-    "IND:Stoch RSI": [
-      "DMRGD.IS"
+    "IND:Stoch K": [
+      "OZYSR.IS"
     ],
+    "IND:Stoch D": [
+      "OZYSR.IS"
+    ],
+    "IND:Stoch RSI": [],
     "IND:CCI 20": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "IND:ROC 10": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "IND:ROC 20": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "IND:Momentum 10": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
-    "IND:Williams %R": [],
+    "IND:Williams %R": [
+      "OZYSR.IS"
+    ],
     "IND:TSI": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
-    "IND:MFI 14": [],
-    "IND:Ultimate Osc": [],
+    "IND:MFI 14": [
+      "OZYSR.IS",
+      "ENERY.IS",
+      "QUICK.IS"
+    ],
+    "IND:Ultimate Osc": [
+      "OZYSR.IS",
+      "QUICK.IS"
+    ],
     "IND:TRIX 15": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
-    "IND:ATR 14": [],
+    "IND:ATR 14": [
+      "AHGAZ.IS"
+    ],
     "IND:ATR %": [
-      "RTALB.IS"
+      "RTALB.IS",
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "IND:Bollinger Upper": [
-      "RTALB.IS"
+      "RTALB.IS",
+      "MHRGY.IS",
+      "ENERY.IS"
     ],
     "IND:Bollinger Mid": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "IND:Bollinger Lower": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
-    "IND:Bollinger Width %": [],
+    "IND:Bollinger Width %": [
+      "AHGAZ.IS"
+    ],
     "IND:Bollinger %B": [
-      "DMRGD.IS"
+      "RTALB.IS",
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "IND:Keltner Upper": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "IND:Keltner Mid": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "IND:Keltner Lower": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "IND:Donchian Upper": [
-      "RTALB.IS"
+      "RTALB.IS",
+      "MHRGY.IS",
+      "ENERY.IS"
     ],
     "IND:Donchian Lower": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
-    "IND:Historical Vol 20": [],
+    "IND:Historical Vol 20": [
+      "MHRGY.IS",
+      "QUICK.IS"
+    ],
     "IND:Volume": [
-      "RTALB.IS"
+      "MHRGY.IS",
+      "QUICK.IS"
     ],
     "IND:Volume SMA 20": [
-      "RTALB.IS"
+      "RTALB.IS",
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "IND:RVOL 20": [
-      "RTALB.IS"
+      "MHRGY.IS",
+      "QUICK.IS"
     ],
     "IND:OBV": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "IND:CMF 20": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "IND:AD Line": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "IND:Chaikin Osc": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "IND:PVT": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "IND:Rolling VWAP 20": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "IND:Pivot": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "IND:R1": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "OZYSR.IS"
     ],
     "IND:S1": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
-    "IND:R2": [],
+    "IND:R2": [
+      "RTALB.IS",
+      "OZYSR.IS"
+    ],
     "IND:S2": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "IND:Ichimoku Tenkan": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "IND:Ichimoku Kijun": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "IND:Ichimoku Span A (unshifted)": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "IND:Ichimoku Span B (unshifted)": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "IND:Fib 23.6": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "IND:Fib 38.2": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "IND:Fib 50": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "IND:Fib 61.8": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "IND:Fib 78.6": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "PAIR_TREND_RSI": [
-      "DMRGD.IS"
+      "OZYSR.IS",
+      "AHGAZ.IS"
     ],
     "PAIR_EMA_MACD": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "PAIR_TREND_FLOW": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "PAIR_ADX_DI": [
-      "RTALB.IS"
+      "RTALB.IS",
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "PAIR_BB_VOL": [
-      "RTALB.IS"
+      "MHRGY.IS",
+      "QUICK.IS"
     ],
     "PAIR_BREAK_VOL": [
-      "RTALB.IS"
+      "MHRGY.IS"
     ],
     "PAIR_OBV_ROC": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
-    "PAIR_MFI_STOCH": [],
+    "PAIR_MFI_STOCH": [
+      "OZYSR.IS"
+    ],
     "PAIR_VWAP_CMF": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "PAIR_ICHI_TSI": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "PAIR_PIVOT_MACD": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "PAIR_ATR_TREND": [
-      "RTALB.IS"
+      "RTALB.IS",
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "REGIME_DOWN": [],
     "REGIME_UP": [
       "RTALB.IS",
-      "DMRGD.IS"
+      "MHRGY.IS",
+      "OZYSR.IS"
     ],
     "REGIME_FLAT": []
   }

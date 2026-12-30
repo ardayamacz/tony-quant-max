@@ -1,44 +1,6 @@
 {
   "rank": [
     {
-      "day": "2026-12-22",
-      "h": 1,
-      "ranked": 7,
-      "measured": 6,
-      "ic": -0.028571428571428574,
-      "precision3": 0.6666666666666666
-    },
-    {
-      "day": "2026-12-22",
-      "h": 2,
-      "ranked": 7,
-      "measured": 7,
-      "ic": -0.39285714285714296,
-      "precision3": 0.6666666666666666,
-      "ndcg3": 0.5307212739772434,
-      "precision5": 0.8,
-      "ndcg5": 0.6608397947263839
-    },
-    {
-      "day": "2026-12-22",
-      "h": 3,
-      "ranked": 7,
-      "measured": 6,
-      "ic": -0.48571428571428577,
-      "precision3": 0.6666666666666666
-    },
-    {
-      "day": "2026-12-22",
-      "h": 5,
-      "ranked": 7,
-      "measured": 7,
-      "ic": 0.39285714285714296,
-      "precision3": 0.6666666666666666,
-      "ndcg3": 0.5307212739772434,
-      "precision5": 0.6,
-      "ndcg5": 0.7328286204777911
-    },
-    {
       "day": "2026-12-23",
       "h": 1,
       "ranked": 6,
@@ -59,6 +21,17 @@
       "ranked": 6,
       "measured": 4,
       "ic": 0.39999999999999997
+    },
+    {
+      "day": "2026-12-23",
+      "h": 5,
+      "ranked": 6,
+      "measured": 6,
+      "ic": 0.3714285714285715,
+      "precision3": 1,
+      "ndcg3": 1.0,
+      "precision5": 0.8,
+      "ndcg5": 0.8687949224876582
     },
     {
       "day": "2026-12-24",
@@ -99,785 +72,27 @@
       "ndcg3": 1.0,
       "precision5": 0.6,
       "ndcg5": 1.0
+    },
+    {
+      "day": "2026-12-25",
+      "h": 3,
+      "ranked": 6,
+      "measured": 6,
+      "ic": 0.942857142857143,
+      "precision3": 1,
+      "ndcg3": 1.0,
+      "precision5": 0.6,
+      "ndcg5": 1.0
+    },
+    {
+      "day": "2026-12-29",
+      "h": 1,
+      "ranked": 2,
+      "measured": 1,
+      "ic": null
     }
   ],
   "baskets": [
-    {
-      "day": "2026-12-22",
-      "h": 1,
-      "key": "BASE",
-      "symbols": [
-        "OZYSR.IS",
-        "ENERY.IS",
-        "AHGAZ.IS"
-      ],
-      "size": 3,
-      "status": "PROXY",
-      "net": -0.00709863629999998,
-      "active": 3
-    },
-    {
-      "day": "2026-12-22",
-      "h": 1,
-      "key": "NEXT",
-      "symbols": [
-        "DMRGD.IS",
-        "BAHKM.IS",
-        "ENTRA.IS"
-      ],
-      "size": 3,
-      "status": "CAPACITY",
-      "net": null,
-      "active": null
-    },
-    {
-      "day": "2026-12-22",
-      "h": 1,
-      "key": "TOP5",
-      "symbols": [
-        "OZYSR.IS",
-        "ENERY.IS",
-        "AHGAZ.IS",
-        "DMRGD.IS",
-        "BAHKM.IS"
-      ],
-      "size": 5,
-      "status": "PROXY",
-      "net": 0.004032430700000019,
-      "active": 4
-    },
-    {
-      "day": "2026-12-22",
-      "h": 1,
-      "key": "RANKED",
-      "symbols": [
-        "OZYSR.IS",
-        "ENERY.IS",
-        "AHGAZ.IS",
-        "DMRGD.IS",
-        "BAHKM.IS",
-        "ENTRA.IS",
-        "USHOL.IS"
-      ],
-      "size": 7,
-      "status": "CAPACITY",
-      "net": null,
-      "active": null
-    },
-    {
-      "day": "2026-12-22",
-      "h": 1,
-      "key": "RS",
-      "symbols": [
-        "OZYSR.IS",
-        "DMRGD.IS",
-        "ENERY.IS"
-      ],
-      "size": 3,
-      "status": "PROXY",
-      "net": -0.011272088299999964,
-      "active": 2
-    },
-    {
-      "day": "2026-12-22",
-      "h": 1,
-      "key": "PULLBACK",
-      "symbols": [
-        "OZYSR.IS",
-        "DMRGD.IS",
-        "ENERY.IS"
-      ],
-      "size": 3,
-      "status": "PROXY",
-      "net": -0.011272088299999964,
-      "active": 2
-    },
-    {
-      "day": "2026-12-22",
-      "h": 1,
-      "key": "LIQUID",
-      "symbols": [],
-      "size": 45,
-      "status": "CAPACITY",
-      "net": null,
-      "active": null
-    },
-    {
-      "day": "2026-12-22",
-      "h": 1,
-      "key": "RANDOM",
-      "symbols": [
-        "A1CAP.IS",
-        "ANGEN.IS",
-        "PKENT.IS"
-      ],
-      "size": 3,
-      "status": "CAPACITY",
-      "net": null,
-      "active": null
-    },
-    {
-      "day": "2026-12-22",
-      "h": 1,
-      "key": "POST",
-      "symbols": [
-        "OZYSR.IS",
-        "DMRGD.IS",
-        "AHGAZ.IS"
-      ],
-      "size": 3,
-      "status": "PROXY",
-      "net": -0.011965044000000027,
-      "active": 2
-    },
-    {
-      "day": "2026-12-22",
-      "h": 1,
-      "key": "ADAPT",
-      "symbols": [
-        "OZYSR.IS",
-        "ENERY.IS",
-        "BAHKM.IS"
-      ],
-      "size": 3,
-      "status": "PROXY",
-      "net": 0.002643595700000046,
-      "active": 3
-    },
-    {
-      "day": "2026-12-22",
-      "h": 1,
-      "key": "CONTEXT",
-      "symbols": [
-        "OZYSR.IS",
-        "ENERY.IS",
-        "AHGAZ.IS"
-      ],
-      "size": 3,
-      "status": "PROXY",
-      "net": -0.00709863629999998,
-      "active": 3
-    },
-    {
-      "day": "2026-12-22",
-      "h": 1,
-      "key": "DISTINCT",
-      "symbols": [
-        "OZYSR.IS",
-        "AHGAZ.IS",
-        "DMRGD.IS"
-      ],
-      "size": 3,
-      "status": "PROXY",
-      "net": -0.011965044000000027,
-      "active": 2
-    },
-    {
-      "day": "2026-12-22",
-      "h": 1,
-      "key": "SELECTIVE",
-      "symbols": [],
-      "size": 0,
-      "status": "ABSTAIN",
-      "net": 0.0,
-      "active": 0
-    },
-    {
-      "day": "2026-12-22",
-      "h": 1,
-      "key": "TAIL",
-      "symbols": [
-        "ENERY.IS",
-        "OZYSR.IS",
-        "AHGAZ.IS"
-      ],
-      "size": 3,
-      "status": "PROXY",
-      "net": -0.00709863629999998,
-      "active": 3
-    },
-    {
-      "day": "2026-12-22",
-      "h": 2,
-      "key": "BASE",
-      "symbols": [
-        "OZYSR.IS",
-        "ENERY.IS",
-        "AHGAZ.IS"
-      ],
-      "size": 3,
-      "status": "PROXY",
-      "net": 0.002141314500000051,
-      "active": 3
-    },
-    {
-      "day": "2026-12-22",
-      "h": 2,
-      "key": "NEXT",
-      "symbols": [
-        "DMRGD.IS",
-        "BAHKM.IS",
-        "ENTRA.IS"
-      ],
-      "size": 3,
-      "status": "CAPACITY",
-      "net": null,
-      "active": null
-    },
-    {
-      "day": "2026-12-22",
-      "h": 2,
-      "key": "TOP5",
-      "symbols": [
-        "OZYSR.IS",
-        "ENERY.IS",
-        "AHGAZ.IS",
-        "DMRGD.IS",
-        "BAHKM.IS"
-      ],
-      "size": 5,
-      "status": "PROXY",
-      "net": 0.05594401370000005,
-      "active": 5
-    },
-    {
-      "day": "2026-12-22",
-      "h": 2,
-      "key": "RANKED",
-      "symbols": [
-        "OZYSR.IS",
-        "ENERY.IS",
-        "AHGAZ.IS",
-        "DMRGD.IS",
-        "BAHKM.IS",
-        "ENTRA.IS",
-        "USHOL.IS"
-      ],
-      "size": 7,
-      "status": "CAPACITY",
-      "net": null,
-      "active": null
-    },
-    {
-      "day": "2026-12-22",
-      "h": 2,
-      "key": "RS",
-      "symbols": [
-        "OZYSR.IS",
-        "DMRGD.IS",
-        "ENERY.IS"
-      ],
-      "size": 3,
-      "status": "PROXY",
-      "net": 0.05437211800000007,
-      "active": 3
-    },
-    {
-      "day": "2026-12-22",
-      "h": 2,
-      "key": "PULLBACK",
-      "symbols": [
-        "OZYSR.IS",
-        "DMRGD.IS",
-        "ENERY.IS"
-      ],
-      "size": 3,
-      "status": "PROXY",
-      "net": 0.05437211800000007,
-      "active": 3
-    },
-    {
-      "day": "2026-12-22",
-      "h": 2,
-      "key": "LIQUID",
-      "symbols": [],
-      "size": 45,
-      "status": "INVALID_PATH",
-      "net": null,
-      "active": null
-    },
-    {
-      "day": "2026-12-22",
-      "h": 2,
-      "key": "RANDOM",
-      "symbols": [
-        "A1CAP.IS",
-        "ANGEN.IS",
-        "PKENT.IS"
-      ],
-      "size": 3,
-      "status": "CAPACITY",
-      "net": null,
-      "active": null
-    },
-    {
-      "day": "2026-12-22",
-      "h": 2,
-      "key": "POST",
-      "symbols": [
-        "OZYSR.IS",
-        "DMRGD.IS",
-        "AHGAZ.IS"
-      ],
-      "size": 3,
-      "status": "PROXY",
-      "net": 0.05317606590000003,
-      "active": 3
-    },
-    {
-      "day": "2026-12-22",
-      "h": 2,
-      "key": "ADAPT",
-      "symbols": [
-        "OZYSR.IS",
-        "ENERY.IS",
-        "BAHKM.IS"
-      ],
-      "size": 3,
-      "status": "PROXY",
-      "net": 0.02571530090000006,
-      "active": 3
-    },
-    {
-      "day": "2026-12-22",
-      "h": 2,
-      "key": "CONTEXT",
-      "symbols": [
-        "OZYSR.IS",
-        "ENERY.IS",
-        "AHGAZ.IS"
-      ],
-      "size": 3,
-      "status": "PROXY",
-      "net": 0.002141314500000051,
-      "active": 3
-    },
-    {
-      "day": "2026-12-22",
-      "h": 2,
-      "key": "DISTINCT",
-      "symbols": [
-        "OZYSR.IS",
-        "AHGAZ.IS",
-        "DMRGD.IS"
-      ],
-      "size": 3,
-      "status": "PROXY",
-      "net": 0.05317606590000003,
-      "active": 3
-    },
-    {
-      "day": "2026-12-22",
-      "h": 2,
-      "key": "SELECTIVE",
-      "symbols": [],
-      "size": 0,
-      "status": "ABSTAIN",
-      "net": 0.0,
-      "active": 0
-    },
-    {
-      "day": "2026-12-22",
-      "h": 2,
-      "key": "TAIL",
-      "symbols": [
-        "ENERY.IS",
-        "OZYSR.IS",
-        "AHGAZ.IS"
-      ],
-      "size": 3,
-      "status": "PROXY",
-      "net": 0.002141314500000051,
-      "active": 3
-    },
-    {
-      "day": "2026-12-22",
-      "h": 3,
-      "key": "BASE",
-      "symbols": [
-        "OZYSR.IS",
-        "ENERY.IS",
-        "AHGAZ.IS"
-      ],
-      "size": 3,
-      "status": "PROXY",
-      "net": 0.00810794190000013,
-      "active": 3
-    },
-    {
-      "day": "2026-12-22",
-      "h": 3,
-      "key": "NEXT",
-      "symbols": [
-        "DMRGD.IS",
-        "BAHKM.IS",
-        "ENTRA.IS"
-      ],
-      "size": 3,
-      "status": "EXIT_UNVERIFIED",
-      "net": null,
-      "active": null
-    },
-    {
-      "day": "2026-12-22",
-      "h": 3,
-      "key": "TOP5",
-      "symbols": [
-        "OZYSR.IS",
-        "ENERY.IS",
-        "AHGAZ.IS",
-        "DMRGD.IS",
-        "BAHKM.IS"
-      ],
-      "size": 5,
-      "status": "EXIT_UNVERIFIED",
-      "net": null,
-      "active": null
-    },
-    {
-      "day": "2026-12-22",
-      "h": 3,
-      "key": "RANKED",
-      "symbols": [
-        "OZYSR.IS",
-        "ENERY.IS",
-        "AHGAZ.IS",
-        "DMRGD.IS",
-        "BAHKM.IS",
-        "ENTRA.IS",
-        "USHOL.IS"
-      ],
-      "size": 7,
-      "status": "EXIT_UNVERIFIED",
-      "net": null,
-      "active": null
-    },
-    {
-      "day": "2026-12-22",
-      "h": 3,
-      "key": "RS",
-      "symbols": [
-        "OZYSR.IS",
-        "DMRGD.IS",
-        "ENERY.IS"
-      ],
-      "size": 3,
-      "status": "PROXY",
-      "net": 0.052336355800000144,
-      "active": 3
-    },
-    {
-      "day": "2026-12-22",
-      "h": 3,
-      "key": "PULLBACK",
-      "symbols": [
-        "OZYSR.IS",
-        "DMRGD.IS",
-        "ENERY.IS"
-      ],
-      "size": 3,
-      "status": "PROXY",
-      "net": 0.052336355800000144,
-      "active": 3
-    },
-    {
-      "day": "2026-12-22",
-      "h": 3,
-      "key": "LIQUID",
-      "symbols": [],
-      "size": 45,
-      "status": "INVALID_PATH",
-      "net": null,
-      "active": null
-    },
-    {
-      "day": "2026-12-22",
-      "h": 3,
-      "key": "RANDOM",
-      "symbols": [
-        "A1CAP.IS",
-        "ANGEN.IS",
-        "PKENT.IS"
-      ],
-      "size": 3,
-      "status": "CAPACITY",
-      "net": null,
-      "active": null
-    },
-    {
-      "day": "2026-12-22",
-      "h": 3,
-      "key": "POST",
-      "symbols": [
-        "OZYSR.IS",
-        "DMRGD.IS",
-        "AHGAZ.IS"
-      ],
-      "size": 3,
-      "status": "PROXY",
-      "net": 0.05051393070000011,
-      "active": 3
-    },
-    {
-      "day": "2026-12-22",
-      "h": 3,
-      "key": "ADAPT",
-      "symbols": [
-        "OZYSR.IS",
-        "ENERY.IS",
-        "BAHKM.IS"
-      ],
-      "size": 3,
-      "status": "EXIT_UNVERIFIED",
-      "net": null,
-      "active": null
-    },
-    {
-      "day": "2026-12-22",
-      "h": 3,
-      "key": "CONTEXT",
-      "symbols": [
-        "OZYSR.IS",
-        "ENERY.IS",
-        "AHGAZ.IS"
-      ],
-      "size": 3,
-      "status": "PROXY",
-      "net": 0.00810794190000013,
-      "active": 3
-    },
-    {
-      "day": "2026-12-22",
-      "h": 3,
-      "key": "DISTINCT",
-      "symbols": [
-        "OZYSR.IS",
-        "AHGAZ.IS",
-        "DMRGD.IS"
-      ],
-      "size": 3,
-      "status": "PROXY",
-      "net": 0.05051393070000011,
-      "active": 3
-    },
-    {
-      "day": "2026-12-22",
-      "h": 3,
-      "key": "SELECTIVE",
-      "symbols": [],
-      "size": 0,
-      "status": "ABSTAIN",
-      "net": 0.0,
-      "active": 0
-    },
-    {
-      "day": "2026-12-22",
-      "h": 3,
-      "key": "TAIL",
-      "symbols": [
-        "ENERY.IS",
-        "OZYSR.IS",
-        "AHGAZ.IS"
-      ],
-      "size": 3,
-      "status": "PROXY",
-      "net": 0.00810794190000013,
-      "active": 3
-    },
-    {
-      "day": "2026-12-22",
-      "h": 5,
-      "key": "BASE",
-      "symbols": [
-        "OZYSR.IS",
-        "ENERY.IS",
-        "AHGAZ.IS"
-      ],
-      "size": 3,
-      "status": "PROXY",
-      "net": 0.026693337900000114,
-      "active": 3
-    },
-    {
-      "day": "2026-12-22",
-      "h": 5,
-      "key": "NEXT",
-      "symbols": [
-        "DMRGD.IS",
-        "BAHKM.IS",
-        "ENTRA.IS"
-      ],
-      "size": 3,
-      "status": "CAPACITY",
-      "net": null,
-      "active": null
-    },
-    {
-      "day": "2026-12-22",
-      "h": 5,
-      "key": "TOP5",
-      "symbols": [
-        "OZYSR.IS",
-        "ENERY.IS",
-        "AHGAZ.IS",
-        "DMRGD.IS",
-        "BAHKM.IS"
-      ],
-      "size": 5,
-      "status": "PROXY",
-      "net": 0.021524068100000092,
-      "active": 5
-    },
-    {
-      "day": "2026-12-22",
-      "h": 5,
-      "key": "RANKED",
-      "symbols": [
-        "OZYSR.IS",
-        "ENERY.IS",
-        "AHGAZ.IS",
-        "DMRGD.IS",
-        "BAHKM.IS",
-        "ENTRA.IS",
-        "USHOL.IS"
-      ],
-      "size": 7,
-      "status": "CAPACITY",
-      "net": null,
-      "active": null
-    },
-    {
-      "day": "2026-12-22",
-      "h": 5,
-      "key": "RS",
-      "symbols": [
-        "OZYSR.IS",
-        "DMRGD.IS",
-        "ENERY.IS"
-      ],
-      "size": 3,
-      "status": "PROXY",
-      "net": 0.05403715330000011,
-      "active": 3
-    },
-    {
-      "day": "2026-12-22",
-      "h": 5,
-      "key": "PULLBACK",
-      "symbols": [
-        "OZYSR.IS",
-        "DMRGD.IS",
-        "ENERY.IS"
-      ],
-      "size": 3,
-      "status": "PROXY",
-      "net": 0.05403715330000011,
-      "active": 3
-    },
-    {
-      "day": "2026-12-22",
-      "h": 5,
-      "key": "LIQUID",
-      "symbols": [],
-      "size": 45,
-      "status": "INVALID_PATH",
-      "net": null,
-      "active": null
-    },
-    {
-      "day": "2026-12-22",
-      "h": 5,
-      "key": "RANDOM",
-      "symbols": [
-        "A1CAP.IS",
-        "ANGEN.IS",
-        "PKENT.IS"
-      ],
-      "size": 3,
-      "status": "PROXY",
-      "net": 0.0853735187000001,
-      "active": 3
-    },
-    {
-      "day": "2026-12-22",
-      "h": 5,
-      "key": "POST",
-      "symbols": [
-        "OZYSR.IS",
-        "DMRGD.IS",
-        "AHGAZ.IS"
-      ],
-      "size": 3,
-      "status": "PROXY",
-      "net": 0.05140593780000009,
-      "active": 3
-    },
-    {
-      "day": "2026-12-22",
-      "h": 5,
-      "key": "ADAPT",
-      "symbols": [
-        "OZYSR.IS",
-        "ENERY.IS",
-        "BAHKM.IS"
-      ],
-      "size": 3,
-      "status": "PROXY",
-      "net": -0.029818110099999868,
-      "active": 3
-    },
-    {
-      "day": "2026-12-22",
-      "h": 5,
-      "key": "CONTEXT",
-      "symbols": [
-        "OZYSR.IS",
-        "ENERY.IS",
-        "AHGAZ.IS"
-      ],
-      "size": 3,
-      "status": "PROXY",
-      "net": 0.026693337900000114,
-      "active": 3
-    },
-    {
-      "day": "2026-12-22",
-      "h": 5,
-      "key": "DISTINCT",
-      "symbols": [
-        "OZYSR.IS",
-        "AHGAZ.IS",
-        "DMRGD.IS"
-      ],
-      "size": 3,
-      "status": "PROXY",
-      "net": 0.05140593780000009,
-      "active": 3
-    },
-    {
-      "day": "2026-12-22",
-      "h": 5,
-      "key": "SELECTIVE",
-      "symbols": [],
-      "size": 0,
-      "status": "ABSTAIN",
-      "net": 0.0,
-      "active": 0
-    },
-    {
-      "day": "2026-12-22",
-      "h": 5,
-      "key": "TAIL",
-      "symbols": [
-        "ENERY.IS",
-        "OZYSR.IS",
-        "AHGAZ.IS"
-      ],
-      "size": 3,
-      "status": "PROXY",
-      "net": 0.026693337900000114,
-      "active": 3
-    },
     {
       "day": "2026-12-23",
       "h": 1,
@@ -1456,6 +671,199 @@
       "status": "EXIT_UNVERIFIED",
       "net": null,
       "active": null
+    },
+    {
+      "day": "2026-12-23",
+      "h": 5,
+      "key": "BASE",
+      "symbols": [
+        "MHRGY.IS",
+        "ENERY.IS",
+        "DMRGD.IS"
+      ],
+      "size": 3,
+      "status": "PROXY",
+      "net": 0.10233921920000007,
+      "active": 3
+    },
+    {
+      "day": "2026-12-23",
+      "h": 5,
+      "key": "NEXT",
+      "symbols": [
+        "AHGAZ.IS",
+        "BAHKM.IS",
+        "KLSYN.IS"
+      ],
+      "size": 3,
+      "status": "PROXY",
+      "net": -0.0001203864999997768,
+      "active": 3
+    },
+    {
+      "day": "2026-12-23",
+      "h": 5,
+      "key": "TOP5",
+      "symbols": [
+        "MHRGY.IS",
+        "ENERY.IS",
+        "DMRGD.IS",
+        "AHGAZ.IS",
+        "BAHKM.IS"
+      ],
+      "size": 5,
+      "status": "PROXY",
+      "net": 0.040402627600000116,
+      "active": 5
+    },
+    {
+      "day": "2026-12-23",
+      "h": 5,
+      "key": "RANKED",
+      "symbols": [
+        "MHRGY.IS",
+        "ENERY.IS",
+        "DMRGD.IS",
+        "AHGAZ.IS",
+        "BAHKM.IS",
+        "KLSYN.IS"
+      ],
+      "size": 6,
+      "status": "PROXY",
+      "net": 0.051087950000000146,
+      "active": 6
+    },
+    {
+      "day": "2026-12-23",
+      "h": 5,
+      "key": "RS",
+      "symbols": [
+        "MHRGY.IS",
+        "DMRGD.IS",
+        "ENERY.IS"
+      ],
+      "size": 3,
+      "status": "PROXY",
+      "net": 0.10233921920000007,
+      "active": 3
+    },
+    {
+      "day": "2026-12-23",
+      "h": 5,
+      "key": "PULLBACK",
+      "symbols": [
+        "MHRGY.IS",
+        "ENERY.IS",
+        "DMRGD.IS"
+      ],
+      "size": 3,
+      "status": "PROXY",
+      "net": 0.10233921920000007,
+      "active": 3
+    },
+    {
+      "day": "2026-12-23",
+      "h": 5,
+      "key": "LIQUID",
+      "symbols": [],
+      "size": 127,
+      "status": "CAPACITY",
+      "net": null,
+      "active": null
+    },
+    {
+      "day": "2026-12-23",
+      "h": 5,
+      "key": "RANDOM",
+      "symbols": [
+        "DZGYO.IS",
+        "TMSN.IS",
+        "ANGEN.IS"
+      ],
+      "size": 3,
+      "status": "CAPACITY",
+      "net": null,
+      "active": null
+    },
+    {
+      "day": "2026-12-23",
+      "h": 5,
+      "key": "POST",
+      "symbols": [
+        "MHRGY.IS",
+        "DMRGD.IS",
+        "BAHKM.IS"
+      ],
+      "size": 3,
+      "status": "PROXY",
+      "net": 0.033498679200000187,
+      "active": 3
+    },
+    {
+      "day": "2026-12-23",
+      "h": 5,
+      "key": "ADAPT",
+      "symbols": [
+        "ENERY.IS",
+        "AHGAZ.IS",
+        "DMRGD.IS"
+      ],
+      "size": 3,
+      "status": "PROXY",
+      "net": 0.056163380800000044,
+      "active": 3
+    },
+    {
+      "day": "2026-12-23",
+      "h": 5,
+      "key": "CONTEXT",
+      "symbols": [
+        "MHRGY.IS",
+        "ENERY.IS",
+        "DMRGD.IS"
+      ],
+      "size": 3,
+      "status": "PROXY",
+      "net": 0.10233921920000007,
+      "active": 3
+    },
+    {
+      "day": "2026-12-23",
+      "h": 5,
+      "key": "DISTINCT",
+      "symbols": [
+        "MHRGY.IS",
+        "DMRGD.IS",
+        "ENERY.IS"
+      ],
+      "size": 3,
+      "status": "PROXY",
+      "net": 0.10233921920000007,
+      "active": 3
+    },
+    {
+      "day": "2026-12-23",
+      "h": 5,
+      "key": "SELECTIVE",
+      "symbols": [],
+      "size": 0,
+      "status": "ABSTAIN",
+      "net": 0.0,
+      "active": 0
+    },
+    {
+      "day": "2026-12-23",
+      "h": 5,
+      "key": "TAIL",
+      "symbols": [
+        "ENERY.IS",
+        "AHGAZ.IS",
+        "BAHKM.IS"
+      ],
+      "size": 3,
+      "status": "PROXY",
+      "net": -0.01673257599999989,
+      "active": 3
     },
     {
       "day": "2026-12-24",
@@ -2430,177 +1838,367 @@
       "status": "PROXY",
       "net": 0.053129993800000046,
       "active": 3
+    },
+    {
+      "day": "2026-12-25",
+      "h": 3,
+      "key": "BASE",
+      "symbols": [
+        "RTALB.IS",
+        "MHRGY.IS",
+        "EFOR.IS"
+      ],
+      "size": 3,
+      "status": "CAPACITY",
+      "net": null,
+      "active": null
+    },
+    {
+      "day": "2026-12-25",
+      "h": 3,
+      "key": "NEXT",
+      "symbols": [
+        "ENERY.IS",
+        "USHOL.IS",
+        "AHGAZ.IS"
+      ],
+      "size": 3,
+      "status": "PROXY",
+      "net": -0.03826502349999985,
+      "active": 3
+    },
+    {
+      "day": "2026-12-25",
+      "h": 3,
+      "key": "TOP5",
+      "symbols": [
+        "RTALB.IS",
+        "MHRGY.IS",
+        "EFOR.IS",
+        "ENERY.IS",
+        "USHOL.IS"
+      ],
+      "size": 5,
+      "status": "CAPACITY",
+      "net": null,
+      "active": null
+    },
+    {
+      "day": "2026-12-25",
+      "h": 3,
+      "key": "RANKED",
+      "symbols": [
+        "RTALB.IS",
+        "MHRGY.IS",
+        "EFOR.IS",
+        "ENERY.IS",
+        "USHOL.IS",
+        "AHGAZ.IS"
+      ],
+      "size": 6,
+      "status": "CAPACITY",
+      "net": null,
+      "active": null
+    },
+    {
+      "day": "2026-12-25",
+      "h": 3,
+      "key": "RS",
+      "symbols": [
+        "RTALB.IS",
+        "MHRGY.IS",
+        "EFOR.IS"
+      ],
+      "size": 3,
+      "status": "CAPACITY",
+      "net": null,
+      "active": null
+    },
+    {
+      "day": "2026-12-25",
+      "h": 3,
+      "key": "PULLBACK",
+      "symbols": [
+        "RTALB.IS",
+        "MHRGY.IS",
+        "EFOR.IS"
+      ],
+      "size": 3,
+      "status": "CAPACITY",
+      "net": null,
+      "active": null
+    },
+    {
+      "day": "2026-12-25",
+      "h": 3,
+      "key": "LIQUID",
+      "symbols": [],
+      "size": 167,
+      "status": "CAPACITY",
+      "net": null,
+      "active": null
+    },
+    {
+      "day": "2026-12-25",
+      "h": 3,
+      "key": "RANDOM",
+      "symbols": [
+        "SMRTG.IS",
+        "LOGO.IS",
+        "SMART.IS"
+      ],
+      "size": 3,
+      "status": "CAPACITY",
+      "net": null,
+      "active": null
+    },
+    {
+      "day": "2026-12-25",
+      "h": 3,
+      "key": "POST",
+      "symbols": [
+        "RTALB.IS",
+        "EFOR.IS",
+        "MHRGY.IS"
+      ],
+      "size": 3,
+      "status": "CAPACITY",
+      "net": null,
+      "active": null
+    },
+    {
+      "day": "2026-12-25",
+      "h": 3,
+      "key": "ADAPT",
+      "symbols": [
+        "ENERY.IS",
+        "EFOR.IS",
+        "RTALB.IS"
+      ],
+      "size": 3,
+      "status": "CAPACITY",
+      "net": null,
+      "active": null
+    },
+    {
+      "day": "2026-12-25",
+      "h": 3,
+      "key": "CONTEXT",
+      "symbols": [
+        "EFOR.IS",
+        "ENERY.IS",
+        "MHRGY.IS"
+      ],
+      "size": 3,
+      "status": "PROXY",
+      "net": 0.045135969000000144,
+      "active": 3
+    },
+    {
+      "day": "2026-12-25",
+      "h": 3,
+      "key": "DISTINCT",
+      "symbols": [
+        "EFOR.IS",
+        "MHRGY.IS",
+        "ENERY.IS"
+      ],
+      "size": 3,
+      "status": "PROXY",
+      "net": 0.045135969000000144,
+      "active": 3
+    },
+    {
+      "day": "2026-12-25",
+      "h": 3,
+      "key": "SELECTIVE",
+      "symbols": [],
+      "size": 0,
+      "status": "ABSTAIN",
+      "net": 0.0,
+      "active": 0
+    },
+    {
+      "day": "2026-12-25",
+      "h": 3,
+      "key": "TAIL",
+      "symbols": [
+        "ENERY.IS",
+        "EFOR.IS",
+        "RTALB.IS"
+      ],
+      "size": 3,
+      "status": "CAPACITY",
+      "net": null,
+      "active": null
+    },
+    {
+      "day": "2026-12-29",
+      "h": 1,
+      "key": "BASE",
+      "symbols": [
+        "RTALB.IS",
+        "DMRGD.IS"
+      ],
+      "size": 2,
+      "status": "CAPACITY",
+      "net": null,
+      "active": null
+    },
+    {
+      "day": "2026-12-29",
+      "h": 1,
+      "key": "RANKED",
+      "symbols": [
+        "RTALB.IS",
+        "DMRGD.IS"
+      ],
+      "size": 2,
+      "status": "CAPACITY",
+      "net": null,
+      "active": null
+    },
+    {
+      "day": "2026-12-29",
+      "h": 1,
+      "key": "RS",
+      "symbols": [
+        "RTALB.IS",
+        "DMRGD.IS"
+      ],
+      "size": 2,
+      "status": "CAPACITY",
+      "net": null,
+      "active": null
+    },
+    {
+      "day": "2026-12-29",
+      "h": 1,
+      "key": "PULLBACK",
+      "symbols": [
+        "RTALB.IS",
+        "DMRGD.IS"
+      ],
+      "size": 2,
+      "status": "CAPACITY",
+      "net": null,
+      "active": null
+    },
+    {
+      "day": "2026-12-29",
+      "h": 1,
+      "key": "LIQUID",
+      "symbols": [],
+      "size": 391,
+      "status": "CAPACITY",
+      "net": null,
+      "active": null
+    },
+    {
+      "day": "2026-12-29",
+      "h": 1,
+      "key": "RANDOM",
+      "symbols": [
+        "KTLEV.IS",
+        "BETAE.IS",
+        "KAPLM.IS"
+      ],
+      "size": 3,
+      "status": "PROXY",
+      "net": 0.07305407380000016,
+      "active": 3
+    },
+    {
+      "day": "2026-12-29",
+      "h": 1,
+      "key": "PRE",
+      "symbols": [
+        "GLRYH.IS",
+        "LYDHO.IS",
+        "AHSGY.IS"
+      ],
+      "size": 3,
+      "status": "CAPACITY",
+      "net": null,
+      "active": null
+    },
+    {
+      "day": "2026-12-29",
+      "h": 1,
+      "key": "POST",
+      "symbols": [
+        "RTALB.IS",
+        "DMRGD.IS"
+      ],
+      "size": 2,
+      "status": "CAPACITY",
+      "net": null,
+      "active": null
+    },
+    {
+      "day": "2026-12-29",
+      "h": 1,
+      "key": "ADAPT",
+      "symbols": [
+        "RTALB.IS",
+        "DMRGD.IS"
+      ],
+      "size": 2,
+      "status": "CAPACITY",
+      "net": null,
+      "active": null
+    },
+    {
+      "day": "2026-12-29",
+      "h": 1,
+      "key": "CONTEXT",
+      "symbols": [
+        "RTALB.IS",
+        "DMRGD.IS"
+      ],
+      "size": 2,
+      "status": "CAPACITY",
+      "net": null,
+      "active": null
+    },
+    {
+      "day": "2026-12-29",
+      "h": 1,
+      "key": "DISTINCT",
+      "symbols": [
+        "RTALB.IS",
+        "DMRGD.IS"
+      ],
+      "size": 2,
+      "status": "CAPACITY",
+      "net": null,
+      "active": null
+    },
+    {
+      "day": "2026-12-29",
+      "h": 1,
+      "key": "SELECTIVE",
+      "symbols": [],
+      "size": 0,
+      "status": "ABSTAIN",
+      "net": 0.0,
+      "active": 0
+    },
+    {
+      "day": "2026-12-29",
+      "h": 1,
+      "key": "TAIL",
+      "symbols": [
+        "RTALB.IS",
+        "DMRGD.IS"
+      ],
+      "size": 2,
+      "status": "CAPACITY",
+      "net": null,
+      "active": null
     }
   ],
   "segments": [
-    {
-      "day": "2026-12-22",
-      "h": 1,
-      "band": "1–3",
-      "total": 3,
-      "valid": 3,
-      "net": -0.007095381645261097,
-      "excess": -0.006374454573509343,
-      "positive": 0.6666666666666666,
-      "success": 0.6666666666666666,
-      "mae": -0.025775193798449614,
-      "mfe": 0.011222853736716868,
-      "draw": -0.015503875968992276
-    },
-    {
-      "day": "2026-12-22",
-      "h": 1,
-      "band": "4–6",
-      "total": 3,
-      "valid": 2,
-      "net": 0.01879380339903891,
-      "excess": 0.019514730470790664,
-      "positive": 0.5,
-      "success": 0.5,
-      "mae": -0.01263339794035917,
-      "mfe": 0.03598416738668475,
-      "draw": -0.0010917030567685337
-    },
-    {
-      "day": "2026-12-22",
-      "h": 1,
-      "band": "7–10",
-      "total": 1,
-      "valid": 1,
-      "net": -0.017714568895671023,
-      "excess": -0.01699364182391927,
-      "positive": 0,
-      "success": 0,
-      "mae": -0.015748031496062964,
-      "mfe": 0.034448818897637734,
-      "draw": -0.015748031496062964
-    },
-    {
-      "day": "2026-12-22",
-      "h": 2,
-      "band": "1–3",
-      "total": 3,
-      "valid": 3,
-      "net": 0.0021477244727107583,
-      "excess": -0.010364535699165586,
-      "positive": 0.6666666666666666,
-      "success": 0.6666666666666666,
-      "mae": -0.025775193798449614,
-      "mfe": 0.019344838938184578,
-      "draw": -0.015503875968992276
-    },
-    {
-      "day": "2026-12-22",
-      "h": 2,
-      "band": "4–6",
-      "total": 3,
-      "valid": 3,
-      "net": 0.09360142207733047,
-      "excess": 0.08108916190545412,
-      "positive": 1,
-      "success": 0.6666666666666666,
-      "mae": -0.025378427411025212,
-      "mfe": 0.10260880153242787,
-      "draw": -0.0007278020378456892
-    },
-    {
-      "day": "2026-12-22",
-      "h": 2,
-      "band": "7–10",
-      "total": 1,
-      "valid": 1,
-      "net": 0.0294351317973367,
-      "excess": 0.016922871625460356,
-      "positive": 1,
-      "success": 1,
-      "mae": -0.015748031496062964,
-      "mfe": 0.06200787401574814,
-      "draw": -0.015748031496062964
-    },
-    {
-      "day": "2026-12-22",
-      "h": 3,
-      "band": "1–3",
-      "total": 3,
-      "valid": 3,
-      "net": 0.008118314135545349,
-      "excess": -0.0024873974000452956,
-      "positive": 0.6666666666666666,
-      "success": 0.6666666666666666,
-      "mae": -0.03234738521352457,
-      "mfe": 0.028570586796095105,
-      "draw": -0.018023255813953476
-    },
-    {
-      "day": "2026-12-22",
-      "h": 3,
-      "band": "4–6",
-      "total": 3,
-      "valid": 2,
-      "net": 0.08405800155179821,
-      "excess": 0.07345229001620757,
-      "positive": 0.5,
-      "success": 0.5,
-      "mae": -0.028709352346484363,
-      "mfe": 0.11885747721780959,
-      "draw": -0.008526276102351682
-    },
-    {
-      "day": "2026-12-22",
-      "h": 3,
-      "band": "7–10",
-      "total": 1,
-      "valid": 1,
-      "net": 0.07069111990371857,
-      "excess": 0.060085408368127924,
-      "positive": 1,
-      "success": 1,
-      "mae": -0.015748031496062964,
-      "mfe": 0.07874015748031504,
-      "draw": -0.015748031496062964
-    },
-    {
-      "day": "2026-12-22",
-      "h": 5,
-      "band": "1–3",
-      "total": 3,
-      "valid": 3,
-      "net": 0.026709479301826433,
-      "excess": -0.02062153531234301,
-      "positive": 0.6666666666666666,
-      "success": 0.6666666666666666,
-      "mae": -0.03234738521352457,
-      "mfe": 0.045589454092226735,
-      "draw": -0.018023255813953476
-    },
-    {
-      "day": "2026-12-22",
-      "h": 5,
-      "band": "4–6",
-      "total": 3,
-      "valid": 3,
-      "net": 0.01258761605571479,
-      "excess": -0.03474339855845465,
-      "positive": 0.6666666666666666,
-      "success": 0.3333333333333333,
-      "mae": -0.0670896573575493,
-      "mfe": 0.11595846074770193,
-      "draw": -0.10397934764428256
-    },
-    {
-      "day": "2026-12-22",
-      "h": 5,
-      "band": "7–10",
-      "total": 1,
-      "valid": 1,
-      "net": -0.10612025769506062,
-      "excess": -0.15345127230923006,
-      "positive": 0,
-      "success": 0,
-      "mae": -0.10511811023622042,
-      "mfe": 0.09251968503937014,
-      "draw": -0.1651376146788991
-    },
     {
       "day": "2026-12-23",
       "h": 1,
@@ -2684,6 +2282,34 @@
       "mae": -0.004013605442176826,
       "mfe": 0.0535714285714286,
       "draw": -0.002970297029702973
+    },
+    {
+      "day": "2026-12-23",
+      "h": 5,
+      "band": "1–3",
+      "total": 3,
+      "valid": 3,
+      "net": 0.1023494358154901,
+      "excess": 0.056931234991725845,
+      "positive": 1,
+      "success": 1,
+      "mae": -0.03642542316382095,
+      "mfe": 0.1466198336563905,
+      "draw": -0.03567681007345225
+    },
+    {
+      "day": "2026-12-23",
+      "h": 5,
+      "band": "4–6",
+      "total": 3,
+      "valid": 3,
+      "net": -0.0002789239866855346,
+      "excess": -0.045697124810449775,
+      "positive": 0.6666666666666666,
+      "success": 0.6666666666666666,
+      "mae": -0.06261426155161513,
+      "mfe": 0.08568733504330694,
+      "draw": -0.06572003541817595
     },
     {
       "day": "2026-12-24",
@@ -2866,55 +2492,97 @@
       "mae": -0.0583275323194025,
       "mfe": 0.020580640169198656,
       "draw": -0.056569343065693424
+    },
+    {
+      "day": "2026-12-25",
+      "h": 3,
+      "band": "1–3",
+      "total": 3,
+      "valid": 3,
+      "net": 0.1039828485298498,
+      "excess": 0.06311871248628582,
+      "positive": 1,
+      "success": 1,
+      "mae": -0.07774164453380743,
+      "mfe": 0.12571413049323152,
+      "draw": 0.0
+    },
+    {
+      "day": "2026-12-25",
+      "h": 3,
+      "band": "4–6",
+      "total": 3,
+      "valid": 3,
+      "net": -0.03832557904039154,
+      "excess": -0.07918971508395552,
+      "positive": 0.6666666666666666,
+      "success": 0,
+      "mae": -0.06562680239239523,
+      "mfe": 0.02421040067175066,
+      "draw": -0.056569343065693424
+    },
+    {
+      "day": "2026-12-29",
+      "h": 1,
+      "band": "1–3",
+      "total": 2,
+      "valid": 1,
+      "net": 0.05449267713418671,
+      "excess": 0.05337485846970491,
+      "positive": 1,
+      "success": 1,
+      "mae": -0.008385744234800652,
+      "mfe": 0.05660377358490587,
+      "draw": 0.0
     }
   ],
   "groups": {
     "1": {
       "base": {
         "total": 14,
-        "valid": 9,
-        "net": 0.01968291306758147,
-        "excess": 0.019425736606977453,
-        "positive": 0.7777777777777778,
-        "success": 0.7777777777777778,
-        "mae": -0.04110133350449864,
-        "mfe": 0.03242151401554727,
-        "draw": -0.005167958656330758
+        "valid": 7,
+        "net": 0.036132148525457604,
+        "excess": 0.03533283595043286,
+        "positive": 0.8571428571428571,
+        "success": 0.8571428571428571,
+        "mae": -0.04299602348284851,
+        "mfe": 0.04496126264495438,
+        "draw": 0.0
       },
       "others": {
-        "total": 16,
-        "valid": 12,
-        "net": 0.013532329203161664,
-        "excess": 0.013554695763697786,
-        "positive": 0.6666666666666666,
-        "success": 0.5833333333333334,
-        "mae": -0.009565951765697448,
-        "mfe": 0.029542304517173396,
-        "draw": -0.004433780416861609
+        "total": 15,
+        "valid": 9,
+        "net": 0.015834990281725907,
+        "excess": 0.015624503338523487,
+        "positive": 0.7777777777777778,
+        "success": 0.6666666666666666,
+        "mae": -0.008197399312398676,
+        "mfe": 0.027565611170563727,
+        "draw": -0.003919325265859919
       },
       "filters": [
         {
           "gate": "corporate_action_or_anomaly",
-          "count": 2,
-          "sole": 2,
+          "count": 4,
+          "sole": 4,
           "valid": 0
         },
         {
           "gate": "daily_excess",
-          "count": 437,
-          "sole": 9,
-          "valid": 4,
-          "wins": 2,
-          "losses": 2,
-          "avoided": 0.026548256937866888,
-          "missed": 0.02124139410282866,
-          "contribution": 0.0013267157087595571,
-          "rejection_error": 0.5,
-          "mae": -0.02325460083524597
+          "count": 516,
+          "sole": 10,
+          "valid": 9,
+          "wins": 6,
+          "losses": 3,
+          "avoided": 0.02660083593781426,
+          "missed": 0.0720196084189495,
+          "contribution": -0.005046530275681693,
+          "rejection_error": 0.5555555555555556,
+          "mae": -0.015601952854007747
         },
         {
           "gate": "down_excess",
-          "count": 380,
+          "count": 758,
           "sole": 1,
           "valid": 1,
           "wins": 0,
@@ -2927,21 +2595,21 @@
         },
         {
           "gate": "down_hit_rate",
-          "count": 650,
-          "sole": 111,
-          "valid": 99,
-          "wins": 47,
-          "losses": 52,
-          "avoided": 1.7223817609876337,
-          "missed": 1.2729943530343766,
-          "contribution": 0.004539266747002598,
-          "rejection_error": 0.46464646464646464,
-          "mae": -0.030886348534250707
+          "count": 1184,
+          "sole": 131,
+          "valid": 93,
+          "wins": 43,
+          "losses": 50,
+          "avoided": 1.6331111401961709,
+          "missed": 1.155268392695234,
+          "contribution": 0.005138094059149858,
+          "rejection_error": 0.45161290322580644,
+          "mae": -0.030183482937049998
         },
         {
           "gate": "liquidity",
-          "count": 174,
-          "sole": 0,
+          "count": 347,
+          "sole": 1,
           "valid": 0,
           "wins": 0,
           "losses": 0,
@@ -2953,72 +2621,72 @@
         },
         {
           "gate": "not_fresh",
-          "count": 36,
-          "sole": 36,
+          "count": 38,
+          "sole": 38,
           "valid": 0
         },
         {
           "gate": "not_positive_today",
-          "count": 78,
-          "sole": 1,
-          "valid": 1,
-          "wins": 1,
+          "count": 142,
+          "sole": 0,
+          "valid": 0,
+          "wins": 0,
           "losses": 0,
           "avoided": 0,
-          "missed": 0.0041752062370621346,
-          "contribution": -0.0041752062370621346,
-          "rejection_error": 1,
-          "mae": -0.010309278350515538
+          "missed": 0,
+          "contribution": null,
+          "rejection_error": null,
+          "mae": null
         },
         {
           "gate": "relative_20",
-          "count": 476,
-          "sole": 14,
-          "valid": 13,
-          "wins": 6,
-          "losses": 7,
-          "avoided": 0.20160394055400777,
-          "missed": 0.16836061908279953,
-          "contribution": 0.0025571785747083254,
-          "rejection_error": 0.46153846153846156,
-          "mae": -0.029334947381663465
+          "count": 902,
+          "sole": 18,
+          "valid": 11,
+          "wins": 5,
+          "losses": 6,
+          "avoided": 0.19298203148962112,
+          "missed": 0.13507572216153907,
+          "contribution": 0.00526420993891655,
+          "rejection_error": 0.45454545454545453,
+          "mae": -0.029530711236765882
         }
       ]
     },
     "2": {
       "base": {
         "total": 14,
-        "valid": 10,
-        "net": 0.05318803644213641,
-        "excess": 0.037390408743539424,
-        "positive": 0.9,
-        "success": 0.9,
-        "mae": -0.04068146028714013,
-        "mfe": 0.07313535994475229,
-        "draw": -0.0054906171453671495
+        "valid": 7,
+        "net": 0.07506245585760454,
+        "excess": 0.05785681350469872,
+        "positive": 1,
+        "success": 1,
+        "mae": -0.04706986021086463,
+        "mfe": 0.09618844037613845,
+        "draw": -0.0011992205066706666
       },
       "others": {
-        "total": 16,
-        "valid": 13,
-        "net": 0.03067531227372886,
-        "excess": 0.01947742965115569,
-        "positive": 0.8461538461538461,
-        "success": 0.6153846153846154,
-        "mae": -0.03487441965523882,
-        "mfe": 0.05733501609974711,
-        "draw": -0.021671970217341744
+        "total": 15,
+        "valid": 9,
+        "net": 0.009837740169905228,
+        "excess": -0.0007759746529776414,
+        "positive": 0.7777777777777778,
+        "success": 0.5555555555555556,
+        "mae": -0.04016490464321845,
+        "mfe": 0.04172454785374229,
+        "draw": -0.029311575023982517
       },
       "filters": [
         {
           "gate": "corporate_action_or_anomaly",
-          "count": 2,
-          "sole": 2,
+          "count": 4,
+          "sole": 4,
           "valid": 0
         },
         {
           "gate": "daily_excess",
-          "count": 437,
-          "sole": 9,
+          "count": 516,
+          "sole": 10,
           "valid": 4,
           "wins": 2,
           "losses": 2,
@@ -3030,7 +2698,7 @@
         },
         {
           "gate": "down_excess",
-          "count": 380,
+          "count": 758,
           "sole": 1,
           "valid": 1,
           "wins": 0,
@@ -3043,21 +2711,21 @@
         },
         {
           "gate": "down_hit_rate",
-          "count": 650,
-          "sole": 111,
-          "valid": 99,
-          "wins": 50,
-          "losses": 49,
-          "avoided": 2.043823646645201,
-          "missed": 2.154895147501906,
-          "contribution": -0.0011219343520879285,
-          "rejection_error": 0.36363636363636365,
-          "mae": -0.04042597210542932
+          "count": 1184,
+          "sole": 131,
+          "valid": 88,
+          "wins": 44,
+          "losses": 44,
+          "avoided": 1.9739348651541793,
+          "missed": 1.645115222468186,
+          "contribution": 0.003736586848704469,
+          "rejection_error": 0.3522727272727273,
+          "mae": -0.0404338282113928
         },
         {
           "gate": "liquidity",
-          "count": 174,
-          "sole": 0,
+          "count": 347,
+          "sole": 1,
           "valid": 0,
           "wins": 0,
           "losses": 0,
@@ -3069,35 +2737,35 @@
         },
         {
           "gate": "not_fresh",
-          "count": 36,
-          "sole": 36,
+          "count": 38,
+          "sole": 38,
           "valid": 0
         },
         {
           "gate": "not_positive_today",
-          "count": 78,
-          "sole": 1,
-          "valid": 1,
-          "wins": 1,
+          "count": 142,
+          "sole": 0,
+          "valid": 0,
+          "wins": 0,
           "losses": 0,
           "avoided": 0,
-          "missed": 0.039156719569090725,
-          "contribution": -0.039156719569090725,
-          "rejection_error": 1,
-          "mae": -0.010309278350515538
+          "missed": 0,
+          "contribution": null,
+          "rejection_error": null,
+          "mae": null
         },
         {
           "gate": "relative_20",
-          "count": 476,
-          "sole": 14,
-          "valid": 14,
-          "wins": 5,
+          "count": 902,
+          "sole": 18,
+          "valid": 12,
+          "wins": 3,
           "losses": 9,
           "avoided": 0.37440162067214655,
-          "missed": 0.2956144426174223,
-          "contribution": 0.005627655575337446,
-          "rejection_error": 0.2857142857142857,
-          "mae": -0.03920000514782054
+          "missed": 0.1965941949648331,
+          "contribution": 0.014817285475609454,
+          "rejection_error": 0.25,
+          "mae": -0.04010180273413603
         }
       ]
     },
@@ -3105,36 +2773,36 @@
       "base": {
         "total": 14,
         "valid": 7,
-        "net": 0.037777111081643514,
-        "excess": 0.02329768217910574,
-        "positive": 0.7142857142857143,
-        "success": 0.7142857142857143,
-        "mae": -0.0520492954684439,
-        "mfe": 0.06336197343883618,
-        "draw": -0.02301431395174531
+        "net": 0.07886191153634543,
+        "excess": 0.051414586416104795,
+        "positive": 0.8571428571428571,
+        "success": 0.8571428571428571,
+        "mae": -0.07150397803427941,
+        "mfe": 0.10499492073760892,
+        "draw": -0.015290061460050963
       },
       "others": {
-        "total": 16,
+        "total": 15,
         "valid": 11,
-        "net": 0.022341066280039,
-        "excess": 0.0013680707893085722,
+        "net": -0.009821102822550968,
+        "excess": -0.03904639590636503,
         "positive": 0.6363636363636364,
-        "success": 0.6363636363636364,
-        "mae": -0.06163452492689902,
-        "mfe": 0.08167460168308219,
-        "draw": -0.047177474435869386
+        "success": 0.45454545454545453,
+        "mae": -0.07288122228945847,
+        "mfe": 0.059508791692111075,
+        "draw": -0.0596236058446252
       },
       "filters": [
         {
           "gate": "corporate_action_or_anomaly",
-          "count": 2,
-          "sole": 2,
+          "count": 4,
+          "sole": 4,
           "valid": 0
         },
         {
           "gate": "daily_excess",
-          "count": 437,
-          "sole": 9,
+          "count": 516,
+          "sole": 10,
           "valid": 4,
           "wins": 3,
           "losses": 1,
@@ -3146,7 +2814,7 @@
         },
         {
           "gate": "down_excess",
-          "count": 380,
+          "count": 758,
           "sole": 1,
           "valid": 1,
           "wins": 0,
@@ -3159,21 +2827,21 @@
         },
         {
           "gate": "down_hit_rate",
-          "count": 650,
-          "sole": 111,
-          "valid": 70,
-          "wins": 35,
-          "losses": 35,
-          "avoided": 1.7189221249664441,
-          "missed": 2.3533514362963013,
-          "contribution": -0.009063275876140817,
-          "rejection_error": 0.4,
-          "mae": -0.04526649276183703
+          "count": 1184,
+          "sole": 131,
+          "valid": 91,
+          "wins": 48,
+          "losses": 43,
+          "avoided": 2.323361010969972,
+          "missed": 2.4314965061126745,
+          "contribution": -0.0011883021444253044,
+          "rejection_error": 0.31868131868131866,
+          "mae": -0.05006753077061032
         },
         {
           "gate": "liquidity",
-          "count": 174,
-          "sole": 0,
+          "count": 347,
+          "sole": 1,
           "valid": 0,
           "wins": 0,
           "losses": 0,
@@ -3185,35 +2853,35 @@
         },
         {
           "gate": "not_fresh",
-          "count": 36,
-          "sole": 36,
+          "count": 38,
+          "sole": 38,
           "valid": 0
         },
         {
           "gate": "not_positive_today",
-          "count": 78,
-          "sole": 1,
-          "valid": 1,
-          "wins": 1,
+          "count": 142,
+          "sole": 0,
+          "valid": 0,
+          "wins": 0,
           "losses": 0,
           "avoided": 0,
-          "missed": 0.03298351133402688,
-          "contribution": -0.03298351133402688,
-          "rejection_error": 1,
-          "mae": -0.010309278350515538
+          "missed": 0,
+          "contribution": null,
+          "rejection_error": null,
+          "mae": null
         },
         {
           "gate": "relative_20",
-          "count": 476,
-          "sole": 14,
-          "valid": 11,
+          "count": 902,
+          "sole": 18,
+          "valid": 12,
           "wins": 5,
-          "losses": 6,
-          "avoided": 0.25381787283970203,
-          "missed": 0.3152501240942014,
-          "contribution": -0.005584750114045397,
-          "rejection_error": 0.36363636363636365,
-          "mae": -0.041869991685011036
+          "losses": 7,
+          "avoided": 0.2596786585374693,
+          "missed": 0.16974056871451615,
+          "contribution": 0.007494840818579429,
+          "rejection_error": 0.25,
+          "mae": -0.04621190952161733
         }
       ]
     },
@@ -3221,36 +2889,36 @@
       "base": {
         "total": 14,
         "valid": 3,
-        "net": 0.026709479301826433,
-        "excess": -0.02062153531234301,
-        "positive": 0.6666666666666666,
-        "success": 0.6666666666666666,
-        "mae": -0.03234738521352457,
-        "mfe": 0.045589454092226735,
-        "draw": -0.018023255813953476
+        "net": 0.1023494358154901,
+        "excess": 0.056931234991725845,
+        "positive": 1,
+        "success": 1,
+        "mae": -0.03642542316382095,
+        "mfe": 0.1466198336563905,
+        "draw": -0.03567681007345225
       },
       "others": {
-        "total": 16,
-        "valid": 4,
-        "net": -0.01708935238197906,
-        "excess": -0.0644203669961485,
-        "positive": 0.5,
-        "success": 0.25,
-        "mae": -0.07659677057721709,
-        "mfe": 0.11009876682061898,
-        "draw": -0.11926891440293669
+        "total": 15,
+        "valid": 3,
+        "net": -0.0002789239866855346,
+        "excess": -0.045697124810449775,
+        "positive": 0.6666666666666666,
+        "success": 0.6666666666666666,
+        "mae": -0.06261426155161513,
+        "mfe": 0.08568733504330694,
+        "draw": -0.06572003541817595
       },
       "filters": [
         {
           "gate": "corporate_action_or_anomaly",
-          "count": 2,
-          "sole": 2,
+          "count": 4,
+          "sole": 4,
           "valid": 0
         },
         {
           "gate": "daily_excess",
-          "count": 437,
-          "sole": 9,
+          "count": 516,
+          "sole": 10,
           "valid": 0,
           "wins": 0,
           "losses": 0,
@@ -3262,7 +2930,7 @@
         },
         {
           "gate": "down_excess",
-          "count": 380,
+          "count": 758,
           "sole": 1,
           "valid": 0,
           "wins": 0,
@@ -3275,21 +2943,21 @@
         },
         {
           "gate": "down_hit_rate",
-          "count": 650,
-          "sole": 111,
-          "valid": 12,
-          "wins": 7,
-          "losses": 5,
-          "avoided": 0.3097022357442696,
-          "missed": 1.602335425710949,
-          "contribution": -0.10771943249722328,
-          "rejection_error": 0.5,
-          "mae": -0.057934291434281054
+          "count": 1184,
+          "sole": 131,
+          "valid": 28,
+          "wins": 16,
+          "losses": 12,
+          "avoided": 0.5427243503266999,
+          "missed": 1.4676120522246137,
+          "contribution": -0.03303170363921121,
+          "rejection_error": 0.32142857142857145,
+          "mae": -0.04325139130168617
         },
         {
           "gate": "liquidity",
-          "count": 174,
-          "sole": 0,
+          "count": 347,
+          "sole": 1,
           "valid": 0,
           "wins": 0,
           "losses": 0,
@@ -3301,35 +2969,35 @@
         },
         {
           "gate": "not_fresh",
-          "count": 36,
-          "sole": 36,
+          "count": 38,
+          "sole": 38,
           "valid": 0
         },
         {
           "gate": "not_positive_today",
-          "count": 78,
-          "sole": 1,
-          "valid": 1,
-          "wins": 1,
+          "count": 142,
+          "sole": 0,
+          "valid": 0,
+          "wins": 0,
           "losses": 0,
           "avoided": 0,
-          "missed": 0.09814515381525712,
-          "contribution": -0.09814515381525712,
-          "rejection_error": 1,
-          "mae": -0.010309278350515538
+          "missed": 0,
+          "contribution": null,
+          "rejection_error": null,
+          "mae": null
         },
         {
           "gate": "relative_20",
-          "count": 476,
-          "sole": 14,
+          "count": 902,
+          "sole": 18,
           "valid": 2,
-          "wins": 1,
-          "losses": 1,
-          "avoided": 0.10798051506016082,
-          "missed": 0.04840613931523041,
-          "contribution": 0.029787187872465204,
-          "rejection_error": 0.5,
-          "mae": -0.09020514883346742
+          "wins": 2,
+          "losses": 0,
+          "avoided": 0,
+          "missed": 0.151732037022843,
+          "contribution": -0.0758660185114215,
+          "rejection_error": 1,
+          "mae": -0.023325826054316212
         }
       ]
     },
@@ -3346,7 +3014,7 @@
         "draw": null
       },
       "others": {
-        "total": 16,
+        "total": 15,
         "valid": 0,
         "net": null,
         "excess": null,
@@ -3359,14 +3027,14 @@
       "filters": [
         {
           "gate": "corporate_action_or_anomaly",
-          "count": 2,
-          "sole": 2,
+          "count": 4,
+          "sole": 4,
           "valid": 0
         },
         {
           "gate": "daily_excess",
-          "count": 437,
-          "sole": 9,
+          "count": 516,
+          "sole": 10,
           "valid": 0,
           "wins": 0,
           "losses": 0,
@@ -3378,7 +3046,7 @@
         },
         {
           "gate": "down_excess",
-          "count": 380,
+          "count": 758,
           "sole": 1,
           "valid": 0,
           "wins": 0,
@@ -3391,8 +3059,8 @@
         },
         {
           "gate": "down_hit_rate",
-          "count": 650,
-          "sole": 111,
+          "count": 1184,
+          "sole": 131,
           "valid": 0,
           "wins": 0,
           "losses": 0,
@@ -3404,26 +3072,7 @@
         },
         {
           "gate": "liquidity",
-          "count": 174,
-          "sole": 0,
-          "valid": 0,
-          "wins": 0,
-          "losses": 0,
-          "avoided": 0,
-          "missed": 0,
-          "contribution": null,
-          "rejection_error": null,
-          "mae": null
-        },
-        {
-          "gate": "not_fresh",
-          "count": 36,
-          "sole": 36,
-          "valid": 0
-        },
-        {
-          "gate": "not_positive_today",
-          "count": 78,
+          "count": 347,
           "sole": 1,
           "valid": 0,
           "wins": 0,
@@ -3435,9 +3084,28 @@
           "mae": null
         },
         {
+          "gate": "not_fresh",
+          "count": 38,
+          "sole": 38,
+          "valid": 0
+        },
+        {
+          "gate": "not_positive_today",
+          "count": 142,
+          "sole": 0,
+          "valid": 0,
+          "wins": 0,
+          "losses": 0,
+          "avoided": 0,
+          "missed": 0,
+          "contribution": null,
+          "rejection_error": null,
+          "mae": null
+        },
+        {
           "gate": "relative_20",
-          "count": 476,
-          "sole": 14,
+          "count": 902,
+          "sole": 18,
           "valid": 0,
           "wins": 0,
           "losses": 0,
@@ -3462,7 +3130,7 @@
         "draw": null
       },
       "others": {
-        "total": 16,
+        "total": 15,
         "valid": 0,
         "net": null,
         "excess": null,
@@ -3475,14 +3143,14 @@
       "filters": [
         {
           "gate": "corporate_action_or_anomaly",
-          "count": 2,
-          "sole": 2,
+          "count": 4,
+          "sole": 4,
           "valid": 0
         },
         {
           "gate": "daily_excess",
-          "count": 437,
-          "sole": 9,
+          "count": 516,
+          "sole": 10,
           "valid": 0,
           "wins": 0,
           "losses": 0,
@@ -3494,7 +3162,7 @@
         },
         {
           "gate": "down_excess",
-          "count": 380,
+          "count": 758,
           "sole": 1,
           "valid": 0,
           "wins": 0,
@@ -3507,8 +3175,8 @@
         },
         {
           "gate": "down_hit_rate",
-          "count": 650,
-          "sole": 111,
+          "count": 1184,
+          "sole": 131,
           "valid": 0,
           "wins": 0,
           "losses": 0,
@@ -3520,26 +3188,7 @@
         },
         {
           "gate": "liquidity",
-          "count": 174,
-          "sole": 0,
-          "valid": 0,
-          "wins": 0,
-          "losses": 0,
-          "avoided": 0,
-          "missed": 0,
-          "contribution": null,
-          "rejection_error": null,
-          "mae": null
-        },
-        {
-          "gate": "not_fresh",
-          "count": 36,
-          "sole": 36,
-          "valid": 0
-        },
-        {
-          "gate": "not_positive_today",
-          "count": 78,
+          "count": 347,
           "sole": 1,
           "valid": 0,
           "wins": 0,
@@ -3551,9 +3200,28 @@
           "mae": null
         },
         {
+          "gate": "not_fresh",
+          "count": 38,
+          "sole": 38,
+          "valid": 0
+        },
+        {
+          "gate": "not_positive_today",
+          "count": 142,
+          "sole": 0,
+          "valid": 0,
+          "wins": 0,
+          "losses": 0,
+          "avoided": 0,
+          "missed": 0,
+          "contribution": null,
+          "rejection_error": null,
+          "mae": null
+        },
+        {
           "gate": "relative_20",
-          "count": 476,
-          "sole": 14,
+          "count": 902,
+          "sole": 18,
           "valid": 0,
           "wins": 0,
           "losses": 0,
@@ -3570,9 +3238,9 @@
     "days": 0,
     "labels": 0,
     "promoted": false,
-    "recorded": "2026-12-29T17:10:06.570463+00:00",
+    "recorded": "2026-12-30T17:05:41.187280+00:00",
     "requires": 102,
-    "run": "52570850997",
+    "run": "52797824033",
     "status": "COLLECTING",
     "version": "feedback-logit-v1"
   },
@@ -3588,9 +3256,25 @@
     "paired": 0,
     "down": 0,
     "pending": [
-      "2026-12-29"
+      "2026-12-30"
     ],
-    "incomplete": {},
+    "incomplete": {
+      "2026-12-29": {
+        "ADAPT": "PARTIAL",
+        "BASE": "PARTIAL",
+        "ENSEMBLE": "PARTIAL",
+        "EQUAL": "PARTIAL",
+        "EXCESS": "PARTIAL",
+        "HIST": "PARTIAL",
+        "LOGIT": "PARTIAL",
+        "LTR": "PARTIAL",
+        "PULLBACK": "PARTIAL",
+        "REGIME": "PARTIAL",
+        "RIDGE": "PARTIAL",
+        "RS": "PARTIAL",
+        "TREES": "PARTIAL"
+      }
+    },
     "models": {
       "BASE": {
         "evidence": "TRUE_FORWARD",
@@ -3737,28 +3421,28 @@
     "champion": "BASE-3",
     "promoted": false
   },
-  "day": "2026-12-29",
-  "seen": "2026-12-29T17:10:06.078568+00:00",
+  "day": "2026-12-30",
+  "seen": "2026-12-30T17:05:40.858715+00:00",
   "days": [
-    "2026-12-22",
     "2026-12-23",
     "2026-12-24",
     "2026-12-25",
-    "2026-12-29"
+    "2026-12-29",
+    "2026-12-30"
   ],
   "issues": [],
   "states": {
-    "PROXY": 9,
-    "GROSS_SETTLEMENT": 2,
+    "GROSS_SETTLEMENT": 3,
+    "PROXY": 7,
     "LOCKED": 1,
-    "PENDING": 2
+    "PENDING": 3
   },
   "hypotheses": [
     "Brüt takasa giren güçlü hisseleri iki seanslık ayrı bir sepette sına.",
     "Tek fiyattan kapanan adaylar için ilk serbest açılışı ayrı bir deneyde izle.",
-    "Günlük getiri eşiğini eğitim ve doğrulama dönemlerinde yeniden sına."
+    "Günlük fark eşiğini eğitim ve doğrulama dönemlerinde yeniden sına."
   ],
   "promoted": false,
-  "run": "52570850997",
+  "run": "52797824033",
   "evidence": "TRUE_FORWARD"
 }
