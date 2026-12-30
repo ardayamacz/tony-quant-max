@@ -61,11 +61,11 @@ def account_card(w, gap=None):
         days = [a["start"], *window(a["start"], 4)]
         known = [r.get("day") for r in a.get("daily", [])]
         if days[-1] == a["end"] and len(known) < 5 and known == days[:len(known)]:
-            return (f'<div class="qh-card"><div class="qh-head">Sanal hesap · {len(known)}/5 seans</div>'
+            return (f'<div class="qh-card"><div class="qh-head">BASE-3 kontrolü · {len(known)}/5 seans</div>'
                     f'<p>{short(days[len(known)])} hesabı eksik. Beş seanslık net getiri hesaplanmadı.</p>'
                     '<small>Eksik gün sıfır getiri sayılmadı.</small></div>')
     if a.get("status") != "PROXY" or a.get("end") != w.get("day"):
-        return '<div class="qh-card"><div class="qh-head">Sanal hesap · 5 seans</div><p>Güncel hesap doğrulanamadı. Eksik seanslar getiriye katılmadı.</p></div>'
+        return '<div class="qh-card"><div class="qh-head">BASE-3 kontrolü · 5 seans</div><p>Güncel hesap doğrulanamadı. Eksik seanslar getiriye katılmadı.</p></div>'
     relative = ""
     if number(gap) != "—":
         sign = "+" if gap > 0 else "−" if gap < 0 else ""
@@ -74,7 +74,7 @@ def account_card(w, gap=None):
             f'<b class="{tone(gap)}">{sign}{number(abs(gap)*100, 3)} yüzde puan</b></small>'
         )
     return f"""<div class="qh-card qh-result">
-        <div class="qh-head">Sanal hesap <small>{short(a["start"])} – {short(a["end"])}</small></div>
+        <div class="qh-head">BASE-3 kontrolü <small>{short(a["start"])} – {short(a["end"])}</small></div>
         <div class="qh-numbers"><span class="qh-num {tone(a["net"])}">{pct(a["net"])}</span>
         <small>5 seans · Net</small></div>
         <div class="qh-facts"><div><span>Bakiye</span><strong>{number(a["balance"])} TL</strong></div>
@@ -283,4 +283,4 @@ def show(read, w):
     )
 
 
-UI_VERSION = "9.12.3"
+UI_VERSION = "9.13.0"

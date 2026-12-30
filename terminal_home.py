@@ -424,7 +424,7 @@ def pending_note(watch, summary, candidates):
 
 
 def dashboard(expected, health, latest, read, *, root=None, now=None):
-    from decision_watch_view import account_card, alerts, verified
+    from decision_watch_view import account_card, verified
 
     watch = verified(read, expected) if verified_report(health, latest, expected) else {}
     account = account_card(watch)
@@ -437,17 +437,8 @@ def dashboard(expected, health, latest, read, *, root=None, now=None):
         if not book:
             return
     elif current_close(latest, expected):
-        warning = alerts(watch)
-        if warning:
-            st.html(warning)
-        candidates = latest.get("candidates") or []
-        if candidates:
-            st.html(watch_grid(candidates))
-            note = pending_note(watch, read("feedback.json"), candidates)
-            if note:
-                st.caption(note)
-        else:
-            st.caption("Bu kapanışta kriterleri geçen hisse yok.")
+        from technical_view import daily
+        daily(root, expected)
     else:
         pending_close(expected, root, read, cards=True)
     archive = choice == "Günlük" and not current_close(latest, expected)
@@ -510,4 +501,4 @@ def portfolio_summary(league, history, completed):
                 st.caption("Bu seansta seçim yok.")
 
 
-UI_VERSION = "9.12.3"
+UI_VERSION = "9.13.0"

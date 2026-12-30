@@ -2,7 +2,7 @@
 from collections import defaultdict
 from pathlib import Path
 
-UI_VERSION = "9.12.3"
+UI_VERSION = "9.13.0"
 
 
 def compare_closes(latest, health, market):
@@ -178,7 +178,7 @@ def show(root, read, expected):
     import logging
 
     summary = read("feedback.json")
-    st.subheader("İlk 5 hissenin sonuçları")
+    st.subheader("BASE-3 kontrolü · İlk 5 hissenin sonuçları")
     if not summary or read("feedback_error.json"):
         st.warning("Sonuç dosyası doğrulanamadı. Eksik fiyatlar getiriye katılmadı.")
         return

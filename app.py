@@ -14,7 +14,7 @@ from ui_kit_xtony import number, pct, short_date
 from ui_release import ready
 
 st.set_page_config(page_title="XTONY · Borsa İstanbul", layout="wide")
-UI_VERSION = "9.12.3"
+UI_VERSION = "9.13.0"
 if not ready(UI_VERSION):
     st.warning("Ekran güncellemesi sürüyor. Bileşenler eşleşince sayfayı yenileyin.")
     st.stop()
@@ -311,39 +311,21 @@ def render_radar_section(expected, health, history, archive):
         if r.get("session") != expected or r.get("status") not in ("CANDIDATES", "NO_QUALIFYING_CANDIDATES"):
             pending_close(expected, ROOT, read)
             return
-        fresh = health.get("fresh") if verified_report(health, r, expected) else r.get("fresh_equities")
-        st.caption(f"{short_date(expected)} · BIST 100 {pct(r.get('market_return'))} · "
-                   f"{fresh}/{r.get('requested')} hisse güncel · {len(r.get('candidates', []))} aday")
-        candidate_view(r, intraday=False, history_data=history, archive_data=archive)
-        if not r.get("candidates"):
-            with st.expander("Seçim kuralları ve veri sınırları"):
-                show_rules(r)
+        from technical_view import daily
+        daily(ROOT,expected,detail=True,company=company_view)
     elif active == views[1]:
-        r = read("intraday.json")
-        if not r:
-            st.info("Seans içi radar raporu henüz yok.")
-        else:
-            end = r.get("bar_end")
-            valid = current_intraday(r, now)
-            st.caption(f"Son 15 dakikalık dönem · {local_time(end)} · Ön filtreden geçen {r.get('prefiltered', 0)} hisse · Gecikmeli tarama")
-            if not valid:
-                st.warning("Güncel seans içi veri yok veya seans kapalı.")
-            else:
-                reference = r.get("recovered_reference") or {}
-                if reference.get("recovery") == "INTRADAY_ONLY" and reference.get("session") == r.get("prior_session"):
-                    st.caption(f"{short_date(reference['session'])} kapanışında {reference.get('matched')}/{reference.get('requested')} "
-                               "hisse BIST bülteniyle eşleşti. Bu kontrol günlük karar kaydı oluşturmaz.")
-                candidate_view(r, intraday=True, history_data=history, archive_data=archive)
-            events = read("intraday_events.json").get("events", [])
-            current = [e for e in events if e.get("session") == now.date().isoformat()]
-            if current:
-                with st.expander("Bugünün ilk radar girişleri (tarihsel kayıt)"):
-                    dataframe(pd.DataFrame(current), hide_index=True, width="stretch")
-            if not valid or not r.get("candidates"):
-                with st.expander("Seçim kuralları ve veri sınırları"):
-                    show_rules(r)
+        from technical_view import overview, details
+        t = read("intraday.json").get("technical") or {}
+        if not current_intraday(t, now):
+            st.warning("Güncel teknik tarama yok veya seans kapalı. Eski liste gösterilmiyor.")
+            if t.get("bar_end"):
+                st.caption(f'Son veri {local_time(t["bar_end"])} TSİ · {t.get("fresh",0)}/{t.get("prefiltered",0)} fiyat')
+            return
+        st.caption(f'{local_time(t["bar_end"])} TSİ · Gecikmeli 15 dakikalık veri · Kapanış kararı değildir.')
+        overview(t)
+        details(t,company_view)
     else:
-        st.subheader("Geçmiş öneriler")
+        st.subheader("BASE-3 · Kontrol arşivi")
         actual = dict(archive.get("actual", {}))
         replay = dict(archive.get("replay", {}))
         for rec in history.get("baskets", []):
@@ -507,6 +489,8 @@ def render_research_section(expected):
 def render_portfolios_section(expected):
     from decision_watch_view import verified, account_card, benchmark_gap
     watch = verified(read, expected)
+    from technical_view import outcomes
+    outcomes(ROOT,expected)
     from first_five import show
     show(ROOT, read, expected)
     st.divider()
@@ -551,10 +535,13 @@ def system_warnings(health):
 
 def render_system_section(health, expected):
     st.subheader("Veri kontrolleri")
+    from technical_view import quality
+    quality(ROOT,expected)
+    st.markdown("**BASE-3 · İlk veri kaynağı**")
     from selection_watch_view import checks
     if health.get("as_of") != expected:
         st.warning(f"{short_date(expected)} kapanışına ait kontroller henüz tamamlanmadı.")
-    for file, label in (("shadow_error.json", "Araştırma seçimi"), ("score_research_error.json", "Puan kontrolü"),
+    for file, label in (("technical_error.json", "Teknik tarama"), ("shadow_error.json", "Araştırma seçimi"), ("score_research_error.json", "Puan kontrolü"),
                         ("feedback_error.json", "Tahmin ve sonuç kaydı")):
         err = read(file)
         if err and err.get("session") == expected:
@@ -567,7 +554,7 @@ def render_system_section(health, expected):
             {"label": "Denetlenen seans", "value": short_date(health.get("as_of")),
              "sub": "" if health.get("as_of") == expected else f"Beklenen · {short_date(expected)}"},
             {"label": "Veri kapsamı", "value": "%" + number(cov_pct, 1), "sub": f"{health.get('fresh', 0)}/{health.get('requested', 0)} hisse"},
-            {"label": "Eksik sembol", "value": str(len(health.get("unavailable", []))), "sub": "Güncel fiyat yok"},
+            {"label": "Eksik sembol", "value": str(len(health.get("unavailable", []))), "sub": "İlk kaynakta eksik"},
         ])
         if cov_pct < 90.0:
             st.warning("Veri kapsamı %90’ın altında. Parametre güncellemesi beklemeli.")
@@ -638,10 +625,12 @@ def main():
     page = header(expected, health, latest)
     if page == "Genel Bakış":
         if intraday_open(now):
-            radar = read("intraday.json")
+            radar = read("intraday.json").get("technical") or {}
             if current_intraday(radar, now):
-                st.caption(f"Seans içi · {local_time(radar['bar_end'])} · {len(radar.get('candidates') or [])} aday "
-                           "· Gecikmeli liste için Hisseler → Seans içi")
+                names = " · ".join(s.removesuffix(".IS") for s in radar["picks"]) or "Aday yok"
+                st.caption(f'Seans içi · {local_time(radar["bar_end"])} TSİ · Gecikmeli · {names} · Hisseler → Seans içi')
+            else:
+                st.caption("Yeni seans içi fiyatlar bekleniyor. Kapanış verileri aşağıda.")
         dashboard(expected, health, latest, read, root=ROOT, now=now)
         return
     elif page == "Hisse Radar":
