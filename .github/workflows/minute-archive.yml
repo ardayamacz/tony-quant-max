@@ -1,0 +1,27 @@
+name: One-time closed December minute batch
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/minute-archive.yml']
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install -q 'pandas>=2.1,<4' 'yfinance>=0.2.54,<2'
+      - name: Group only completed sessions by symbol without fetching today's live data
+        run: python minute_batch.py "$RUNNER_TEMP/minutes.json.gz"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dec-minutes
+          path: ${{ runner.temp }}/minutes.json.gz
+          retention-days: 1
+          if-no-files-found: error
