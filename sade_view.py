@@ -60,6 +60,8 @@ def summary(root, through):
     else:
         st.caption(f'{short_date(book["targets"][0])} → {short_date(book["targets"][h-1])} · '
                    f'{book["eligible"]} uygun · {book["coverage"].get("LIQUIDITY_18_20",0)} pay 18/20 altında.')
+        from sade_liquidity_view import show_exclusions
+        show_exclusions(book)
         with st.expander("Sinyal ve eşleşme kontrolü"):
             st.write("SMA 8/21 yeni yukarı kesişim, RSI 14 [20, 80], MACD çizgisi pozitif, "
                      "5 seanslık artış %30 altında. 20 seansta en az 18 kez 10.000 TL’lik "

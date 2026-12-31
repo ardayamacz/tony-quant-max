@@ -435,7 +435,9 @@ def render_research_section(expected):
         render_execution_research()
     elif topic == "SADE-1 ve tekil testler":
         from sade_view import audit
+        from sade_liquidity_view import show_liquidity
         audit()
+        show_liquidity(st.session_state['sade_audit_h'])
     elif topic == "Öğrenme ve rejim":
         from learning_view import show
         show(read, ROOT, expected)
@@ -510,11 +512,14 @@ def system_warnings(health):
         label = warning_label(raw)
         if raw in ("shadow_error.json", "score_research_error.json", "feedback_error.json"):
             continue
-        if " bloke portföy | " in raw and "EXIT_UNVERIFIED" in raw:
-            import re
-            tickers = sorted(set(re.findall(r"EXIT_UNVERIFIED ([A-Z0-9]+)\.IS", raw)))
-            if tickers and all(v.startswith("EXIT_UNVERIFIED ") for v in raw.split(" | ")[1:]):
-                label = f'{", ".join(tickers)} çıkışları teyit edilemedi. {len(health.get("blocked", []))} sanal portföy bekliyor.'
+        if " bloke portföy | " in raw:
+            from sade_blocks import totals
+            try:
+                x = totals(health)
+                label = (f'Bloke hesaplar · Lig {x["league_blocked"]}/{x["league_total"]} · '
+                         f'Referans {x["reference_blocked"]}/1 · Toplam {x["total_blocked"]}/{x["total_accounts"]}')
+            except (ValueError, KeyError, TypeError):
+                label = "Bloke hesap sayıları doğrulanamadı."
         elif raw.startswith("KAYIT YOK | ") and raw.endswith(" decision") and "," not in raw:
             label = short_date(raw.split(" | ")[1].split()[0]) + " kararı eksik. İleri teste katılmadı."
         elif raw == "Five-session paper reconciliation incomplete":
@@ -561,6 +566,9 @@ def render_system_section(health, expected):
         if labels:
             warnings = "".join(f"<li>{escape(msg)}</li>" for msg in labels)
             st.html(f'<ul class="qh qh-warnings">{warnings}</ul>')
+        if health.get("blocked"):
+            from sade_liquidity_view import show_blocks
+            show_blocks(health, read("league_summary.json"), read("paper_experimental.json"))
         ref = health.get("reference", {})
         if ref.get("matched") is not None and ref.get("mismatched") is not None:
             st.caption(f"İlk kontrol · Tüm piyasa · {ref['matched']} harici kapanış eşleşmesi · "

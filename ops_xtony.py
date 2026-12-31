@@ -613,6 +613,10 @@ def audit(root, day, strict=True):
         "coverage_ratio": n / rad["requested"],
         "confirmed_sources": sorted({v["reference"] for v in reference["rows"] if v["match"]}),
     }
+    # The legacy blocked list includes the separate reference account.
+    # Keep its IDs and the league size unchanged for existing readers.
+    from sade_blocks import totals
+    data["account_counts"] = totals(data)
     return data
 
 
