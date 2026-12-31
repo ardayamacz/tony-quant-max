@@ -79,7 +79,7 @@ def batch(plan, *, through, download=None):
         try:
             frame=download(symbols, start=start.isoformat(),end=(stop+timedelta(days=1)).isoformat(),
                        interval="1m",auto_adjust=False,actions=False,prepost=True,progress=False,
-                       threads=3,group_by="ticker",multi_level_index=True,ignore_tz=False,timeout=12)
+                       threads=False,group_by="ticker",multi_level_index=True,ignore_tz=False,timeout=12)
         except Exception as error:
             print("No minute batch",type(error).__name__)
             continue

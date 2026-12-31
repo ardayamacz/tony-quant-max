@@ -1,4 +1,4 @@
-name: Complete the 2026 closed-session batch
+name: Recover the single unresolved archive symbol
 on:
   push:
     branches: [main]
@@ -6,9 +6,9 @@ on:
 permissions:
   contents: read
 jobs:
-  close:
+  recover:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 4
     steps:
       - uses: actions/checkout@v6
         with:
@@ -17,35 +17,25 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install -q 'pandas>=2.1,<4' 'yfinance>=0.2.54,<2'
-      - name: Last closed December session and isolated late replay, one batch
+      - name: Resolve only the historical RTALB cache lock without refreshing any loaded prices
         run: |
           python - <<'PY'
-          from weighted_book import CUT, LATE, ROOT, prior_five, replay_only
-          from minute_batch import closing_bundle, batch
-          from feedback_store import freeze, utc
-          from market_rules import TZ, trading_end
-          from datetime import datetime
+          import os
           from pathlib import Path
-          import os, bist_daily
-          now=datetime.now(TZ)
-          if (now.date().isoformat()!=CUT or now.hour*60+now.minute<trading_end(now.date())+45
-                  or os.environ["GITHUB_RUN_ATTEMPT"]!="1"):
-              raise ValueError("Only one post-close collection")
-          picks={LATE:replay_only(ROOT), CUT:prior_five(ROOT,CUT)}
-          quotes=closing_bundle({d:r["symbols"] for d,r in picks.items()},through=CUT,fetch=batch)
-          try:
-              thb=bist_daily.download(CUT)
-          except (OSError,ValueError,EOFError) as exc:
-              print("THB pending",type(exc).__name__)
-              thb=None
-          for d,q in quotes.items():
-              print("CLOSED",d,[(s,len(b),b[0][0] if b else None,b[-1][0] if b else None) for s,b in q.items()])
-          print("OFFICIAL",bool(thb))
-          freeze(Path(os.environ["RUNNER_TEMP"])/"yearend.json.gz",dict(picks=picks,bars=quotes,market=thb,stamp=utc()))
+          from minute_batch import ROOT, batch
+          from weighted_book import LATE, replay_only
+          from feedback_store import freeze, utc
+          symbol=replay_only(ROOT)["symbols"][0]
+          if os.environ["GITHUB_RUN_ATTEMPT"]!="1" or symbol!="RTALB.IS":
+              raise ValueError("unexpected import")
+          missing=batch({LATE:[symbol]},through=LATE)[LATE][symbol]
+          freeze(Path(os.environ["RUNNER_TEMP"])/"omitted.json.gz",
+                 dict(source="Yahoo Finance 1m",day=LATE,symbol=symbol,stamp=utc(),bars=missing))
+          print("Recovered",symbol,len(missing))
           PY
       - uses: actions/upload-artifact@v7
         with:
-          name: last-closed-minute-inputs
-          path: ${{ runner.temp }}/yearend.json.gz
+          name: missing-retrospective-series
+          path: ${{ runner.temp }}/omitted.json.gz
           retention-days: 1
           if-no-files-found: error
