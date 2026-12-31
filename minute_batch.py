@@ -109,3 +109,10 @@ if __name__=="__main__":
     payload=dict(source="Yahoo Finance 1m", picks=picks, bars=data)
     with Path(sys.argv[1]).open("xb") as dest:
         dest.write(gzip.compress(encoded(dict(data=payload,sha256=digest(payload))),mtime=0))
+
+
+def closing_bundle(plan,*,through,fetch):
+    """A single request group on Dec 31, no live quotes and no overlapping symbols."""
+    names=sorted({s for symbols in plan.values() for s in symbols})
+    packet=fetch({d:names for d in plan},through=through)
+    return {d:{s:packet[d].get(s,[]) for s in symbols} for d,symbols in plan.items()}
