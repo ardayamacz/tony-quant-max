@@ -107,19 +107,76 @@ def audit_quote(symbol, frame, day, official):
                 **{k:round(float(last[k]), 8) for k in keys})
 
 
-def check_four():
+def historical_prices(symbol, expected=None):
+    """One intact feed per symbol. Only the fixed research cutoff may be used here."""
+    import sqlite3
     import yfinance as yf
-    from tony import normalize
     day = date.fromisoformat(END)
+    start = (day-timedelta(days=400)).isoformat()
+    db = ROOT/"data"/"market.sqlite"
+    if db.exists():
+        conn = sqlite3.connect(db.as_uri()+"?mode=ro", uri=True)
+        try:
+            data = pd.read_sql_query(
+                "SELECT day, close, adj_close FROM bars WHERE symbol=? AND day BETWEEN ? AND ? "
+                "AND source LIKE 'Yahoo Finance%' ORDER BY day", conn,
+                params=(symbol, start, END), index_col="day")
+        finally:
+            conn.close()
+        if (len(data) >= MIN_BARS and data.index[-1] == END and
+                (expected is None or abs(data.close.iloc[-1]-expected) <= .005)):
+            return data
+    ticker = yf.Ticker(symbol)
+    best = pd.DataFrame(columns=["close", "adj_close"])
+    for bounds in (dict(start=start, end=(day+timedelta(days=2)).isoformat()),
+                   dict(start=start, end=(day+timedelta(days=1)).isoformat()), dict(period="2y")):
+        try:
+            raw = ticker.history(**bounds, auto_adjust=False, actions=False, timeout=9)
+            f = raw[["Close", "Adj Close"]].copy()
+            f.columns = ["close", "adj_close"]
+            f.index = f.index.strftime("%Y-%m-%d")
+            f = f.loc[start:END].dropna()
+            if f.empty or not f.index.is_unique or not f.index.is_monotonic_increasing:
+                continue
+            if best.empty or f.index[-1] > best.index[-1]:
+                best = f
+            if f.index[-1] == END and (expected is None or abs(f.iloc[-1].close-expected) <= .005):
+                return f
+        except Exception as exc:
+            print("source unavailable", symbol, type(exc).__name__)
+    return best
+
+
+def check_four():
     market = read(ROOT/"output"/"xtony"/"feedback_v1"/f"market-{END}.json.gz")
     if market["day"] != END:
         raise ValueError("market date")
     for s in NAMES:
-        frame = normalize(yf.Ticker(s).history(start=(day-timedelta(days=400)).isoformat(),
-                          end=(day+timedelta(days=1)).isoformat(), auto_adjust=False,
-                          actions=False, timeout=15))
-        print("SADE_QUOTE", json.dumps(audit_quote(s, frame, END, market["bars"].get(s))))
+        bar = market["bars"].get(s)
+        frame = historical_prices(s, bar["c"] if bar else None)
+        print("SADE_QUOTE", json.dumps(audit_quote(s, frame, END, bar)),
+              "last", frame.index[-1] if not frame.empty else "NONE", flush=True)
 
 
 if __name__ == "__main__":
     check_four()
+
+
+def filters(x, count, week):
+    """Pre-registered rules, independent of retrospective P&L."""
+    failed = []
+    if x is None or x["bars"] < MIN_BARS+1:
+        # The previous average must also have 100 bars to confirm a fresh cross.
+        failed.append("SERIES_PENDING")
+    else:
+        if not x["cross_sma21"]:
+            failed.append("NO_CROSS")
+        if not 20 <= x["rsi14"] <= 80:
+            failed.append("RSI_BAND")
+        if not x["macd"] > 0:
+            failed.append("MACD")
+    if count is None or count < 18:
+        failed.append("LIQUIDITY_PENDING" if count is None else "LIQUIDITY_18_20")
+    if week is None or week >= .30:
+        failed.append("FIVE_DAY_LIMIT")
+    return failed
