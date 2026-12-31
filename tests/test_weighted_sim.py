@@ -11,7 +11,7 @@ from market_rules import TZ
 from minute_batch import batch, groups, legacy, ROOT
 from weighted_book import (CUT, LATE, RESET, close, filename, prior_five,
                            records, replay_only, totals, verify_day)
-from weighted_sim import WEIGHTS, basket, minute_proof, position
+from weighted_sim import WEIGHTS, basket, minute_proof, position, summarize, FIELDS
 from weighted_display import details, daily, comparison
 
 
@@ -32,6 +32,13 @@ def bars():
 
 
 class Thresholds(unittest.TestCase):
+    def test_exact_accounting_independent_of_row_reduction_order(self):
+        rows=[dict(weight=w,**{k:v for k in FIELDS})
+              for w,v in [(36,.125),(28,1e-18),(20,-.225),(11,.0),(5,.01)]]
+        self.assertEqual(summarize(rows),summarize(rows[::-1]))
+        for x in records(ROOT,CUT):
+            self.assertEqual(summarize(x["rows"][::-1]),x["total"])
+
     def test_inclusive_repeated_and_symmetric_resolution(self):
         r=point(trade(600,101,99),trade(601,101,99),trade(604,101,98),trade(605,108,91))
         self.assertEqual([(v["at"],v["bp"],v["thirds"]) for v in r["events"]],

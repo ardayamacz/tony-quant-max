@@ -1,7 +1,7 @@
 """Price-only simulation. Buy and sell fractions of a normalized position, never broker orders."""
 from datetime import date
 from decimal import Decimal
-from math import isfinite, prod
+from math import fsum, isfinite, prod
 
 from feedback_store import digest
 from market_rules import trading_end
@@ -141,7 +141,9 @@ FIELDS=("realized","mark","gross","net5","net10","net15")
 def summarize(rows):
     if any(r.get("error") for r in rows):
         return None
-    return {k:sum(r["weight"]*r[k]/100 for r in rows) for k in FIELDS}
+    # Python 3.11 and 3.12 use different float summation in built-in sum.
+    # Keep the full precision and the exact archived totals on either runtime.
+    return {k:fsum(r["weight"]*r[k]/100 for r in rows) for k in FIELDS}
 
 
 def basket(day,choice,quotes,market):
