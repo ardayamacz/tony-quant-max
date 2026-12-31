@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['sade_pair_inputs.py']
+    paths: ['sade_pair_inputs.py', 'sade_blocks.py']
 permissions:
   contents: read
 jobs:
@@ -15,14 +15,25 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          fetch-depth: 2
           persist-credentials: false
+      - name: Check which read-only diagnostic to run
+        id: scope
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || ! git diff --quiet HEAD^ HEAD -- sade_pair_inputs.py; then
+            echo "panel=true" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
       - run: pip install -q -r requirements.txt
+      - name: Verify the 30 December account counts against the dated auction evidence
+        run: python sade_blocks.py
       - name: Reproduce the frozen sample and isolate 18 of 20 without writing any ledger
+        if: steps.scope.outputs.panel == 'true'
         run: python sade_pair_inputs.py --out "$RUNNER_TEMP/sade-paired.json"
       - uses: actions/upload-artifact@v7
+        if: steps.scope.outputs.panel == 'true'
         with:
           name: sade-paired
           path: ${{ runner.temp }}/sade-paired.json
