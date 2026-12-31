@@ -1,0 +1,30 @@
+name: SADE liquidity control
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['sade_pair_inputs.py']
+permissions:
+  contents: read
+jobs:
+  paired:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install -q -r requirements.txt
+      - name: Reproduce the frozen sample and isolate 18 of 20 without writing any ledger
+        run: python sade_pair_inputs.py --out "$RUNNER_TEMP/sade-paired.json"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sade-paired
+          path: ${{ runner.temp }}/sade-paired.json
+          retention-days: 7
+          if-no-files-found: error
