@@ -1,39 +1,28 @@
 {
-  "day": "2026-12-30",
-  "run": "52797824033",
-  "seen": "2026-12-30T17:05:40.858715+00:00",
+  "day": "2026-12-31",
+  "run": "53005009894",
+  "seen": "2026-12-31T17:08:37.256745+00:00",
   "version": "boundary-1",
   "promoted": false,
   "cash": {
-    "start": "2026-12-24",
-    "end": "2026-12-30",
+    "start": "2026-12-25",
+    "end": "2026-12-31",
     "initial": 100000,
     "balance": null,
     "net": null,
     "daily": [
       {
-        "day": "2026-12-24",
-        "balance": 100367.50547999999,
-        "pnl": 367.50547999999253
-      },
-      {
         "day": "2026-12-25",
-        "balance": 100620.09791999999,
-        "pnl": 252.59243999999308
+        "balance": 100251.66436,
+        "pnl": 251.6643599999952
       },
       {
         "day": "2026-12-28",
-        "balance": 100340.6426521085,
-        "pnl": -279.45526789149153
+        "balance": 99973.06180870395,
+        "pnl": -278.60255129604775
       }
     ],
     "excluded": [
-      {
-        "day": "2026-12-24",
-        "symbol": "DMRGD.IS",
-        "reason": "GROSS_SETTLEMENT",
-        "original": 499.3194816751484
-      },
       {
         "day": "2026-12-25",
         "symbol": "DMRGD.IS",
@@ -45,16 +34,10 @@
   },
   "coverage": {
     "counts": {
-      "intraday": 31,
-      "restricted": 7
+      "intraday": 25,
+      "restricted": 6
     },
     "events": [
-      {
-        "day": "2026-12-23",
-        "symbol": "DMRGD.IS",
-        "event": "GROSS_SETTLEMENT",
-        "target": "2026-12-24"
-      },
       {
         "day": "2026-12-24",
         "symbol": "BAHKM.IS",
@@ -233,82 +216,76 @@
         ],
         "retry": "UNVERIFIED",
         "rank": null
+      },
+      {
+        "day": "2026-12-31",
+        "symbol": "EMPAE.IS",
+        "event": "UNVERIFIED",
+        "first": null,
+        "failed": [
+          "not_fresh"
+        ],
+        "retry": "UNVERIFIED",
+        "rank": null
+      },
+      {
+        "day": "2026-12-31",
+        "symbol": "ISGSY.IS",
+        "event": "UNVERIFIED",
+        "first": null,
+        "failed": [
+          "not_fresh"
+        ],
+        "retry": "UNVERIFIED",
+        "rank": null
+      },
+      {
+        "day": "2026-12-31",
+        "symbol": "MZHLD.IS",
+        "event": "UNVERIFIED",
+        "first": null,
+        "failed": [
+          "not_fresh"
+        ],
+        "retry": "UNVERIFIED",
+        "rank": null
+      },
+      {
+        "day": "2026-12-31",
+        "symbol": "ONCSM.IS",
+        "event": "UNVERIFIED",
+        "first": null,
+        "failed": [
+          "not_fresh"
+        ],
+        "retry": "UNVERIFIED",
+        "rank": null
+      },
+      {
+        "day": "2026-12-31",
+        "symbol": "POLHO.IS",
+        "event": "UNVERIFIED",
+        "first": null,
+        "failed": [
+          "not_fresh"
+        ],
+        "retry": "UNVERIFIED",
+        "rank": null
+      },
+      {
+        "day": "2026-12-31",
+        "symbol": "SARKY.IS",
+        "event": "UNVERIFIED",
+        "first": null,
+        "failed": [
+          "not_fresh"
+        ],
+        "retry": "UNVERIFIED",
+        "rank": null
       }
     ]
   },
   "band": [
-    {
-      "day": "2026-12-23",
-      "symbol": "ARFYE.IS",
-      "rate": 0.4375,
-      "rank": 9,
-      "score": 39.58,
-      "weak": "down_excess",
-      "trial": false,
-      "net": 0.050696503496503675,
-      "status": "PROXY",
-      "source": "HISTORICAL_REPLAY"
-    },
-    {
-      "day": "2026-12-23",
-      "symbol": "KRGYO.IS",
-      "rate": 0.4375,
-      "rank": 12,
-      "score": 23.33,
-      "weak": "relative_20",
-      "trial": false,
-      "net": 0.054227462678166916,
-      "status": "PROXY",
-      "source": "HISTORICAL_REPLAY"
-    },
-    {
-      "day": "2026-12-23",
-      "symbol": "MOBTL.IS",
-      "rate": 0.4375,
-      "rank": 11,
-      "score": 25.42,
-      "weak": "daily_excess",
-      "trial": false,
-      "net": -0.0019980019980018193,
-      "status": "PROXY",
-      "source": "HISTORICAL_REPLAY"
-    },
-    {
-      "day": "2026-12-23",
-      "symbol": "POLHO.IS",
-      "rate": 0.4375,
-      "rank": 1,
-      "score": 80.42,
-      "weak": "down_hit_rate",
-      "trial": true,
-      "net": -0.11082697593198398,
-      "status": "PROXY",
-      "source": "HISTORICAL_REPLAY"
-    },
-    {
-      "day": "2026-12-23",
-      "symbol": "QUICK.IS",
-      "rate": 0.40625,
-      "rank": 8,
-      "score": 50.42,
-      "weak": "down_hit_rate",
-      "trial": false,
-      "net": 0.05866486454721764,
-      "status": "PROXY",
-      "source": "HISTORICAL_REPLAY"
-    },
-    {
-      "day": "2026-12-23",
-      "symbol": "RTALB.IS",
-      "rate": 0.4375,
-      "rank": 2,
-      "score": 80.0,
-      "weak": "down_hit_rate",
-      "trial": true,
-      "net": null,
-      "status": "LOCKED",
-      "source": "HISTORICAL_REPLAY"
-    },
     {
       "day": "2026-12-24",
       "symbol": "BIGEN.IS",
@@ -485,8 +462,8 @@
       "score": 35.0,
       "weak": "relative_20",
       "trial": false,
-      "net": null,
-      "status": "PENDING",
+      "net": 0.05267342219533466,
+      "status": "PROXY",
       "source": "TRUE_FORWARD"
     },
     {
@@ -497,8 +474,8 @@
       "score": 44.23,
       "weak": "down_hit_rate",
       "trial": false,
-      "net": null,
-      "status": "PENDING",
+      "net": 0.00017471643015909422,
+      "status": "PROXY",
       "source": "TRUE_FORWARD"
     },
     {
@@ -509,8 +486,8 @@
       "score": 72.5,
       "weak": "down_excess",
       "trial": true,
-      "net": null,
-      "status": "PENDING",
+      "net": -0.010332047910335929,
+      "status": "PROXY",
       "source": "TRUE_FORWARD"
     },
     {
@@ -521,8 +498,8 @@
       "score": 43.85,
       "weak": "volume_ratio",
       "trial": false,
-      "net": null,
-      "status": "PENDING",
+      "net": -0.01696803196803187,
+      "status": "PROXY",
       "source": "TRUE_FORWARD"
     },
     {
@@ -533,8 +510,8 @@
       "score": 31.92,
       "weak": "relative_20",
       "trial": false,
-      "net": null,
-      "status": "PENDING",
+      "net": -0.01949828057962477,
+      "status": "PROXY",
       "source": "TRUE_FORWARD"
     },
     {
@@ -545,8 +522,8 @@
       "score": 43.65,
       "weak": "down_excess",
       "trial": false,
-      "net": null,
-      "status": "PENDING",
+      "net": -0.007511825191383159,
+      "status": "PROXY",
       "source": "TRUE_FORWARD"
     },
     {
@@ -557,59 +534,12 @@
       "score": 41.15,
       "weak": "daily_excess",
       "trial": false,
-      "net": null,
-      "status": "PENDING",
+      "net": -0.03149559799806112,
+      "status": "PROXY",
       "source": "TRUE_FORWARD"
     }
   ],
   "trials": [
-    {
-      "day": "2026-12-23",
-      "entry": "2026-12-24",
-      "portfolios": {
-        "BASE": {
-          "symbols": [
-            "MHRGY.IS",
-            "ENERY.IS",
-            "DMRGD.IS"
-          ],
-          "net": 0.007957579199999999,
-          "active": 2,
-          "blocks": {
-            "DMRGD.IS": "GROSS_SETTLEMENT"
-          },
-          "status": "PROXY",
-          "sectors": null
-        },
-        "NEXT": {
-          "symbols": [
-            "AHGAZ.IS",
-            "BAHKM.IS",
-            "KLSYN.IS"
-          ],
-          "net": 0.008096726900000047,
-          "active": 3,
-          "blocks": {},
-          "status": "PROXY",
-          "sectors": null
-        },
-        "RELAXED": {
-          "symbols": [
-            "POLHO.IS",
-            "RTALB.IS",
-            "MHRGY.IS"
-          ],
-          "net": -0.003938196199999991,
-          "active": 2,
-          "blocks": {
-            "RTALB.IS": "LOCKED"
-          },
-          "status": "PROXY",
-          "sectors": null
-        }
-      },
-      "source": "HISTORICAL_REPLAY"
-    },
     {
       "day": "2026-12-24",
       "entry": "2026-12-25",
@@ -758,8 +688,10 @@
           ],
           "net": null,
           "active": 0,
-          "blocks": {},
-          "status": "PENDING",
+          "blocks": {
+            "RTALB.IS": "CAPACITY"
+          },
+          "status": "CAPACITY",
           "sectors": [
             "XUMAL",
             "XUSIN",
@@ -772,10 +704,10 @@
             "QUICK.IS",
             "AHGAZ.IS"
           ],
-          "net": null,
-          "active": 0,
+          "net": 0.006606334400000028,
+          "active": 3,
           "blocks": {},
-          "status": "PENDING",
+          "status": "PROXY",
           "sectors": [
             "XUHIZ",
             "XUHIZ",
@@ -790,8 +722,10 @@
           ],
           "net": null,
           "active": 0,
-          "blocks": {},
-          "status": "PENDING",
+          "blocks": {
+            "RTALB.IS": "CAPACITY"
+          },
+          "status": "CAPACITY",
           "sectors": [
             "XUMAL",
             "XUMAL",
@@ -800,22 +734,64 @@
         }
       },
       "source": "TRUE_FORWARD"
+    },
+    {
+      "day": "2026-12-31",
+      "entry": "2027-01-04",
+      "portfolios": {
+        "BASE": {
+          "symbols": [
+            "RTALB.IS",
+            "EFOR.IS",
+            "DMRGD.IS"
+          ],
+          "net": null,
+          "active": 0,
+          "blocks": {},
+          "status": "PENDING",
+          "sectors": [
+            "XUSIN",
+            "XUSIN",
+            "XUSIN"
+          ]
+        },
+        "NEXT": {
+          "symbols": [
+            "KLSYN.IS",
+            "MHRGY.IS",
+            "DGNMO.IS"
+          ],
+          "net": null,
+          "active": 0,
+          "blocks": {},
+          "status": "PENDING",
+          "sectors": [
+            "XUMAL",
+            "XUSIN",
+            "XUSIN"
+          ]
+        },
+        "RELAXED": {
+          "symbols": [
+            "RTALB.IS",
+            "EFOR.IS",
+            "DMRGD.IS"
+          ],
+          "net": null,
+          "active": 0,
+          "blocks": {},
+          "status": "PENDING",
+          "sectors": [
+            "XUSIN",
+            "XUSIN",
+            "XUSIN"
+          ]
+        }
+      },
+      "source": "TRUE_FORWARD"
     }
   ],
   "waiting": [
-    {
-      "day": "2026-12-23",
-      "symbol": "DMRGD.IS",
-      "reason": "GROSS_SETTLEMENT",
-      "first": "2026-12-24",
-      "status": "PROXY",
-      "source": "HISTORICAL_REPLAY",
-      "entry": "2026-12-24",
-      "end": "2026-12-25",
-      "net": 0.1227522477522478,
-      "quantity": 1189,
-      "excess": 0.11757730420166457
-    },
     {
       "day": "2026-12-24",
       "symbol": "DMRGD.IS",
@@ -854,42 +830,48 @@
       "symbol": "DMRGD.IS",
       "reason": "GROSS_SETTLEMENT",
       "first": "2026-12-30",
-      "status": "PENDING",
-      "source": "TRUE_FORWARD"
+      "status": "PROXY",
+      "source": "TRUE_FORWARD",
+      "entry": "2026-12-30",
+      "end": "2026-12-31",
+      "net": 0.06235403940321982,
+      "quantity": 1091,
+      "excess": 0.039892318835135665
     }
   ],
   "latest": [
     {
       "symbol": "RTALB.IS",
       "rank": 1,
-      "target": "2026-12-31",
+      "target": "2027-01-04",
       "alert": "CHECK_OPEN",
       "sector": "XUSIN"
     },
     {
-      "symbol": "MHRGY.IS",
+      "symbol": "EFOR.IS",
       "rank": 2,
-      "target": "2026-12-31",
+      "target": "2027-01-04",
       "alert": "CHECK_OPEN",
-      "sector": "XUMAL"
+      "sector": "XUSIN"
     },
     {
-      "symbol": "OZYSR.IS",
+      "symbol": "DMRGD.IS",
       "rank": 3,
-      "target": "2026-12-31",
-      "alert": "CHECK_OPEN",
+      "target": "2027-01-04",
+      "alert": "GROSS_SETTLEMENT",
       "sector": "XUSIN"
     }
   ],
   "forward": {
     "NEXT": {
       "all": {
-        "total": 1,
+        "total": 2,
         "n": 0,
         "changed": 0,
         "wins": 0,
         "failures": {
-          "PARTIAL": 1
+          "PARTIAL": 1,
+          "CAPACITY": 1
         },
         "base": null,
         "trial": null,
@@ -897,12 +879,13 @@
         "worst": null
       },
       "sector": {
-        "total": 1,
+        "total": 2,
         "n": 0,
         "changed": 0,
         "wins": 0,
         "failures": {
-          "PARTIAL": 1
+          "PARTIAL": 1,
+          "CAPACITY": 1
         },
         "base": null,
         "trial": null,
@@ -912,12 +895,13 @@
     },
     "RELAXED": {
       "all": {
-        "total": 1,
+        "total": 2,
         "n": 0,
         "changed": 0,
         "wins": 0,
         "failures": {
-          "PARTIAL": 1
+          "PARTIAL": 1,
+          "CAPACITY": 1
         },
         "base": null,
         "trial": null,
@@ -925,12 +909,13 @@
         "worst": null
       },
       "sector": {
-        "total": 1,
+        "total": 2,
         "n": 0,
         "changed": 0,
         "wins": 0,
         "failures": {
-          "PARTIAL": 1
+          "PARTIAL": 1,
+          "CAPACITY": 1
         },
         "base": null,
         "trial": null,

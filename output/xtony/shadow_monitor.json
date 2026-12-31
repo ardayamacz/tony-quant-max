@@ -1,23 +1,23 @@
 {
-  "session": "2026-12-30",
+  "session": "2026-12-31",
   "version": "selection-v1",
   "champion_promoted": 0,
   "forward": {
-    "frozen": 7,
+    "frozen": 8,
     "pending": [
-      "2026-12-31"
+      "2027-01-04"
     ],
     "incomplete": [
       "2026-12-25"
     ],
     "rules": {
       "BASE": {
-        "n": 5,
+        "n": 6,
         "down": 3,
         "changed": 0,
-        "active": 5,
-        "loss_rate": 0.13333333333333333,
-        "base_loss": 0.13333333333333333,
+        "active": 6,
+        "loss_rate": 0.1111111111111111,
+        "base_loss": 0.1111111111111111,
         "down_active": 3,
         "down_positive": 1,
         "base_hits": 3,
@@ -27,52 +27,52 @@
         "review_ready": false
       },
       "CONTEXT": {
-        "n": 5,
+        "n": 6,
         "down": 3,
-        "changed": 2,
-        "active": 5,
-        "loss_rate": 0.13333333333333333,
-        "base_loss": 0.13333333333333333,
+        "changed": 3,
+        "active": 6,
+        "loss_rate": 0.1111111111111111,
+        "base_loss": 0.1111111111111111,
         "down_active": 3,
         "down_positive": 2,
         "base_hits": 3,
-        "hits": 4,
+        "hits": 5,
         "loss": 2,
-        "net_diff": 0.001346502973245019,
+        "net_diff": 0.0035187863760818036,
         "review_ready": false
       },
       "ADAPT": {
-        "n": 5,
+        "n": 6,
         "down": 3,
-        "changed": 3,
-        "active": 5,
-        "loss_rate": 0.13333333333333333,
-        "base_loss": 0.13333333333333333,
+        "changed": 4,
+        "active": 6,
+        "loss_rate": 0.1111111111111111,
+        "base_loss": 0.1111111111111111,
         "down_active": 3,
         "down_positive": 2,
         "base_hits": 3,
         "hits": 4,
         "loss": 2,
-        "net_diff": -0.0034127879859443184,
+        "net_diff": -0.0032149330500696777,
         "review_ready": false
       },
       "TAIL": {
-        "n": 5,
+        "n": 6,
         "down": 3,
-        "changed": 2,
-        "active": 5,
-        "loss_rate": 0.13333333333333333,
-        "base_loss": 0.13333333333333333,
+        "changed": 3,
+        "active": 6,
+        "loss_rate": 0.1111111111111111,
+        "base_loss": 0.1111111111111111,
         "down_active": 3,
         "down_positive": 1,
         "base_hits": 3,
         "hits": 3,
         "loss": 2,
-        "net_diff": -0.010972061970232868,
+        "net_diff": -0.009514328036976803,
         "review_ready": false
       },
       "SELECTIVE": {
-        "n": 5,
+        "n": 6,
         "down": 3,
         "changed": 0,
         "active": 0,
@@ -83,22 +83,22 @@
         "base_hits": 3,
         "hits": 0,
         "loss": 0,
-        "net_diff": -0.0200017982675354,
+        "net_diff": -0.019483438651494923,
         "review_ready": false
       },
       "DISTINCT": {
-        "n": 5,
+        "n": 6,
         "down": 3,
         "changed": 3,
-        "active": 5,
-        "loss_rate": 0.13333333333333333,
-        "base_loss": 0.13333333333333333,
+        "active": 6,
+        "loss_rate": 0.1111111111111111,
+        "base_loss": 0.1111111111111111,
         "down_active": 3,
         "down_positive": 3,
         "base_hits": 3,
         "hits": 5,
         "loss": 2,
-        "net_diff": 0.005275067805556999,
+        "net_diff": 0.004395889837964166,
         "review_ready": false
       },
       "SECTOR": {
@@ -117,212 +117,236 @@
         "review_ready": false
       }
     },
-    "observed": 5,
-    "scored": 35,
-    "joint_bss": -0.038125708591614904
+    "observed": 6,
+    "scored": 41,
+    "joint_bss": -0.031369121576388936
   },
   "status": "FROZEN",
   "signal": {
     "version": "selection-v1",
     "kind": "FORWARD_SHADOW",
-    "session": "2026-12-30",
-    "target": "2026-12-31",
-    "source_utc": "2026-12-30T17:05:00.770901+00:00",
-    "created": "2026-12-30T17:05:38.956608+00:00",
+    "session": "2026-12-31",
+    "target": "2027-01-04",
+    "source_utc": "2026-12-31T17:08:02.358832+00:00",
+    "created": "2026-12-31T17:08:34.555480+00:00",
     "inputs": [
       {
-        "day": "2026-12-30",
+        "day": "2026-12-31",
         "symbol": "RTALB.IS",
-        "BASE": 77.08,
-        "daily_excess": 0.09447089149099508,
-        "market": 0.003568279381672923,
-        "resilience": 61.51,
+        "BASE": 87.86,
+        "daily_excess": 0.07789078331289478,
+        "market": 0.021315566644331874,
+        "resilience": 59.65,
         "relative": 100.0,
         "trend": 100.0,
-        "risk": 43.96,
-        "liquidity": 44.43,
+        "risk": 36.58,
+        "liquidity": 48.73,
+        "volume": 62.97
+      },
+      {
+        "day": "2026-12-31",
+        "symbol": "EFOR.IS",
+        "BASE": 72.14,
+        "daily_excess": 0.06629777654498104,
+        "market": 0.021315566644331874,
+        "resilience": 54.58,
+        "relative": 100.0,
+        "trend": 100.0,
+        "risk": 53.44,
+        "liquidity": 92.67,
+        "volume": 38.49
+      },
+      {
+        "day": "2026-12-31",
+        "symbol": "DMRGD.IS",
+        "BASE": 64.29,
+        "daily_excess": 0.06331697986163043,
+        "market": 0.021315566644331874,
+        "resilience": 40.31,
+        "relative": 100.0,
+        "trend": 100.0,
+        "risk": 31.82,
+        "liquidity": 64.02,
+        "volume": 5.29
+      },
+      {
+        "day": "2026-12-31",
+        "symbol": "KLSYN.IS",
+        "BASE": 51.43,
+        "daily_excess": 0.060429970312393166,
+        "market": 0.021315566644331874,
+        "resilience": 34.01,
+        "relative": 100.0,
+        "trend": 100.0,
+        "risk": 59.66,
+        "liquidity": 2.78,
+        "volume": 100.0
+      },
+      {
+        "day": "2026-12-31",
+        "symbol": "MHRGY.IS",
+        "BASE": 50.0,
+        "daily_excess": 0.006175815261664885,
+        "market": 0.021315566644331874,
+        "resilience": 49.46,
+        "relative": 70.4,
+        "trend": 100.0,
+        "risk": 50.42,
+        "liquidity": 15.87,
+        "volume": 41.9
+      },
+      {
+        "day": "2026-12-31",
+        "symbol": "DGNMO.IS",
+        "BASE": 39.64,
+        "daily_excess": 0.0346285018916388,
+        "market": 0.021315566644331874,
+        "resilience": 61.51,
+        "relative": 95.3,
+        "trend": 100.0,
+        "risk": 36.86,
+        "liquidity": 10.64,
         "volume": 0.0
       },
       {
-        "day": "2026-12-30",
-        "symbol": "MHRGY.IS",
-        "BASE": 62.08,
-        "daily_excess": 0.01748441648003296,
-        "market": 0.003568279381672923,
-        "resilience": 50.89,
-        "relative": 80.3,
-        "trend": 100.0,
-        "risk": 48.83,
-        "liquidity": 15.87,
-        "volume": 34.42
-      },
-      {
-        "day": "2026-12-30",
-        "symbol": "OZYSR.IS",
-        "BASE": 61.67,
-        "daily_excess": 0.01884231581853224,
-        "market": 0.003568279381672923,
-        "resilience": 61.78,
-        "relative": 56.04,
-        "trend": 100.0,
-        "risk": 78.26,
-        "liquidity": 20.87,
-        "volume": 1.93
-      },
-      {
-        "day": "2026-12-30",
-        "symbol": "ENERY.IS",
-        "BASE": 55.83,
-        "daily_excess": 0.005092206829253376,
-        "market": 0.003568279381672923,
-        "resilience": 55.69,
-        "relative": 48.54,
-        "trend": 100.0,
-        "risk": 68.22,
-        "liquidity": 76.83,
-        "volume": 10.56
-      },
-      {
-        "day": "2026-12-30",
+        "day": "2026-12-31",
         "symbol": "QUICK.IS",
-        "BASE": 52.5,
-        "daily_excess": 0.017539914024624403,
-        "market": 0.003568279381672923,
-        "resilience": 42.87,
-        "relative": 69.14,
+        "BASE": 34.64,
+        "daily_excess": 0.036393345204880356,
+        "market": 0.021315566644331874,
+        "resilience": 40.23,
+        "relative": 96.84,
         "trend": 100.0,
-        "risk": 62.23,
-        "liquidity": 39.87,
-        "volume": 36.93
-      },
-      {
-        "day": "2026-12-30",
-        "symbol": "AHGAZ.IS",
-        "BASE": 40.83,
-        "daily_excess": 0.0052639238803686705,
-        "market": 0.003568279381672923,
-        "resilience": 52.51,
-        "relative": 32.53,
-        "trend": 84.64,
-        "risk": 69.75,
-        "liquidity": 57.76,
-        "volume": 2.64
+        "risk": 57.39,
+        "liquidity": 42.61,
+        "volume": 69.68
       }
     ],
     "model_hash": "f8086761bae00561b90faf1c78e507282f64588d9cc9b54f8ea41d65090ace7e",
     "votes": {
       "accounts": 103,
-      "active": 100,
-      "distinct": 11,
+      "active": 96,
+      "distinct": 10,
       "by_symbol": {
         "RTALB.IS": {
-          "raw": 82,
+          "raw": 87,
+          "distinct": 5
+        },
+        "EFOR.IS": {
+          "raw": 86,
+          "distinct": 5
+        },
+        "DMRGD.IS": {
+          "raw": 79,
+          "distinct": 4
+        },
+        "KLSYN.IS": {
+          "raw": 15,
           "distinct": 4
         },
         "MHRGY.IS": {
-          "raw": 85,
-          "distinct": 4
+          "raw": 3,
+          "distinct": 2
         },
-        "OZYSR.IS": {
-          "raw": 85,
-          "distinct": 7
-        },
-        "ENERY.IS": {
-          "raw": 9,
+        "DGNMO.IS": {
+          "raw": 5,
           "distinct": 3
         },
         "QUICK.IS": {
-          "raw": 7,
-          "distinct": 3
-        },
-        "AHGAZ.IS": {
-          "raw": 5,
+          "raw": 2,
           "distinct": 2
         }
       }
     },
     "context": {
-      "count": 6,
+      "count": 7,
       "matched": 0,
       "mismatched": 0,
-      "missing": 6,
+      "missing": 7,
       "rows": [],
       "sectors": {}
     },
     "picks": {
       "BASE": [
         "RTALB.IS",
-        "MHRGY.IS",
-        "OZYSR.IS"
+        "EFOR.IS",
+        "DMRGD.IS"
       ],
       "CONTEXT": [
+        "EFOR.IS",
         "RTALB.IS",
-        "MHRGY.IS",
-        "QUICK.IS"
+        "KLSYN.IS"
       ],
       "ADAPT": [
         "RTALB.IS",
-        "ENERY.IS",
-        "OZYSR.IS"
+        "EFOR.IS",
+        "DGNMO.IS"
       ],
       "TAIL": [
-        "ENERY.IS",
-        "OZYSR.IS",
-        "RTALB.IS"
+        "EFOR.IS",
+        "RTALB.IS",
+        "DGNMO.IS"
       ],
       "SELECTIVE": [],
       "DISTINCT": [
-        "OZYSR.IS",
         "RTALB.IS",
-        "MHRGY.IS"
+        "EFOR.IS",
+        "DMRGD.IS"
       ]
     },
     "forecasts": [
       {
         "symbol": "RTALB.IS",
-        "prob": 0.49460187259014887,
-        "tail": 0.26983892095040135,
+        "prob": 0.49384018941211494,
+        "tail": 0.35158481985526874,
+        "prior": 0.4663615560640732,
+        "tail_prior": 0.18993135011441648
+      },
+      {
+        "symbol": "EFOR.IS",
+        "prob": 0.4832242000211815,
+        "tail": 0.2539623717840083,
+        "prior": 0.4663615560640732,
+        "tail_prior": 0.18993135011441648
+      },
+      {
+        "symbol": "DMRGD.IS",
+        "prob": 0.4038460019021088,
+        "tail": 0.36250441495774416,
+        "prior": 0.4663615560640732,
+        "tail_prior": 0.18993135011441648
+      },
+      {
+        "symbol": "KLSYN.IS",
+        "prob": 0.3178334861851467,
+        "tail": 0.4055405371255683,
         "prior": 0.4663615560640732,
         "tail_prior": 0.18993135011441648
       },
       {
         "symbol": "MHRGY.IS",
-        "prob": 0.41940094733586325,
-        "tail": 0.3085656413326087,
+        "prob": 0.39093465746651057,
+        "tail": 0.2910120126237055,
         "prior": 0.4663615560640732,
         "tail_prior": 0.18993135011441648
       },
       {
-        "symbol": "OZYSR.IS",
-        "prob": 0.4648350278099301,
-        "tail": 0.15189999561135872,
-        "prior": 0.4663615560640732,
-        "tail_prior": 0.18993135011441648
-      },
-      {
-        "symbol": "ENERY.IS",
-        "prob": 0.48059498034582343,
-        "tail": 0.16236731393628043,
+        "symbol": "DGNMO.IS",
+        "prob": 0.4150404944664949,
+        "tail": 0.28354906341729735,
         "prior": 0.4663615560640732,
         "tail_prior": 0.18993135011441648
       },
       {
         "symbol": "QUICK.IS",
-        "prob": 0.39549729156462954,
-        "tail": 0.2621459626329586,
-        "prior": 0.4663615560640732,
-        "tail_prior": 0.18993135011441648
-      },
-      {
-        "symbol": "AHGAZ.IS",
-        "prob": 0.42468035727723036,
-        "tail": 0.1518038049159915,
+        "prob": 0.3484342091056277,
+        "tail": 0.32234814367101355,
         "prior": 0.4663615560640732,
         "tail_prior": 0.18993135011441648
       }
     ],
     "regime": "UP",
     "champion_promoted": 0,
-    "record_hash": "dfead6e6bf0170e8eded360f224a008d9ecd25ea573ca709c8c0cbfd770b4a66"
+    "record_hash": "29028e814029c96d4a2aa6b7f9ce65b9c68e4561d3bbd5df918ddddd12ab6060"
   }
 }

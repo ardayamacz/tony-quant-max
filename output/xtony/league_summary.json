@@ -1,7 +1,7 @@
 {
   "version": "league-v1",
-  "as_of": "2026-12-30",
-  "generated_utc": "2026-12-30T17:05:00.770901+00:00",
+  "as_of": "2026-12-31",
+  "generated_utc": "2026-12-31T17:08:02.358832+00:00",
   "scoreboard": [
     {
       "strategy": "BASE",
@@ -464,7 +464,7 @@
       "equity": 100260.46394171528,
       "total_net": 0.002604639417152832,
       "max_drawdown": -0.009052474322743365,
-      "days": 11,
+      "days": 12,
       "trades": 17,
       "active_days": 8,
       "down": {
@@ -488,10 +488,10 @@
           "positive_rate": 1.0
         },
         "UP": {
-          "days": 5,
+          "days": 6,
           "trading_days": 5,
-          "mean_net": -0.0014849831770105126,
-          "positive_rate": 0.8
+          "mean_net": -0.001237485980842094,
+          "positive_rate": 0.6666666666666666
         }
       },
       "common_days": 8,
@@ -504,15 +504,15 @@
         "realized": 260.4639417152989,
         "unrealized": 0.0,
         "trades": 17,
-        "sessions": 11,
+        "sessions": 12,
         "win_rate": 0.7058823529411765,
         "expectancy": 0.010651966203917446,
         "avg_win": 0.026017993787770182,
         "avg_loss": -0.02622649999732913,
         "win_loss": 0.9920497889699281,
         "profit_factor": 1.2233145349849337,
-        "daily_turnover": 0.10549363512863641,
-        "trades_per_session": 1.5454545454545454,
+        "daily_turnover": 0.09666034111347609,
+        "trades_per_session": 1.4166666666666667,
         "max_drawdown": -0.009052474322743365,
         "sharpe": null,
         "sortino": null,
@@ -526,7 +526,7 @@
       "equity": 99793.52671270967,
       "total_net": -0.0020647328729032077,
       "max_drawdown": -0.010903491663531883,
-      "days": 11,
+      "days": 12,
       "trades": 14,
       "active_days": 8,
       "down": {
@@ -550,10 +550,10 @@
           "positive_rate": 1.0
         },
         "UP": {
-          "days": 5,
+          "days": 6,
           "trading_days": 5,
-          "mean_net": -0.001865214627010303,
-          "positive_rate": 0.6
+          "mean_net": -0.001554345522508586,
+          "positive_rate": 0.5
         }
       },
       "common_days": 8,
@@ -566,15 +566,15 @@
         "realized": -206.47328729028004,
         "unrealized": 0.0,
         "trades": 14,
-        "sessions": 11,
+        "sessions": 12,
         "win_rate": 0.7142857142857143,
         "expectancy": 0.0021325781633222203,
         "avg_win": 0.015061282879816068,
         "avg_loss": -0.030189183627912404,
         "win_loss": 0.4988966599908539,
         "profit_factor": 0.8168386601237888,
-        "daily_turnover": 0.09982620723498342,
-        "trades_per_session": 1.2727272727272727,
+        "daily_turnover": 0.09148544204084968,
+        "trades_per_session": 1.1666666666666667,
         "max_drawdown": -0.010903491663531883,
         "sharpe": null,
         "sortino": null,
@@ -2665,12 +2665,12 @@
     {
       "strategy": "IND:Stoch D",
       "status": "ACTIVE_EXPERIMENTAL",
-      "equity": 101317.20302690123,
-      "total_net": 0.01317203026901237,
+      "equity": 101411.20248252868,
+      "total_net": 0.01411202482528684,
       "max_drawdown": -0.003770747356701021,
-      "days": 11,
-      "trades": 23,
-      "active_days": 9,
+      "days": 12,
+      "trades": 24,
+      "active_days": 10,
       "down": {
         "days": 5,
         "trading_days": 5,
@@ -2692,10 +2692,10 @@
           "positive_rate": 0.6666666666666666
         },
         "UP": {
-          "days": 4,
-          "trading_days": 4,
-          "mean_net": 0.0014472890279258466,
-          "positive_rate": 0.5
+          "days": 5,
+          "trading_days": 5,
+          "mean_net": 0.0013433860004418818,
+          "positive_rate": 0.6
         }
       },
       "common_days": 9,
@@ -2705,18 +2705,18 @@
       "blocked": null,
       "review_windows": 0,
       "account_metrics": {
-        "realized": 1317.2030269012625,
+        "realized": 1411.202482528704,
         "unrealized": 0.0,
-        "trades": 23,
-        "sessions": 11,
-        "win_rate": 0.6521739130434783,
-        "expectancy": 0.012162478290434998,
-        "avg_win": 0.03248756614303818,
+        "trades": 24,
+        "sessions": 12,
+        "win_rate": 0.6666666666666666,
+        "expectancy": 0.012212582506959002,
+        "avg_win": 0.03129240447703648,
         "avg_loss": -0.025947061433195966,
-        "win_loss": 1.252071115131152,
-        "profit_factor": 2.4802763747501997,
-        "daily_turnover": 0.12090817517290305,
-        "trades_per_session": 2.090909090909091,
+        "win_loss": 1.2060095728991427,
+        "profit_factor": 2.585913220827013,
+        "daily_turnover": 0.1166242254311964,
+        "trades_per_session": 2.0,
         "max_drawdown": -0.003770747356701021,
         "sharpe": null,
         "sortino": null,
@@ -5001,7 +5001,7 @@
     },
     {
       "strategy": "IND:R2",
-      "status": "ACTIVE_EXPERIMENTAL",
+      "status": "BLOCKED_MISSING_DATA",
       "equity": 100456.4702500896,
       "total_net": 0.004564702500895912,
       "max_drawdown": -0.003935643192279126,
@@ -5039,7 +5039,10 @@
       "common_down_days": 5,
       "common_mean_difference": -0.0006690347950190696,
       "common_down_difference": 9.835994087805666e-05,
-      "blocked": null,
+      "blocked": {
+        "day": "2026-12-31",
+        "reason": "PRICE_CONFLICT RTALB.IS"
+      },
       "review_windows": 0,
       "account_metrics": {
         "realized": 456.4702500895828,
@@ -6169,12 +6172,12 @@
     {
       "strategy": "PAIR_MFI_STOCH",
       "status": "ACTIVE_EXPERIMENTAL",
-      "equity": 99664.3217298522,
-      "total_net": -0.0033567827014778784,
+      "equity": 99756.96542410042,
+      "total_net": -0.002430345758995811,
       "max_drawdown": -0.0033567827014778784,
-      "days": 11,
-      "trades": 8,
-      "active_days": 5,
+      "days": 12,
+      "trades": 9,
+      "active_days": 6,
       "down": {
         "days": 5,
         "trading_days": 2,
@@ -6196,10 +6199,10 @@
           "positive_rate": 0.0
         },
         "UP": {
-          "days": 4,
-          "trading_days": 3,
-          "mean_net": 5.374378855407813e-05,
-          "positive_rate": 0.5
+          "days": 5,
+          "trading_days": 4,
+          "mean_net": 0.00022890648368860677,
+          "positive_rate": 0.6
         }
       },
       "common_days": 9,
@@ -6209,18 +6212,18 @@
       "blocked": null,
       "review_windows": 0,
       "account_metrics": {
-        "realized": -335.6782701477946,
+        "realized": -243.03457589959407,
         "unrealized": 0.0,
-        "trades": 8,
-        "sessions": 11,
-        "win_rate": 0.375,
-        "expectancy": -0.010164229134501001,
-        "avg_win": 0.00416880462509134,
+        "trades": 9,
+        "sessions": 12,
+        "win_rate": 0.4444444444444444,
+        "expectancy": -0.007549872620999655,
+        "avg_win": 0.006467848340571283,
         "avg_loss": -0.018764049390256405,
-        "win_loss": 0.22216977467859747,
-        "profit_factor": 0.24668307085667773,
-        "daily_turnover": 0.04832786854169319,
-        "trades_per_session": 0.7272727272727273,
+        "win_loss": 0.3446936322780006,
+        "profit_factor": 0.45459067007309306,
+        "daily_turnover": 0.050133533140083834,
+        "trades_per_session": 0.75,
         "max_drawdown": -0.0033567827014778784,
         "sharpe": null,
         "sortino": null,
@@ -6494,7 +6497,7 @@
       "equity": 99660.05791517478,
       "total_net": -0.003399420848252177,
       "max_drawdown": -0.003399420848252177,
-      "days": 11,
+      "days": 12,
       "trades": 6,
       "active_days": 2,
       "down": {
@@ -6518,9 +6521,9 @@
           "positive_rate": 0.0
         },
         "UP": {
-          "days": 4,
+          "days": 5,
           "trading_days": 1,
-          "mean_net": -0.00016721892867804788,
+          "mean_net": -0.0001337751429424383,
           "positive_rate": 0.0
         }
       },
@@ -6534,15 +6537,15 @@
         "realized": -339.9420848252148,
         "unrealized": 0.0,
         "trades": 6,
-        "sessions": 11,
+        "sessions": 12,
         "win_rate": 0.6666666666666666,
         "expectancy": -0.009509345226189184,
         "avg_win": 0.007432890502416757,
         "avg_loss": -0.04339381668340107,
         "win_loss": 0.17128916215521495,
         "profit_factor": 0.4212333776211352,
-        "daily_turnover": 0.041194529496543966,
-        "trades_per_session": 0.5454545454545454,
+        "daily_turnover": 0.03776673131240686,
+        "trades_per_session": 0.5,
         "max_drawdown": -0.003399420848252177,
         "sharpe": null,
         "sortino": null,
@@ -6621,7 +6624,7 @@
       "equity": 100252.42488447382,
       "total_net": 0.0025242488447381195,
       "max_drawdown": -0.0036327310955986958,
-      "days": 11,
+      "days": 12,
       "trades": 9,
       "active_days": 3,
       "down": {
@@ -6645,10 +6648,10 @@
           "positive_rate": 0.0
         },
         "UP": {
-          "days": 4,
+          "days": 5,
           "trading_days": 1,
-          "mean_net": 0.0021619215648423507,
-          "positive_rate": 0.25
+          "mean_net": 0.0017295372518738804,
+          "positive_rate": 0.2
         }
       },
       "common_days": 9,
@@ -6661,15 +6664,15 @@
         "realized": 252.42488447381402,
         "unrealized": 0.0,
         "trades": 9,
-        "sessions": 11,
+        "sessions": 12,
         "win_rate": 0.6666666666666666,
         "expectancy": 0.006336399601568354,
         "avg_win": 0.040255394105392764,
         "avg_loss": -0.06150158940608045,
         "win_loss": 0.6545423377531907,
         "profit_factor": 1.3221221587629168,
-        "daily_turnover": 0.04844835189177908,
-        "trades_per_session": 0.8181818181818182,
+        "daily_turnover": 0.04440256762781253,
+        "trades_per_session": 0.75,
         "max_drawdown": -0.0036327310955986958,
         "sharpe": null,
         "sortino": null,
@@ -6686,483 +6689,483 @@
   },
   "policy": "Independent 100,000 TRY accounts; up to 3 stocks selected from the actual XTONY shortlist. Same rules/cost/risk as paper-v1. Cash days explicit; missing required bars block that account. Candle strategies require next close confirmation then following open. Unavailable setups and paused days excluded from paired comparisons. Regime thresholds +/-0.25% describe known signal-session market. All negative realized sessions count as down days. Weak strategies paused prospectively after two nonoverlapping 60-common-session reviews with sufficient active/down data and negative paired results; this is an operational heuristic, not statistical proof. No winner or auto-promotion. Correlated hypotheses, multiple testing, revised OHLC and proxy fills limit interpretation.",
   "accounts_count": 103,
-  "cohort_count": 11,
+  "cohort_count": 12,
   "stock_stats_count": 1074,
   "latest_selection": {
     "BASE": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "TREND": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "RSI": [
-      "OZYSR.IS",
-      "AHGAZ.IS"
+      "DMRGD.IS",
+      "DGNMO.IS"
     ],
     "MACD": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "FLOW": [
-      "MHRGY.IS",
-      "QUICK.IS"
+      "RTALB.IS",
+      "EFOR.IS",
+      "KLSYN.IS"
     ],
     "BREAKOUT": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "ENERY.IS"
+      "EFOR.IS",
+      "KLSYN.IS"
     ],
     "CONSENSUS": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "CANDLE": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "ENERY.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "CANDLE_TREND": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "ENERY.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "LOW_BETA": [
       "RTALB.IS",
-      "OZYSR.IS",
-      "ENERY.IS"
+      "EFOR.IS",
+      "DGNMO.IS"
     ],
     "IND:SMA 5": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:SMA 10": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:SMA 20": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:SMA 50": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:SMA 100": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:SMA 200": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:EMA 5": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:EMA 9": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:EMA 12": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:EMA 20": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:EMA 26": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:EMA 50": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:EMA 100": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:EMA 200": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:WMA 20": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:HMA 20": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "ENERY.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:DEMA 20": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:TEMA 20": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:Supertrend 10/3": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:Parabolic SAR": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "ENERY.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:ADX 14": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "KLSYN.IS",
+      "MHRGY.IS"
     ],
     "IND:+DI 14": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:-DI 14": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:Aroon Up 25": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:Aroon Down 25": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "DMRGD.IS",
+      "KLSYN.IS"
     ],
     "IND:RSI 14": [
-      "OZYSR.IS",
-      "AHGAZ.IS"
+      "DMRGD.IS",
+      "DGNMO.IS"
     ],
     "IND:RSI 7": [
-      "OZYSR.IS"
+      "DMRGD.IS"
     ],
     "IND:MACD": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:MACD Signal": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:MACD Hist": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
-    "IND:Stoch K": [
-      "OZYSR.IS"
-    ],
+    "IND:Stoch K": [],
     "IND:Stoch D": [
-      "OZYSR.IS"
+      "DMRGD.IS"
     ],
-    "IND:Stoch RSI": [],
+    "IND:Stoch RSI": [
+      "DMRGD.IS"
+    ],
     "IND:CCI 20": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:ROC 10": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:ROC 20": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:Momentum 10": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
-    "IND:Williams %R": [
-      "OZYSR.IS"
-    ],
+    "IND:Williams %R": [],
     "IND:TSI": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:MFI 14": [
-      "OZYSR.IS",
-      "ENERY.IS",
-      "QUICK.IS"
+      "EFOR.IS",
+      "DGNMO.IS"
     ],
     "IND:Ultimate Osc": [
-      "OZYSR.IS",
+      "KLSYN.IS",
       "QUICK.IS"
     ],
     "IND:TRIX 15": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
-    "IND:ATR 14": [
-      "AHGAZ.IS"
-    ],
+    "IND:ATR 14": [],
     "IND:ATR %": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "KLSYN.IS"
     ],
     "IND:Bollinger Upper": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "ENERY.IS"
+      "EFOR.IS",
+      "KLSYN.IS"
     ],
     "IND:Bollinger Mid": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:Bollinger Lower": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
-    "IND:Bollinger Width %": [
-      "AHGAZ.IS"
-    ],
+    "IND:Bollinger Width %": [],
     "IND:Bollinger %B": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:Keltner Upper": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:Keltner Mid": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:Keltner Lower": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:Donchian Upper": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "ENERY.IS"
+      "EFOR.IS",
+      "KLSYN.IS"
     ],
     "IND:Donchian Lower": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:Historical Vol 20": [
+      "EFOR.IS",
       "MHRGY.IS",
       "QUICK.IS"
     ],
     "IND:Volume": [
-      "MHRGY.IS",
-      "QUICK.IS"
+      "RTALB.IS",
+      "EFOR.IS",
+      "KLSYN.IS"
     ],
     "IND:Volume SMA 20": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "KLSYN.IS"
     ],
     "IND:RVOL 20": [
-      "MHRGY.IS",
-      "QUICK.IS"
+      "RTALB.IS",
+      "EFOR.IS",
+      "KLSYN.IS"
     ],
     "IND:OBV": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:CMF 20": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:AD Line": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:Chaikin Osc": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:PVT": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:Rolling VWAP 20": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:Pivot": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:R1": [
       "RTALB.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:S1": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:R2": [
       "RTALB.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:S2": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:Ichimoku Tenkan": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:Ichimoku Kijun": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:Ichimoku Span A (unshifted)": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:Ichimoku Span B (unshifted)": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:Fib 23.6": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:Fib 38.2": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:Fib 50": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:Fib 61.8": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "IND:Fib 78.6": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "PAIR_TREND_RSI": [
-      "OZYSR.IS",
-      "AHGAZ.IS"
+      "DMRGD.IS",
+      "DGNMO.IS"
     ],
     "PAIR_EMA_MACD": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "PAIR_TREND_FLOW": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "PAIR_ADX_DI": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "KLSYN.IS",
+      "MHRGY.IS"
     ],
     "PAIR_BB_VOL": [
-      "MHRGY.IS",
-      "QUICK.IS"
+      "RTALB.IS",
+      "EFOR.IS",
+      "KLSYN.IS"
     ],
     "PAIR_BREAK_VOL": [
-      "MHRGY.IS"
+      "RTALB.IS",
+      "EFOR.IS",
+      "KLSYN.IS"
     ],
     "PAIR_OBV_ROC": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
-    "PAIR_MFI_STOCH": [
-      "OZYSR.IS"
-    ],
+    "PAIR_MFI_STOCH": [],
     "PAIR_VWAP_CMF": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "PAIR_ICHI_TSI": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "PAIR_PIVOT_MACD": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "PAIR_ATR_TREND": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "KLSYN.IS"
     ],
     "REGIME_DOWN": [],
     "REGIME_UP": [
       "RTALB.IS",
-      "MHRGY.IS",
-      "OZYSR.IS"
+      "EFOR.IS",
+      "DMRGD.IS"
     ],
     "REGIME_FLAT": []
   }

@@ -4698,6 +4698,482 @@
           "ENERY.IS"
         ]
       },
+      "outcomes": {
+        "BASE": {
+          "status": "OBSERVED",
+          "entry": "2026-12-31",
+          "net": 0.016891640571292516,
+          "benchmark": 0.019777595500907186,
+          "excess": -0.0028859549296146696,
+          "market_down": false,
+          "market_return": 0.019777595500907186,
+          "market_close_return": 0.021315566644331874,
+          "members": [
+            {
+              "symbol": "RTALB.IS",
+              "net": 0.025775726867560467,
+              "open": 5.389999866485596,
+              "close": 5.539999961853027
+            },
+            {
+              "symbol": "MHRGY.IS",
+              "net": 0.0115342153593061,
+              "open": 2.950000047683716,
+              "close": 2.990000009536743
+            },
+            {
+              "symbol": "OZYSR.IS",
+              "net": 0.013364979487010986,
+              "open": 16.889999389648438,
+              "close": 17.149999618530273
+            }
+          ],
+          "confirmation_day": null
+        },
+        "TREND": {
+          "status": "OBSERVED",
+          "entry": "2026-12-31",
+          "net": 0.016891640571292516,
+          "benchmark": 0.019777595500907186,
+          "excess": -0.0028859549296146696,
+          "market_down": false,
+          "market_return": 0.019777595500907186,
+          "market_close_return": 0.021315566644331874,
+          "members": [
+            {
+              "symbol": "RTALB.IS",
+              "net": 0.025775726867560467,
+              "open": 5.389999866485596,
+              "close": 5.539999961853027
+            },
+            {
+              "symbol": "MHRGY.IS",
+              "net": 0.0115342153593061,
+              "open": 2.950000047683716,
+              "close": 2.990000009536743
+            },
+            {
+              "symbol": "OZYSR.IS",
+              "net": 0.013364979487010986,
+              "open": 16.889999389648438,
+              "close": 17.149999618530273
+            }
+          ],
+          "confirmation_day": null
+        },
+        "RSI": {
+          "status": "OBSERVED",
+          "entry": "2026-12-31",
+          "net": 0.009078038514094722,
+          "benchmark": 0.019777595500907186,
+          "excess": -0.010699556986812464,
+          "market_down": false,
+          "market_return": 0.019777595500907186,
+          "market_close_return": 0.021315566644331874,
+          "members": [
+            {
+              "symbol": "OZYSR.IS",
+              "net": 0.013364979487010986,
+              "open": 16.889999389648438,
+              "close": 17.149999618530273
+            },
+            {
+              "symbol": "AHGAZ.IS",
+              "net": 0.004791097541178457,
+              "open": 51.45000076293945,
+              "close": 51.79999923706055
+            }
+          ],
+          "confirmation_day": null
+        },
+        "MACD": {
+          "status": "OBSERVED",
+          "entry": "2026-12-31",
+          "net": 0.016891640571292516,
+          "benchmark": 0.019777595500907186,
+          "excess": -0.0028859549296146696,
+          "market_down": false,
+          "market_return": 0.019777595500907186,
+          "market_close_return": 0.021315566644331874,
+          "members": [
+            {
+              "symbol": "RTALB.IS",
+              "net": 0.025775726867560467,
+              "open": 5.389999866485596,
+              "close": 5.539999961853027
+            },
+            {
+              "symbol": "MHRGY.IS",
+              "net": 0.0115342153593061,
+              "open": 2.950000047683716,
+              "close": 2.990000009536743
+            },
+            {
+              "symbol": "OZYSR.IS",
+              "net": 0.013364979487010986,
+              "open": 16.889999389648438,
+              "close": 17.149999618530273
+            }
+          ],
+          "confirmation_day": null
+        },
+        "FLOW": {
+          "status": "OBSERVED",
+          "entry": "2026-12-31",
+          "net": 0.03401990250855713,
+          "benchmark": 0.019777595500907186,
+          "excess": 0.014242307007649946,
+          "market_down": false,
+          "market_return": 0.019777595500907186,
+          "market_close_return": 0.021315566644331874,
+          "members": [
+            {
+              "symbol": "MHRGY.IS",
+              "net": 0.0115342153593061,
+              "open": 2.950000047683716,
+              "close": 2.990000009536743
+            },
+            {
+              "symbol": "QUICK.IS",
+              "net": 0.056505589657808164,
+              "open": 58.0,
+              "close": 61.400001525878906
+            }
+          ],
+          "confirmation_day": null
+        },
+        "BREAKOUT": {
+          "status": "OBSERVED",
+          "entry": "2026-12-31",
+          "net": 0.01405572749136108,
+          "benchmark": 0.019777595500907186,
+          "excess": -0.005721868009546105,
+          "market_down": false,
+          "market_return": 0.019777595500907186,
+          "market_close_return": 0.021315566644331874,
+          "members": [
+            {
+              "symbol": "RTALB.IS",
+              "net": 0.025775726867560467,
+              "open": 5.389999866485596,
+              "close": 5.539999961853027
+            },
+            {
+              "symbol": "MHRGY.IS",
+              "net": 0.0115342153593061,
+              "open": 2.950000047683716,
+              "close": 2.990000009536743
+            },
+            {
+              "symbol": "ENERY.IS",
+              "net": 0.0048572402472166765,
+              "open": 17.469999313354492,
+              "close": 17.59000015258789
+            }
+          ],
+          "confirmation_day": null
+        },
+        "CONSENSUS": {
+          "status": "OBSERVED",
+          "entry": "2026-12-31",
+          "net": 0.016891640571292516,
+          "benchmark": 0.019777595500907186,
+          "excess": -0.0028859549296146696,
+          "market_down": false,
+          "market_return": 0.019777595500907186,
+          "market_close_return": 0.021315566644331874,
+          "members": [
+            {
+              "symbol": "RTALB.IS",
+              "net": 0.025775726867560467,
+              "open": 5.389999866485596,
+              "close": 5.539999961853027
+            },
+            {
+              "symbol": "MHRGY.IS",
+              "net": 0.0115342153593061,
+              "open": 2.950000047683716,
+              "close": 2.990000009536743
+            },
+            {
+              "symbol": "OZYSR.IS",
+              "net": 0.013364979487010986,
+              "open": 16.889999389648438,
+              "close": 17.149999618530273
+            }
+          ],
+          "confirmation_day": null
+        },
+        "CANDLE": {
+          "status": "PENDING",
+          "confirmation_day": "2026-12-31"
+        },
+        "CANDLE_TREND": {
+          "status": "PENDING",
+          "confirmation_day": "2026-12-31"
+        },
+        "LOW_BETA": {
+          "status": "OBSERVED",
+          "entry": "2026-12-31",
+          "net": 0.014665982200596043,
+          "benchmark": 0.019777595500907186,
+          "excess": -0.005111613300311143,
+          "market_down": false,
+          "market_return": 0.019777595500907186,
+          "market_close_return": 0.021315566644331874,
+          "members": [
+            {
+              "symbol": "RTALB.IS",
+              "net": 0.025775726867560467,
+              "open": 5.389999866485596,
+              "close": 5.539999961853027
+            },
+            {
+              "symbol": "OZYSR.IS",
+              "net": 0.013364979487010986,
+              "open": 16.889999389648438,
+              "close": 17.149999618530273
+            },
+            {
+              "symbol": "ENERY.IS",
+              "net": 0.0048572402472166765,
+              "open": 17.469999313354492,
+              "close": 17.59000015258789
+            }
+          ],
+          "confirmation_day": null
+        }
+      }
+    },
+    {
+      "session": "2026-12-31",
+      "published": "2026-12-31T17:08:02.358832+00:00",
+      "version": "lab-v1",
+      "items": [
+        {
+          "symbol": "RTALB.IS",
+          "score": 87.86,
+          "flags": {
+            "BASE": true,
+            "TREND": true,
+            "RSI": false,
+            "MACD": true,
+            "FLOW": true,
+            "BREAKOUT": true,
+            "CONSENSUS": true,
+            "CANDLE": true,
+            "CANDLE_TREND": true,
+            "LOW_BETA": true
+          },
+          "patterns": [
+            "Üç yükselen mum",
+            "Boğa marubozu (yaklaşık)"
+          ],
+          "setup_high": 5.539999961853027,
+          "setup_low": 5.360000133514404,
+          "setup_close": 5.539999961853027,
+          "atr_pct": 0.0519627871690198,
+          "median_volume": 47073522.0,
+          "factor": 1.0
+        },
+        {
+          "symbol": "EFOR.IS",
+          "score": 72.14,
+          "flags": {
+            "BASE": true,
+            "TREND": true,
+            "RSI": false,
+            "MACD": true,
+            "FLOW": true,
+            "BREAKOUT": true,
+            "CONSENSUS": true,
+            "CANDLE": true,
+            "CANDLE_TREND": true,
+            "LOW_BETA": true
+          },
+          "patterns": [
+            "Üç yükselen mum",
+            "Boğa marubozu (yaklaşık)"
+          ],
+          "setup_high": 18.059999465942383,
+          "setup_low": 16.229999542236328,
+          "setup_close": 18.0,
+          "atr_pct": 0.06224135287635942,
+          "median_volume": 49742675.5,
+          "factor": 1.0
+        },
+        {
+          "symbol": "DMRGD.IS",
+          "score": 64.29,
+          "flags": {
+            "BASE": true,
+            "TREND": true,
+            "RSI": true,
+            "MACD": true,
+            "FLOW": false,
+            "BREAKOUT": false,
+            "CONSENSUS": true,
+            "CANDLE": true,
+            "CANDLE_TREND": true,
+            "LOW_BETA": false
+          },
+          "patterns": [
+            "Boğa marubozu (yaklaşık)"
+          ],
+          "setup_high": 9.75,
+          "setup_low": 9.0,
+          "setup_close": 9.739999771118164,
+          "atr_pct": 0.0709089359374608,
+          "median_volume": 25607580.0,
+          "factor": 1.0
+        },
+        {
+          "symbol": "KLSYN.IS",
+          "score": 51.43,
+          "flags": {
+            "BASE": true,
+            "TREND": true,
+            "RSI": false,
+            "MACD": true,
+            "FLOW": true,
+            "BREAKOUT": true,
+            "CONSENSUS": true,
+            "CANDLE": true,
+            "CANDLE_TREND": true,
+            "LOW_BETA": false
+          },
+          "patterns": [
+            "Üç yükselen mum",
+            "Boğa marubozu (yaklaşık)"
+          ],
+          "setup_high": 17.649999618530273,
+          "setup_low": 16.270000457763672,
+          "setup_close": 17.600000381469727,
+          "atr_pct": 0.03793075623417211,
+          "median_volume": 999612.0,
+          "factor": 1.0
+        },
+        {
+          "symbol": "MHRGY.IS",
+          "score": 50.0,
+          "flags": {
+            "BASE": true,
+            "TREND": true,
+            "RSI": false,
+            "MACD": true,
+            "FLOW": true,
+            "BREAKOUT": true,
+            "CONSENSUS": true,
+            "CANDLE": false,
+            "CANDLE_TREND": false,
+            "LOW_BETA": false
+          },
+          "patterns": [],
+          "setup_high": 3.009999990463257,
+          "setup_low": 2.880000114440918,
+          "setup_close": 2.990000009536743,
+          "atr_pct": 0.055266956740438064,
+          "median_volume": 9054582.5,
+          "factor": 1.0
+        },
+        {
+          "symbol": "DGNMO.IS",
+          "score": 39.64,
+          "flags": {
+            "BASE": true,
+            "TREND": true,
+            "RSI": true,
+            "MACD": true,
+            "FLOW": false,
+            "BREAKOUT": false,
+            "CONSENSUS": true,
+            "CANDLE": false,
+            "CANDLE_TREND": false,
+            "LOW_BETA": true
+          },
+          "patterns": [],
+          "setup_high": 7.630000114440918,
+          "setup_low": 6.829999923706055,
+          "setup_close": 7.550000190734863,
+          "atr_pct": 0.07554970955181554,
+          "median_volume": 2603654.0,
+          "factor": 1.0
+        },
+        {
+          "symbol": "QUICK.IS",
+          "score": 34.64,
+          "flags": {
+            "BASE": true,
+            "TREND": true,
+            "RSI": false,
+            "MACD": true,
+            "FLOW": true,
+            "BREAKOUT": true,
+            "CONSENSUS": true,
+            "CANDLE": false,
+            "CANDLE_TREND": false,
+            "LOW_BETA": false
+          },
+          "patterns": [],
+          "setup_high": 62.849998474121094,
+          "setup_low": 57.650001525878906,
+          "setup_close": 61.400001525878906,
+          "atr_pct": 0.051880221489841755,
+          "median_volume": 1486393.0,
+          "factor": 1.0
+        }
+      ],
+      "strategies": {
+        "BASE": [
+          "RTALB.IS",
+          "EFOR.IS",
+          "DMRGD.IS"
+        ],
+        "TREND": [
+          "RTALB.IS",
+          "EFOR.IS",
+          "DMRGD.IS"
+        ],
+        "RSI": [
+          "DMRGD.IS",
+          "DGNMO.IS"
+        ],
+        "MACD": [
+          "RTALB.IS",
+          "EFOR.IS",
+          "DMRGD.IS"
+        ],
+        "FLOW": [
+          "RTALB.IS",
+          "EFOR.IS",
+          "KLSYN.IS"
+        ],
+        "BREAKOUT": [
+          "RTALB.IS",
+          "EFOR.IS",
+          "KLSYN.IS"
+        ],
+        "CONSENSUS": [
+          "RTALB.IS",
+          "EFOR.IS",
+          "DMRGD.IS"
+        ],
+        "CANDLE": [
+          "RTALB.IS",
+          "EFOR.IS",
+          "DMRGD.IS"
+        ],
+        "CANDLE_TREND": [
+          "RTALB.IS",
+          "EFOR.IS",
+          "DMRGD.IS"
+        ],
+        "LOW_BETA": [
+          "RTALB.IS",
+          "EFOR.IS",
+          "DGNMO.IS"
+        ]
+      },
       "outcomes": {}
     }
   ],
@@ -4705,19 +5181,19 @@
     {
       "strategy": "BASE",
       "description": "Original XTONY score, top 3",
-      "observed": 9,
+      "observed": 10,
       "down_days": 4,
-      "mean_net": 0.01458756123172714,
-      "mean_excess": 0.015235774669023538,
-      "hit_rate": 0.5555555555555556,
+      "mean_net": 0.014817969165683679,
+      "mean_excess": 0.013423601709159719,
+      "hit_rate": 0.6,
       "down_hit_rate": 0.25,
       "down_mean_net": -0.0003474044089512114,
       "counts": {
-        "OBSERVED": 9,
+        "OBSERVED": 10,
         "INCOMPLETE": 1,
         "PENDING": 1
       },
-      "common_sessions_vs_base": 9,
+      "common_sessions_vs_base": 10,
       "common_mean_difference": 0.0,
       "common_down_sessions": 4,
       "common_down_mean_difference": 0.0
@@ -4725,119 +5201,119 @@
     {
       "strategy": "TREND",
       "description": "Price above SMA50 and EMA20 above EMA50",
-      "observed": 9,
+      "observed": 10,
       "down_days": 4,
-      "mean_net": 0.004833945585130535,
-      "mean_excess": 0.005482159022426933,
-      "hit_rate": 0.4444444444444444,
+      "mean_net": 0.006039715083746733,
+      "mean_excess": 0.004645347627222773,
+      "hit_rate": 0.5,
       "down_hit_rate": 0.25,
       "down_mean_net": -0.0023923659355516995,
       "counts": {
-        "OBSERVED": 9,
+        "OBSERVED": 10,
         "INCOMPLETE": 1,
         "PENDING": 1
       },
-      "common_sessions_vs_base": 9,
-      "common_mean_difference": -0.009753615646596603,
+      "common_sessions_vs_base": 10,
+      "common_mean_difference": -0.008778254081936943,
       "common_down_sessions": 4,
       "common_down_mean_difference": -0.0020449615266004877
     },
     {
       "strategy": "RSI",
       "description": "RSI14 between 50 and 70",
-      "observed": 10,
+      "observed": 11,
       "down_days": 5,
-      "mean_net": 0.0056555656189107625,
-      "mean_excess": 0.006625770108465467,
-      "hit_rate": 0.4,
+      "mean_net": 0.005966699518472941,
+      "mean_excess": 0.00505074037253111,
+      "hit_rate": 0.45454545454545453,
       "down_hit_rate": 0.2,
       "down_mean_net": -0.006857945724333727,
       "counts": {
-        "OBSERVED": 10,
+        "OBSERVED": 11,
         "PENDING": 1
       },
-      "common_sessions_vs_base": 9,
-      "common_mean_difference": -0.00439024032347429,
+      "common_sessions_vs_base": 10,
+      "common_mean_difference": -0.004732576496846641,
       "common_down_sessions": 4,
       "common_down_mean_difference": 0.0005800302498260492
     },
     {
       "strategy": "MACD",
       "description": "Positive MACD histogram",
-      "observed": 9,
+      "observed": 10,
       "down_days": 4,
-      "mean_net": 0.014926203736704897,
-      "mean_excess": 0.015574417174001296,
-      "hit_rate": 0.5555555555555556,
+      "mean_net": 0.01512274742016366,
+      "mean_excess": 0.0137283799636397,
+      "hit_rate": 0.6,
       "down_hit_rate": 0.25,
       "down_mean_net": -0.0014650069948660511,
       "counts": {
-        "OBSERVED": 9,
+        "OBSERVED": 10,
         "INCOMPLETE": 1,
         "PENDING": 1
       },
-      "common_sessions_vs_base": 9,
-      "common_mean_difference": 0.0003386425049777591,
+      "common_sessions_vs_base": 10,
+      "common_mean_difference": 0.00030477825447998316,
       "common_down_sessions": 4,
       "common_down_mean_difference": -0.0011176025859148397
     },
     {
       "strategy": "FLOW",
       "description": "CMF20 positive and RVOL at least 1",
-      "observed": 10,
+      "observed": 11,
       "down_days": 5,
-      "mean_net": 0.016220618049764556,
-      "mean_excess": 0.017190288397027863,
-      "hit_rate": 0.6,
+      "mean_net": 0.0178387348187457,
+      "mean_excess": 0.0169222900889026,
+      "hit_rate": 0.6363636363636364,
       "down_hit_rate": 0.4,
       "down_mean_net": -0.0018743518514852716,
       "counts": {
-        "OBSERVED": 10,
+        "OBSERVED": 11,
         "PENDING": 1
       },
-      "common_sessions_vs_base": 9,
-      "common_mean_difference": -0.0020539952762362343,
+      "common_sessions_vs_base": 10,
+      "common_mean_difference": -0.00013576955488614934,
       "common_down_sessions": 4,
       "common_down_mean_difference": -0.014346557129962235
     },
     {
       "strategy": "BREAKOUT",
       "description": "Close above previous 20-session high",
-      "observed": 7,
+      "observed": 8,
       "down_days": 4,
-      "mean_net": 0.021154281404173247,
-      "mean_excess": 0.023653017502850943,
-      "hit_rate": 0.8571428571428571,
+      "mean_net": 0.020266962165071727,
+      "mean_excess": 0.01998115681380131,
+      "hit_rate": 0.875,
       "down_hit_rate": 0.75,
       "down_mean_net": 0.005058851013157872,
       "counts": {
-        "OBSERVED": 7,
+        "OBSERVED": 8,
         "NO_SELECTION": 2,
         "INCOMPLETE": 1,
         "PENDING": 1
       },
-      "common_sessions_vs_base": 7,
-      "common_mean_difference": 0.00947418159973332,
+      "common_sessions_vs_base": 8,
+      "common_mean_difference": 0.007935419764775228,
       "common_down_sessions": 4,
       "common_down_mean_difference": 0.005406255422109084
     },
     {
       "strategy": "CONSENSUS",
       "description": "At least 3 positive indicator families, no negative family",
-      "observed": 9,
+      "observed": 10,
       "down_days": 4,
-      "mean_net": 0.013697329835864493,
-      "mean_excess": 0.014345543273160892,
-      "hit_rate": 0.6666666666666666,
+      "mean_net": 0.014016760909407297,
+      "mean_excess": 0.012622393452883338,
+      "hit_rate": 0.7,
       "down_hit_rate": 0.5,
       "down_mean_net": 0.0006500078868517199,
       "counts": {
-        "OBSERVED": 9,
+        "OBSERVED": 10,
         "INCOMPLETE": 1,
         "PENDING": 1
       },
-      "common_sessions_vs_base": 9,
-      "common_mean_difference": -0.0008902313958626438,
+      "common_sessions_vs_base": 10,
+      "common_mean_difference": -0.0008012082562763794,
       "common_down_sessions": 4,
       "common_down_mean_difference": 0.0009974122958029314
     },
@@ -4854,7 +5330,7 @@
       "counts": {
         "OBSERVED": 8,
         "NOT_CONFIRMED": 2,
-        "PENDING": 1
+        "PENDING": 2
       },
       "common_sessions_vs_base": 6,
       "common_mean_difference": -0.02117213406175497,
@@ -4874,7 +5350,7 @@
       "counts": {
         "OBSERVED": 8,
         "NOT_CONFIRMED": 2,
-        "PENDING": 1
+        "PENDING": 2
       },
       "common_sessions_vs_base": 6,
       "common_mean_difference": -0.03263220519765858,
@@ -4884,20 +5360,20 @@
     {
       "strategy": "LOW_BETA",
       "description": "60-session beta below 0.8, positive 20-session relative return",
-      "observed": 9,
+      "observed": 10,
       "down_days": 4,
-      "mean_net": 0.005970467115669657,
-      "mean_excess": 0.006618680552966056,
-      "hit_rate": 0.5555555555555556,
+      "mean_net": 0.006840018624162296,
+      "mean_excess": 0.005445651167638336,
+      "hit_rate": 0.6,
       "down_hit_rate": 0.25,
       "down_mean_net": -0.010928060929042444,
       "counts": {
-        "OBSERVED": 9,
+        "OBSERVED": 10,
         "INCOMPLETE": 1,
         "PENDING": 1
       },
-      "common_sessions_vs_base": 9,
-      "common_mean_difference": -0.008617094116057482,
+      "common_sessions_vs_base": 10,
+      "common_mean_difference": -0.00797795054152138,
       "common_down_sessions": 4,
       "common_down_mean_difference": -0.010580656520091231
     }
@@ -4988,23 +5464,23 @@
     },
     {
       "key": "MHRGY.IS",
-      "observations": 2,
-      "mean_net": 0.04559032748729952,
+      "observations": 3,
+      "mean_net": 0.034238290111301715,
       "hit_rate": 1.0,
       "strategy": "BASE"
     },
     {
       "key": "OZYSR.IS",
-      "observations": 2,
-      "mean_net": -0.023555087025905808,
-      "hit_rate": 0.5,
+      "observations": 3,
+      "mean_net": -0.011248398188266876,
+      "hit_rate": 0.6666666666666666,
       "strategy": "BASE"
     },
     {
       "key": "RTALB.IS",
-      "observations": 2,
-      "mean_net": 0.02624733568571258,
-      "hit_rate": 0.5,
+      "observations": 3,
+      "mean_net": 0.026090132746328543,
+      "hit_rate": 0.6666666666666666,
       "strategy": "BASE"
     },
     {
@@ -5023,8 +5499,8 @@
     },
     {
       "key": "ENERY.IS",
-      "observations": 4,
-      "mean_net": 0.005568109458901127,
+      "observations": 5,
+      "mean_net": 0.005425935616564237,
       "hit_rate": 1.0,
       "strategy": "BREAKOUT"
     },
@@ -5037,8 +5513,8 @@
     },
     {
       "key": "MHRGY.IS",
-      "observations": 2,
-      "mean_net": 0.04559032748729952,
+      "observations": 3,
+      "mean_net": 0.034238290111301715,
       "hit_rate": 1.0,
       "strategy": "BREAKOUT"
     },
@@ -5051,9 +5527,9 @@
     },
     {
       "key": "RTALB.IS",
-      "observations": 2,
-      "mean_net": 0.02624733568571258,
-      "hit_rate": 0.5,
+      "observations": 3,
+      "mean_net": 0.026090132746328543,
+      "hit_rate": 0.6666666666666666,
       "strategy": "BREAKOUT"
     },
     {
@@ -5191,23 +5667,23 @@
     },
     {
       "key": "MHRGY.IS",
-      "observations": 2,
-      "mean_net": 0.04559032748729952,
+      "observations": 3,
+      "mean_net": 0.034238290111301715,
       "hit_rate": 1.0,
       "strategy": "CONSENSUS"
     },
     {
       "key": "OZYSR.IS",
-      "observations": 2,
-      "mean_net": -0.023555087025905808,
-      "hit_rate": 0.5,
+      "observations": 3,
+      "mean_net": -0.011248398188266876,
+      "hit_rate": 0.6666666666666666,
       "strategy": "CONSENSUS"
     },
     {
       "key": "RTALB.IS",
-      "observations": 2,
-      "mean_net": 0.02624733568571258,
-      "hit_rate": 0.5,
+      "observations": 3,
+      "mean_net": 0.026090132746328543,
+      "hit_rate": 0.6666666666666666,
       "strategy": "CONSENSUS"
     },
     {
@@ -5268,8 +5744,8 @@
     },
     {
       "key": "MHRGY.IS",
-      "observations": 3,
-      "mean_net": 0.05035809492779012,
+      "observations": 4,
+      "mean_net": 0.04065212503566912,
       "hit_rate": 1.0,
       "strategy": "FLOW"
     },
@@ -5278,6 +5754,13 @@
       "observations": 2,
       "mean_net": -0.023555087025905808,
       "hit_rate": 0.5,
+      "strategy": "FLOW"
+    },
+    {
+      "key": "QUICK.IS",
+      "observations": 1,
+      "mean_net": 0.056505589657808164,
+      "hit_rate": 1.0,
       "strategy": "FLOW"
     },
     {
@@ -5331,8 +5814,8 @@
     },
     {
       "key": "ENERY.IS",
-      "observations": 2,
-      "mean_net": 0.011435216621496713,
+      "observations": 3,
+      "mean_net": 0.009242557830070034,
       "hit_rate": 1.0,
       "strategy": "LOW_BETA"
     },
@@ -5359,16 +5842,16 @@
     },
     {
       "key": "OZYSR.IS",
-      "observations": 2,
-      "mean_net": -0.023555087025905808,
-      "hit_rate": 0.5,
+      "observations": 3,
+      "mean_net": -0.011248398188266876,
+      "hit_rate": 0.6666666666666666,
       "strategy": "LOW_BETA"
     },
     {
       "key": "RTALB.IS",
-      "observations": 2,
-      "mean_net": 0.02624733568571258,
-      "hit_rate": 0.5,
+      "observations": 3,
+      "mean_net": 0.026090132746328543,
+      "hit_rate": 0.6666666666666666,
       "strategy": "LOW_BETA"
     },
     {
@@ -5443,29 +5926,29 @@
     },
     {
       "key": "MHRGY.IS",
-      "observations": 2,
-      "mean_net": 0.04559032748729952,
+      "observations": 3,
+      "mean_net": 0.034238290111301715,
       "hit_rate": 1.0,
       "strategy": "MACD"
     },
     {
       "key": "OZYSR.IS",
-      "observations": 1,
-      "mean_net": -0.04841676392297534,
-      "hit_rate": 0.0,
-      "strategy": "MACD"
-    },
-    {
-      "key": "RTALB.IS",
       "observations": 2,
-      "mean_net": 0.02624733568571258,
+      "mean_net": -0.017525892217982175,
       "hit_rate": 0.5,
       "strategy": "MACD"
     },
     {
-      "key": "AHGAZ.IS",
+      "key": "RTALB.IS",
       "observations": 3,
-      "mean_net": 0.013054938728628507,
+      "mean_net": 0.026090132746328543,
+      "hit_rate": 0.6666666666666666,
+      "strategy": "MACD"
+    },
+    {
+      "key": "AHGAZ.IS",
+      "observations": 4,
+      "mean_net": 0.010988978431765994,
       "hit_rate": 1.0,
       "strategy": "RSI"
     },
@@ -5529,6 +6012,13 @@
       "key": "MHRGY.IS",
       "observations": 1,
       "mean_net": 0.07132461953991087,
+      "hit_rate": 1.0,
+      "strategy": "RSI"
+    },
+    {
+      "key": "OZYSR.IS",
+      "observations": 1,
+      "mean_net": 0.013364979487010986,
       "hit_rate": 1.0,
       "strategy": "RSI"
     },
@@ -5597,23 +6087,23 @@
     },
     {
       "key": "MHRGY.IS",
-      "observations": 2,
-      "mean_net": 0.04559032748729952,
+      "observations": 3,
+      "mean_net": 0.034238290111301715,
       "hit_rate": 1.0,
       "strategy": "TREND"
     },
     {
       "key": "OZYSR.IS",
-      "observations": 2,
-      "mean_net": -0.023555087025905808,
-      "hit_rate": 0.5,
+      "observations": 3,
+      "mean_net": -0.011248398188266876,
+      "hit_rate": 0.6666666666666666,
       "strategy": "TREND"
     },
     {
       "key": "RTALB.IS",
-      "observations": 2,
-      "mean_net": 0.02624733568571258,
-      "hit_rate": 0.5,
+      "observations": 3,
+      "mean_net": 0.026090132746328543,
+      "hit_rate": 0.6666666666666666,
       "strategy": "TREND"
     }
   ],

@@ -1,0 +1,215 @@
+{
+  "day": "2026-12-31",
+  "direction_basis": "OPEN_TO_CLOSE",
+  "returns": {
+    "BASE": {
+      "net": 0.005067492171387755,
+      "active": true,
+      "down": false
+    },
+    "BALANCED": {
+      "net": 0.004399794660178813,
+      "active": true,
+      "down": false
+    },
+    "DEFENSIVE": {
+      "net": 0.004399794660178813,
+      "active": true,
+      "down": false
+    },
+    "MOMENTUM": {
+      "net": 0.009381553188467473,
+      "active": true,
+      "down": false
+    },
+    "FLOW": {
+      "net": 0.008713855677258532,
+      "active": true,
+      "down": false
+    },
+    "REGIME": {
+      "net": 0.009381553188467473,
+      "active": true,
+      "down": false
+    },
+    "DOWNSIDE": {
+      "net": 0.002301331727540612,
+      "active": true,
+      "down": false
+    },
+    "CAPPED": {
+      "net": 0.007472780939203583,
+      "active": true,
+      "down": false
+    },
+    "BREADTH": {
+      "net": 0.007472780939203583,
+      "active": true,
+      "down": false
+    },
+    "RVOL10_2": {
+      "net": 0.0,
+      "active": false,
+      "down": false
+    },
+    "STOCH_RSI": {
+      "net": 0.0,
+      "active": false,
+      "down": false
+    },
+    "MACRO": {
+      "net": 0.004399794660178813,
+      "active": true,
+      "down": false
+    }
+  },
+  "market": 0.019777595500907186,
+  "macro_context": {
+    "source_report_generated": "2026-12-30T17:03:36.961728+00:00",
+    "observations": [
+      {
+        "series": "DGS10",
+        "label": "US Treasury 10Y (%)",
+        "day": "2026-12-28",
+        "value": 5.04,
+        "previous_day": "2026-12-24",
+        "previous_value": 5.04,
+        "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=2026-07-03",
+        "age_days": 2
+      },
+      {
+        "series": "DGS2",
+        "label": "US Treasury 2Y (%)",
+        "day": "2026-12-28",
+        "value": 4.85,
+        "previous_day": "2026-12-24",
+        "previous_value": 4.85,
+        "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2&cosd=2026-07-03",
+        "age_days": 2
+      },
+      {
+        "series": "VIXCLS",
+        "label": "VIX (index)",
+        "day": "2026-12-29",
+        "value": 15.55,
+        "previous_day": "2026-12-28",
+        "previous_value": 15.43,
+        "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS&cosd=2026-07-03",
+        "age_days": 1
+      },
+      {
+        "series": "DCOILBRENTEU",
+        "label": "Brent (USD/barrel)",
+        "day": "2026-12-22",
+        "value": 93.05,
+        "previous_day": "2026-12-21",
+        "previous_value": 92.01,
+        "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILBRENTEU&cosd=2026-07-03",
+        "age_days": 8
+      },
+      {
+        "series": "DTWEXBGS",
+        "label": "Broad USD index (not DXY)",
+        "day": "2026-12-24",
+        "value": 125.3748,
+        "previous_day": "2026-12-23",
+        "previous_value": 125.7082,
+        "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS&cosd=2026-07-03",
+        "age_days": 6
+      },
+      {
+        "series": "SP500",
+        "label": "S&P 500 close",
+        "day": "2026-12-29",
+        "value": 7393.4,
+        "previous_day": "2026-12-28",
+        "previous_value": 7418.97,
+        "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2026-07-03",
+        "age_days": 1
+      },
+      {
+        "series": "FEDFUNDS",
+        "label": "Effective federal funds rate (%)",
+        "day": "2026-11-01",
+        "value": 3.88,
+        "previous_day": "2026-10-01",
+        "previous_value": 3.88,
+        "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=FEDFUNDS&cosd=2026-07-03",
+        "age_days": 59
+      },
+      {
+        "series": "USDTRY",
+        "day": "2026-12-30",
+        "buy": 51.608,
+        "sell": 51.701,
+        "unit": "TRY per currency unit",
+        "source": "https://www.tcmb.gov.tr/kurlar/today.xml",
+        "age_days": 0
+      },
+      {
+        "series": "EURTRY",
+        "day": "2026-12-30",
+        "buy": 54.7771,
+        "sell": 54.8758,
+        "unit": "TRY per currency unit",
+        "source": "https://www.tcmb.gov.tr/kurlar/today.xml",
+        "age_days": 0
+      },
+      {
+        "series": "GBPTRY",
+        "day": "2026-12-30",
+        "buy": 65.5049,
+        "sell": 65.8464,
+        "unit": "TRY per currency unit",
+        "source": "https://www.tcmb.gov.tr/kurlar/today.xml",
+        "age_days": 0
+      }
+    ],
+    "variant": "BALANCED",
+    "vix": {
+      "series": "VIXCLS",
+      "label": "VIX (index)",
+      "day": "2026-12-29",
+      "value": 15.55,
+      "previous_day": "2026-12-28",
+      "previous_value": 15.43,
+      "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS&cosd=2026-07-03",
+      "age_days": 1
+    },
+    "note": "Fixed forward-only VIX overlay: >=25 defensive, <=15 momentum, else balanced; missing/stale fallback balanced. Not used in retrospective tests or production. Provider revisions possible."
+  },
+  "evidence": {
+    "snapshot": "411708c3ec00c833b0534a440d03154fdbb06eff3927b6d25ba62c317f123542",
+    "index": [
+      11534.26953125,
+      11762.3896484375
+    ],
+    "members": {
+      "RTALB.IS": [
+        5.389999866485596,
+        5.539999961853027
+      ],
+      "MHRGY.IS": [
+        2.950000047683716,
+        2.990000009536743
+      ],
+      "OZYSR.IS": [
+        16.889999389648438,
+        17.149999618530273
+      ],
+      "ENERY.IS": [
+        17.469999313354492,
+        17.59000015258789
+      ],
+      "QUICK.IS": [
+        58.0,
+        61.400001525878906
+      ],
+      "AHGAZ.IS": [
+        51.45000076293945,
+        51.79999923706055
+      ]
+    }
+  },
+  "measured_on": "2026-12-31"
+}
