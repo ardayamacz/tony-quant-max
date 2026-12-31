@@ -28,6 +28,15 @@ if ! git diff --cached --quiet --no-renames --diff-filter=MDTUXB -- "$technical"
   echo "::error::Append-only technical record changed or not staged."
   exit 1
 fi
+sade=output/xtony/sade_shadow_v1
+if ! git diff --cached --quiet --no-renames --diff-filter=MDTUXB -- "$sade" ||
+   ! git diff --quiet -- "$sade"; then
+  echo "::error::A sealed SADE record changed."
+  exit 1
+fi
+if ! git diff --cached --quiet -- "$sade"; then
+  python sade_shadow.py verify
+fi
 horizons=output/xtony/horizon_shadow_v1
 if ! git diff --cached --quiet -- "$horizons"; then
   if ! git diff --cached --quiet --no-renames --diff-filter=MDTUXB -- "$horizons" ||

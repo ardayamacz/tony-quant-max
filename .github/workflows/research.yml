@@ -114,6 +114,14 @@ jobs:
           path: output/terminal.html
           retention-days: 3
           if-no-files-found: error
+      - name: Append the isolated SADE-1 study after daily publication
+        if: steps.gate.outputs.go == 'true' && env.FULL == 'true' && env.WEEKLY != 'true'
+        run: |
+          python sade_shadow.py close
+          if [ -d output/xtony/sade_shadow_v1 ]; then
+            git add -f output/xtony/sade_shadow_v1
+            bash scripts/publish-reports.sh 'Append isolated SADE-1 decisions and comparisons'
+          fi
       - name: Signal unresolved closing gaps after preserving observations
         if: steps.gate.outputs.go == 'true' && env.FULL == 'true'
         run: |

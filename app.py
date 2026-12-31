@@ -426,13 +426,16 @@ def show_selection_study():
 
 def render_research_section(expected):
     topics = ["Hisse seçimi", "İşlem simülasyonu", "Puan ve faktörler", "Gösterge kombinasyonları",
-              "Deney laboratuvarı", "Veri ve istatistik", "Haftalık çalışma", "Seçim deneyleri", "Karar denetimi", "Öğrenme ve rejim", "Sürüm arşivi"]
+              "Deney laboratuvarı", "Veri ve istatistik", "Haftalık çalışma", "Seçim deneyleri", "Karar denetimi", "Öğrenme ve rejim", "SADE-1 ve tekil testler", "Sürüm arşivi"]
     topic = st.selectbox("Araştırma konusu", topics, key="qh_research",
                          help="Günlük ilk beşin performansı Sonuçlar bölümünde. Bu bölüm geçmiş testler ve ayrıntılı incelemeler içindir.")
     if topic == topics[0]:
         show_selection_study()
     elif topic == topics[1]:
         render_execution_research()
+    elif topic == "SADE-1 ve tekil testler":
+        from sade_view import audit
+        audit()
     elif topic == "Öğrenme ve rejim":
         from learning_view import show
         show(read, ROOT, expected)
@@ -481,6 +484,8 @@ def render_portfolios_section(expected):
     watch = verified(read, expected)
     from technical_view import outcomes
     outcomes(ROOT,expected)
+    from sade_view import summary
+    summary(ROOT,expected)
     from first_five import show
     show(ROOT, read, expected)
     st.divider()

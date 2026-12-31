@@ -739,6 +739,8 @@ if __name__ == "__main__":
         print("Daily SHA-256 verified",verify_archive(root))
         from horizon_shadow import verify as verify_horizons
         print("SHADOW archive verified", verify_horizons(root))
+        from sade_shadow import verify as verify_sade
+        print("SADE-1 SHA-256 verified", verify_sade(root))
         frozen = read(root / "latest.json")["session"]
         data = audit(root, frozen, strict=False)
         if frozen != day:

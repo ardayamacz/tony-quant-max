@@ -10,7 +10,12 @@ import streamlit as st
 from inspect import signature
 from market_rules import prior_session
 from ui_kit_xtony import short_date
-from indicators_xtony import calculate,GROUPS,OVERLAYS,ema,rsi,wma
+from indicators_xtony import GROUPS, OVERLAYS, wma
+from adjusted_inputs import chart_values as calculate, custom_value
+
+extra = ["SMA 8","SMA 21","SMA 30","EMA 8","EMA 21"]
+OVERLAYS = OVERLAYS.union(extra)
+GROUPS = dict(GROUPS, Trend=GROUPS["Trend"]+extra)
 
 UI_VERSION = "9.13.1"
 
@@ -18,7 +23,7 @@ DEFAULT_OVER = ["SMA 20","SMA 50","Bollinger Upper","Bollinger Lower"]
 DEFAULT_SUB = ["Volume","RSI 14","MACD","MACD Signal","MACD Hist"]
 CACHE = Path("output/xtony/chart_cache.json.gz")
 SOURCE = sha256(b"".join(Path(__file__).with_name(n).read_bytes()
-                         for n in ("chart_xtony.py","indicators_xtony.py","ui_kit_xtony.py"))).hexdigest()
+                         for n in ("chart_xtony.py","indicators_xtony.py","ui_kit_xtony.py","sade_series.py","adjusted_inputs.py"))).hexdigest()
 
 
 def chart_key(symbol, cutoff, rows):
@@ -114,7 +119,8 @@ def chart_view(item,session,intraday=False,archive=False):
         d = indicator_frame(pd.DataFrame(rows).set_index("day") if rows else f)
         if custom:
             key=f"Özel {typ} {n}"
-            d[key]={"SMA":lambda:d.Close.rolling(n).mean(),"EMA":lambda:ema(d.Close,n),"RSI":lambda:rsi(d.Close,n),"ROC":lambda:100*d.Close.pct_change(n),"WMA":lambda:wma(d.Close,n)}[typ]()
+            d[key] = (custom_value(d,typ,n) if typ in ("SMA","EMA","RSI") else
+                      100*d.Close.pct_change(n,fill_method=None) if typ=="ROC" else wma(d.Close,n))
             if typ in ("SMA","EMA","WMA"):overlays.append(key)
             else:selected.append(key)
         d=d.tail(look)
@@ -134,7 +140,7 @@ def chart_view(item,session,intraday=False,archive=False):
                 v=d[name].iloc[-1]
                 rows.append({"Grup":group,"İndikatör":name,"Son değer":round(float(v),4) if pd.notna(v) else None})
         dataframe(pd.DataFrame(rows),hide_index=True,width="stretch")
-        st.caption("Boş değer: yeterli geçmiş yok veya hesap tanımsız. Ichimoku bulut çizgileri ileri kaydırılmamıştır; VWAP günlük tipik fiyatla 20 bar yuvarlanan yaklaşımdır.")
+        st.caption("RSI, SMA, EMA ve MACD için en az 100 kesintisiz düzeltilmiş kapanış gerekir. Ichimoku bulut çizgileri ileri kaydırılmamıştır; VWAP günlük tipik fiyatla 20 bar yuvarlanan yaklaşımdır.")
         st.download_button("Grafik verisi ve indikatörler CSV",d.to_csv().encode("utf-8"),item["symbol"]+"_indicators.csv")
 
 @st.cache_data(max_entries=12, show_spinner=False)

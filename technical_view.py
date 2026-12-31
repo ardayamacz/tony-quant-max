@@ -22,6 +22,7 @@ REASON = {
     "repeat":"5 kez üst üste listede, bugün ara", "trend":"8 günlük ortalama 20 günlüğü aşmadı",
     "volume":"20 seanslık medyan işlem tutarı 10 milyon TL’nin altında",
     "missing":"güncel bülten kaydı yok", "action":"sermaye işlemi veya işlem durdurma",
+    "adjusted_history":"düzeltilmiş seri veya önceki kesişim değeri doğrulanamadı",
     "history":"21 seanslık seride kurumsal işlem, eksik veri veya fiyat kopukluğu",
     "invalid":"fiyat kontrolü geçmedi", "no_volume":"işlem hacmi yok",
 }
@@ -114,7 +115,8 @@ def explain(x):
                    f'{"tahmini " if x["cap_source"]=="tick_estimate" else ""}{number(x["ceiling"])} TL')
     if "sma8" in x:
         st.caption(f'SMA 8 / 20 · {number(x["sma8"],4)} / {number(x["sma20"],4)} TL · '
-                   f'RSI 14 · {number(x["rsi14"])}' + (" (21 seanslık seri)" if x["rsi_source"]=="THB21" else "") +
+                   f'RSI 14 · {number(x["rsi14"])}' + (" (eski kayıt, 21 seans)" if x["rsi_source"]=="THB21" else
+                   f' ({x["series_bars"]} düzeltilmiş kapanış)' if "series_bars" in x else "") +
                    f' · Hacim {number(x["volume_ratio"])}× · Medyan işlem tutarı {number(x["median"],0)} TL')
         if x["hot"]:
             st.warning("RSI en az 70. Bu hisse sıralamada daha düşük öncelik aldı.")

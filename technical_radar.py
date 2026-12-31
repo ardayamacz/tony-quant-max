@@ -10,6 +10,7 @@ from pathlib import Path
 
 import bist_daily
 import daily_score as scoring
+import adjusted_inputs as adjusted
 from daily_score import priority
 from feedback_store import digest, freeze, instant, measure, read, records, utc, window
 from market_rules import FEE, TZ, completed_session, prior_session
@@ -57,7 +58,7 @@ def sequence(bars):
 
 
 def rsi14(c):
-    # Wilder seed over 14 changes, then update over the rest of the verified window.
+    """Legacy arithmetic for replay of the already sealed December 2026 files only."""
     d = [b - a for a, b in zip(c, c[1:])]
     g = sum(max(x, 0) for x in d[:14]) / 14
     loss = sum(max(-x, 0) for x in d[:14]) / 14
@@ -66,7 +67,7 @@ def rsi14(c):
     return 100*g/(g+loss) if g+loss else 50.
 
 
-def evaluate(s, bars, market, *, previous=0, source_rsi=None):
+def evaluate(s, bars, market, *, previous=0, source_rsi=None, series=None, legacy=False):
     """All returns are fractions. Record every observable rejection, including overlaps."""
     if not math.isfinite(market) or abs(market) > .15:
         raise ValueError("invalid XU100")
@@ -108,14 +109,23 @@ def evaluate(s, bars, market, *, previous=0, source_rsi=None):
     prior = bars[:-1]
     median = stats.median(x["c"] * x["v"] for x in prior)
     ratio = b["v"] / stats.mean(x["v"] for x in prior)
-    short, long = stats.mean(c[-8:]), stats.mean(c[-20:])
-    diff = round(short-long, 10)
-    cross = diff > 0 and round(stats.mean(c[-9:-1])-stats.mean(c[:-1]), 10) <= 0
-    original = source_rsi is not None and math.isfinite(source_rsi) and 0 <= source_rsi <= 100
-    rsi = source_rsi if original else rsi14(c)
+    if series is not None:
+        if series["state"] != "OK" or series["bars"] < 101:
+            fail.append("adjusted_history")
+            return row
+        short, long = series["sma8"], series["sma20"]
+        diff, cross = round(short-long,10), series["cross"]
+        rsi, source = series["rsi14"], adjusted.VERSION
+        row.update(series_bars=series["bars"], series_sha256=series["sha256"])
+    else:
+        short, long = stats.mean(c[-8:]), stats.mean(c[-20:])
+        diff = round(short-long, 10)
+        cross = diff > 0 and round(stats.mean(c[-9:-1])-stats.mean(c[:-1]), 10) <= 0
+        original = source_rsi is not None and math.isfinite(source_rsi) and 0 <= source_rsi <= 100
+        rsi = source_rsi if original else rsi14(c) if legacy else None
+        source = "scan" if original else "THB21" if legacy else "PENDING"
     row.update(median=median, volume_ratio=ratio, sma8=short, sma20=long, cross=cross,
-               rsi14=rsi, rsi_source="scan" if original else "THB21",
-               hot=rsi >= RULES["rsi_warning"])
+               rsi14=rsi, rsi_source=source, hot=rsi is not None and rsi >= RULES["rsi_warning"])
     if median < RULES["turnover"]:
         fail.append("volume")
     if diff <= 0:
@@ -177,7 +187,7 @@ def streaks(root, day):
     return counts
 
 
-def screen(root, pred, panel, *, forward=False, stamp=None, measures=None):
+def screen(root, pred, panel, *, forward=False, stamp=None, measures=None, inputs=None):
     day, market = pred["day"], pred["market"]
     ds = dates(day)
     missing = [d for d in ds if d not in panel]
@@ -194,6 +204,10 @@ def screen(root, pred, panel, *, forward=False, stamp=None, measures=None):
         from daily_measures import validate
         validate(measures, day, pred["target"], clock)
         blocked = set(measures["blocked"])
+    legacy = day < adjusted.START
+    if not legacy and inputs is None:
+        raise ValueError("adjusted history required")
+    values = {} if legacy else adjusted.validate(inputs, pred)
     prior = streaks(root, day)
     rows = []
     for base in pred["rows"]:
@@ -204,7 +218,8 @@ def screen(root, pred, panel, *, forward=False, stamp=None, measures=None):
         official = (base.get("features") or {}).get("close_try")
         if not bars[-1] or not official or abs(official-bars[-1]["c"]) > .005:
             rsi = None
-        x = evaluate(s, bars, market, previous=prior[s], source_rsi=rsi)
+        x = evaluate(s, bars, market, previous=prior[s], source_rsi=rsi,
+                     series=values.get(s), legacy=legacy)
         x.update(id=base["id"], base_issue=problem, base_selected=base["selected"])
         if forward:
             scoring.gate(x,bars,blocked)
@@ -221,6 +236,8 @@ def screen(root, pred, panel, *, forward=False, stamp=None, measures=None):
                 market=market, threshold=market+RULES["market_offset"], universe=len(rows),
                 fresh=sum("daily" in x for x in rows), complete=coverage, eligible=sum("rank" in x for x in rows),
                 exclusions=dict(Counter(k for x in rows for k in x["failed"])), picks=picks, rows=rows)
+    if not legacy:
+        output["adjusted"] = inputs
     if forward:
         output.update(scoring=scoring.POLICY,measures=measures)
         scoring.verify(output,priority)
@@ -254,13 +271,22 @@ def prepare(root, day, *, forward=False, fetch=None, save=True, history=None):
     if len(panel)!=21:
         raise ValueError("KAYIT YOK: incomplete price history")
     measures = collect(day,pred["target"])
-    doc = screen(root,pred,panel,forward=True,measures=measures)
+    inputs = None
+    if day >= adjusted.START:
+        if history is None:
+            raise ValueError("adjusted history missing")
+        inputs = adjusted.collect(pred,panel,history)
+    doc = screen(root,pred,panel,forward=True,measures=measures,inputs=inputs)
     if history:
         for row in doc["rows"]:
             if not row["selected"]:
                 continue
             try:
-                frame=history(row["symbol"]).tail(280)
+                frame=history(row["symbol"]).loc[:day].tail(280)
+                if inputs:
+                    frame = frame.tail(row["series_bars"])
+                    if digest(list(zip(frame.index,frame.adj_close.tolist()))) != row["series_sha256"]:
+                        raise ValueError("chart inputs changed")
                 if str(frame.index[-1])!=day or abs(float(frame.close.iloc[-1])-row["close"])>.005:
                     continue
                 series=[dict(day=str(d),**{k:float(v[k]) for k in
@@ -337,7 +363,8 @@ def verify_archive(root, *, only_day=None):
             validate(doc["measures"],day,doc["target"],clock)
             pred=read(root/"feedback_v1"/f"prediction-{day}.json.gz")
             panel=load_panel(root,day)
-            replay=screen(root,pred,panel,forward=True,stamp=doc["recorded"],measures=doc["measures"])
+            replay=screen(root,pred,panel,forward=True,stamp=doc["recorded"],measures=doc["measures"],
+                          inputs=doc.get("adjusted"))
             plain=dict(doc,rows=[{k:v for k,v in x.items() if k!="ohlcv"} for x in doc["rows"]])
             if digest(replay)!=digest(plain):
                 raise ValueError("score replay mismatch")

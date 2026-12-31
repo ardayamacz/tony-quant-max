@@ -163,12 +163,17 @@ def bootstrap_p(x,reps=1000,seed=42):
     return float((1+count)/(1+reps))
 
 def scan(db):
+    from adjusted_inputs import aligned
+    from sade_series import rsi as wilder, MIN_BARS
     rows=[]; b=load(db,CFG['benchmark']);
     for sym in CFG['symbols']:
         f=load(db,sym)
         if len(f)<101 or b.empty or b.index[-1]!=f.index[-1]:continue
         if len(b)<21 or not f.index[-21:].equals(b.index[-21:]):continue
-        c=f.adj_close; bench=b.adj_close.reindex(c.index); delta=c.diff(); gain=delta.clip(lower=0).ewm(alpha=1/14,adjust=False,min_periods=14).mean(); loss=(-delta.clip(upper=0)).ewm(alpha=1/14,adjust=False,min_periods=14).mean();rsi=100-100/(1+gain/loss.replace(0,np.nan));rsi=rsi.mask((loss==0)&(gain>0),100).mask((loss==0)&(gain==0),50)
+        c=f.adj_close; bench=b.adj_close.reindex(c.index)
+        adjusted = aligned(f, f.index[-1]).adj_close
+        adjusted = adjusted.where((adjusted > 0) & np.isfinite(adjusted))
+        rsi = wilder(adjusted,14).where(adjusted.rolling(MIN_BARS).count() == MIN_BARS)
         rows.append({'symbol':sym,'last_bar':f.index[-1],'source':f.source.iloc[-1],'momentum_20':float(c.iloc[-1]/c.iloc[-21]-1),'relative_20':float(c.iloc[-1]/c.iloc[-21]-bench.iloc[-1]/bench.iloc[-21]) if pd.notna(bench.iloc[-21]) else None,'volume_ratio':float(f.volume.iloc[-1]/f.volume.shift(1).rolling(20).mean().iloc[-1]) if f.volume.shift(1).rolling(20).mean().iloc[-1]>0 else None,'rsi14':float(rsi.iloc[-1]) if pd.notna(rsi.iloc[-1]) else None,'volatility_20':float(c.pct_change().tail(20).std()*np.sqrt(252)),'above_ma100':bool(c.iloc[-1]>c.rolling(100).mean().iloc[-1])})
     return sorted(rows,key=lambda x:x['momentum_20'],reverse=True)
 
