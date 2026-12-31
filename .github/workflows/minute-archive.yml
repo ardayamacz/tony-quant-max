@@ -1,14 +1,12 @@
-name: Recover the single unresolved archive symbol
+name: Verify archived minute results offline
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/minute-archive.yml']
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  recover:
+  verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 3
     steps:
       - uses: actions/checkout@v6
         with:
@@ -16,26 +14,5 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
-      - run: pip install -q 'pandas>=2.1,<4' 'yfinance>=0.2.54,<2'
-      - name: Resolve only the historical RTALB cache lock without refreshing any loaded prices
-        run: |
-          python - <<'PY'
-          import os
-          from pathlib import Path
-          from minute_batch import ROOT, batch
-          from weighted_book import LATE, replay_only
-          from feedback_store import freeze, utc
-          symbol=replay_only(ROOT)["symbols"][0]
-          if os.environ["GITHUB_RUN_ATTEMPT"]!="1" or symbol!="RTALB.IS":
-              raise ValueError("unexpected import")
-          missing=batch({LATE:[symbol]},through=LATE)[LATE][symbol]
-          freeze(Path(os.environ["RUNNER_TEMP"])/"omitted.json.gz",
-                 dict(source="Yahoo Finance 1m",day=LATE,symbol=symbol,stamp=utc(),bars=missing))
-          print("Recovered",symbol,len(missing))
-          PY
-      - uses: actions/upload-artifact@v7
-        with:
-          name: missing-retrospective-series
-          path: ${{ runner.temp }}/omitted.json.gz
-          retention-days: 1
-          if-no-files-found: error
+      - run: pip install -q 'numpy>=1.26,<3'
+      - run: python weighted_book.py verify

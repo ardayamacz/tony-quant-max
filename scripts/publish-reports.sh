@@ -28,6 +28,15 @@ if ! git diff --cached --quiet --no-renames --diff-filter=MDTUXB -- "$technical"
   echo "::error::Append-only technical record changed or not staged."
   exit 1
 fi
+weighted=output/xtony/weighted_v1
+if ! git diff --cached --quiet --no-renames --diff-filter=MDTUXB -- "$weighted" ||
+   ! git diff --quiet -- "$weighted"; then
+  echo "::error::A sealed minute simulation changed."
+  exit 1
+fi
+if ! git diff --cached --quiet -- "$weighted"; then
+  python weighted_book.py verify
+fi
 sade=output/xtony/sade_shadow_v1
 if ! git diff --cached --quiet --no-renames --diff-filter=MDTUXB -- "$sade" ||
    ! git diff --quiet -- "$sade"; then

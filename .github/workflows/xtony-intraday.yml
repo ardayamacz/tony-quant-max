@@ -1,11 +1,8 @@
 name: XTONY intraday
 on:
-  push:
-    branches: [main]
-    paths: ['technical_live.py']
+  # The virtual portfolio reads one closed minute batch in research.yml.
+  # Keep the former intraday diagnostics manual only.
   workflow_dispatch:
-  schedule:
-    - cron: '35 7-14 * * 1-5'
 permissions:
   contents: write
 concurrency:

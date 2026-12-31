@@ -46,6 +46,9 @@ def minute_proof(day,bars,official):
         if (type(t) is not int or t<OPEN or t>end+10 or (prev is not None and t<=prev)
                 or not all(isfinite(v) for v in (o,h,l,c)) or not 0<l<=min(o,c)<=max(o,c)<=h):
             raise ValueError("BAD_MINUTE")
+        # A zero-volume end marker is the closing valuation, not a timed fill.
+        if t>=end and row[5]==0 and o==h==l==c==official["c"]:
+            continue
         if prev is not None and t<end:
             gap=max(gap,t-max(prev,599)-1)
         if h>high or l<low:

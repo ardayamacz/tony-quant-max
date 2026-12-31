@@ -69,6 +69,7 @@ jobs:
           python measure_xtony.py tony.py live --universe all --db "$RUNNER_TEMP/tony-all.sqlite" --out output/all "${args[@]}"
           python ops_xtony.py
       - name: Persist the audited close before optional research
+        id: saved_close
         if: steps.gate.outputs.go == 'true' && env.FULL == 'true'
         run: |
           git config user.name 'tony-research[bot]'
@@ -121,6 +122,16 @@ jobs:
           if [ -d output/xtony/sade_shadow_v1 ]; then
             git add -f output/xtony/sade_shadow_v1
             bash scripts/publish-reports.sh 'Append isolated SADE-1 decisions and comparisons'
+          fi
+      - name: Evaluate the prior five once after the scheduled close
+        if: >-
+          always() && !cancelled() && github.event_name == 'schedule' && github.run_attempt == '1' &&
+          env.WEEKLY != 'true' && steps.saved_close.outcome == 'success'
+        run: |
+          python weighted_book.py close
+          if [ -f output/xtony/weighted-report.md ]; then
+            git add -f output/xtony/weighted_v1 output/xtony/weighted-report.md
+            bash scripts/publish-reports.sh 'Append the weighted 09:55 minute simulation'
           fi
       - name: Signal unresolved closing gaps after preserving observations
         if: steps.gate.outputs.go == 'true' && env.FULL == 'true'

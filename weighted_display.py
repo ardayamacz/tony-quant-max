@@ -2,6 +2,7 @@
 from datetime import date
 from pathlib import Path
 
+from weighted_sim import compound
 from weighted_book import BEGIN, CUT, LATE, REPORT, RESET, dates, records, totals
 
 FLAG={"GROSS":"Brüt", "SINGLE_PRICE":"Tek fiyat", "OPEN_CAPACITY":"Açılış lotu",
@@ -9,7 +10,7 @@ FLAG={"GROSS":"Brüt", "SINGLE_PRICE":"Tek fiyat", "OPEN_CAPACITY":"Açılış l
 NOTE=("Fiyat simülasyonu · 09.55 TSİ, Yahoo Finance 1 dk ve BIST açılış eşleşmesi. "
       "Satılan K/Z başlangıç pozisyonuna göredir. Kalan paylar resmî kapanışla değerlenir. "
       "Eksik sıralar nakitte kalır. Net hesapta komisyon sıfır, alış ve satılan kısımda tek yön %0,10 kayma vardır. "
-      "İşlem kısıtları ayrıca gösterilir. VBTS ve emir gerçekleşmesi teyit edilmemiştir.")
+      "Lot kontrolleri 100.000 TL örnek sermayeye göredir. VBTS ve emir gerçekleşmesi teyit edilmemiştir.")
 
 
 def pct(v):
@@ -82,6 +83,14 @@ def aggregate(items):
     return f'{t["days"]} ölçülebilen seans · Bileşik brüt {pct(t["gross"])} · Net {pct(t["net"])}'
 
 
+def revision_note(items):
+    if not any(x["day"]==LATE for x in items):
+        return ""
+    all_days=compound([(x["total"] or {}).get("net10") for x in items])
+    return (f'Geç liste de hesaba katılırsa {len(items)} seansın varsayımsal neti {pct(all_days)}. '
+            '29 Aralık RTALB 10.00 mumunda iki yön görüldü. Önce stop uygulandı.')
+
+
 def table(rows):
     def line(xs):
         return "| "+" | ".join(str(s).replace("|","/").replace("\n"," ") for s in xs)+" |"
@@ -95,21 +104,25 @@ def publish(root):
     last=history[-1]
     text=["# Sanal portföy · 09.55",f'## Son seans · {stamp(last["day"])}',
           table(details(last)),NOTE,
-          "Her kademe 1/3, ×2 iki adet 1/3 satıştır. Fiyat boşluğunda stop için daha düşük ilk işlem fiyatı parantezde gösterilir. "
+          "Her kademe 1/3, ×2 kalan 2/3’ün satışıdır. Fiyat boşluğunda stop için daha düşük ilk işlem fiyatı parantezde gösterilir. "
           "Açılıştan sonra yön sırası çözülemiyorsa önce stop uygulanır ve satırda belirtilir. "
           "Mum olmayan dakikalar doldurulmaz. Kapanış değerlemesi satış sayılmaz."]
     if new:
         text.extend(["## 4 Ocak 2027’den itibaren",aggregate(new),table(daily(new,RESET,last["day"])[-20:])])
     text.extend(["## 16–31 Aralık 2026 · Geçmiş revizyonu",aggregate(old),
-                 table(daily(old,BEGIN,CUT)), "**"+comparison(old)+"**",
+                 table(daily(old,BEGIN,CUT)), "**"+comparison(old)+"**", revision_note(old),
                  "İlk beş 30 Aralık işlem günü dahil arşiv sırasındadır. 31 Aralık’tan itibaren "
-                 "bir önceki kapanışın mühürlü BIRLESIK-1 sırası kullanılır. 29 Aralık geç listesi toplama katılmaz. "
+                 "bir önceki kapanışın mühürlü BIRLESIK-1 sırası kullanılır. 29 Aralık geç listesi ana toplama katılmaz. "
                  "Eski hesapta getiri bulunmayan günler fark hesabına girmez. Yeni dönem ayrı başlar.",
                  "## Geçmiş revizyonu · Hisse ayrıntıları"])
     rows=[{"Seans":stamp(b["day"])+(" *" if b["day"]==LATE else ""),**v}
           for b in old for v in details(b)[:-1]]
     if rows:
         text.append(table(rows))
+    text.append("[Dakikalık arşiv](https://github.com/ardayamacz/tony-quant-max/actions/runs/52954872684) · "
+                "[31 Aralık kapanışı](https://github.com/ardayamacz/tony-quant-max/actions/runs/52993362115) · "
+                "[29 Aralık eksik kaydı](https://github.com/ardayamacz/tony-quant-max/actions/runs/52993563812) · "
+                "[BIST bülteni](https://www.borsaistanbul.com/data/thb/2026/12/thb202612311.zip)")
     (root/REPORT).write_text("\n\n".join(text)+"\n",encoding="utf-8")
 
 
@@ -128,13 +141,13 @@ def show(root,through):
     d=st.selectbox("İşlem günü",sorted(lookup,reverse=True),format_func=stamp,key="weighted_session")
     book=lookup[d]
     if d==LATE:
-        st.warning("Açılış sonrasında oluşturulan liste. Tüm toplamların dışında.")
+        st.warning("Açılış sonrasında oluşturulan liste. Ana sonuç ve eski hesap karşılaştırması dışında.")
     elif d<RESET:
         st.caption("Geçmiş revizyonu · 4 Ocak 2027’de ayrı dönem başlar.")
     if through not in lookup and through!=LATE:
         st.caption(stamp(through)+" kapanışı için yeni kayıt bekleniyor.")
     st.dataframe(details(book),hide_index=True,width="stretch")
-    st.caption("Her kademe 1/3, ×2 iki adet 1/3 satıştır. Parantez içindeki fiyat, stopu aşan ilk işlemdir. "
+    st.caption("Her kademe 1/3, ×2 kalan 2/3’ün satışıdır. Parantez içindeki fiyat, stopu aşan ilk işlemdir. "
                "Belirsiz aynı dakika sırasına önce stop yazılır. "+NOTE)
     past=[x for x in history if x["day"]<=CUT]
     new=[x for x in history if x["day"]>=RESET]
@@ -144,4 +157,4 @@ def show(root,through):
         with st.expander("16–31 Aralık · Günlük revizyon ve eski hesap",expanded=not new):
             st.dataframe(daily(past,BEGIN,CUT),hide_index=True,width="stretch")
             st.markdown("**"+comparison(past)+"**")
-            st.caption(aggregate(past)+" · Geç liste ve eksik günler hariç.")
+            st.caption(aggregate(past)+" · Geç liste ve eksik günler hariç. "+revision_note(past))

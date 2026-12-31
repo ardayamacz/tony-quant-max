@@ -1,11 +1,10 @@
 """Single post-close requests, grouped by symbol and bounded date range, no polling."""
 from collections import defaultdict
-from datetime import date, datetime, timedelta
-import gzip
+from datetime import date, timedelta
 import json
 from pathlib import Path
 
-from feedback_store import digest, encoded, instant
+from feedback_store import instant
 from market_rules import TZ, completed_session, next_session, trading_end
 
 ROOT=Path(__file__).resolve().parent/"output"/"xtony"
@@ -97,22 +96,3 @@ def batch(plan, *, through, download=None):
                 result[d][s].append([t.hour*60+t.minute,*[round(float(x),4) for x in (o,h,l,c)],
                                      int(v) if v==v else None])
     return result
-
-
-if __name__=="__main__":
-    import sys
-    picks=legacy(ROOT)
-    planned={d:v["symbols"] for d,v in picks.items()}
-    data=batch(planned,through=completed_session(datetime.now(TZ)))
-    for day,items in sorted(data.items()):
-        print(day,[(s,len(b),b[0][0] if b else None,b[-1][0] if b else None) for s,b in items.items()])
-    payload=dict(source="Yahoo Finance 1m", picks=picks, bars=data)
-    with Path(sys.argv[1]).open("xb") as dest:
-        dest.write(gzip.compress(encoded(dict(data=payload,sha256=digest(payload))),mtime=0))
-
-
-def closing_bundle(plan,*,through,fetch):
-    """A single request group on Dec 31, no live quotes and no overlapping symbols."""
-    names=sorted({s for symbols in plan.values() for s in symbols})
-    packet=fetch({d:names for d in plan},through=through)
-    return {d:{s:packet[d].get(s,[]) for s in symbols} for d,symbols in plan.items()}

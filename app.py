@@ -482,6 +482,12 @@ def render_research_section(expected):
         show(read)
 
 def render_portfolios_section(expected):
+    from weighted_display import show as weighted_show
+    from weighted_book import filename as weighted_session
+    today = now.date().isoformat()
+    # A sealed simulation can exist before the rest of the daily reports.
+    weighted_show(ROOT,today if weighted_session(ROOT,today).is_file() else expected)
+    st.divider()
     from decision_watch_view import verified, account_card, benchmark_gap
     watch = verified(read, expected)
     from technical_view import outcomes

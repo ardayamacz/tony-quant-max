@@ -22,13 +22,26 @@ def filename(root,day):
     return root/HOME/f"session-{day}.json.gz"
 
 
+# The final December batch was collected at 18:46 TSİ after BIST published
+# the official bulletin. Use its own evidence, never change the forward clock.
+YEAR_END_THB="22cbd816389d522c6cf193648c290386172244e0140fbd9a13457eba1da779a0"
+
+
+def settled(day,stamp):
+    t=instant(stamp).astimezone(TZ)
+    return (completed_session(t)>=day or
+            (day==CUT==t.date().isoformat() and t.hour*60+t.minute>=trading_end(t.date())+45))
+
+
 def market(root,day):
     file=root/"feedback_v1"/f"market-{day}.json.gz"
+    if day==CUT:
+        file=root/HOME/f"bulletin-{CUT}.json.gz"
     if not file.exists() and day<CUT:
         file=root/"technical_v1"/file.name
     x=read(file)
     if (x["day"]!=day or x["url"]!=bist_daily.source(day)
-            or completed_session(instant(x["seen"]))<day):
+            or not settled(day,x["seen"]) or (day==CUT and x["digest"]!=YEAR_END_THB)):
         raise ValueError("wrong BIST bulletin")
     return x
 
@@ -76,7 +89,7 @@ def save(root,day,selection,minutes,bulletin,old,source_time):
 
 def checked(root,day):
     x=read(filename(root,day))
-    if (x["day"]!=day or x["rule"]!=POLICY or completed_session(instant(x["observed"]))<day
+    if (x["day"]!=day or x["rule"]!=POLICY or not settled(day,x["observed"])
             or x["series"]!=("REPLAY_ONLY" if day==LATE else "REVISION" if day<RESET else "NEW")):
         raise ValueError("wrong day, series or rule")
     choice=x["decision"]
@@ -126,7 +139,7 @@ def historical(root,file,stamp):
 def close(root,now,fetch=batch):
     now=now.astimezone(TZ)
     day=now.date().isoformat()
-    if (day<CUT or not is_calendar_verified(now.date()) or completed_session(now)!=day
+    if (day<RESET or not is_calendar_verified(now.date()) or completed_session(now)!=day
             or not trading_end(now.date()) or filename(root,day).exists()):
         return False
     # All local proofs must be available before the one daily request.
@@ -136,22 +149,10 @@ def close(root,now,fetch=batch):
         raise ValueError("market not yet known")
     old=prior_returns(root)
     plan={day:choice["symbols"]}
-    if day==CUT and not filename(root,LATE).exists():
-        late=replay_only(root)
-        extra_market=market(root,LATE)
-        plan[LATE]=late["symbols"]
-    if day==CUT and LATE in plan:
-        # One provider batch for the final close and the separate late replay.
-        from minute_batch import closing_bundle
-        quotes=closing_bundle(plan,through=day,fetch=fetch)
-    else:
-        quotes=fetch(plan,through=day) if plan[day] else {day:{}}
+    quotes=fetch(plan,through=day) if plan[day] else {day:{}}
     stamp=now.isoformat()
     save(root,day,choice,quotes[day],m,old,stamp)
     verify_day(root,day,choice)
-    if LATE in plan:
-        save(root,LATE,late,quotes[LATE],extra_market,old,stamp)
-        verify_day(root,LATE,late)
     return True
 
 
