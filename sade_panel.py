@@ -70,24 +70,25 @@ def fetch():
 
 
 def path_return(decision, future):
-    """Price labels and execution evidence are independent. No VBTS inference."""
-    if any(quote(b) for b in future):
-        return np.nan, "MISSING"
-    if any(abs(a["c"]-b["prev"]) > .005 for a,b in zip([decision]+future, future)):
-        return np.nan, "DISCONTINUITY"
-    first, last = future[0], future[-1]
-    raw = last["c"]/first["o"]-1
-    q = lots(first["o"])
+    """Restrictions cannot erase observed prices, nor can a price certify a fill."""
     codes = []
-    if any(b["gross"] for b in future):
+    if any(b and b.get("gross") for b in future):
         codes.append("GROSS")
+    if any(not b or type(b.get("gross")) is not bool for b in future):
+        codes.append("GROSS_PENDING")
+    if any(quote(b) for b in future):
+        return np.nan, "|".join(codes+["MISSING","VBTS_PENDING"])
+    first, last = future[0], future[-1]
+    q = lots(first["o"])
     if any(b.get("method") not in ("SI","PY") or b["h"] == b["l"] for b in future):
         codes.append("METHOD_OR_LOCK")
     if first["ao"] != first["o"] or last["cc"] != last["c"] or not last["bid"]:
         codes.append("AUCTION")
     if not 0 < q <= min(first["av"], last["cv"]):
         codes.append("CAPACITY")
-    return raw, "|".join(codes+["VBTS_PENDING"])
+    if any(abs(a["c"]-b["prev"]) > .005 for a,b in zip([decision]+future, future)):
+        return np.nan, "|".join(codes+["DISCONTINUITY","VBTS_PENDING"])
+    return last["c"]/first["o"]-1, "|".join(codes+["VBTS_PENDING"])
 
 
 def samples(s, days, span, f, bench, markets):
@@ -97,7 +98,8 @@ def samples(s, days, span, f, bench, markets):
     for j in range(20, len(span)-1):
         d, b = span[j], bars[j]
         i = len(days)-len(span)+j
-        if (ind.bars.iloc[i] < MIN_BARS+1 or not np.isfinite(bench.loc[d]) or quote(b)
+        if (ind.bars.iloc[i] < MIN_BARS+1 or not np.isfinite(data.close.iloc[i])
+                or not np.isfinite(bench.loc[d]) or quote(b)
                 or abs(data.close.iloc[i]-b["c"]) > .005):
             continue
         daily = round(b["c"]/b["prev"]-1,12)
@@ -113,7 +115,7 @@ def samples(s, days, span, f, bench, markets):
             continue
         x = ind.iloc[i]
         vol = b["v"] / np.mean([z["v"] for z in seq[:-1]])
-        past = {k: round(b["c"]/seq[-k-1]["c"]-1,12) for k in range(1,6)}
+        past = {k: round(data.adj_close.iloc[i]/data.adj_close.iloc[i-k]-1,12) for k in range(1,6)}
         count = matched_count(seq[-20:])
         row = dict(day=d, symbol=s, market=bench.loc[d], volume=vol, week=past[5],
                    gap=x.sma8/x.sma20-1, cross=x.cross_sma20, crossed=x.cross_sma21,

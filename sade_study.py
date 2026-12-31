@@ -16,7 +16,7 @@ HORIZONS = (1, 2, 3)
 TRAIN, TEST = 60, 30
 
 
-def combined(a, omit=None, smooth=None):
+def combined(a, omit=None, smooth=None, step=None):
     """Rebuild the priority including removed gates. Rejected names tie below all passes."""
     n = len(a["rsi"])
     ok = np.ones(n, dtype=bool)
@@ -33,12 +33,15 @@ def combined(a, omit=None, smooth=None):
     idx = np.lexsort(tuple(keys))
     idx = idx[ok[idx]]
     base = np.round(100*(1-np.arange(len(idx))/max(len(idx)-1,1)),6)
-    score = np.round(.70*base,2)
+    score = np.array([round(float(v)*.7, 2) for v in base], dtype=float)
     for k, weight, scale in (("CMF",12,.15), ("Aroon",10,50), ("Pivot",8,.02)):
         if k == omit:
             continue
         name = k.lower()
-        if k == smooth:
+        if k == step:
+            # A hard full-credit cutoff, tested independently of the published ramp.
+            score += weight * (a[name+"_pt"][idx] >= weight)
+        elif k == smooth:
             score += weight * (.5 + .5*np.tanh(a[name][idx]/scale))
         else:
             score += a[name+"_pt"][idx]
@@ -61,6 +64,9 @@ def arms(a):
         yield ("no_"+name, *combined(a,omit=name))
     for k in ("CMF", "Aroon", "Pivot"):
         yield ("soft_"+k, *combined(a,smooth=k))
+        yield ("step_"+k, *combined(a,step=k))
+    yield emit("SMA_gap",a["gap"])
+    yield emit("RSI14_level",r)
     yield emit("Pivot_distance",a["pivot"])
     for name,key in (("SMA_cross","crossed"),("EMA_cross","crossed_ema")):
         yield emit(name,a[key],a[key])
@@ -167,6 +173,7 @@ def study(frame, calendar):
         raise ValueError("no eligible panel")
     logs = {h:{} for h in HORIZONS}
     coverage = Counter()
+    checks = {h:{} for h in HORIZONS}
     for d, block in frame.sort_values(["day","symbol"]).groupby("day"):
         if len(block)<5:
             continue
@@ -179,15 +186,22 @@ def study(frame, calendar):
                 y = a[f"y{h}"]
                 ic, spread = metrics(score,y)
                 gross = exposure(name,score,chosen,y)
-                if name=="SADE":
+                if name in ("SADE","B1"):
+                    counts = checks[h].setdefault(name, Counter())
                     for i in chosen:
+                        counts["selected"] += 1
+                        counts["PROXY"] += int(np.isfinite(y[i]))
                         for reason in str(a[f"block{h}"][i]).split("|"):
-                            coverage[f"{h}_{reason}"] += 1
+                            counts[reason] += 1
+                            if name == "SADE":
+                                coverage[f"{h}_{reason}"] += 1
                 logs[h].setdefault(name,{})[d] = (ic,spread,gross,regime,int(np.isfinite(y).sum()))
     if not logs[3]:
         raise ValueError("insufficient three-session coverage")
     trials = sum(map(len,logs.values()))
     report = dict(arms=len(logs[1]), trials=trials, slips=list(SLIPS), commission=0,
+                  restrictions={str(h):row for h,row in checks.items()},
+                  promotion=False, weekly_target=None, training_min=TRAIN, test_step=TEST,
                   label="HISTORICAL_PROXY", live_days=0, execution=dict(coverage), results={})
     for h, data in logs.items():
         wf = list(folds(calendar,h,data["B1"]))
@@ -203,11 +217,17 @@ def study(frame, calendar):
             valid = [v for v in items.values() if v[0] is not None]
             paired = [d for d,r in items.items() if r[0] is not None and data["B1"][d][0] is not None]
             w = {d:r for d,r in items.items() if d in oos and d in scheduled and r[2] is not None}
+            overlap = sorted(d for d in w if data["B1"][d][2] is not None)
             table[name] = dict(ic=mean(r[0] for r in valid), spread=mean(r[1] for r in valid),
                 days=len(valid), n=sum(r[4] for r in valid),
+                paired_days=len(paired),
+                common=dict(n=len(overlap),
+                    net10=mean(returns(w[d][2])["net10"] for d in overlap),
+                    b1_net10=mean(returns(data["B1"][d][2])["net10"] for d in overlap)),
                 delta_ic=mean(items[d][0]-data["B1"][d][0] for d in paired),
                 delta_spread=mean(items[d][1]-data["B1"][d][1] for d in paired),
                 oos_ic=mean(v[0] for d,v in items.items() if d in oos),
+                oos_spread=mean(v[1] for d,v in items.items() if d in oos),
                 wf=[dict(train=len(train), start=test[0], end=test[-1],
                     ic=mean(items[d][0] for d in test),
                     net=mean(returns(w[d][2])["net10"] for d in test if d in w)) for train,test in wf],
@@ -227,6 +247,7 @@ def main():
     frame, source = fetch()
     out = study(frame,sorted(source["markets"])[20:])
     out.update(source=source, sample_rows=len(frame), securities=int(frame.symbol.nunique()),
+               sample_hash=digest(frame.sort_values(["day","symbol"]).to_json(orient="split",index=False,double_precision=15)),
                source_hash=digest(source))
     with arg.out.open("x",encoding="utf8") as f:
         json.dump(dict(sha256=digest(out), data=out),f,allow_nan=False,sort_keys=True)

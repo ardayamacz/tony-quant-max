@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 
 from feedback_store import digest, read
-from market_rules import trading_end
+from market_rules import prior_session, trading_end
 
 MIN_BARS = 100
 SLIPS = (5, 10, 15)  # basis points each way, zero commission
@@ -68,7 +68,8 @@ def indicators(adjusted):
 
 
 def lots(price):
-    return int(BUDGET / price) if price and price > 0 and math.isfinite(price) else 0
+    from decimal import Decimal
+    return int(Decimal(BUDGET) // Decimal(str(price))) if price and price > 0 and math.isfinite(price) else 0
 
 
 def matched(bar):
@@ -78,8 +79,7 @@ def matched(bar):
     q = lots(bar.get("o"))
     return bool(q > 0 and bar.get("ao") == bar["o"] and bar.get("cc") == bar.get("c")
                 and (bar.get("c") or 0) > 0 and (bar.get("av") or 0) >= q
-                and (bar.get("cv") or 0) >= q and (bar.get("bid") or 0) > 0
-                and bar.get("h", 0) > bar.get("l", 0))
+                and (bar.get("cv") or 0) >= q)
 
 
 def matched_count(bars):
@@ -94,15 +94,18 @@ def returns(raw):
 
 def audit_quote(symbol, frame, day, official):
     """No substitute for a short, conflicting or unobserved close."""
-    if frame.empty or not frame.index.is_unique or not frame.index.is_monotonic_increasing:
+    if (frame.empty or not frame.index.is_unique or not frame.index.is_monotonic_increasing
+            or frame.index[0] > day):
         return dict(symbol=symbol, state="MISSING")
     f = frame.reindex(sessions(frame.index[0], day))
     last = indicators(f.adj_close).iloc[-1]
     n = int(last.bars)
-    if n < MIN_BARS or not official or abs(f.close.iloc[-1]-official["c"]) > .005:
+    if (n < MIN_BARS or not official or not np.isfinite(f.close.iloc[-1])
+            or not official.get("c", 0) > 0 or abs(f.close.iloc[-1]-official["c"]) > .005):
         return dict(symbol=symbol, state="PENDING", bars=n)
     keys = ("sma8","sma20","sma21","ema8","ema21","rsi7","rsi14","macd","signal","hist")
     return dict(symbol=symbol, day=day, bars=n, state="OK", start=f.index[-n],
+                cross_sma21=bool(last.cross_sma21), cross_ema21=bool(last.cross_ema21),
                 sha256=digest(list(zip(f.index[-n:], f.adj_close.iloc[-n:].tolist()))),
                 **{k:round(float(last[k]), 8) for k in keys})
 
@@ -128,8 +131,15 @@ def historical_prices(symbol, expected=None):
             return data
     ticker = yf.Ticker(symbol)
     best = pd.DataFrame(columns=["close", "adj_close"])
-    for bounds in (dict(start=start, end=(day+timedelta(days=2)).isoformat()),
-                   dict(start=start, end=(day+timedelta(days=1)).isoformat()), dict(period="2y")):
+    stop = (day+timedelta(days=1)).isoformat()
+    requests = [dict(start=start, end=(day+timedelta(days=2)).isoformat()),
+                dict(start=start, end=stop), dict(period="2y")]
+    if symbol in NAMES:
+        # Match the original full-market request, then try independent daily windows.
+        original = json.loads((ROOT/"config.json").read_text())["start"]
+        requests += [dict(start=original, end=stop), dict(period="5y"), dict(period="1y"),
+                     dict(start=prior_session(day), end=stop), dict(period="5d")]
+    for bounds in requests:
         try:
             raw = ticker.history(**bounds, auto_adjust=False, actions=False, timeout=9)
             f = raw[["Close", "Adj Close"]].copy()
@@ -138,9 +148,18 @@ def historical_prices(symbol, expected=None):
             f = f.loc[start:END].dropna()
             if f.empty or not f.index.is_unique or not f.index.is_monotonic_increasing:
                 continue
+            if len(f)<MIN_BARS:
+                # Only a real daily adjusted quote on an identical overlapping series.
+                # No inferred adjusted prices, intraday bars or bulletin substitutions.
+                if (best.empty or best.index[-1]!=prior_session(day) or f.index[-1]!=END
+                        or best.index[-1] not in f.index or not np.allclose(
+                            best.loc[best.index[-1]],f.loc[best.index[-1]],atol=.0005,rtol=1e-6)):
+                    continue
+                f = pd.concat([best,f.loc[[END]]])
             if best.empty or f.index[-1] > best.index[-1]:
                 best = f
-            if f.index[-1] == END and (expected is None or abs(f.iloc[-1].close-expected) <= .005):
+            if (f.index[-1] == END and (expected is None or abs(f.iloc[-1].close-expected) <= .005)
+                    and (symbol not in NAMES or audit_quote(symbol,f,END,{"c":expected or f.iloc[-1].close})["state"]=="OK")):
                 return f
         except Exception as exc:
             print("source unavailable", symbol, type(exc).__name__)
