@@ -2,17 +2,17 @@
   "session": "2026-12-31",
   "prior_session": "2026-12-30",
   "model": "BIRLESIK-1",
-  "generated_utc": "2026-12-31T12:18:07.021582+00:00",
+  "generated_utc": "2026-12-31T13:37:52.821785+00:00",
   "status": "PRICE_UPDATE",
   "quotes": {
-    "KPEKS.IS": 53.0,
-    "INDES.IS": 8.359999656677246,
-    "NUHCM.IS": 178.10000610351562,
-    "YEOTK.IS": 26.15999984741211,
-    "CRFSA.IS": 138.3000030517578
+    "KPEKS.IS": 52.0,
+    "INDES.IS": 8.390000343322754,
+    "NUHCM.IS": 178.1999969482422,
+    "YEOTK.IS": 26.440000534057617,
+    "CRFSA.IS": 138.1999969482422
   },
   "candidates": [],
   "source": "e74a28a469b14b632f7137b6bd5fe092b8a4c3a3335275f902c6513c4d182266",
-  "bar_end": "2026-12-31T15:00:00+03:00",
+  "bar_end": "2026-12-31T16:30:00+03:00",
   "errors": []
 }
