@@ -482,8 +482,11 @@ def render_research_section(expected):
         show(read)
 
 def render_portfolios_section(expected):
+    from first_five import show as five_show
     from weighted_display import show as weighted_show
     from weighted_book import filename as weighted_session
+    with st.expander("BASE-3 · İlk beş hissenin ayrı kontrol hesabı"):
+        five_show(ROOT, read, expected)
     today = now.date().isoformat()
     # A sealed simulation can exist before the rest of the daily reports.
     weighted_show(ROOT,today if weighted_session(ROOT,today).is_file() else expected)
@@ -494,8 +497,6 @@ def render_portfolios_section(expected):
     outcomes(ROOT,expected)
     from sade_view import summary
     summary(ROOT,expected)
-    from first_five import show
-    show(ROOT, read, expected)
     st.divider()
     page = st.selectbox("Sanal hesap", ["Ana hesap", "Strateji ligi", "Deneysel hesap"], key="qh_folio")
     if page == "Ana hesap":

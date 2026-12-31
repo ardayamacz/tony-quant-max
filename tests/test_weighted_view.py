@@ -7,8 +7,13 @@ class SavedPrices(TestCase):
         app=AppTest.from_string("""
 from weighted_display import show
 from minute_batch import ROOT
-show(ROOT,"2026-12-30")
+show(ROOT,"2026-12-31")
 """,default_timeout=20).run()
+        self.assertFalse(app.exception)
+        rows=app.dataframe[0].value
+        self.assertEqual(list(rows["Pay"]),["KPEKS","INDES","NUHCM","YEOTK","CRFSA","Portföy"])
+        self.assertEqual(rows.iloc[-1]["Net"],"+2,40%")
+        app.selectbox(key="weighted_session").set_value("2026-12-30").run()
         self.assertFalse(app.exception)
         self.assertEqual(list(app.dataframe[0].value["Pay"]),["RTALB","DMRGD","Portföy"])
         self.assertEqual(len(app.dataframe[1].value),12)
