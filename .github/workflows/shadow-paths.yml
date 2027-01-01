@@ -1,0 +1,28 @@
+name: XTONY SHADOW closed path verification
+on:
+  push:
+    branches: ['research/xtony-execution-shadow-v1']
+    paths: ['.github/workflows/shadow-paths.yml']
+permissions:
+  contents: read
+jobs:
+  paths:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -q 'numpy>=1.26,<3' 'pandas>=2.1,<4' 'yfinance>=0.2.54,<2'
+      - name: Compare closed minute paths with the archived checksums
+        run: python -m shadow_execution.bars "$RUNNER_TEMP/paths.json.gz"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: xtony-shadow-paths
+          path: ${{ runner.temp }}/paths.json.gz
+          if-no-files-found: error
+          retention-days: 5
