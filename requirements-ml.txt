@@ -1,0 +1,6 @@
+# CPU-only GitHub runner. Kept out of Streamlit and the daily production environment.
+numpy>=1.26,<3
+pandas>=2.1,<4
+scipy>=1.11,<2
+lightgbm==4.6.0
+xgboost-cpu==3.1.3

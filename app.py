@@ -426,7 +426,7 @@ def show_selection_study():
 
 def render_research_section(expected):
     topics = ["Hisse seçimi", "İşlem simülasyonu", "Puan ve faktörler", "Gösterge kombinasyonları",
-              "Deney laboratuvarı", "Veri ve istatistik", "Haftalık çalışma", "Seçim deneyleri", "Karar denetimi", "Öğrenme ve rejim", "SADE-1 ve tekil testler", "Sürüm arşivi"]
+              "Deney laboratuvarı", "Veri ve istatistik", "Haftalık çalışma", "Seçim deneyleri", "Karar denetimi", "Öğrenme ve rejim", "SADE-1 ve tekil testler", "Makine öğrenmesi", "Sürüm arşivi"]
     topic = st.selectbox("Araştırma konusu", topics, key="qh_research",
                          help="Günlük ilk beşin performansı Sonuçlar bölümünde. Bu bölüm geçmiş testler ve ayrıntılı incelemeler içindir.")
     if topic == topics[0]:
@@ -438,6 +438,9 @@ def render_research_section(expected):
         from sade_liquidity_view import show_liquidity
         audit()
         show_liquidity(st.session_state['sade_audit_h'])
+    elif topic == "Makine öğrenmesi":
+        from adaptive_ml.view import show
+        show(read, expected)
     elif topic == "Öğrenme ve rejim":
         from learning_view import show
         show(read, ROOT, expected)

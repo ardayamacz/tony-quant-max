@@ -1,0 +1,101 @@
+name: XTONY Adaptive ML
+on:
+  workflow_run:
+    workflows: ["TONY research"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['adaptive_ml/**', 'tests/test_adaptive_ml.py', 'requirements-ml.txt', '.github/workflows/adaptive-ml.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: xtony-adaptive-ml-${{ github.event_name }}
+  cancel-in-progress: false
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+
+jobs:
+  check:
+    if: github.event_name != 'workflow_run' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements-ml.txt
+      - run: python -m pip install -q -r requirements-ml.txt
+      - name: Exercise CPU models and verify the published books offline
+        run: |
+          python -c 'import lightgbm, xgboost'
+          python -m unittest discover -s tests -p 'test_adaptive_ml.py' -v
+          python -m adaptive_ml inspect
+          python -m adaptive_ml verify
+          git diff --exit-code
+
+  after-close:
+    if: >-
+      github.event_name == 'workflow_run' && github.event.workflow_run.event == 'schedule' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - name: Match the first decision to the source run
+        id: gate
+        env:
+          SOURCE_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          from pathlib import Path
+          from datetime import datetime
+          from market_rules import TZ, completed_session
+          now = datetime.now(TZ)
+          root = Path('output/xtony')
+          info = json.loads((root/'feedback.json').read_bytes())
+          day = info['day']
+          run = (str(info['run']) == os.environ['SOURCE_ID'] and
+                 day == completed_session(now) == now.date().isoformat() and
+                 not (root/'adaptive_ml_v1'/f'day-{day}.json.gz').exists())
+          print('run=' + str(run).lower())
+          PY
+      - uses: actions/setup-python@v6
+        if: steps.gate.outputs.run == 'true'
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements-ml.txt
+      - name: Learn once per week and rank after the sealed close
+        if: steps.gate.outputs.run == 'true'
+        env:
+          SOURCE_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          python -m pip install -q -r requirements-ml.txt
+          python -m adaptive_ml close --source-run "$SOURCE_ID"
+          python -m adaptive_ml verify
+          home=output/xtony/adaptive_ml_v1
+          git diff --exit-code -- . ":(exclude)$home/**"
+          git diff --quiet --no-renames --diff-filter=MDTUXB -- "$home" ":(exclude)$home/status.json"
+          git add -f -- "$home"
+          git diff --cached --exit-code -- . ":(exclude)$home/**"
+          git config user.name 'tony-research[bot]'
+          git config user.email 'tony-research[bot]@users.noreply.github.com'
+          bash scripts/publish-reports.sh 'Append isolated XTONY Adaptive ML research'

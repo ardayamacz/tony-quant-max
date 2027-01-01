@@ -6,6 +6,8 @@
 
 [Karar denetimi, işlem kısıtları ve öğrenme sonuçları](docs/karar-denetimi.md) · [Canlı terminal](https://xtonyy.streamlit.app)
 
+[Makine öğrenmesi ve ileri karşılaştırma](docs/adaptive-ml.md) · [Son ML raporu](output/xtony/adaptive_ml_v1/status.json)
+
 ## Öneri dönemleri
 
 Özet ve Radar aynı dönem seçimini hatırlar. Günlük BASE-3 hattı kilitlidir. Haftalık ve aylık modeller ayrı **SHADOW / ARAŞTIRMA** deneyleridir. Her ikisi de kapanışta kaydedilen tam aday evreninden başlar. Günlük ilk üçe veya günlük pozitif getiri şartına bağlı kalmaz.

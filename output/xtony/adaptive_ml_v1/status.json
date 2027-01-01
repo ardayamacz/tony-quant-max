@@ -1,0 +1,122 @@
+{
+  "version": "adaptive-ml-v1",
+  "day": "2026-12-31",
+  "target": "2027-01-04",
+  "run": "53005009894",
+  "status": "COLLECTING",
+  "mode": "SHADOW",
+  "promoted": false,
+  "seal": "a0aa210556fbb213f11a0184b1bbbb96292e1f8621a29a9b636c3a153e16d70c",
+  "head": null,
+  "needs": 102,
+  "columns": [
+    "daily_return",
+    "daily_excess",
+    "relative_20",
+    "down_hit_rate",
+    "down_excess",
+    "log_volume_ratio",
+    "market",
+    "resilience_down",
+    "trend_up",
+    "log_turnover",
+    "volatility20",
+    "above_ma100",
+    "base_score",
+    "base_rank",
+    "fail_not_positive_today",
+    "fail_daily_excess",
+    "fail_relative_20",
+    "fail_down_hit_rate",
+    "fail_down_excess",
+    "rsi14",
+    "macd",
+    "macd_hist",
+    "ema8_21",
+    "sma8_20",
+    "roc5",
+    "cmf10",
+    "aroon14",
+    "pivot_room",
+    "auction_matches20",
+    "distance_high20",
+    "atr14_pct",
+    "bollinger_width",
+    "obv20_flow",
+    "roc10",
+    "excess3",
+    "excess5",
+    "excess10",
+    "excess60",
+    "stoch_rsi14",
+    "adx14"
+  ],
+  "primary": [
+    "Logit L2",
+    "LightGBM Ranker"
+  ],
+  "expand_after": 50,
+  "history": {
+    "days": 2,
+    "labels": 669,
+    "selected": 2,
+    "by_day": {
+      "2026-12-29": 331,
+      "2026-12-30": 338
+    },
+    "counts": {
+      "FN_CANDIDATE": 371,
+      "TN": 296,
+      "INSUFFICIENT_EVIDENCE": 128,
+      "EXECUTION": 97,
+      "CAPACITY": 240,
+      "DATA": 16,
+      "FP": 2,
+      "PENDING": 575
+    },
+    "last_label": "2026-12-31T17:08:37.256745+00:00",
+    "filters": {
+      "BELOW_TOP_3": {
+        "observed": 3,
+        "won": 1,
+        "lost": 0
+      },
+      "daily_excess": {
+        "observed": 308,
+        "won": 218,
+        "lost": 66
+      },
+      "down_excess": {
+        "observed": 432,
+        "won": 257,
+        "lost": 76
+      },
+      "down_hit_rate": {
+        "observed": 640,
+        "won": 361,
+        "lost": 143
+      },
+      "not_positive_today": {
+        "observed": 95,
+        "won": 53,
+        "lost": 24
+      },
+      "relative_20": {
+        "observed": 501,
+        "won": 296,
+        "lost": 87
+      }
+    }
+  },
+  "issues": [],
+  "eligible": null,
+  "denied": {},
+  "fit": null,
+  "picks": {},
+  "comparison": {
+    "decisions": 0,
+    "summary": [],
+    "monthly": [],
+    "recent": []
+  }
+}
