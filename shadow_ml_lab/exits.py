@@ -116,8 +116,13 @@ def execution_check(row, official, veto):
 
 
 def study(root=ROOT, path=None):
+    from .recovery import coverage, groups, observation
+
     files = {}
-    if path is not None:
+    events = []
+    if isinstance(path, dict):
+        files = path
+    elif path is not None:
         with gzopen(path, "rt") as f:
             files = json.load(f)
     rows, seals = [], {}
@@ -131,6 +136,9 @@ def study(root=ROOT, path=None):
             name = r["symbol"]
             case = paired(book, r, official[name], files.get(d, {}).get(name))
             case["execution"] = execution_check(case, official[name], veto)
+            event = observation(case, r, files.get(d, {}).get(name))
+            if event is not None:
+                events.append(event)
             rows.append(case)
     known = {(r["day"], r["symbol"]) for r in rows}
     if any((d, s) not in known for d in files for s in files[d]):
@@ -142,6 +150,9 @@ def study(root=ROOT, path=None):
     regained = [r for r in post if r["path"]["recovered_minute"] is not None]
     return {
         "evidence": "HISTORICAL_PRICE_ONLY",
+        "coverage": coverage(rows),
+        "cohorts": groups(events),
+        "recovery_details": events,
         "days": seals,
         "all_price": summarize(price),
         "no_price_warning": summarize(clean),

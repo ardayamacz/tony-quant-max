@@ -6,6 +6,7 @@ from statistics import mean
 from adaptive_ml.engine import archive
 from adaptive_ml.inputs import frame, training
 from feedback_store import digest, instant, read, window
+from market_rules import completed_session
 from shadow_execution.capacity import REFERENCE_DAY, ROOT, close_time, history
 from shadow_execution.diversify import sectors
 from shadow_execution.execution import blocked
@@ -23,12 +24,17 @@ from .learn import (
     forecast,
     label_counts,
 )
+from .monitor import VERSION as MONITOR
+from .monitor import feature_report, forward_checks, issue, targets
 from .protocol import PROTOCOL, REGISTRY
+from .recovery import forward_summary, observation
 
 
-def snapshots(root, book, at):
+def snapshots(root, book, at, *, sessions=None):
     """A missing optional lab in an older record never creates a new observation."""
     frozen, labels = {}, {}
+    if sessions is None:
+        sessions = {}
     for d, rec in sorted(book.items()):
         lab = rec.get("lab")
         if not lab or lab["protocol"] != PROTOCOL:
@@ -63,10 +69,20 @@ def snapshots(root, book, at):
         if any(ids.get(s) != v["id"] for s, v in x["inputs"].items()):
             raise ValueError("foreign feature identity")
         frozen[d] = {"issued": rec["issued"], "inputs": x["inputs"]}
+        if target > completed_session(instant(at)):
+            continue
+        batch = sessions[d] = {
+            "target": target,
+            "expected": len(t["picks"]),
+            "state": "PENDING",
+            "cases": [],
+            "events": [],
+        }
         if not filename(root, target).is_file():
             continue
         tape = verify_day(root, target)
         if tape["series"] != "NEW":
+            batch["state"] = "EXCLUDED_SERIES"
             continue
         choice = tape["decision"]
         bulletin = market(root, target)
@@ -79,14 +95,21 @@ def snapshots(root, book, at):
             raise ValueError("out-of-time or detached execution proof")
         if instant(seen) >= instant(at):
             continue
+        if choice["symbols"] != t["picks"] or tape["day"] != target:
+            raise ValueError("execution basket mismatch")
         veto = blocked(root, d, target, rec["at"])
+        batch["state"] = "OBSERVED"
         for r in tape["rows"]:
             s = r["symbol"]
-            if s not in x["inputs"] or r.get("error"):
-                continue
-            bar = bulletin["bars"][s]
-            pair = paired(tape, r, bar)
-            if execution_check(pair, bar, veto)["state"] != "NO_FLAG":
+            bar = bulletin["bars"].get(s, {})
+            bars = r.get("bars")
+            pair = paired(tape, r, bar, bars)
+            pair["execution"] = execution_check(pair, bar, veto)
+            batch["cases"].append(pair)
+            event = observation(pair, r, bars)
+            if event is not None:
+                batch["events"].append(event)
+            if s not in x["inputs"] or pair["execution"]["state"] != "NO_FLAG":
                 continue
             arm = pair["arms"]["10"]
             labels[d, s] = {
@@ -110,7 +133,8 @@ def review(root, p, at, book, candidates, panel, industry, snap):
         or sorted(r["symbol"] for r in candidates) != snap["eligible"]
     ):
         raise ValueError("detached decision")
-    frozen, paths = snapshots(root, book, at)
+    sessions = {}
+    frozen, paths = snapshots(root, book, at, sessions=sessions)
     existing = archive(root)[0]
 
     def vintage(cut):
@@ -125,11 +149,15 @@ def review(root, p, at, book, candidates, panel, industry, snap):
     return {
         "protocol": PROTOCOL,
         "capture": current,
+        "monitor": MONITOR,
+        "factor_forecasts": issue(data, status, current["inputs"]),
+        "feature_report": feature_report(status, forward_checks(book, data, at)),
         "status": status,
         "scores": scores,
         "orders": orders,
         "references": snap["references"],
         "path_sources": links,
+        "execution": forward_summary(sessions),
         "scorecard": scorecard(book, data),
     }
 
@@ -137,6 +165,9 @@ def review(root, p, at, book, candidates, panel, industry, snap):
 def scorecard(book, data):
     """Measure prior forecasts on known price labels only. Never generate scores on old dates."""
     by_key = {(r["day"], r["symbol"]): r for r in data}
+    if len(by_key) != len(data):
+        raise ValueError("duplicate evaluation row")
+    matched = []
     metrics = {key: [] for key in RESPONSES}
     count, missing, days = 0, 0, set()
     for d, record in book.items():
@@ -159,6 +190,7 @@ def scorecard(book, data):
                 record["issued"]
             ) >= instant(row["seen"]):
                 raise ValueError("unmatched score")
+            matched.append((row, pred))
             for key in RESPONSES:
                 y = row["y"][key]
                 if y is not None and key in pred:
@@ -166,6 +198,7 @@ def scorecard(book, data):
                     metrics[key].append(error * error if key in BINARY else abs(error))
     return {
         "forecast_days": len(days),
+        "positive_separation": targets(matched),
         "predicted": count,
         "matched": count - missing,
         "unavailable": missing,
@@ -274,6 +307,12 @@ def compact(lab):
         "labels": status["labels"],
         "predicted": len(lab["scores"]),
         "scorecard": lab["scorecard"],
+        "monitor": lab["monitor"],
+        "features": lab["feature_report"],
+        "execution": lab["execution"],
+        "last_training_day": {
+            d: status["by_decision"][d] for d in sorted(status["by_decision"])[-1:]
+        },
         "context": lab["capture"]["context"],
         "forward": lab.get("paired", {}).get("summary", {}),
         "protocol": lab["protocol"],
@@ -324,6 +363,8 @@ def brief_replay(x):
         "stop_sample": z["stops_with_later_trades"],
         "price_only": z["all_price"]["by_bp"]["10"],
         "execution": z["execution"],
+        "coverage": z["coverage"],
+        "cohorts": z["cohorts"],
         "eligible": x["context"]["universe"],
         "forward": False,
         "promoted": False,

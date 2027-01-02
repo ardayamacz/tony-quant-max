@@ -1,0 +1,613 @@
+{
+  "data": {
+    "events": [
+      {
+        "at_15": 0.011757002568641095,
+        "at_regain": 0.0010586656834741248,
+        "close_net": -0.0019980019980019303,
+        "day": "2026-12-16",
+        "minutes": 210,
+        "position": 5,
+        "pre_return_low": -0.013016845329249627,
+        "regain": 859,
+        "second_stop_before": false,
+        "second_stop_same_minute": false,
+        "sha256": "20f81abc807050833a2f7aa749ddedc376dc1eff88220b78897348d031b4c504",
+        "staged_net": 0.0010892323602889054,
+        "state": "UNVERIFIED",
+        "stop": "10:49",
+        "symbol": "HKTM.IS"
+      },
+      {
+        "at_15": 0.0077863313157431335,
+        "at_regain": -0.006191287703892545,
+        "close_net": 0.05810575978643229,
+        "day": "2026-12-18",
+        "minutes": 30,
+        "position": 3,
+        "pre_return_low": -0.019607843137254832,
+        "regain": 630,
+        "second_stop_before": false,
+        "second_stop_same_minute": false,
+        "sha256": "88ddb36469d9449e6ffb6ed69e74caea788b89fc1150cfbea84360fa86ef74b2",
+        "staged_net": 0.016298701298701257,
+        "state": "UNVERIFIED",
+        "stop": "10:00",
+        "symbol": "DMRGD.IS"
+      },
+      {
+        "at_15": 0.00962429975088197,
+        "at_regain": 0.0005285853387120287,
+        "close_net": -0.06465736794850718,
+        "day": "2026-12-21",
+        "minutes": 3,
+        "position": 2,
+        "pre_return_low": -0.016202531645569618,
+        "regain": 605,
+        "second_stop_before": false,
+        "second_stop_same_minute": false,
+        "sha256": "d84e2ea3377fb4fb7c405287caab336fae566fdd9a48ff5958dc12e36590d9c4",
+        "staged_net": -0.018631368631368606,
+        "state": "UNVERIFIED",
+        "stop": "10:02",
+        "symbol": "BAHKM.IS"
+      },
+      {
+        "at_15": 0.04501420517571253,
+        "at_regain": 0.011434057194487757,
+        "close_net": 0.05710305844895336,
+        "day": "2026-12-21",
+        "minutes": 1,
+        "position": 3,
+        "pre_return_low": -0.020188425302826274,
+        "regain": 700,
+        "second_stop_before": true,
+        "second_stop_same_minute": false,
+        "sha256": "1ba9c0ccdfff380e6253ec71a34cae6f7797c3e57d20f340cbd6aa4f7d2700be",
+        "staged_net": -0.00532467532467551,
+        "state": "UNVERIFIED",
+        "stop": "11:39",
+        "symbol": "DMRGD.IS"
+      },
+      {
+        "at_15": -0.006593559932009607,
+        "at_regain": -0.00123207567566741,
+        "close_net": -0.03340098121372104,
+        "day": "2026-12-21",
+        "minutes": 20,
+        "position": 4,
+        "pre_return_low": -0.03453568687643893,
+        "regain": 622,
+        "second_stop_before": true,
+        "second_stop_same_minute": false,
+        "sha256": "200847bd7b3a5edebc089fcb1facf6ea3ce561d1c20444b036ee6dbec511aed5",
+        "staged_net": -0.018631368631368606,
+        "state": "UNVERIFIED",
+        "stop": "10:02",
+        "symbol": "HKTM.IS"
+      },
+      {
+        "at_15": -0.006766612227362967,
+        "at_regain": 0.004133068296890752,
+        "close_net": -0.0060853821945972,
+        "day": "2026-12-21",
+        "minutes": 141,
+        "position": 5,
+        "pre_return_low": -0.0252559726962458,
+        "regain": 919,
+        "second_stop_before": true,
+        "second_stop_same_minute": false,
+        "sha256": "acb2c5709cfb067edb5d3de8987b0e76b3f97a880863fa2ea761e165c9896ff0",
+        "staged_net": -0.005324675324675288,
+        "state": "UNVERIFIED",
+        "stop": "12:58",
+        "symbol": "KLSYN.IS"
+      },
+      {
+        "at_15": 0.017852517852517957,
+        "at_regain": -0.0013135013135011642,
+        "close_net": -0.004051504051504007,
+        "day": "2026-12-22",
+        "minutes": 4,
+        "position": 5,
+        "pre_return_low": -0.03155006858710563,
+        "regain": 604,
+        "second_stop_before": true,
+        "second_stop_same_minute": false,
+        "sha256": "a998eb51d3c64ddc6e99f278a80b4257c529a2bd4df1106522ad3deadfbff0a9",
+        "staged_net": -0.03348503348503351,
+        "state": "UNVERIFIED",
+        "stop": "10:00",
+        "symbol": "KLSYN.IS"
+      },
+      {
+        "at_15": null,
+        "at_regain": -0.0007597861195876021,
+        "close_net": 0.07353316658527564,
+        "day": "2026-12-23",
+        "minutes": 100,
+        "position": 4,
+        "pre_return_low": -0.0508684863523573,
+        "regain": 702,
+        "second_stop_before": true,
+        "second_stop_same_minute": false,
+        "sha256": "4a705b66c88e7bc05d57d3947b6a7ffb4a9e0d8d8bbb66b9d013d30049f4d766",
+        "staged_net": -0.018631368631368606,
+        "state": "BLOCKED",
+        "stop": "10:02",
+        "symbol": "DMRGD.IS"
+      },
+      {
+        "at_15": -0.004132765630091795,
+        "at_regain": -0.0025316929060245075,
+        "close_net": 0.041764652459839624,
+        "day": "2026-12-23",
+        "minutes": 17,
+        "position": 5,
+        "pre_return_low": -0.018181818181818188,
+        "regain": 620,
+        "second_stop_before": false,
+        "second_stop_same_minute": false,
+        "sha256": "13a565e9bdcbd34e4606087e332aa288bd16e3d97ac42ce02f9f01952fc53002",
+        "staged_net": 0.016298701298701257,
+        "state": "UNVERIFIED",
+        "stop": "10:03",
+        "symbol": "BAHKM.IS"
+      },
+      {
+        "at_15": 0.026516340802055005,
+        "at_regain": 0.010222430630594026,
+        "close_net": 0.07132459377357336,
+        "day": "2026-12-24",
+        "minutes": 1,
+        "position": 1,
+        "pre_return_low": -0.01224489795918382,
+        "regain": 601,
+        "second_stop_before": false,
+        "second_stop_same_minute": false,
+        "sha256": "212ff712dda5e642bdb893da0bd95fa6a1c1e00901f24cbf04d5cfcfcce19f95",
+        "staged_net": 0.016298701298701257,
+        "state": "UNVERIFIED",
+        "stop": "10:00",
+        "symbol": "MHRGY.IS"
+      },
+      {
+        "at_15": 0.015804761869819606,
+        "at_regain": -0.0019980019980019303,
+        "close_net": -0.010375773229917895,
+        "day": "2026-12-25",
+        "minutes": 14,
+        "position": 1,
+        "pre_return_low": -0.01364113326337868,
+        "regain": 615,
+        "second_stop_before": false,
+        "second_stop_same_minute": false,
+        "sha256": "45cdc57824c47dabd0c0e6a912962c885722ed453287cb3d9b363fdc92cfc06f",
+        "staged_net": -0.005324675324675288,
+        "state": "BLOCKED",
+        "stop": "10:01",
+        "symbol": "DMRGD.IS"
+      },
+      {
+        "at_15": -0.0019980019980019303,
+        "at_regain": -0.0019980019980019303,
+        "close_net": 0.05989359477731582,
+        "day": "2026-12-25",
+        "minutes": 3,
+        "position": 3,
+        "pre_return_low": -0.027131782945736593,
+        "regain": 604,
+        "second_stop_before": true,
+        "second_stop_same_minute": false,
+        "sha256": "36ec3a97aa12a889d46539e6f74e96905a6f5a650fc454f07681b89f83e35bac",
+        "staged_net": -0.018631368631368606,
+        "state": "UNVERIFIED",
+        "stop": "10:01",
+        "symbol": "MHRGY.IS"
+      },
+      {
+        "at_15": -0.0019980019980019303,
+        "at_regain": -0.0019980019980019303,
+        "close_net": -0.0019980019980019303,
+        "day": "2026-12-28",
+        "minutes": 1,
+        "position": 1,
+        "pre_return_low": -0.03349282296650713,
+        "regain": 601,
+        "second_stop_before": true,
+        "second_stop_same_minute": false,
+        "sha256": "4655fdf191064d246eeae2bbb32372f5fe2d6337c9b4495a56498cd364fc1976",
+        "staged_net": -0.018631368631368606,
+        "state": "UNVERIFIED",
+        "stop": "10:00",
+        "symbol": "RTALB.IS"
+      },
+      {
+        "at_15": -0.02020971729000942,
+        "at_regain": -0.0056403450564034285,
+        "close_net": 0.019856056352406615,
+        "day": "2026-12-28",
+        "minutes": 38,
+        "position": 2,
+        "pre_return_low": -0.021897810218978075,
+        "regain": 640,
+        "second_stop_before": true,
+        "second_stop_same_minute": false,
+        "sha256": "5447407dd8aed02e42fc93c8cc2ed854f45c7d9d2f2d97b934999a7773d9f74f",
+        "staged_net": -0.018631368631368717,
+        "state": "UNVERIFIED",
+        "stop": "10:02",
+        "symbol": "MHRGY.IS"
+      },
+      {
+        "at_15": 0.01004138718424441,
+        "at_regain": -0.000730697873555064,
+        "close_net": 0.04109033823319552,
+        "day": "2026-12-28",
+        "minutes": 18,
+        "position": 3,
+        "pre_return_low": -0.020952380952380945,
+        "regain": 663,
+        "second_stop_before": true,
+        "second_stop_same_minute": false,
+        "sha256": "f1909c5967b065b55682eb79ad3d770bc86de1e264fdd42df3f875c8c26210ab",
+        "staged_net": -0.005324675324675399,
+        "state": "UNVERIFIED",
+        "stop": "10:45",
+        "symbol": "EFOR.IS"
+      },
+      {
+        "at_15": -0.03144724128330678,
+        "at_regain": -0.0009072894318796765,
+        "close_net": -0.02054011562208291,
+        "day": "2026-12-30",
+        "minutes": 5,
+        "position": 2,
+        "pre_return_low": -0.02732240437158473,
+        "regain": 605,
+        "second_stop_before": true,
+        "second_stop_same_minute": false,
+        "sha256": "27886e2f194950abca07dbd5445800226465b196a4d0569358d15b25bb6cd4c9",
+        "staged_net": -0.018631368631368495,
+        "state": "BLOCKED",
+        "stop": "10:00",
+        "symbol": "DMRGD.IS"
+      },
+      {
+        "at_15": null,
+        "at_regain": -0.0019980019980020414,
+        "close_net": 0.015823462252033682,
+        "day": "2026-12-31",
+        "minutes": 67,
+        "position": 2,
+        "pre_return_low": -0.011904761904761862,
+        "regain": 925,
+        "second_stop_before": false,
+        "second_stop_same_minute": false,
+        "sha256": "a895d25656f76d60c928d3add0767b3e482614d5d620d42f0a123b00b4453de8",
+        "staged_net": 0.007269159412016668,
+        "state": "NO_FLAG",
+        "stop": "14:18",
+        "symbol": "INDES.IS"
+      },
+      {
+        "at_15": -0.004835250037808714,
+        "at_regain": -0.0019980019980020414,
+        "close_net": -0.00412593802785699,
+        "day": "2026-12-31",
+        "minutes": 355,
+        "position": 5,
+        "pre_return_low": -0.026297085998578495,
+        "regain": 1060,
+        "second_stop_before": true,
+        "second_stop_same_minute": false,
+        "sha256": "d9c7f98fe1d61d78fefd733af26f642dcb6b0f7c73ae2816791749d3517b0fec",
+        "staged_net": -0.018631368631368717,
+        "state": "NO_FLAG",
+        "stop": "11:45",
+        "symbol": "CRFSA.IS"
+      }
+    ],
+    "expanded": {
+      "cohorts": {
+        "nonpositive": {
+          "at_15": {
+            "observed": 9,
+            "positive": 4
+          },
+          "at_regain": {
+            "observed": 9,
+            "positive": 3
+          },
+          "days": 7,
+          "execution": {
+            "BLOCKED": 2,
+            "NO_FLAG": 1,
+            "UNVERIFIED": 6
+          },
+          "median_close_net": -0.0060853821945972,
+          "median_low": -0.026297085998578495,
+          "median_minutes": 14,
+          "n": 9,
+          "same_minute": 0,
+          "second_before": 6,
+          "staged": {
+            "observed": 9,
+            "positive": 1
+          },
+          "symbols": {
+            "BAHKM.IS": 1,
+            "CRFSA.IS": 1,
+            "DMRGD.IS": 2,
+            "HKTM.IS": 2,
+            "KLSYN.IS": 2,
+            "RTALB.IS": 1
+          }
+        },
+        "positive": {
+          "at_15": {
+            "observed": 7,
+            "positive": 4
+          },
+          "at_regain": {
+            "observed": 9,
+            "positive": 2
+          },
+          "days": 7,
+          "execution": {
+            "BLOCKED": 1,
+            "NO_FLAG": 1,
+            "UNVERIFIED": 7
+          },
+          "median_close_net": 0.05710305844895336,
+          "median_low": -0.020188425302826274,
+          "median_minutes": 18,
+          "n": 9,
+          "same_minute": 0,
+          "second_before": 5,
+          "staged": {
+            "observed": 9,
+            "positive": 4
+          },
+          "symbols": {
+            "BAHKM.IS": 1,
+            "DMRGD.IS": 3,
+            "EFOR.IS": 1,
+            "INDES.IS": 1,
+            "MHRGY.IS": 3
+          }
+        }
+      },
+      "coverage": {
+        "flags": {
+          "CLOSE_CAPACITY": 2,
+          "FLAT_BAR": 1,
+          "FULL_CLOSE_UNVERIFIED": 4,
+          "GROSS": 5,
+          "OPEN_CAPACITY": 4,
+          "SINGLE_PRICE": 1
+        },
+        "missing": {
+          "METHOD_UNKNOWN": 43,
+          "VBTS_UNKNOWN": 45
+        },
+        "positions": 50,
+        "states": {
+          "BLOCKED": 11,
+          "NO_FLAG": 4,
+          "UNVERIFIED": 35
+        }
+      },
+      "observed_regain": 18,
+      "paths": 47,
+      "regain_net_positive": {
+        "10": 9,
+        "15": 9,
+        "5": 9
+      },
+      "regain_no_flag": 2,
+      "stops": 27,
+      "stops_with_later_trades": 26,
+      "without_path": 3
+    },
+    "historical_control_changes": 0,
+    "inputs": [
+      "2e62155f9daed464eef56e1efb6884c92cc34d3bfc53ef5c0e20f56505edf5b5",
+      "b682546fc4ca40f5ab398bf5258a5b26f01e67411b2b4f969971c5401963b4da"
+    ],
+    "kind": "RESEARCH_ONLY",
+    "later_reports_among_unverified": {
+      "0": 22,
+      "1": 2,
+      "2": 11
+    },
+    "method_rechecked": {
+      "SI": 50
+    },
+    "new_matching_paths": [
+      [
+        "2026-12-31",
+        "KPEKS.IS"
+      ],
+      [
+        "2026-12-31",
+        "INDES.IS"
+      ],
+      [
+        "2026-12-31",
+        "NUHCM.IS"
+      ],
+      [
+        "2026-12-31",
+        "YEOTK.IS"
+      ],
+      [
+        "2026-12-31",
+        "CRFSA.IS"
+      ]
+    ],
+    "original": {
+      "cohorts": {
+        "nonpositive": {
+          "at_15": {
+            "observed": 8,
+            "positive": 4
+          },
+          "at_regain": {
+            "observed": 8,
+            "positive": 3
+          },
+          "days": 6,
+          "execution": {
+            "BLOCKED": 2,
+            "UNVERIFIED": 6
+          },
+          "median_close_net": -0.008230577712257547,
+          "median_low": -0.026289188533915264,
+          "median_minutes": 9.5,
+          "n": 8,
+          "same_minute": 0,
+          "second_before": 5,
+          "staged": {
+            "observed": 8,
+            "positive": 1
+          },
+          "symbols": {
+            "BAHKM.IS": 1,
+            "DMRGD.IS": 2,
+            "HKTM.IS": 2,
+            "KLSYN.IS": 2,
+            "RTALB.IS": 1
+          }
+        },
+        "positive": {
+          "at_15": {
+            "observed": 7,
+            "positive": 4
+          },
+          "at_regain": {
+            "observed": 8,
+            "positive": 2
+          },
+          "days": 6,
+          "execution": {
+            "BLOCKED": 1,
+            "UNVERIFIED": 7
+          },
+          "median_close_net": 0.05760440911769282,
+          "median_low": -0.02057040312760361,
+          "median_minutes": 17.5,
+          "n": 8,
+          "same_minute": 0,
+          "second_before": 5,
+          "staged": {
+            "observed": 8,
+            "positive": 3
+          },
+          "symbols": {
+            "BAHKM.IS": 1,
+            "DMRGD.IS": 3,
+            "EFOR.IS": 1,
+            "MHRGY.IS": 3
+          }
+        }
+      },
+      "coverage": {
+        "flags": {
+          "CLOSE_CAPACITY": 2,
+          "FLAT_BAR": 1,
+          "FULL_CLOSE_UNVERIFIED": 4,
+          "GROSS": 5,
+          "OPEN_CAPACITY": 4,
+          "SINGLE_PRICE": 1
+        },
+        "missing": {
+          "METHOD_UNKNOWN": 43,
+          "VBTS_UNKNOWN": 45
+        },
+        "positions": 50,
+        "states": {
+          "BLOCKED": 11,
+          "NO_FLAG": 4,
+          "UNVERIFIED": 35
+        }
+      },
+      "observed_regain": 16,
+      "paths": 42,
+      "regain_net_positive": {
+        "10": 8,
+        "15": 8,
+        "5": 8
+      },
+      "regain_no_flag": 0,
+      "stops": 27,
+      "stops_with_later_trades": 24,
+      "without_path": 8
+    },
+    "retrieved": "2027-01-02T09:16:57.027492+00:00",
+    "retrospective": {
+      "notice_ids": {
+        "2026-12-17/BAHKM.IS": [
+          1705626
+        ],
+        "2026-12-18/BAHKM.IS": [
+          1705626
+        ],
+        "2026-12-18/DMRGD.IS": [
+          1709517
+        ],
+        "2026-12-21/BAHKM.IS": [
+          1705626
+        ],
+        "2026-12-21/DMRGD.IS": [
+          1709517
+        ],
+        "2026-12-23/BAHKM.IS": [
+          1705626
+        ],
+        "2026-12-23/OZYSR.IS": [
+          1715340
+        ],
+        "2026-12-24/BAHKM.IS": [
+          1705626
+        ],
+        "2026-12-25/BAHKM.IS": [
+          1705626
+        ],
+        "2026-12-25/EFOR.IS": [
+          1712689
+        ],
+        "2026-12-28/EFOR.IS": [
+          1712689
+        ],
+        "2026-12-28/RTALB.IS": [
+          1716155
+        ],
+        "2026-12-28/USHOL.IS": [
+          1713362
+        ]
+      },
+      "restricted": 13,
+      "still_uncertain": 22
+    },
+    "runs": [
+      53219357492,
+      53277049217
+    ],
+    "unmatched": [
+      [
+        "2026-12-17",
+        "OZYSR.IS"
+      ],
+      [
+        "2026-12-17",
+        "BAHKM.IS"
+      ],
+      [
+        "2026-12-25",
+        "RTALB.IS"
+      ]
+    ]
+  },
+  "sha256": "cc31a0dfed12b7e03c2fa7bd998849f939bb6aec2a9e2ca7ba6eaee47d6a0ae9"
+}

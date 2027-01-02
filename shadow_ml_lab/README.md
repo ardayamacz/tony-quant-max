@@ -1,5 +1,7 @@
 # XTONY · ML araştırması
 
+[İşlem kanıtı, genişletilmiş 47 seri, yerel arayüz ve ileri doğrulama](validation.md)
+
 Bu çalışma yalnızca `research/xtony-execution-shadow-v1` dalındaki mevcut SHADOW kapanışında çalışır. Üretim modellerine, kullanıcı arayüzüne, 19.17 akışına ve kapanmış kayıtlara yazmaz. Kendi zamanlayıcısı yoktur. Yeni kayıt, mevcut araştırma dalında aynı gün için geçerli bir kapanış isteği olduğunda oluşur. Arşiv çalıştırmak tahmin üretmez.
 
 ## 31 Aralık 2026 itibarıyla kanıt
@@ -28,7 +30,7 @@ Sadece 31 Aralık’ta 140 pozitif gözlem endeksi geçemedi. Bu nedenle isabet 
 - 10 bp ile kademeli satış 17 pozisyonda daha iyi, 23’ünde daha kötü, 10’unda eşit. Kapanışa kadar tutmakla zarar eden 14 pozisyonda kaybı azalttı. Tutmakla artıda kalabilecek 6 pozisyonu eksiye çevirdi.
 - En kötü iki tekil getiri sırasıyla −%3,35 ve −%11,05. 25 Aralık BAHKM ve 28 Aralık USHOL için tüm miktarın kapanışta satılabildiği doğrulanamadı. Fiyat ve kapasite uyarısı olmayan 37 örnekte en kötü getiriler −%3,35 ve −%6,47.
 - İşlem yöntemi, brüt takas, VBTS ve kapasite birlikte ele alındığında 11 engel, 35 belirsiz ve yalnız bir seansta 4 uyarısız örnek var. Uyarısız fiyat bile emir gerçekleşmesini kanıtlamaz.
-- Dakika özetiyle eşleşen seri 42/50. İlk stop sonrasında işlem görülen 24 serinin 16’sında daha sonraki bir dakikada alış fiyatı yeniden görüldü. Bu 16 örneğin yalnız 8’i tutma senaryosunda maliyet sonrası kârla kapandı. On altısında da en az bir işlem engeli veya belirsizlik var. Sekiz eksik seri için toparlanma varsayılmadı.
+- İlk incelemede dakika özetiyle eşleşen seri 42/50. İlk stop sonrasında işlem görülen 24 serinin 16’sında daha sonraki bir dakikada alış fiyatı yeniden görüldü. Bu 16 örneğin yalnız 8’i tutma senaryosunda maliyet sonrası kârla kapandı. On altısında da en az bir işlem engeli veya belirsizlik var. Sekiz eksik seri için toparlanma varsayılmadı.
 
 Bu ortalamalar pozisyon başınadır. Sermaye getirisi, ileri ML performansı ve üretimde stop değişikliği için kanıt oluşturmaz. 4 Ocak 2027’den itibaren sadece zamanında dondurulmuş kararla eşleşen yeni seri kullanılabilir.
 
