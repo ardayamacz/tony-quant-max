@@ -8,6 +8,8 @@ from adaptive_ml.engine import latest, verify
 from adaptive_ml.inputs import frame, outcomes
 from feedback_store import digest, freeze, instant, read, window
 from market_rules import TZ, completed_session, is_calendar_verified
+from shadow_follow.monitor import opportunity
+from shadow_follow.monitor import score as score_frozen
 from shadow_ml_lab.integration import planning, review, trace
 from weighted_book import verify_day
 
@@ -87,7 +89,7 @@ def settle(plan, quotes):
     }
 
 
-def settle_archive(root, book, d, at, *, lab_results=None):
+def settle_archive(root, book, d, at, *, lab_results=None, observed=None):
     """Reconstruct outcome vintages at this run only. Never modify a prior decision."""
     if not book:
         return [], [], {}
@@ -110,6 +112,8 @@ def settle_archive(root, book, d, at, *, lab_results=None):
         ):
             raise ValueError("unmatched lab outcome")
         ledgers.setdefault(r["day"], {})[r["symbol"]] = y
+    if observed is not None:
+        observed.update(ledgers)
     probs = []
     returns = []
     measurements = {}
@@ -164,7 +168,11 @@ def build(root, day, at, book, parent):
     if veto is None or not sectors_now or any(not t for t in panel):
         raise ValueError("missing closing inputs")
     lab_results = {}
-    previous, results, settled = settle_archive(root, book, day, at, lab_results=lab_results)
+    observed = {}
+    previous, results, settled = settle_archive(
+        root, book, day, at, lab_results=lab_results, observed=observed
+    )
+    tracking = score_frozen(book, observed, lab_results, at)
     lab = review(root, p, at, book, can, panel, sectors_now, snap)
     lab["paired"] = trace(book, lab_results)
     weights = performance(results, at)
@@ -183,6 +191,13 @@ def build(root, day, at, book, parent):
     ref = snap["references"]["BIRLESIK-1"]
     add("birlesik5", ref)
     add("limited5", ref, 1, True)
+    for experiment, sector, corr in (
+        ("sector5", True, False),
+        ("correlation5", False, True),
+    ):
+        plans[experiment] = check(
+            plans["birlesik5"]["rows"], sectors_now, panel, sector=sector, corr=corr
+        )
     fs = {
         r["symbol"]: panel_features([a.get(r["symbol"]) for a in panel], r["features"])
         for r in can
@@ -235,6 +250,8 @@ def build(root, day, at, book, parent):
     return {
         "atr": atr,
         "paths": path_review(root, day, book, at),
+        "tracking": tracking,
+        "execution_review": opportunity(root, book, day, at),
         "version": VERSION,
         "kind": "SHADOW",
         "day": day,

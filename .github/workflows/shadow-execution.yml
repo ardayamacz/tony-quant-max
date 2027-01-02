@@ -2,7 +2,7 @@ name: XTONY SHADOW execution controls
 on:
   push:
     branches: ['research/xtony-execution-shadow-v1']
-    paths: ['shadow_execution/*.py', 'shadow_execution/requests/*.json', '.github/workflows/shadow-execution.yml']
+    paths: ['shadow_follow/*.py', 'shadow_execution/*.py', 'shadow_execution/requests/*.json', '.github/workflows/shadow-execution.yml']
 permissions:
   contents: read
 concurrency:
@@ -61,7 +61,10 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/close"
           file="$RUNNER_TEMP/close/$DAY.json"
+          main_sha=$(git rev-parse HEAD)
           PYTHONPATH="$GITHUB_WORKSPACE" python -P -m shadow_execution close > "$file"
+          PYTHONPATH="$GITHUB_WORKSPACE" python -P -m shadow_follow.receipt "$file" "$DAY" "$main_sha"
+          test -z "$(git status --porcelain --untracked-files=all)"
           git diff --exit-code
           python -c 'import json,sys; o=json.load(open(sys.argv[1])); assert o.get("kind")=="SHADOW" and o.get("day")==sys.argv[2] and o.get("promoted") is False, o.get("state")' "$file" "$DAY"
           cp "$GITHUB_WORKSPACE/shadow_execution/observations/$DAY.json.gz" "$RUNNER_TEMP/close/"
@@ -99,6 +102,11 @@ jobs:
             cp "$RUNNER_TEMP/received/$f" "$dst/$f"
             git add -f -- "$dst/$f"
           done
+          test "$(git diff --cached --name-only | sort)" = "$(printf '%s\n' "$dst/$day.json" "$dst/$day.json.gz" | sort)"
+          test "$(git diff --cached --name-only --diff-filter=A | wc -l)" -eq 2
+          cd "$dst"
+          python -c 'import hashlib,json,sys; f=sys.argv[1]+".json"; assert hashlib.sha256(open(f+".gz","rb").read()).hexdigest()==json.load(open(f))["receipt"]["record_sha256"]' "$day"
+          cd "$GITHUB_WORKSPACE"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m "Record isolated SHADOW observation $day"

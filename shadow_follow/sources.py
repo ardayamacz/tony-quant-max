@@ -5,7 +5,7 @@ import html
 import json
 import re
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from hashlib import sha256
 from urllib.request import urlopen
 
@@ -15,7 +15,6 @@ from feedback_store import digest
 from minute_batch import batch
 from shadow_execution.bars import december
 from shadow_execution.capacity import dates
-
 
 MISSING = {
     "2026-12-17": ["BAHKM.IS", "OZYSR.IS"],
@@ -32,7 +31,7 @@ def history_requests(symbols):
             bars = {s: x["bars"][s] for s in symbols if s in x["bars"]}
             result[day] = dict(x, bars=bars)
             print(day, x["digest"][:10], len(bars), flush=True)
-        except Exception as exc:
+        except (OSError, ValueError, KeyError, IndexError) as exc:
             print(day, type(exc).__name__, str(exc)[:80])
     return result
 
@@ -48,7 +47,9 @@ def restrictions(symbols):
                 time = response.headers["Date"]
             rows = []
             for tr in re.findall(
-                r"<tr\b[^>]*>(.*?)</tr>", body.decode("utf-8"), re.I | re.S
+                r"<tr\b[^>]*>(.*?)</tr>",
+                body.decode("utf-8"),
+                re.IGNORECASE | re.DOTALL,
             ):
                 text = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", tr)).split())
                 dates_found = re.findall(r"\b\d{1,2}\.\d{1,2}\.\d{4}\b", text)
@@ -60,12 +61,19 @@ def restrictions(symbols):
                         datetime.strptime(v, "%d.%m.%Y").date().isoformat()
                         for v in dates_found
                     ]
-                    rows.append(dict(symbol=s, start=a, end=b, detail=text[:300]))
+                    rows.append(
+                        {"symbol": s, "start": a, "end": b, "detail": text[:300]}
+                    )
             reports.append(
-                dict(url=url, seen=time, sha256=sha256(body).hexdigest(), rows=rows)
+                {
+                    "url": url,
+                    "seen": time,
+                    "sha256": sha256(body).hexdigest(),
+                    "rows": rows,
+                }
             )
             print(url, len(rows))
-        except Exception as exc:
+        except (OSError, ValueError, KeyError, IndexError) as exc:
             print(url, type(exc).__name__)
     return reports
 
@@ -102,12 +110,12 @@ def main():
                     digest(b) == r["proof"]["sha256"],
                     b[-1:] or None,
                 )
-    out = dict(
-        minutes=data,
-        bulletins=history_requests(sorted(symbols)),
-        measures=restrictions(symbols),
-        retrieved=datetime.now(timezone.utc).isoformat(),
-    )
+    out = {
+        "minutes": data,
+        "bulletins": history_requests(sorted(symbols)),
+        "measures": restrictions(symbols),
+        "retrieved": datetime.now(UTC).isoformat(),
+    }
     with gzip.open(sys.argv[1], "wt") as file:
         json.dump(out, file, allow_nan=False, separators=(",", ":"))
 
