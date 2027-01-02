@@ -1,0 +1,27 @@
+name: SHADOW December evidence
+on:
+  push:
+    branches: ['research/xtony-execution-shadow-v1']
+    paths: ['.github/workflows/shadow-evidence.yml']
+permissions:
+  contents: read
+jobs:
+  evidence:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -q 'numpy>=1.26,<3' 'pandas>=2.1,<4' 'yfinance>=0.2.54,<2'
+      - run: python -m shadow_follow.sources "$RUNNER_TEMP/recon.json.gz"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: xtony-shadow-verified-input
+          path: ${{ runner.temp }}/recon.json.gz
+          if-no-files-found: error
+          retention-days: 2
