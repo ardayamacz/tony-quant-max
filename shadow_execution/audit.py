@@ -13,6 +13,7 @@ from . import (
     ensemble,
     execution,
     exits,
+    joint,
     models,
     reference,
     regimes,
@@ -64,6 +65,7 @@ def run(xlsx=None, paths=None):
         "cash": g,
         "limits": h,
         "old_model_replay": i,
+        "joint": joint.compare(b["rows"]),
         "approval": False,
     }
 
@@ -78,6 +80,7 @@ def summary(result):
         "execution": result["execution"]["states"],
         "filter": result["filter"]["hit_ranks"],
         "size": {k: v["net"] for k, v in result["cash"].items()},
+        "joint_sessions": result["joint"]["eligible"],
         "acceptance": False,
     }
 

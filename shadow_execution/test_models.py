@@ -61,7 +61,9 @@ class FourGoals(unittest.TestCase):
         at = "2027-01-01T00:00:00Z"
         cut = lambda ts: [x for x in r if x["outcomes"][1]["available"] < ts]
         z, m = research(r, at, cut)
-        self.assertEqual([len(z["split"][s]) for s in ["train", "validation", "oos"]], [60, 20, 20])
+        self.assertEqual(
+            [len(z["split"][s]) for s in ["train", "validation", "oos"]], [60, 20, 20]
+        )
         self.assertEqual(set(m), {"up", "net", "loss", "stop", "rank"})
         test = deepcopy(r[-10:])
         for t in test:
@@ -72,3 +74,37 @@ class FourGoals(unittest.TestCase):
         self.assertEqual(z["validation"], z2["validation"])
         self.assertNotEqual(z["oos"]["net"], z2["oos"]["net"])
         self.assertIsNone(research(r, at, lambda ts: [])[1])
+
+    def test_existing_gate_never_accepts_shadow(self):
+        from regime_desk import CHOP, TREND
+        from research_race import qualifies
+
+        # Synthetic boundary only. No record or promotion interfaces are called.
+        facts = {
+            "evidence": "TRUE_FORWARD",
+            "paired": 60,
+            "down": 20,
+            "changed": 20,
+            "regimes": [TREND, CHOP],
+            "ci": [0.00001, 0.03],
+            "p_adjusted": 0.05,
+            "oos": True,
+            "risk_ok": True,
+            "independent": True,
+            "multiple_tests": True,
+        }
+        self.assertTrue(qualifies(facts))
+        for change in [
+            {"evidence": "SHADOW"},
+            {"paired": 59},
+            {"down": 19},
+            {"changed": 19},
+            {"regimes": [TREND]},
+            {"ci": [0, 0.03]},
+            {"p_adjusted": 0.05001},
+            {"risk_ok": False},
+            {"oos": False},
+            {"independent": False},
+            {"multiple_tests": False},
+        ]:
+            self.assertFalse(qualifies({**facts, **change}))
