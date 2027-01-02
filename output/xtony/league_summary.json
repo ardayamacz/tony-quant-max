@@ -1,7 +1,7 @@
 {
   "version": "league-v1",
   "as_of": "2026-12-31",
-  "generated_utc": "2026-12-31T17:08:02.358832+00:00",
+  "generated_utc": "2027-01-02T17:10:28.856789+00:00",
   "scoreboard": [
     {
       "strategy": "BASE",
@@ -5041,7 +5041,7 @@
       "common_down_difference": 9.835994087805666e-05,
       "blocked": {
         "day": "2026-12-31",
-        "reason": "PRICE_CONFLICT RTALB.IS"
+        "reason": "AUCTION_CAPACITY RTALB.IS"
       },
       "review_windows": 0,
       "account_metrics": {

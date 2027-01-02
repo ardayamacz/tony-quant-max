@@ -1,19 +1,19 @@
 {
   "name": "XTONY",
   "version": "2.0",
-  "generated_utc": "2026-12-31T17:08:02.358832+00:00",
+  "generated_utc": "2027-01-02T17:10:28.856789+00:00",
   "session": "2026-12-31",
-  "market_return": 0.021315566644331874,
+  "market_return": 0.021316499376849984,
   "regime": "UP",
   "status": "CANDIDATES",
   "requested": 575,
-  "fresh_equities": 567,
+  "fresh_equities": 575,
   "eligible_count": 7,
   "candidates": [
     {
       "daily_return": 0.09920634995722666,
-      "daily_excess": 0.07789078331289478,
-      "relative_20": 1.9305817069966538,
+      "daily_excess": 0.07788985058037667,
+      "relative_20": 1.930580720406831,
       "momentum_20": 2.0108694898665305,
       "down_hit_rate": 0.4838709677419355,
       "down_sessions": 31,
@@ -155,24 +155,6 @@
       },
       "score": 87.86,
       "ohlcv": [
-        {
-          "day": "2025-11-26",
-          "open": 3.759999990463257,
-          "high": 3.7699999809265137,
-          "low": 3.640000104904175,
-          "close": 3.640000104904175,
-          "adj_close": 3.640000104904175,
-          "volume": 22143866.0
-        },
-        {
-          "day": "2025-11-27",
-          "open": 3.6500000953674316,
-          "high": 3.7100000381469727,
-          "low": 3.640000104904175,
-          "close": 3.6600000858306885,
-          "adj_close": 3.6600000858306885,
-          "volume": 20196665.0
-        },
         {
           "day": "2025-11-28",
           "open": 3.6600000858306885,
@@ -2643,7 +2625,7 @@
           "day": "2026-12-31",
           "open": 5.389999866485596,
           "high": 5.539999961853027,
-          "low": 5.360000133514404,
+          "low": 5.340000152587891,
           "close": 5.539999961853027,
           "adj_close": 5.539999961853027,
           "volume": 115896649.0
@@ -2725,7 +2707,7 @@
             }
           ],
           "resistance": [],
-          "atr": 0.2878738389341467,
+          "atr": 0.2878738389683893,
           "note": "Confirmed pivot clusters within 0.5 ATR, adjusted price; not stop/target recommendations."
         },
         "patterns": [
@@ -2734,24 +2716,24 @@
         "risk": {
           "20": {
             "observations": 20,
-            "beta": 0.36365416551645957,
-            "correlation": 0.08211918112458991,
+            "beta": 0.36366128504451856,
+            "correlation": 0.08212114964962632,
             "down_beta": null,
             "annual_vol": 0.9789264494381869,
             "down_observations": 7
           },
           "60": {
             "observations": 60,
-            "beta": 0.6719110467936623,
-            "correlation": 0.19444320666652865,
+            "beta": 0.6719142570792083,
+            "correlation": 0.19444438356653507,
             "down_beta": 0.08773184330720202,
             "annual_vol": 0.8995947121832202,
             "down_observations": 30
           },
           "120": {
             "observations": 120,
-            "beta": 0.7500508841863556,
-            "correlation": 0.2463757550865651,
+            "beta": 0.750052751616377,
+            "correlation": 0.24637654266592834,
             "down_beta": 0.4978863111526991,
             "annual_vol": 0.7665074129823627,
             "down_observations": 63
@@ -2768,8 +2750,8 @@
     },
     {
       "daily_return": 0.08761334318931291,
-      "daily_excess": 0.06629777654498104,
-      "relative_20": 0.42221644816450166,
+      "daily_excess": 0.06629684381246292,
+      "relative_20": 0.42221546157467893,
       "momentum_20": 0.5025042310343784,
       "down_hit_rate": 0.4838709677419355,
       "down_sessions": 31,
@@ -2911,24 +2893,6 @@
       },
       "score": 72.14,
       "ohlcv": [
-        {
-          "day": "2025-11-26",
-          "open": 22.75,
-          "high": 22.933332443237305,
-          "low": 22.350000381469727,
-          "close": 22.78333282470703,
-          "adj_close": 22.78333282470703,
-          "volume": 4740282.0
-        },
-        {
-          "day": "2025-11-27",
-          "open": 22.78333282470703,
-          "high": 23.78333282470703,
-          "low": 22.78333282470703,
-          "close": 23.299999237060547,
-          "adj_close": 23.299999237060547,
-          "volume": 8625414.0
-        },
         {
           "day": "2025-11-28",
           "open": 23.219999313354492,
@@ -5497,7 +5461,7 @@
               "distance_pct": 17.333337995741104
             }
           ],
-          "atr": 1.1203443517744696,
+          "atr": 1.1203443541529678,
           "note": "Confirmed pivot clusters within 0.5 ATR, adjusted price; not stop/target recommendations."
         },
         "patterns": [
@@ -5506,24 +5470,24 @@
         "risk": {
           "20": {
             "observations": 20,
-            "beta": 0.10316495745937435,
-            "correlation": 0.02587027371043372,
+            "beta": 0.10318065745300091,
+            "correlation": 0.025874324420908115,
             "down_beta": null,
             "annual_vol": 0.8815303842967381,
             "down_observations": 7
           },
           "60": {
             "observations": 60,
-            "beta": 0.3108793468407653,
-            "correlation": 0.08334267393415536,
+            "beta": 0.3108833492497174,
+            "correlation": 0.08334385317558649,
             "down_beta": -0.03197762885418252,
             "annual_vol": 0.9710740039366198,
             "down_observations": 30
           },
           "120": {
             "observations": 120,
-            "beta": 0.23681825571028894,
-            "correlation": 0.06712588658057082,
+            "beta": 0.2368205614129896,
+            "correlation": 0.06712658758266853,
             "down_beta": 0.31718898821722724,
             "annual_vol": 0.8882776674467852,
             "down_observations": 63
@@ -5541,14 +5505,14 @@
     },
     {
       "daily_return": 0.0846325465059623,
-      "daily_excess": 0.06331697986163043,
-      "relative_20": 0.5430455123164839,
+      "daily_excess": 0.06331604712911232,
+      "relative_20": 0.5430445257266612,
       "momentum_20": 0.6233332951863606,
       "down_hit_rate": 0.4838709677419355,
       "down_sessions": 31,
       "down_excess": 0.006488050876460653,
       "median_turnover_try": 190690175.41972208,
-      "volume_ratio": 0.5793613748858852,
+      "volume_ratio": 0.5819640082886487,
       "close_try": 9.739999771118164,
       "bars_available": 62,
       "symbol": "DMRGD.IS",
@@ -5684,24 +5648,6 @@
       },
       "score": 64.29,
       "ohlcv": [
-        {
-          "day": "2025-11-26",
-          "open": 3.0,
-          "high": 3.0299999713897705,
-          "low": 2.9375,
-          "close": 2.940000057220459,
-          "adj_close": 2.940000057220459,
-          "volume": 9081952.0
-        },
-        {
-          "day": "2025-11-27",
-          "open": 2.940000057220459,
-          "high": 2.9700000286102295,
-          "low": 2.880000114440918,
-          "close": 2.9124999046325684,
-          "adj_close": 2.9124999046325684,
-          "volume": 11425304.0
-        },
         {
           "day": "2025-11-28",
           "open": 2.9024999141693115,
@@ -8175,7 +8121,7 @@
           "low": 9.0,
           "close": 9.739999771118164,
           "adj_close": 9.739999771118164,
-          "volume": 18587587.0
+          "volume": 18671087.0
         }
       ],
       "reasons": [
@@ -8270,31 +8216,31 @@
               "distance_pct": 13.347024859176383
             }
           ],
-          "atr": 0.6906530198011007,
+          "atr": 0.6906530199071008,
           "note": "Confirmed pivot clusters within 0.5 ATR, adjusted price; not stop/target recommendations."
         },
         "patterns": [],
         "risk": {
           "20": {
             "observations": 20,
-            "beta": 2.413742863449002,
-            "correlation": 0.5786306599097261,
+            "beta": 2.4137364603621205,
+            "correlation": 0.5786316672813412,
             "down_beta": null,
             "annual_vol": 0.9221374649437158,
             "down_observations": 7
           },
           "60": {
             "observations": 60,
-            "beta": 0.9281921610335107,
-            "correlation": 0.2866241050247794,
+            "beta": 0.9281945841490684,
+            "correlation": 0.2866252186731082,
             "down_beta": -0.47848464145950925,
             "annual_vol": 0.8430494937685079,
             "down_observations": 30
           },
           "120": {
             "observations": 120,
-            "beta": 0.8757319627411734,
-            "correlation": 0.2758477742842644,
+            "beta": 0.8757334050545359,
+            "correlation": 0.27584842360271744,
             "down_beta": 0.10770890553208111,
             "annual_vol": 0.7993285352652922,
             "down_observations": 63
@@ -8311,8 +8257,8 @@
     },
     {
       "daily_return": 0.08174553695672504,
-      "daily_excess": 0.060429970312393166,
-      "relative_20": 0.26219893279571926,
+      "daily_excess": 0.060429037579875056,
+      "relative_20": 0.26219794620589654,
       "momentum_20": 0.34248671566559596,
       "down_hit_rate": 0.4838709677419355,
       "down_sessions": 31,
@@ -8454,24 +8400,6 @@
       },
       "score": 51.43,
       "ohlcv": [
-        {
-          "day": "2025-11-26",
-          "open": 5.139999866485596,
-          "high": 5.349999904632568,
-          "low": 5.130000114440918,
-          "close": 5.340000152587891,
-          "adj_close": 5.290186882019043,
-          "volume": 8121751.0
-        },
-        {
-          "day": "2025-11-27",
-          "open": 5.400000095367432,
-          "high": 5.449999809265137,
-          "low": 5.230000019073486,
-          "close": 5.269999980926514,
-          "adj_close": 5.220839500427246,
-          "volume": 3661452.0
-        },
         {
           "day": "2025-11-28",
           "open": 5.260000228881836,
@@ -11024,7 +10952,7 @@
             }
           ],
           "resistance": [],
-          "atr": 0.6675813241908644,
+          "atr": 0.6675813240372139,
           "note": "Confirmed pivot clusters within 0.5 ATR, adjusted price; not stop/target recommendations."
         },
         "patterns": [
@@ -11033,24 +10961,24 @@
         "risk": {
           "20": {
             "observations": 20,
-            "beta": 0.9906950797132537,
-            "correlation": 0.5536603936144744,
+            "beta": 0.9907032411406844,
+            "correlation": 0.5536673873697998,
             "down_beta": null,
             "annual_vol": 0.39555115332459434,
             "down_observations": 7
           },
           "60": {
             "observations": 60,
-            "beta": 1.002245264249385,
-            "correlation": 0.49488006344896734,
+            "beta": 1.0022472802699978,
+            "correlation": 0.4948816897855826,
             "down_beta": 0.009607612625611734,
             "annual_vol": 0.5272322187497631,
             "down_observations": 30
           },
           "120": {
             "observations": 120,
-            "beta": 0.9252013573383207,
-            "correlation": 0.45440074955877086,
+            "beta": 0.9252025302789705,
+            "correlation": 0.4544016468587919,
             "down_beta": 0.7393423629051339,
             "annual_vol": 0.5126498355783041,
             "down_observations": 63
@@ -11067,8 +10995,8 @@
     },
     {
       "daily_return": 0.02749138190599676,
-      "daily_excess": 0.006175815261664885,
-      "relative_20": 0.37824884107411805,
+      "daily_excess": 0.006174882529146775,
+      "relative_20": 0.3782478544842953,
       "momentum_20": 0.45853662394399475,
       "down_hit_rate": 0.4838709677419355,
       "down_sessions": 31,
@@ -11210,24 +11138,6 @@
       },
       "score": 50.0,
       "ohlcv": [
-        {
-          "day": "2025-11-26",
-          "open": 2.4466660022735596,
-          "high": 2.4466660022735596,
-          "low": 2.3933329582214355,
-          "close": 2.3933329582214355,
-          "adj_close": 2.3518636226654053,
-          "volume": 3627226.0
-        },
-        {
-          "day": "2025-11-27",
-          "open": 2.4000000953674316,
-          "high": 2.5,
-          "low": 2.3933329582214355,
-          "close": 2.4000000953674316,
-          "adj_close": 2.358415126800537,
-          "volume": 4482561.0
-        },
         {
           "day": "2025-11-28",
           "open": 2.4000000953674316,
@@ -13780,7 +13690,7 @@
             }
           ],
           "resistance": [],
-          "atr": 0.16524820118097658,
+          "atr": 0.1652482011849359,
           "note": "Confirmed pivot clusters within 0.5 ATR, adjusted price; not stop/target recommendations."
         },
         "patterns": [
@@ -13789,24 +13699,24 @@
         "risk": {
           "20": {
             "observations": 20,
-            "beta": 0.6115496260672312,
-            "correlation": 0.20297178473855568,
+            "beta": 0.6115461774385625,
+            "correlation": 0.20297153194599757,
             "down_beta": null,
             "annual_vol": 0.6660428042508876,
             "down_observations": 7
           },
           "60": {
             "observations": 60,
-            "beta": 0.8022391995813857,
-            "correlation": 0.29664719895578795,
+            "beta": 0.8022381917728009,
+            "correlation": 0.29664720446507703,
             "down_beta": 2.017230592808931,
             "annual_vol": 0.7040305653199549,
             "down_observations": 30
           },
           "120": {
             "observations": 120,
-            "beta": 0.8513175922724848,
-            "correlation": 0.3691193112472303,
+            "beta": 0.8513171652665187,
+            "correlation": 0.36911938704108743,
             "down_beta": 1.6297897976609985,
             "annual_vol": 0.5806954745704335,
             "down_observations": 63
@@ -13823,8 +13733,8 @@
     },
     {
       "daily_return": 0.05594406853597067,
-      "daily_excess": 0.0346285018916388,
-      "relative_20": 0.29243952453646216,
+      "daily_excess": 0.034627569159120686,
+      "relative_20": 0.29243853794663943,
       "momentum_20": 0.37272730740633886,
       "down_hit_rate": 0.45161290322580644,
       "down_sessions": 31,
@@ -13966,24 +13876,6 @@
       },
       "score": 39.64,
       "ohlcv": [
-        {
-          "day": "2025-11-26",
-          "open": 5.71999979019165,
-          "high": 5.739999771118164,
-          "low": 5.599999904632568,
-          "close": 5.650000095367432,
-          "adj_close": 5.650000095367432,
-          "volume": 684635.0
-        },
-        {
-          "day": "2025-11-27",
-          "open": 5.650000095367432,
-          "high": 5.679999828338623,
-          "low": 5.5,
-          "close": 5.539999961853027,
-          "adj_close": 5.539999961853027,
-          "volume": 2237684.0
-        },
         {
           "day": "2025-11-28",
           "open": 5.539999961853027,
@@ -16542,31 +16434,31 @@
               "distance_pct": 2.5165538278401955
             }
           ],
-          "atr": 0.5704003215261709,
+          "atr": 0.5704003214234445,
           "note": "Confirmed pivot clusters within 0.5 ATR, adjusted price; not stop/target recommendations."
         },
         "patterns": [],
         "risk": {
           "20": {
             "observations": 20,
-            "beta": 0.5409697060254365,
-            "correlation": 0.10556136647421148,
+            "beta": 0.5409744697647605,
+            "correlation": 0.10556275985227503,
             "down_beta": null,
             "annual_vol": 1.1328542761466736,
             "down_observations": 7
           },
           "60": {
             "observations": 60,
-            "beta": 0.4205090315328487,
-            "correlation": 0.11436246685516792,
+            "beta": 0.42051040289608893,
+            "correlation": 0.11436298560562595,
             "down_beta": 1.2088682946655216,
             "annual_vol": 0.9572374924171172,
             "down_observations": 30
           },
           "120": {
             "observations": 120,
-            "beta": 0.6742366450825829,
-            "correlation": 0.20588136055474301,
+            "beta": 0.6742374078853771,
+            "correlation": 0.20588173902197698,
             "down_beta": 1.388368980678502,
             "annual_vol": 0.8245536597314583,
             "down_observations": 63
@@ -16583,8 +16475,8 @@
     },
     {
       "daily_return": 0.05770891184921223,
-      "daily_excess": 0.036393345204880356,
-      "relative_20": 0.22609522831903628,
+      "daily_excess": 0.036392412472362246,
+      "relative_20": 0.22609424172921355,
       "momentum_20": 0.306383011188913,
       "down_hit_rate": 0.45161290322580644,
       "down_sessions": 31,
@@ -17764,16 +17656,16 @@
         "risk": {
           "20": {
             "observations": 20,
-            "beta": 0.26512214578187504,
-            "correlation": 0.12423787413640917,
+            "beta": 0.26513091569094693,
+            "correlation": 0.12424252965594061,
             "down_beta": null,
             "annual_vol": 0.47173500135137286,
             "down_observations": 7
           },
           "60": {
             "observations": 60,
-            "beta": 0.9355486292867424,
-            "correlation": 0.42215149141451397,
+            "beta": 0.9355494227003022,
+            "correlation": 0.42215238759656804,
             "down_beta": 1.4615190230715975,
             "annual_vol": 0.5769337243989392,
             "down_observations": 30
@@ -17824,21 +17716,22 @@
       "volume_ratio": 0.1
     },
     "rejected": {
-      "down_hit_rate": 46,
-      "daily_excess": 241,
-      "not_positive_today": 76,
-      "relative_20": 177,
-      "not_fresh": 8,
+      "down_hit_rate": 48,
+      "daily_excess": 242,
+      "not_positive_today": 78,
+      "relative_20": 179,
       "liquidity": 18,
-      "corporate_action_or_anomaly": 2
+      "invalid_liquidity": 1,
+      "corporate_action_or_anomaly": 1,
+      "reference_mismatch": 1
     },
     "single_gate": [
       {
         "symbol": "TUPRS.IS",
         "gate": "down_hit_rate",
         "daily_return": 0.046820405310971314,
-        "daily_excess": 0.02550483866663944,
-        "relative_20": 0.06672599967223669,
+        "daily_excess": 0.02550390593412133,
+        "relative_20": 0.06672501308241396,
         "down_hit_rate": 0.3225806451612903,
         "down_excess": 0.001358776497219945,
         "volume_ratio": 1.5895864690624306
@@ -17847,28 +17740,28 @@
         "symbol": "ISCTR.IS",
         "gate": "down_hit_rate",
         "daily_return": 0.03485835339719978,
-        "daily_excess": 0.013542786752867908,
-        "relative_20": 0.1111837852362243,
+        "daily_excess": 0.013541854020349797,
+        "relative_20": 0.11118279864640157,
         "down_hit_rate": 0.25806451612903225,
         "down_excess": 0.0048317407452991255,
-        "volume_ratio": 2.621552063098581
+        "volume_ratio": 0.6037878145816005
       },
       {
         "symbol": "ENERY.IS",
         "gate": "daily_excess",
         "daily_return": 0.006868966453917658,
-        "daily_excess": -0.014446600190414216,
-        "relative_20": 0.08848297657614057,
+        "daily_excess": -0.014447532922932327,
+        "relative_20": 0.08848198998631784,
         "down_hit_rate": 0.6129032258064516,
         "down_excess": 0.009471697733392544,
-        "volume_ratio": 1.2716473412018197
+        "volume_ratio": 2.7472391818886472
       },
       {
         "symbol": "AHGAZ.IS",
         "gate": "daily_excess",
         "daily_return": 0.007782056406754112,
-        "daily_excess": -0.013533510237577762,
-        "relative_20": 0.03995437449974437,
+        "daily_excess": -0.013534442970095872,
+        "relative_20": 0.039953387909921645,
         "down_hit_rate": 0.5806451612903226,
         "down_excess": 0.008326383636089686,
         "volume_ratio": 0.4621632842415399
@@ -17877,8 +17770,8 @@
         "symbol": "GLYHO.IS",
         "gate": "down_hit_rate",
         "daily_return": 0.03585657017310839,
-        "daily_excess": 0.01454100352877652,
-        "relative_20": 0.010621320164761583,
+        "daily_excess": 0.014540070796258409,
+        "relative_20": 0.010620333574938856,
         "down_hit_rate": 0.2903225806451613,
         "down_excess": 0.0021878929583076727,
         "volume_ratio": 1.796154798901371
@@ -17887,8 +17780,8 @@
         "symbol": "AYGAZ.IS",
         "gate": "down_hit_rate",
         "daily_return": 0.031669865642994344,
-        "daily_excess": 0.01035429899866247,
-        "relative_20": 0.033577015820158485,
+        "daily_excess": 0.01035336626614436,
+        "relative_20": 0.03357602923033576,
         "down_hit_rate": 0.22580645161290322,
         "down_excess": 0.0005038128277369341,
         "volume_ratio": 1.029919591015054
@@ -17897,8 +17790,8 @@
         "symbol": "AGESA.IS",
         "gate": "down_hit_rate",
         "daily_return": 0.02217191808363972,
-        "daily_excess": 0.0008563514393078453,
-        "relative_20": 0.01631412924897946,
+        "daily_excess": 0.0008554187067897345,
+        "relative_20": 0.016313142659156732,
         "down_hit_rate": 0.3225806451612903,
         "down_excess": 0.0018429005073988562,
         "volume_ratio": 1.598647011231665
@@ -17907,8 +17800,8 @@
         "symbol": "FENER.IS",
         "gate": "down_hit_rate",
         "daily_return": 0.07035181117248634,
-        "daily_excess": 0.04903624452815447,
-        "relative_20": 0.10304564538937488,
+        "daily_excess": 0.04903531179563636,
+        "relative_20": 0.10304465879955216,
         "down_hit_rate": 0.22580645161290322,
         "down_excess": 0.0021494227763619077,
         "volume_ratio": 4.175834694824814
@@ -17917,8 +17810,8 @@
         "symbol": "HRKET.IS",
         "gate": "relative_20",
         "daily_return": 0.02686571795522541,
-        "daily_excess": 0.005550151310893536,
-        "relative_20": -0.17858398060918113,
+        "daily_excess": 0.0055492185783754255,
+        "relative_20": -0.17858496719900385,
         "down_hit_rate": 0.5483870967741935,
         "down_excess": 0.0034798527963317517,
         "volume_ratio": 2.12549350821569
@@ -17927,8 +17820,8 @@
         "symbol": "BIOEN.IS",
         "gate": "relative_20",
         "daily_return": 0.024748622372122053,
-        "daily_excess": 0.0034330557277901796,
-        "relative_20": -0.0802877828698767,
+        "daily_excess": 0.003432122995272069,
+        "relative_20": -0.08028876945969943,
         "down_hit_rate": 0.45161290322580644,
         "down_excess": 0.018782054652376538,
         "volume_ratio": 0.6569561951775588
@@ -17937,8 +17830,8 @@
         "symbol": "BLUME.IS",
         "gate": "down_hit_rate",
         "daily_return": 0.047263696050234394,
-        "daily_excess": 0.02594812940590252,
-        "relative_20": 0.04991359858821065,
+        "daily_excess": 0.02594719667338441,
+        "relative_20": 0.049912611998387924,
         "down_hit_rate": 0.3870967741935484,
         "down_excess": 0.0016574336798135677,
         "volume_ratio": 1.1532946850212524
@@ -17947,8 +17840,8 @@
         "symbol": "BALSU.IS",
         "gate": "down_hit_rate",
         "daily_return": 0.03291136062101341,
-        "daily_excess": 0.011595793976681534,
-        "relative_20": 0.28654641046100027,
+        "daily_excess": 0.011594861244163424,
+        "relative_20": 0.28654542387117754,
         "down_hit_rate": 0.3870967741935484,
         "down_excess": 0.0039248137900754375,
         "volume_ratio": 1.1649309441197373
@@ -17957,8 +17850,8 @@
         "symbol": "CELHA.IS",
         "gate": "relative_20",
         "daily_return": 0.041666656632214805,
-        "daily_excess": 0.02035108998788293,
-        "relative_20": -0.025974658129394923,
+        "daily_excess": 0.02035015725536482,
+        "relative_20": -0.02597564471921765,
         "down_hit_rate": 0.5161290322580645,
         "down_excess": 0.007156280591490639,
         "volume_ratio": 0.7271775907559984
@@ -17967,18 +17860,28 @@
         "symbol": "DEVA.IS",
         "gate": "down_hit_rate",
         "daily_return": 0.03432025999496857,
-        "daily_excess": 0.013004693350636698,
-        "relative_20": 0.04737174395989885,
+        "daily_excess": 0.013003760618118587,
+        "relative_20": 0.04737075737007612,
         "down_hit_rate": 0.12903225806451613,
         "down_excess": 0.0016383422527198241,
         "volume_ratio": 2.8211586827371544
       },
       {
+        "symbol": "ISGSY.IS",
+        "gate": "down_hit_rate",
+        "daily_return": 0.0997484953849519,
+        "daily_excess": 0.07843199600810191,
+        "relative_20": 0.12007715178791933,
+        "down_hit_rate": 0.3225806451612903,
+        "down_excess": 0.000280918451285578,
+        "volume_ratio": 1.769901173070807
+      },
+      {
         "symbol": "ADGYO.IS",
         "gate": "down_hit_rate",
         "daily_return": 0.04851486659286053,
-        "daily_excess": 0.027199299948528655,
-        "relative_20": 0.055978365128921626,
+        "daily_excess": 0.027198367216010544,
+        "relative_20": 0.0559773785390989,
         "down_hit_rate": 0.3870967741935484,
         "down_excess": 0.002784904778442846,
         "volume_ratio": 0.5776349472410085
@@ -17987,8 +17890,8 @@
         "symbol": "BJKAS.IS",
         "gate": "down_hit_rate",
         "daily_return": 0.09565218833533962,
-        "daily_excess": 0.07433662169100774,
-        "relative_20": 0.13125071393760668,
+        "daily_excess": 0.07433568895848963,
+        "relative_20": 0.13124972734778395,
         "down_hit_rate": 0.22580645161290322,
         "down_excess": 0.0014964930009855003,
         "volume_ratio": 2.732661694879131
@@ -17997,8 +17900,8 @@
         "symbol": "OZYSR.IS",
         "gate": "daily_excess",
         "daily_return": 0.01599528857745569,
-        "daily_excess": -0.005320278066876183,
-        "relative_20": 0.08876467311776137,
+        "daily_excess": -0.005321210799394294,
+        "relative_20": 0.08876368652793865,
         "down_hit_rate": 0.5806451612903226,
         "down_excess": 0.017723378727365874,
         "volume_ratio": 0.4741468148233653
@@ -18007,8 +17910,8 @@
         "symbol": "GOZDE.IS",
         "gate": "down_hit_rate",
         "daily_return": 0.07740827638355774,
-        "daily_excess": 0.056092709739225866,
-        "relative_20": 0.24202051164703287,
+        "daily_excess": 0.056091777006707755,
+        "relative_20": 0.24201952505721014,
         "down_hit_rate": 0.1935483870967742,
         "down_excess": 0.000614440452847746,
         "volume_ratio": 2.5186791763206053
@@ -18017,18 +17920,28 @@
         "symbol": "BANVT.IS",
         "gate": "down_hit_rate",
         "daily_return": 0.09999994870995277,
-        "daily_excess": 0.0786843820656209,
-        "relative_20": 0.22871215609496698,
+        "daily_excess": 0.07868344933310278,
+        "relative_20": 0.22871116950514425,
         "down_hit_rate": 0.22580645161290322,
         "down_excess": 0.0014798608840669626,
         "volume_ratio": 1.01026628977086
       },
       {
+        "symbol": "ONCSM.IS",
+        "gate": "down_hit_rate",
+        "daily_return": 0.09989251445595038,
+        "daily_excess": 0.07857601507910039,
+        "relative_20": 0.3658817921550783,
+        "down_hit_rate": 0.3870967741935484,
+        "down_excess": 0.0042306221153233705,
+        "volume_ratio": 0.8342633273695477
+      },
+      {
         "symbol": "ANGEN.IS",
         "gate": "down_hit_rate",
         "daily_return": 0.09956335042034548,
-        "daily_excess": 0.0782477837760136,
-        "relative_20": 1.060868663992705,
+        "daily_excess": 0.07824685104349549,
+        "relative_20": 1.0608676774028822,
         "down_hit_rate": 0.2903225806451613,
         "down_excess": 0.006531029938571099,
         "volume_ratio": 2.7238990077404974
@@ -18037,8 +17950,8 @@
         "symbol": "DCTTR.IS",
         "gate": "down_hit_rate",
         "daily_return": 0.07887323243682798,
-        "daily_excess": 0.057557665792496104,
-        "relative_20": 0.16726922266415256,
+        "daily_excess": 0.057556733059977994,
+        "relative_20": 0.16726823607432983,
         "down_hit_rate": 0.3225806451612903,
         "down_excess": 0.01013788052329435,
         "volume_ratio": 1.6102517003359007

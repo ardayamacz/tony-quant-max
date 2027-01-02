@@ -1,12 +1,12 @@
 {
   "as_of": "2026-12-31",
-  "checked_utc": "2026-12-31T17:08:48.390708+00:00",
-  "run_id": "53005009894",
+  "checked_utc": "2027-01-02T17:11:09.180559+00:00",
+  "run_id": "53329543927",
   "status": "PARTIAL",
   "warnings": [
-    "8/575 pay KAYIT YOK | MZHLD.IS, ONCSM.IS, PAPIL.IS, ISATR.IS, EMPAE.IS, ISGSY.IS, POLHO.IS, SARKY.IS",
-    "98 bloke portföy | AUCTION_CAPACITY RTALB.IS (BASE, TREND, MACD, BREAKOUT, CONSENSUS, IND:SMA 5, IND:SMA 10, IND:SMA 20, IND:SMA 50, IND:SMA 100, IND:SMA 200, IND:EMA 5, IND:EMA 9, IND:EMA 12, IND:EMA 20, IND:EMA 26, IND:EMA 50, IND:EMA 100, IND:EMA 200, IND:WMA 20, IND:HMA 20, IND:DEMA 20, IND:TEMA 20, IND:Supertrend 10/3, IND:Parabolic SAR, IND:ADX 14, IND:+DI 14, IND:-DI 14, IND:Aroon Up 25, IND:Aroon Down 25, IND:MACD, IND:MACD Signal, IND:MACD Hist, IND:CCI 20, IND:ROC 10, IND:ROC 20, IND:Momentum 10, IND:TSI, IND:TRIX 15, IND:ATR %, IND:Bollinger Upper, IND:Bollinger Mid, IND:Bollinger Lower, IND:Keltner Upper, IND:Keltner Mid, IND:Keltner Lower, IND:Donchian Upper, IND:Donchian Lower, IND:Volume SMA 20, IND:OBV, IND:CMF 20, IND:AD Line, IND:Chaikin Osc, IND:PVT, IND:Rolling VWAP 20, IND:Pivot, IND:R1, IND:S1, IND:S2, IND:Ichimoku Tenkan, IND:Ichimoku Kijun, IND:Ichimoku Span A (unshifted), IND:Ichimoku Span B (unshifted), IND:Fib 23.6, IND:Fib 38.2, IND:Fib 50, IND:Fib 61.8, IND:Fib 78.6, PAIR_EMA_MACD, PAIR_TREND_FLOW, PAIR_ADX_DI, PAIR_OBV_ROC, PAIR_VWAP_CMF, PAIR_ICHI_TSI, PAIR_PIVOT_MACD, PAIR_ATR_TREND, REGIME_UP, reference) | EXIT_UNVERIFIED BAHKM.IS (RSI, IND:RSI 14, IND:RSI 7, IND:Stoch K, IND:Stoch RSI, IND:Williams %R, IND:Ultimate Osc, IND:ATR 14, IND:Bollinger Width %, IND:Bollinger %B, PAIR_TREND_RSI) | EXIT_UNVERIFIED USHOL.IS (FLOW, LOW_BETA, IND:MFI 14, IND:Historical Vol 20, IND:Volume, IND:RVOL 20, PAIR_BB_VOL, PAIR_BREAK_VOL) | PRICE_CONFLICT RTALB.IS (IND:R2)",
+    "98 bloke portföy | AUCTION_CAPACITY RTALB.IS (BASE, TREND, MACD, BREAKOUT, CONSENSUS, IND:SMA 5, IND:SMA 10, IND:SMA 20, IND:SMA 50, IND:SMA 100, IND:SMA 200, IND:EMA 5, IND:EMA 9, IND:EMA 12, IND:EMA 20, IND:EMA 26, IND:EMA 50, IND:EMA 100, IND:EMA 200, IND:WMA 20, IND:HMA 20, IND:DEMA 20, IND:TEMA 20, IND:Supertrend 10/3, IND:Parabolic SAR, IND:ADX 14, IND:+DI 14, IND:-DI 14, IND:Aroon Up 25, IND:Aroon Down 25, IND:MACD, IND:MACD Signal, IND:MACD Hist, IND:CCI 20, IND:ROC 10, IND:ROC 20, IND:Momentum 10, IND:TSI, IND:TRIX 15, IND:ATR %, IND:Bollinger Upper, IND:Bollinger Mid, IND:Bollinger Lower, IND:Keltner Upper, IND:Keltner Mid, IND:Keltner Lower, IND:Donchian Upper, IND:Donchian Lower, IND:Volume SMA 20, IND:OBV, IND:CMF 20, IND:AD Line, IND:Chaikin Osc, IND:PVT, IND:Rolling VWAP 20, IND:Pivot, IND:R1, IND:S1, IND:R2, IND:S2, IND:Ichimoku Tenkan, IND:Ichimoku Kijun, IND:Ichimoku Span A (unshifted), IND:Ichimoku Span B (unshifted), IND:Fib 23.6, IND:Fib 38.2, IND:Fib 50, IND:Fib 61.8, IND:Fib 78.6, PAIR_EMA_MACD, PAIR_TREND_FLOW, PAIR_ADX_DI, PAIR_OBV_ROC, PAIR_VWAP_CMF, PAIR_ICHI_TSI, PAIR_PIVOT_MACD, PAIR_ATR_TREND, REGIME_UP, reference) | EXIT_UNVERIFIED BAHKM.IS (RSI, IND:RSI 14, IND:RSI 7, IND:Stoch K, IND:Stoch RSI, IND:Williams %R, IND:Ultimate Osc, IND:ATR 14, IND:Bollinger Width %, IND:Bollinger %B, PAIR_TREND_RSI) | EXIT_UNVERIFIED USHOL.IS (FLOW, LOW_BETA, IND:MFI 14, IND:Historical Vol 20, IND:Volume, IND:RVOL 20, PAIR_BB_VOL, PAIR_BREAK_VOL)",
     "sectors partial or failed",
+    "Reference mismatch",
     "28 Aralık 2026 kararı eksik. Geçmiş simülasyon ileri teste dahil edilmedi.",
     "Sürekli tarihli TLREF KAYIT YOK | 2026-12-31",
     "Five-session paper reconciliation incomplete"
@@ -18,24 +18,15 @@
   "all_ledger_gaps": [
     "2026-12-28 decision"
   ],
-  "fresh": 567,
-  "unavailable": [
-    "MZHLD.IS",
-    "ONCSM.IS",
-    "PAPIL.IS",
-    "ISATR.IS",
-    "EMPAE.IS",
-    "ISGSY.IS",
-    "POLHO.IS",
-    "SARKY.IS"
-  ],
+  "fresh": 575,
+  "unavailable": [],
   "requested": 575,
   "reference": {
     "status": "COMPARISON_AVAILABLE",
     "day": "2026-12-31",
-    "matched": 567,
-    "mismatched": 0,
-    "missing": 9,
+    "matched": 572,
+    "mismatched": 1,
+    "missing": 3,
     "rows": [
       {
         "symbol": "ASELS.IS",
@@ -708,6 +699,16 @@
         "test": "THB_CLOSE"
       },
       {
+        "symbol": "SARKY.IS",
+        "day": "2026-12-31",
+        "provider_close": 14.600000381469727,
+        "reference_close": 14.6,
+        "deviation_pct": 2.6128063490560294e-06,
+        "match": true,
+        "reference": "https://www.borsaistanbul.com/data/thb/2026/12/thb202612311.zip",
+        "test": "THB_CLOSE"
+      },
+      {
         "symbol": "GLRMK.IS",
         "day": "2026-12-31",
         "provider_close": 126.0999984741211,
@@ -1313,6 +1314,16 @@
         "provider_close": 8.8100004196167,
         "reference_close": 8.81,
         "deviation_pct": 4.7629591160003315e-06,
+        "match": true,
+        "reference": "https://www.borsaistanbul.com/data/thb/2026/12/thb202612311.zip",
+        "test": "THB_CLOSE"
+      },
+      {
+        "symbol": "POLHO.IS",
+        "day": "2026-12-31",
+        "provider_close": 19.700000762939453,
+        "reference_close": 19.7,
+        "deviation_pct": 3.872789111625252e-06,
         "match": true,
         "reference": "https://www.borsaistanbul.com/data/thb/2026/12/thb202612311.zip",
         "test": "THB_CLOSE"
@@ -1953,6 +1964,16 @@
         "provider_close": 2720.0,
         "reference_close": 2720.0,
         "deviation_pct": 0.0,
+        "match": true,
+        "reference": "https://www.borsaistanbul.com/data/thb/2026/12/thb202612311.zip",
+        "test": "THB_CLOSE"
+      },
+      {
+        "symbol": "ISGSY.IS",
+        "day": "2026-12-31",
+        "provider_close": 13.119999885559082,
+        "reference_close": 13.12,
+        "deviation_pct": 8.722630839841372e-07,
         "match": true,
         "reference": "https://www.borsaistanbul.com/data/thb/2026/12/thb202612311.zip",
         "test": "THB_CLOSE"
@@ -2788,6 +2809,16 @@
         "test": "THB_CLOSE"
       },
       {
+        "symbol": "EMPAE.IS",
+        "day": "2026-12-31",
+        "provider_close": 31.420000076293945,
+        "reference_close": 31.42,
+        "deviation_pct": 2.4281967547779004e-07,
+        "match": true,
+        "reference": "https://www.borsaistanbul.com/data/thb/2026/12/thb202612311.zip",
+        "test": "THB_CLOSE"
+      },
+      {
         "symbol": "KAREL.IS",
         "day": "2026-12-31",
         "provider_close": 4.809999942779541,
@@ -3153,6 +3184,16 @@
         "provider_close": 42.060001373291016,
         "reference_close": 42.06,
         "deviation_pct": 3.2650761205843537e-06,
+        "match": true,
+        "reference": "https://www.borsaistanbul.com/data/thb/2026/12/thb202612311.zip",
+        "test": "THB_CLOSE"
+      },
+      {
+        "symbol": "ONCSM.IS",
+        "day": "2026-12-31",
+        "provider_close": 10.239999771118164,
+        "reference_close": 10.24,
+        "deviation_pct": 2.2351741790771484e-06,
         "match": true,
         "reference": "https://www.borsaistanbul.com/data/thb/2026/12/thb202612311.zip",
         "test": "THB_CLOSE"
@@ -5360,10 +5401,10 @@
       {
         "symbol": "DUNYH.IS",
         "day": "2026-12-31",
-        "provider_close": 11.899999618530273,
+        "provider_close": 109.0999984741211,
         "reference_close": 11.9,
-        "deviation_pct": 3.2056279519743214e-06,
-        "match": true,
+        "deviation_pct": 816.8067098665638,
+        "match": false,
         "reference": "https://www.borsaistanbul.com/data/thb/2026/12/thb202612311.zip",
         "test": "THB_CLOSE"
       },
@@ -5658,6 +5699,16 @@
         "test": "THB_CLOSE"
       },
       {
+        "symbol": "MZHLD.IS",
+        "day": "2026-12-31",
+        "provider_close": 3.130000114440918,
+        "reference_close": 3.13,
+        "deviation_pct": 3.6562593619393624e-06,
+        "match": true,
+        "reference": "https://www.borsaistanbul.com/data/thb/2026/12/thb202612311.zip",
+        "test": "THB_CLOSE"
+      },
+      {
         "symbol": "LUKSK.IS",
         "day": "2026-12-31",
         "provider_close": 38.060001373291016,
@@ -5709,7 +5760,7 @@
       }
     ],
     "tolerance_pct": 0.2,
-    "thb_compared": 567,
+    "thb_compared": 573,
     "thb_absolute_tolerance": 0.0005,
     "thb_relative_tolerance": 1e-05
   },
@@ -5816,9 +5867,9 @@
   "accounts": 103,
   "trades": 2236,
   "reference_trades": 26,
-  "radar_generated": "2026-12-31T17:08:02.358832+00:00",
+  "radar_generated": "2027-01-02T17:10:28.856789+00:00",
   "eligible": 7,
-  "coverage_ratio": 0.9860869565217392,
+  "coverage_ratio": 1.0,
   "confirmed_sources": [
     "https://www.borsaistanbul.com/data/thb/2026/12/thb202612311.zip"
   ],
