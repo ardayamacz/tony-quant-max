@@ -1,0 +1,105 @@
+name: XTONY SHADOW execution controls
+on:
+  push:
+    branches: ['research/xtony-execution-shadow-v1']
+    paths: ['shadow_execution/*.py', 'shadow_execution/requests/*.json', '.github/workflows/shadow-execution.yml']
+permissions:
+  contents: read
+concurrency:
+  group: xtony-execution-shadow-v1
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      ready: ${{ steps.close.outputs.ready }}
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements-ml.txt
+      - run: python -m pip install -q -r requirements-ml.txt
+      - name: Check pinned replay and existing ML tests
+        run: |
+          python -m unittest discover -s shadow_execution -t . -q
+          python -m unittest discover -s tests -p 'test_adaptive_ml.py' -q
+          python -m adaptive_ml verify
+          python -m shadow_execution audit
+          git diff --exit-code
+      - name: Require a research request for today's local close
+        id: request
+        run: |
+          day=$(TZ=Europe/Istanbul date +%F)
+          path="shadow_execution/requests/$day.json"
+          if test -f "$path" && ! test -e "shadow_execution/observations/$day.json.gz"; then
+            python -c 'import json,sys; assert json.load(open(sys.argv[1])) == {"day":sys.argv[2]}' "$path" "$day"
+            echo "day=$day" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Read separate closing evidence
+        if: steps.request.outputs.day != ''
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          path: current
+          sparse-checkout: output/xtony
+          persist-credentials: false
+      - name: Verify input and freeze a new SHADOW observation
+        id: close
+        if: steps.request.outputs.day != ''
+        working-directory: current
+        env:
+          DAY: ${{ steps.request.outputs.day }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/close"
+          file="$RUNNER_TEMP/close/$DAY.json"
+          PYTHONPATH="$GITHUB_WORKSPACE" python -P -m shadow_execution close > "$file"
+          git diff --exit-code
+          python -c 'import json,sys; o=json.load(open(sys.argv[1])); assert o.get("kind")=="SHADOW" and o.get("day")==sys.argv[2] and o.get("promoted") is False, o.get("state")' "$file" "$DAY"
+          cp "$GITHUB_WORKSPACE/shadow_execution/observations/$DAY.json.gz" "$RUNNER_TEMP/close/"
+          echo "ready=yes" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7
+        if: steps.close.outputs.ready == 'yes'
+        with:
+          name: separate-observation
+          path: ${{ runner.temp }}/close/
+          retention-days: 2
+          if-no-files-found: error
+  append:
+    if: needs.check.outputs.ready == 'yes' && github.ref == 'refs/heads/research/xtony-execution-shadow-v1'
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v7
+        with:
+          name: separate-observation
+          path: ${{ runner.temp }}/received
+      - name: Append to the research branch only
+        run: |
+          day=$(TZ=Europe/Istanbul date +%F)
+          dst=shadow_execution/observations
+          test ! -L "$dst"
+          mkdir -p "$dst"
+          for suffix in json json.gz; do
+            f="$day.$suffix"
+            test ! -e "$dst/$f" && test ! -L "$dst/$f" || exit 1
+            test -s "$RUNNER_TEMP/received/$f"
+            cp "$RUNNER_TEMP/received/$f" "$dst/$f"
+            git add -f -- "$dst/$f"
+          done
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Record isolated SHADOW observation $day"
+          git push origin HEAD:refs/heads/research/xtony-execution-shadow-v1
