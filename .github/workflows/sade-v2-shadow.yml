@@ -1,0 +1,151 @@
+name: XTONY SADE-2 SHADOW
+on:
+  push:
+    branches: ['research/xtony-execution-shadow-v1']
+    paths:
+      - 'sade_v2_core_shadow.py'
+      - 'sade_v2/*.py'
+      - '.github/workflows/sade-v2-shadow.yml'
+      - 'shadow_execution/requests/*.json'
+
+permissions:
+  contents: read
+concurrency:
+  group: xtony-sade-v2-shadow
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    outputs:
+      mode: ${{ steps.kind.outputs.mode }}
+      day: ${{ steps.kind.outputs.day }}
+      journal: ${{ steps.kind.outputs.journal }}
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: research/sade-v2-ledger
+          path: journal
+          sparse-checkout: sade_v2_shadow
+          persist-credentials: false
+      - name: Route a new dated request or a code-only check
+        id: kind
+        run: |
+          day=$(TZ=Europe/Istanbul date +%F)
+          echo "day=$day" >> "$GITHUB_OUTPUT"
+          echo "journal=$(git -C journal rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          req="shadow_execution/requests/$day.json"
+          if ! git diff --quiet HEAD^ HEAD -- sade_v2_core_shadow.py sade_v2 .github/workflows/sade-v2-shadow.yml; then
+            echo "mode=validation" >> "$GITHUB_OUTPUT"
+          elif test "$(git diff --name-only --diff-filter=A HEAD^ HEAD -- "$req")" = "$req" &&
+               ! test -e "journal/sade_v2_shadow/observations/$day.json.gz"; then
+            python -c 'import json,sys; assert json.load(open(sys.argv[1])) == {"day":sys.argv[2]}' "$req" "$day"
+            echo "mode=close" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements-ml.txt
+      - name: Compile and test the read-only inputs
+        run: |
+          python -m pip install -q -r requirements-ml.txt
+          python -m py_compile sade_v2_core_shadow.py sade_v2/*.py
+          python -m unittest sade_v2.test_shadow -v
+          python sade_v2_core_shadow.py verify --journal journal
+          git diff --exit-code
+      - name: Smoke and historical comparison on the pinned research snapshot
+        if: steps.kind.outputs.mode == 'validation'
+        run: |
+          python sade_v2_core_shadow.py smoke --out "$RUNNER_TEMP/result"
+          python sade_v2_core_shadow.py study --out "$RUNNER_TEMP/result"
+          python -m unittest discover -s shadow_execution -t . -q
+          python -m unittest discover -s tests -p 'test_adaptive_ml.py' -q
+          python -m adaptive_ml verify
+          python -m shadow_execution audit
+          git diff --exit-code
+      - uses: actions/checkout@v6
+        if: steps.kind.outputs.mode == 'close'
+        with:
+          ref: main
+          path: current
+          sparse-checkout: |
+            output/xtony
+            data
+          persist-credentials: false
+      - name: One sealed observation for the Istanbul close
+        if: steps.kind.outputs.mode == 'close'
+        env:
+          DAY: ${{ steps.kind.outputs.day }}
+        run: |
+          python -m adaptive_ml verify >/dev/null
+          (cd current && PYTHONPATH="$GITHUB_WORKSPACE" python -P -m adaptive_ml verify)
+          python sade_v2_core_shadow.py close --source current --day "$DAY" --journal journal \
+            --main-sha "$(git -C current rev-parse HEAD)" --code-sha "$GITHUB_SHA"
+          python sade_v2_core_shadow.py verify --journal journal
+          test -z "$(git -C current status --porcelain --untracked-files=all)"
+          git diff --exit-code
+          git -C journal diff --exit-code
+          mkdir -p "$RUNNER_TEMP/result"
+          cp "journal/sade_v2_shadow/observations/$DAY.json.gz" "$RUNNER_TEMP/result/"
+      - uses: actions/upload-artifact@v7
+        if: steps.kind.outputs.mode != ''
+        with:
+          name: sade-v2-result
+          path: ${{ runner.temp }}/result/
+          retention-days: 7
+          if-no-files-found: error
+  append:
+    needs: verify
+    if: needs.verify.outputs.mode != '' && github.ref == 'refs/heads/research/xtony-execution-shadow-v1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: research/sade-v2-ledger
+          sparse-checkout: sade_v2_shadow
+      - uses: actions/download-artifact@v7
+        with:
+          name: sade-v2-result
+          path: ${{ runner.temp }}/in
+      - name: Append only new files to the separate journal branch
+        env:
+          MODE: ${{ needs.verify.outputs.mode }}
+          DAY: ${{ needs.verify.outputs.day }}
+          PARENT: ${{ needs.verify.outputs.journal }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$PARENT"
+          if test "$MODE" = validation; then
+            dest="sade_v2_shadow/validation/$GITHUB_SHA"
+            files=(summary.json smoke.json.gz study.json study.json.gz)
+          else
+            test "$MODE" = close
+            test "$DAY" = "$(TZ=Europe/Istanbul date +%F)"
+            dest=sade_v2_shadow/observations
+            files=("$DAY.json.gz")
+          fi
+          test ! -L sade_v2_shadow && test ! -L sade_v2_shadow/validation && test ! -L "$dest" || exit 1
+          mkdir -p "$dest"
+          for f in "${files[@]}"; do
+            test ! -e "$dest/$f" && test ! -L "$dest/$f" || exit 1
+            test -s "$RUNNER_TEMP/in/$f" && test ! -L "$RUNNER_TEMP/in/$f" || exit 1
+            cp "$RUNNER_TEMP/in/$f" "$dest/$f"
+            git add -f -- "$dest/$f"
+          done
+          test "$(git diff --cached --name-only --diff-filter=A | wc -l)" -eq "${#files[@]}"
+          git diff --cached --exit-code --diff-filter=MDTUXB
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Append SADE-2 SHADOW $MODE $DAY"
+          git push origin HEAD:refs/heads/research/sade-v2-ledger
