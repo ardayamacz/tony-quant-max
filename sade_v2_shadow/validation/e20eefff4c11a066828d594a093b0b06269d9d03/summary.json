@@ -1,0 +1,864 @@
+{
+  "day": "2026-12-31",
+  "kind": "SHADOW",
+  "mode": "SMOKE",
+  "promoted": false,
+  "run": "53005009894",
+  "regime": "UP",
+  "universe": 575,
+  "db_symbols": 100,
+  "eligible": 99,
+  "excluded": {
+    "NO_OHLC_HISTORY": 475,
+    "GROSS_SETTLEMENT": 47,
+    "VBTS": 47,
+    "WARMUP": 7,
+    "DATA_ANOMALY": 11,
+    "CLOSE_PENDING": 6,
+    "DATA_MISSING": 8,
+    "LOCKED": 5,
+    "MISSING": 2,
+    "SERIES_GAP": 1
+  },
+  "DATA_ANOMALY": {
+    "BKRGY.IS": {
+      "reasons": [
+        "rsi14",
+        "volume_ratio"
+      ],
+      "scan": {
+        "rsi14": null,
+        "momentum_20": 0.12499994331080089,
+        "volume_ratio": null
+      }
+    },
+    "CITAS.IS": {
+      "reasons": [
+        "rsi14",
+        "volume_ratio"
+      ],
+      "scan": {
+        "rsi14": null,
+        "momentum_20": -0.08237380802537964,
+        "volume_ratio": null
+      }
+    },
+    "DUNYH.IS": {
+      "reasons": [
+        "rsi14",
+        "momentum_20",
+        "volume_ratio"
+      ],
+      "scan": {
+        "rsi14": 0.0,
+        "momentum_20": -0.8909257581579803,
+        "volume_ratio": null
+      }
+    },
+    "INTET.IS": {
+      "reasons": [
+        "rsi14",
+        "volume_ratio"
+      ],
+      "scan": {
+        "rsi14": null,
+        "momentum_20": 0.12499998560274239,
+        "volume_ratio": null
+      }
+    },
+    "ISATR.IS": {
+      "reasons": [
+        "VOLUME"
+      ],
+      "scan": {
+        "rsi14": null,
+        "momentum_20": null,
+        "volume_ratio": null
+      }
+    },
+    "KPEKS.IS": {
+      "reasons": [
+        "rsi14",
+        "volume_ratio"
+      ],
+      "scan": {
+        "rsi14": null,
+        "momentum_20": 0.18055554175818456,
+        "volume_ratio": null
+      }
+    },
+    "NETGL.IS": {
+      "reasons": [
+        "rsi14",
+        "volume_ratio"
+      ],
+      "scan": {
+        "rsi14": null,
+        "momentum_20": 0.5039682689858007,
+        "volume_ratio": null
+      }
+    },
+    "PAPIL.IS": {
+      "reasons": [
+        "VOLUME"
+      ],
+      "scan": {
+        "rsi14": null,
+        "momentum_20": null,
+        "volume_ratio": null
+      }
+    },
+    "SASA.IS": {
+      "reasons": [
+        "INVALID_OHLCV_100"
+      ],
+      "scan": {
+        "rsi14": 51.450077962586505,
+        "momentum_20": -0.014598526172921567,
+        "volume_ratio": 2.6554737616627335
+      }
+    },
+    "TKNKA.IS": {
+      "reasons": [
+        "rsi14",
+        "volume_ratio"
+      ],
+      "scan": {
+        "rsi14": null,
+        "momentum_20": -0.07336958747054367,
+        "volume_ratio": null
+      }
+    },
+    "VEYAS.IS": {
+      "reasons": [
+        "rsi14",
+        "volume_ratio"
+      ],
+      "scan": {
+        "rsi14": null,
+        "momentum_20": 0.20251397079625422,
+        "volume_ratio": null
+      }
+    }
+  },
+  "controls": {
+    "BASE-3": {
+      "RTALB.IS": [
+        "VBTS"
+      ],
+      "EFOR.IS": [
+        "VBTS"
+      ],
+      "DMRGD.IS": [
+        "GROSS_SETTLEMENT",
+        "VBTS"
+      ]
+    },
+    "BIRLESIK-1": {
+      "SNGYO.IS": [],
+      "AYDEM.IS": [],
+      "TABGD.IS": [],
+      "GSRAY.IS": [],
+      "BERA.IS": []
+    }
+  },
+  "gate": {
+    "counts": {
+      "H5_PROXY": 0,
+      "H5_checked": 0,
+      "H10_PROXY": 0,
+      "H10_checked": 0
+    },
+    "adaptive_days": 2,
+    "review_60": false,
+    "research_102": false,
+    "adaptive_102": false,
+    "promoted": false,
+    "live": false,
+    "auto_promote": false
+  },
+  "picks": {
+    "SADE-2-CORE-V2": [
+      {
+        "symbol": "DOHOL.IS",
+        "score": 0.9292929292929292,
+        "liquid60": true,
+        "atr_frac": 0.031265011435619584,
+        "factors": {
+          "adx14": 35.071420175063935,
+          "low_downside_20": -0.008152650696675768,
+          "choppiness_14_inv": -30.360147251651238
+        },
+        "overnight_mom_20": 0.21338345918754723,
+        "rank": 1,
+        "close": 19.22,
+        "stops": {
+          "DISASTER_STOP_8PCT": 0.08,
+          "DISASTER_STOP_6PCT": 0.06,
+          "ATR_STOP_2X_HOLD": 0.06253002287123917
+        },
+        "matches": {
+          "10000": 20,
+          "20000": 20,
+          "36000": 20
+        },
+        "capacity": {
+          "10000": "PASS",
+          "20000": "PASS",
+          "36000": "PASS"
+        }
+      },
+      {
+        "symbol": "ISCTR.IS",
+        "score": 0.9057239057239057,
+        "liquid60": true,
+        "atr_frac": 0.030789020078994606,
+        "factors": {
+          "adx14": 40.016229111894276,
+          "low_downside_20": -0.011473479529614906,
+          "choppiness_14_inv": -24.562301451670773
+        },
+        "overnight_mom_20": 0.09075562400156227,
+        "rank": 2,
+        "close": 14.25,
+        "stops": {
+          "DISASTER_STOP_8PCT": 0.08,
+          "DISASTER_STOP_6PCT": 0.06,
+          "ATR_STOP_2X_HOLD": 0.06157804015798921
+        },
+        "matches": {
+          "10000": 20,
+          "20000": 20,
+          "28000": 20
+        },
+        "capacity": {
+          "10000": "PASS",
+          "20000": "PASS",
+          "28000": "PASS"
+        }
+      },
+      {
+        "symbol": "TOASO.IS",
+        "score": 0.8282828282828283,
+        "liquid60": true,
+        "atr_frac": 0.03250981361791525,
+        "factors": {
+          "adx14": 28.54992690443899,
+          "low_downside_20": -0.005413364035434002,
+          "choppiness_14_inv": -40.47625945750587
+        },
+        "overnight_mom_20": 0.027274731621810336,
+        "rank": 3,
+        "close": 306.75,
+        "stops": {
+          "DISASTER_STOP_8PCT": 0.08,
+          "DISASTER_STOP_6PCT": 0.06,
+          "ATR_STOP_2X_HOLD": 0.0650196272358305
+        },
+        "matches": {
+          "10000": 20,
+          "20000": 20
+        },
+        "capacity": {
+          "10000": "PASS",
+          "20000": "PASS"
+        }
+      },
+      {
+        "symbol": "ASELS.IS",
+        "score": 0.8215488215488215,
+        "liquid60": true,
+        "atr_frac": 0.030024415512319495,
+        "factors": {
+          "adx14": 25.51815947412208,
+          "low_downside_20": -0.007128290901029274,
+          "choppiness_14_inv": -32.10608010970073
+        },
+        "overnight_mom_20": 0.02891773698575196,
+        "rank": 4,
+        "close": 406.75,
+        "stops": {
+          "DISASTER_STOP_8PCT": 0.08,
+          "DISASTER_STOP_6PCT": 0.06,
+          "ATR_STOP_2X_HOLD": 0.06004883102463899
+        },
+        "matches": {
+          "10000": 20,
+          "11000": 20,
+          "20000": 20
+        },
+        "capacity": {
+          "10000": "PASS",
+          "11000": "PASS",
+          "20000": "PASS"
+        }
+      },
+      {
+        "symbol": "FENER.IS",
+        "score": 0.7845117845117845,
+        "liquid60": false,
+        "atr_frac": 0.038456033032217174,
+        "factors": {
+          "adx14": 34.83715454495297,
+          "low_downside_20": -0.014342242827941165,
+          "choppiness_14_inv": -28.472886429994716
+        },
+        "overnight_mom_20": -0.039033177878028964,
+        "rank": 5,
+        "close": 2.13,
+        "stops": {
+          "DISASTER_STOP_8PCT": 0.08,
+          "DISASTER_STOP_6PCT": 0.06,
+          "ATR_STOP_2X_HOLD": 0.07691206606443435
+        },
+        "matches": {
+          "5000": 20,
+          "10000": 20,
+          "20000": 20
+        },
+        "capacity": {
+          "5000": "PASS",
+          "10000": "PASS",
+          "20000": "PASS"
+        }
+      }
+    ],
+    "SADE-2-NOGAP": [
+      {
+        "symbol": "TOASO.IS",
+        "score": 0.8282828282828283,
+        "liquid60": true,
+        "atr_frac": 0.03250981361791525,
+        "factors": {
+          "adx14": 28.54992690443899,
+          "low_downside_20": -0.005413364035434002,
+          "choppiness_14_inv": -40.47625945750587
+        },
+        "overnight_mom_20": 0.027274731621810336,
+        "rank": 1,
+        "close": 306.75,
+        "stops": {
+          "DISASTER_STOP_8PCT": 0.08,
+          "DISASTER_STOP_6PCT": 0.06,
+          "ATR_STOP_2X_HOLD": 0.0650196272358305
+        },
+        "matches": {
+          "10000": 20,
+          "20000": 20,
+          "36000": 20
+        },
+        "capacity": {
+          "10000": "PASS",
+          "20000": "PASS",
+          "36000": "PASS"
+        }
+      },
+      {
+        "symbol": "ASELS.IS",
+        "score": 0.8215488215488215,
+        "liquid60": true,
+        "atr_frac": 0.030024415512319495,
+        "factors": {
+          "adx14": 25.51815947412208,
+          "low_downside_20": -0.007128290901029274,
+          "choppiness_14_inv": -32.10608010970073
+        },
+        "overnight_mom_20": 0.02891773698575196,
+        "rank": 2,
+        "close": 406.75,
+        "stops": {
+          "DISASTER_STOP_8PCT": 0.08,
+          "DISASTER_STOP_6PCT": 0.06,
+          "ATR_STOP_2X_HOLD": 0.06004883102463899
+        },
+        "matches": {
+          "10000": 20,
+          "20000": 20,
+          "28000": 20
+        },
+        "capacity": {
+          "10000": "PASS",
+          "20000": "PASS",
+          "28000": "PASS"
+        }
+      },
+      {
+        "symbol": "FENER.IS",
+        "score": 0.7845117845117845,
+        "liquid60": false,
+        "atr_frac": 0.038456033032217174,
+        "factors": {
+          "adx14": 34.83715454495297,
+          "low_downside_20": -0.014342242827941165,
+          "choppiness_14_inv": -28.472886429994716
+        },
+        "overnight_mom_20": -0.039033177878028964,
+        "rank": 3,
+        "close": 2.13,
+        "stops": {
+          "DISASTER_STOP_8PCT": 0.08,
+          "DISASTER_STOP_6PCT": 0.06,
+          "ATR_STOP_2X_HOLD": 0.07691206606443435
+        },
+        "matches": {
+          "10000": 20,
+          "20000": 20
+        },
+        "capacity": {
+          "10000": "PASS",
+          "20000": "PASS"
+        }
+      },
+      {
+        "symbol": "ARCLK.IS",
+        "score": 0.7676767676767677,
+        "liquid60": false,
+        "atr_frac": 0.025035437651740267,
+        "factors": {
+          "adx14": 34.07455068866825,
+          "low_downside_20": -0.00998164072888771,
+          "choppiness_14_inv": -47.07741197012883
+        },
+        "overnight_mom_20": 0.0018148580903437994,
+        "rank": 4,
+        "close": 58.7,
+        "stops": {
+          "DISASTER_STOP_8PCT": 0.08,
+          "DISASTER_STOP_6PCT": 0.06,
+          "ATR_STOP_2X_HOLD": 0.05007087530348053
+        },
+        "matches": {
+          "10000": 20,
+          "11000": 20,
+          "20000": 20
+        },
+        "capacity": {
+          "10000": "PASS",
+          "11000": "PASS",
+          "20000": "PASS"
+        }
+      },
+      {
+        "symbol": "ISMEN.IS",
+        "score": 0.7643097643097643,
+        "liquid60": false,
+        "atr_frac": 0.03843033454222851,
+        "factors": {
+          "adx14": 23.080300576339024,
+          "low_downside_20": -0.009681492694069396,
+          "choppiness_14_inv": -30.50237243028027
+        },
+        "overnight_mom_20": 0.024592969065464695,
+        "rank": 5,
+        "close": 32.66,
+        "stops": {
+          "DISASTER_STOP_8PCT": 0.08,
+          "DISASTER_STOP_6PCT": 0.06,
+          "ATR_STOP_2X_HOLD": 0.07686066908445702
+        },
+        "matches": {
+          "5000": 20,
+          "10000": 20,
+          "20000": 20
+        },
+        "capacity": {
+          "5000": "PASS",
+          "10000": "PASS",
+          "20000": "PASS"
+        }
+      }
+    ],
+    "SADE-2-CORE": [
+      {
+        "symbol": "DOHOL.IS",
+        "score": 0.9191919191919191,
+        "liquid60": true,
+        "atr_frac": 0.031265011435619584,
+        "factors": {
+          "adx14": 35.071420175063935,
+          "low_downside_20": -0.008152650696675768
+        },
+        "overnight_mom_20": 0.21338345918754723,
+        "rank": 1,
+        "close": 19.22,
+        "stops": {
+          "DISASTER_STOP_8PCT": 0.08,
+          "DISASTER_STOP_6PCT": 0.06,
+          "ATR_STOP_2X_HOLD": 0.06253002287123917
+        },
+        "matches": {
+          "10000": 20,
+          "20000": 20,
+          "36000": 20
+        },
+        "capacity": {
+          "10000": "PASS",
+          "20000": "PASS",
+          "36000": "PASS"
+        }
+      },
+      {
+        "symbol": "ARCLK.IS",
+        "score": 0.8636363636363636,
+        "liquid60": false,
+        "atr_frac": 0.025035437651740267,
+        "factors": {
+          "adx14": 34.07455068866825,
+          "low_downside_20": -0.00998164072888771
+        },
+        "overnight_mom_20": 0.0018148580903437994,
+        "rank": 2,
+        "close": 58.7,
+        "stops": {
+          "DISASTER_STOP_8PCT": 0.08,
+          "DISASTER_STOP_6PCT": 0.06,
+          "ATR_STOP_2X_HOLD": 0.05007087530348053
+        },
+        "matches": {
+          "10000": 20,
+          "20000": 20,
+          "28000": 20
+        },
+        "capacity": {
+          "10000": "PASS",
+          "20000": "PASS",
+          "28000": "PASS"
+        }
+      },
+      {
+        "symbol": "ISCTR.IS",
+        "score": 0.8585858585858586,
+        "liquid60": true,
+        "atr_frac": 0.030789020078994606,
+        "factors": {
+          "adx14": 40.016229111894276,
+          "low_downside_20": -0.011473479529614906
+        },
+        "overnight_mom_20": 0.09075562400156227,
+        "rank": 3,
+        "close": 14.25,
+        "stops": {
+          "DISASTER_STOP_8PCT": 0.08,
+          "DISASTER_STOP_6PCT": 0.06,
+          "ATR_STOP_2X_HOLD": 0.06157804015798921
+        },
+        "matches": {
+          "10000": 20,
+          "20000": 20
+        },
+        "capacity": {
+          "10000": "PASS",
+          "20000": "PASS"
+        }
+      },
+      {
+        "symbol": "TOASO.IS",
+        "score": 0.8535353535353536,
+        "liquid60": true,
+        "atr_frac": 0.03250981361791525,
+        "factors": {
+          "adx14": 28.54992690443899,
+          "low_downside_20": -0.005413364035434002
+        },
+        "overnight_mom_20": 0.027274731621810336,
+        "rank": 4,
+        "close": 306.75,
+        "stops": {
+          "DISASTER_STOP_8PCT": 0.08,
+          "DISASTER_STOP_6PCT": 0.06,
+          "ATR_STOP_2X_HOLD": 0.0650196272358305
+        },
+        "matches": {
+          "10000": 20,
+          "11000": 20,
+          "20000": 20
+        },
+        "capacity": {
+          "10000": "PASS",
+          "11000": "PASS",
+          "20000": "PASS"
+        }
+      },
+      {
+        "symbol": "KCHOL.IS",
+        "score": 0.8080808080808081,
+        "liquid60": true,
+        "atr_frac": 0.0226437437730984,
+        "factors": {
+          "adx14": 29.964849187440937,
+          "low_downside_20": -0.010184415389281873
+        },
+        "overnight_mom_20": 0.01360342206149845,
+        "rank": 5,
+        "close": 186.7,
+        "stops": {
+          "DISASTER_STOP_8PCT": 0.08,
+          "DISASTER_STOP_6PCT": 0.06,
+          "ATR_STOP_2X_HOLD": 0.0452874875461968
+        },
+        "matches": {
+          "5000": 20,
+          "10000": 20,
+          "20000": 20
+        },
+        "capacity": {
+          "5000": "PASS",
+          "10000": "PASS",
+          "20000": "PASS"
+        }
+      }
+    ],
+    "SADE-2-CHOP": [
+      {
+        "symbol": "SOKM.IS",
+        "score": 0.8872053872053872,
+        "liquid60": true,
+        "atr_frac": 0.03131692357438633,
+        "factors": {
+          "adx14": 46.8263008246009,
+          "dd_resilience_20": 0.0,
+          "bb_squeeze": -0.08794282771727271
+        },
+        "overnight_mom_20": 0.0365786043893031,
+        "rank": 1,
+        "close": 37.34,
+        "stops": {
+          "DISASTER_STOP_8PCT": 0.08,
+          "DISASTER_STOP_6PCT": 0.06,
+          "ATR_STOP_2X_HOLD": 0.06263384714877265
+        },
+        "matches": {
+          "10000": 20,
+          "20000": 20,
+          "36000": 20
+        },
+        "capacity": {
+          "10000": "PASS",
+          "20000": "PASS",
+          "36000": "PASS"
+        }
+      },
+      {
+        "symbol": "AKFYE.IS",
+        "score": 0.8198653198653197,
+        "liquid60": false,
+        "atr_frac": 0.03221886371960946,
+        "factors": {
+          "adx14": 30.642168240891575,
+          "dd_resilience_20": 0.0,
+          "bb_squeeze": -0.09258657037393588
+        },
+        "overnight_mom_20": 0.02392994597745479,
+        "rank": 2,
+        "close": 2.76,
+        "stops": {
+          "DISASTER_STOP_8PCT": 0.08,
+          "DISASTER_STOP_6PCT": 0.06,
+          "ATR_STOP_2X_HOLD": 0.06443772743921893
+        },
+        "matches": {
+          "10000": 20,
+          "20000": 19,
+          "28000": 19
+        },
+        "capacity": {
+          "10000": "PASS",
+          "20000": "PASS",
+          "28000": "PASS"
+        }
+      },
+      {
+        "symbol": "TSKB.IS",
+        "score": 0.8131313131313131,
+        "liquid60": true,
+        "atr_frac": 0.0315726615879989,
+        "factors": {
+          "adx14": 30.145471493223404,
+          "dd_resilience_20": 0.0,
+          "bb_squeeze": -0.09201219020797591
+        },
+        "overnight_mom_20": 0.044356535360820466,
+        "rank": 3,
+        "close": 9.03,
+        "stops": {
+          "DISASTER_STOP_8PCT": 0.08,
+          "DISASTER_STOP_6PCT": 0.06,
+          "ATR_STOP_2X_HOLD": 0.0631453231759978
+        },
+        "matches": {
+          "10000": 20,
+          "20000": 20
+        },
+        "capacity": {
+          "10000": "PASS",
+          "20000": "PASS"
+        }
+      },
+      {
+        "symbol": "SAHOL.IS",
+        "score": 0.8063973063973063,
+        "liquid60": true,
+        "atr_frac": 0.02567294070852538,
+        "factors": {
+          "adx14": 27.717766729178383,
+          "dd_resilience_20": 0.0,
+          "bb_squeeze": -0.07923485257335516
+        },
+        "overnight_mom_20": 0.020174073710717014,
+        "rank": 4,
+        "close": 78.45,
+        "stops": {
+          "DISASTER_STOP_8PCT": 0.08,
+          "DISASTER_STOP_6PCT": 0.06,
+          "ATR_STOP_2X_HOLD": 0.05134588141705076
+        },
+        "matches": {
+          "10000": 20,
+          "11000": 20,
+          "20000": 20
+        },
+        "capacity": {
+          "10000": "PASS",
+          "11000": "PASS",
+          "20000": "PASS"
+        }
+      },
+      {
+        "symbol": "ALBRK.IS",
+        "score": 0.7643097643097643,
+        "liquid60": false,
+        "atr_frac": 0.030948101423937176,
+        "factors": {
+          "adx14": 38.128164977104596,
+          "dd_resilience_20": -0.007052212927895818,
+          "bb_squeeze": -0.0927491476266028
+        },
+        "overnight_mom_20": 0.0617171082791946,
+        "rank": 5,
+        "close": 7.04,
+        "stops": {
+          "DISASTER_STOP_8PCT": 0.08,
+          "DISASTER_STOP_6PCT": 0.06,
+          "ATR_STOP_2X_HOLD": 0.06189620284787435
+        },
+        "matches": {
+          "5000": 20,
+          "10000": 20,
+          "20000": 20
+        },
+        "capacity": {
+          "5000": "PASS",
+          "10000": "PASS",
+          "20000": "PASS"
+        }
+      }
+    ]
+  },
+  "targets": [
+    "2027-01-04",
+    "2027-01-05",
+    "2027-01-06",
+    "2027-01-07",
+    "2027-01-08",
+    "2027-01-11",
+    "2027-01-12",
+    "2027-01-13",
+    "2027-01-14",
+    "2027-01-15"
+  ],
+  "audit": {
+    "gap_excluded": [
+      "DOHOL.IS",
+      "GWIND.IS",
+      "ANHYT.IS",
+      "ECZYT.IS",
+      "ECILC.IS",
+      "KCAER.IS",
+      "ZOREN.IS",
+      "SNGYO.IS",
+      "ISCTR.IS",
+      "OTKAR.IS",
+      "HALKB.IS",
+      "VESTL.IS",
+      "ALTNY.IS",
+      "ANSGR.IS",
+      "KARSN.IS",
+      "SISE.IS",
+      "ALBRK.IS",
+      "VAKBN.IS",
+      "TTRAK.IS",
+      "LMKDC.IS"
+    ],
+    "liquid60": [
+      "ASELS.IS",
+      "THYAO.IS",
+      "AKBNK.IS",
+      "TUPRS.IS",
+      "ISCTR.IS",
+      "YKBNK.IS",
+      "ASTOR.IS",
+      "KCHOL.IS",
+      "BIMAS.IS",
+      "GARAN.IS",
+      "EREGL.IS",
+      "TRALT.IS",
+      "SAHOL.IS",
+      "PGSUS.IS",
+      "TCELL.IS",
+      "EKGYO.IS",
+      "VAKBN.IS",
+      "MGROS.IS",
+      "SISE.IS",
+      "TOASO.IS",
+      "TTKOM.IS",
+      "FROTO.IS",
+      "HALKB.IS",
+      "BRSAN.IS",
+      "TAVHL.IS",
+      "KRDMD.IS",
+      "PETKM.IS",
+      "GUBRF.IS",
+      "ENKAI.IS",
+      "TURSG.IS",
+      "AEFES.IS",
+      "CWENE.IS",
+      "TKFEN.IS",
+      "TRMET.IS",
+      "AKSEN.IS",
+      "ENERY.IS",
+      "CVKMD.IS",
+      "CCOLA.IS",
+      "ALARK.IS",
+      "DOHOL.IS",
+      "ENJSA.IS",
+      "TSKB.IS",
+      "GLRMK.IS",
+      "ULKER.IS",
+      "AYGAZ.IS",
+      "MPARK.IS",
+      "TCKRC.IS",
+      "SOKM.IS",
+      "OYAKC.IS",
+      "BTCIM.IS",
+      "CIMSA.IS",
+      "MAVI.IS",
+      "HEKTS.IS",
+      "ECILC.IS",
+      "AHGAZ.IS",
+      "RYSAS.IS",
+      "DOAS.IS",
+      "AKSA.IS",
+      "ALTNY.IS",
+      "RGYAS.IS"
+    ],
+    "raw_chop": [
+      "SOKM.IS",
+      "ALBRK.IS",
+      "TSKB.IS",
+      "AKFYE.IS",
+      "ARCLK.IS"
+    ],
+    "rsi_leg_active": false
+  },
+  "sha256": "04d9a699f100258eee27d589ce3185c1f9e2cfbbfe844a94105b70573e25acec"
+}
