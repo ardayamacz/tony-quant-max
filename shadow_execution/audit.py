@@ -5,6 +5,7 @@ import json
 
 from adaptive_ml.engine import verify
 from ops_xtony import evidence_archive
+from shadow_follow.coverage import compact_check
 from shadow_ml_lab.integration import baseline, brief_replay, compact
 
 from . import (
@@ -111,6 +112,14 @@ def brief(record):
         "model_weights": record["weights"],
         "tracking": record["tracking"],
         "execution_review": record["execution_review"],
+        **(
+            {
+                "decision_sources": record["decision_sources"],
+                "exit_check": compact_check(record["exit_check"]),
+            }
+            if "exit_check" in record
+            else {}
+        ),
         "source_run": record["run"],
         "cash": {k: v["cash"] for k, v in record["plans"].items()},
         "settled": record["settled"],

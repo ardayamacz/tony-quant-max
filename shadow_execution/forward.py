@@ -8,6 +8,7 @@ from adaptive_ml.engine import latest, verify
 from adaptive_ml.inputs import frame, outcomes
 from feedback_store import digest, freeze, instant, read, window
 from market_rules import TZ, completed_session, is_calendar_verified
+from shadow_follow.coverage import closing_check, decision_check
 from shadow_follow.monitor import opportunity
 from shadow_follow.monitor import score as score_frozen
 from shadow_ml_lab.integration import planning, review, trace
@@ -252,6 +253,8 @@ def build(root, day, at, book, parent):
         "paths": path_review(root, day, book, at),
         "tracking": tracking,
         "execution_review": opportunity(root, book, day, at),
+        "decision_sources": decision_check(root, day, ref, at, snap["technical"]),
+        "exit_check": closing_check(root, day, at, book),
         "version": VERSION,
         "kind": "SHADOW",
         "day": day,
