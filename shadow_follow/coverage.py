@@ -15,6 +15,8 @@ from shadow_execution.exits import replay
 from weighted_book import filename, market, verify_day
 from weighted_sim import OPEN, UP, dec
 
+from .orders import replay_orders, screened_plans, screened_summary
+
 MODES = ("standard", "atr", "delay", "trail")
 
 
@@ -296,9 +298,14 @@ def closing_check(root, day, at, book):
                 "rank": row["rank"],
                 "budget": row["weight"] * CAPITAL // 100,
                 "conditions": ctrl if info["state"] != "MISSING" else None,
+                "order": replay_orders(tape, row, official, atr, info, row.get("bars")),
                 **info,
             }
         )
+    plan = (prior or {}).get("plans", {}).get("birlesik5")
+    base["screened_plans"] = (
+        screened_plans(base["rows"], plan) if plan is not None else None
+    )
     base.update(
         state="OBSERVED",
         sources=src,
@@ -330,6 +337,7 @@ def compact_check(result):
     return {
         **{k: v for k, v in result.items() if k not in ("rows", "sources")},
         "conditions": dict(states),
+        "conditions_basis": "AUCTION_METHOD_POLICY_ONLY",
         "previous_sources": {
             k: v
             for k, v in result.get("sources", {}).items()
@@ -348,6 +356,9 @@ def compact_check(result):
         "price_known": known,
         "common": len(common),
         "price_means": price_means,
+        "volume_screened": screened_summary(rows)
+        if result["state"] == "OBSERVED"
+        else None,
         "unknown_price_rows": [r["symbol"] for r in rows if not r["arms"]],
         "ambiguous": [
             [r["symbol"], mode]

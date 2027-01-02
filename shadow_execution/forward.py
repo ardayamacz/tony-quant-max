@@ -11,6 +11,7 @@ from market_rules import TZ, completed_session, is_calendar_verified
 from shadow_follow.coverage import closing_check, decision_check
 from shadow_follow.monitor import opportunity
 from shadow_follow.monitor import score as score_frozen
+from shadow_follow.orders import affordable, cash_parts, comparison, incomplete
 from shadow_ml_lab.integration import planning, review, trace
 from weighted_book import verify_day
 
@@ -69,6 +70,9 @@ def settle(plan, quotes):
     missing = []
     for r in plan["rows"]:
         budget = r["invested"]
+        if incomplete(r):
+            missing.append([r["symbol"], "MISSING_DECISION_INPUT"])
+            continue
         if not budget:
             continue
         s = r["symbol"]
@@ -76,7 +80,7 @@ def settle(plan, quotes):
         if not y or y["status"] != "PROXY":
             missing.append([s, y["status"] if y else "PENDING"])
             continue
-        q = lots(budget, y["open"] * 1.001)
+        q = affordable(budget, y["open"])
         if not 0 < q <= y["capacity"]:
             missing.append([s, "ORDER_CAPACITY"])
             continue
@@ -84,9 +88,10 @@ def settle(plan, quotes):
         n += 1
     return {
         "net": None if missing else pnl / CAPITAL,
+        "basis": "CLOSE_PRICE_PROXY",
         "orders": n,
         "errors": missing,
-        "cash": plan["cash"],
+        **cash_parts(plan),
     }
 
 
@@ -244,17 +249,20 @@ def build(root, day, at, book, parent):
                 True,
             )
     planning(lab, add)
+    tracking["cash_allocation"] = {k: cash_parts(v) for k, v in plans.items()}
     atr = {
         s: prior_atr(root, day, s, panel[-14:])
         for s in {r["symbol"] for pl in plans.values() for r in pl["rows"]}
     }
+    checks = closing_check(root, day, at, book)
+    review_data = comparison(opportunity(root, book, day, at), checks)
     return {
         "atr": atr,
         "paths": path_review(root, day, book, at),
         "tracking": tracking,
-        "execution_review": opportunity(root, book, day, at),
+        "execution_review": review_data,
         "decision_sources": decision_check(root, day, ref, at, snap["technical"]),
-        "exit_check": closing_check(root, day, at, book),
+        "exit_check": checks,
         "version": VERSION,
         "kind": "SHADOW",
         "day": day,

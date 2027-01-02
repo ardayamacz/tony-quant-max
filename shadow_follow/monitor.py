@@ -14,6 +14,8 @@ from shadow_execution.exits import replay
 from shadow_execution.models import targets
 from weighted_book import filename, market, verify_day
 
+from .orders import affordable, incomplete
+
 
 def binary(pairs, cut):
     n = len(pairs)
@@ -78,11 +80,7 @@ def paired_plan(book, settled, left, right, *, active=False):
         if not all(
             k in z and z[k]["net"] is not None and not z[k]["errors"]
             for k in (left, right)
-        ) or any(
-            x["state"] in ("UNVERIFIED", "MISSING") or x["unverified"]
-            for k in (left, right)
-            for x in r["plans"][k]["rows"]
-        ):
+        ) or any(incomplete(x) for k in (left, right) for x in r["plans"][k]["rows"]):
             dropped += 1
             continue
         if not z[left]["orders"] or not z[right]["orders"]:
@@ -96,6 +94,70 @@ def paired_plan(book, settled, left, right, *, active=False):
         left: path_stats([p[0] for p in joint]),
         right: path_stats([p[1] for p in joint]),
         "delta_mean": mean(b - a for a, b in joint) if joint else None,
+    }
+
+
+def _budget_risk(book, ledgers, at, name):
+    """Additional open/close diagnostic for funded slots only. No refit or re-ranking.
+
+    Called after score's identity and timestamp checks. Count all omitted slots.
+    This pass is independent of the reference 10,000 TL screen.
+    """
+    by_day = defaultdict(list)
+    pending = excluded = no_pred = funded = incomplete_slots = 0
+    for day, record in sorted(book.items()):
+        if not record["predictions"] or name not in record["plans"]:
+            continue
+        rows = record["plans"][name]["rows"]
+        if len({v["symbol"] for v in rows}) != len(rows):
+            raise ValueError("duplicate budget slot")
+        for slot in rows:
+            s, amount = slot["symbol"], slot["invested"]
+            if incomplete(slot):
+                incomplete_slots += 1
+                continue
+            if not amount:
+                continue
+            if (
+                not 0 < amount <= slot["budget"]
+                or slot["state"] != "PASS"
+                or slot.get("policy")
+                or slot.get("limits")
+            ):
+                raise ValueError("invalid funded slot")
+            funded += 1
+            pred = record["predictions"].get(s)
+            if pred is None:
+                no_pred += 1
+                continue
+            y = ledgers.get(day, {}).get(s)
+            if not y or instant(y["available"]) >= instant(at):
+                pending += 1
+                continue
+            if (
+                y["status"] != "PROXY"
+                or not 0 < affordable(amount, y["open"]) <= y["capacity"]
+            ):
+                excluded += 1
+                continue
+            truth = targets({"outcomes": {1: y}})
+            by_day[day].append(
+                (pred["loss"], truth["loss"], pred["stop"], truth["stop"])
+            )
+    pairs = [p for batch in by_day.values() for p in batch]
+    daily = [mean((a - b) ** 2 for a, b, _, _ in batch) for batch in by_day.values()]
+    return {
+        "basis": "FUNDED_CLOSE_PRICE_PROXY",
+        "days": len(by_day),
+        "funded": funded,
+        "missing_input": incomplete_slots,
+        "no_prediction": no_pred,
+        "pending": pending,
+        "unusable": excluded,
+        "loss": binary([(p[0], p[1]) for p in pairs], 0.15),
+        "loss_brier_daily": mean(daily) if daily else None,
+        "stop_touch": binary([(p[2], p[3]) for p in pairs if p[3] is not None], 0.5),
+        "ambiguous_stop": sum(p[3] is None for p in pairs),
     }
 
 
@@ -147,6 +209,10 @@ def score(book, ledgers, settled, at):
                 or y["id"] != r["lab"]["capture"]["inputs"][s]["id"]
             ):
                 raise ValueError("unmatched outcome")
+            if any(
+                not isfinite(p[k]) or not 0 <= p[k] <= 1 for k in ("loss", "stop", "up")
+            ):
+                raise ValueError("invalid probability")
             if (
                 y["status"] != "PROXY"
                 or not 0 < lots(10000, y["open"] * 1.001) <= y["capacity"]
@@ -192,6 +258,11 @@ def score(book, ledgers, settled, at):
         "promoted": False,
         "days": days,
         "observations": n,
+        "price_reference_tl": 10000,
+        "budget_risk": {
+            k: _budget_risk(book, ledgers, at, k)
+            for k in ("weighted", "calibrated", "birlesik5")
+        },
         "pending": pending,
         "unusable": missing,
         "ambiguous_stop": ambiguous,

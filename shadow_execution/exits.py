@@ -44,7 +44,7 @@ def prior_atr(root, signal, symbol, panel):
     return None
 
 
-def replay(path, entry, close, mode, atr=None):
+def replay(path, entry, close, mode, atr=None, *, ambiguities=None):
     if mode not in ("standard", "atr", "delay", "trail", "tp_only", "hold"):
         raise ValueError(mode)
     if mode == "atr" and (atr is None or not 0 < atr < 1):
@@ -73,6 +73,11 @@ def replay(path, entry, close, mode, atr=None):
         for is_open in (True, False):
             levels = [(k, z) for k, z in stop.items() if (o if is_open else lo) <= z]
             levels.extend((k, z) for k, z in takes.items() if (o if is_open else hi) >= z)
+            # Optional diagnostic only. Preserve the existing opening and stop priority.
+            if not is_open and left and ambiguities is not None:
+                signs = {k < 0 for k, _ in levels if k not in fired}
+                if len(signs) == 2:
+                    ambiguities.append(stamp)
             for k, z in levels:
                 if k in fired or not left:
                     continue
