@@ -270,6 +270,19 @@ class ArchiveTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 book.archive(home)
 
+    def test_closed_dates_and_short_universe_are_auditable(self):
+        data = {str(i):series(135,i) for i in range(7)}
+        for k in data:
+            if k != "0":
+                data[k].iloc[115, -1] = 0
+        report = study(data,"0")
+        self.assertIn("2024-04-10", report["calendar_excluded"])
+        self.assertIn(data["1"].index[115], report["source_gaps"])
+        self.assertTrue(report["thin_sessions"])
+        x = report["series"]["5/SADE-2-CORE/HOLD/10"]["all"]
+        self.assertGreater(x["missing"],0)
+        self.assertIsNone(x["cagr"])
+
     def test_fixed_replay(self):
         ds = {str(i):series(121,i) for i in range(9)}
         result = study(ds,"0")

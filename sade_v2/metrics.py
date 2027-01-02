@@ -1,6 +1,9 @@
 """Closed, non-overlapping H-session baskets. No fitting, searching or adoption."""
+from datetime import date
 from math import fsum, sqrt
 from statistics import mean, stdev
+
+from market_rules import trading_end
 
 from .exits import HORIZONS, SLIPS, WEIGHTS, net
 from .signals import MODELS
@@ -63,6 +66,12 @@ def evaluate(rows, h, slip):
     x["excess_cagr"] = (x["cagr"] - u["cagr"] if x["cagr"] is not None
                         and u["cagr"] is not None else None)
     x["excess_total"] = (x["total"] - u["total"] if "total" in x and "total" in u else None)
+    paired = [(v, u) for v, u in zip(net_values, bench) if v is not None and u is not None]
+    if x["missing"] or u["missing"]:
+        # Explicit sensitivity only. Never relabel a subset as full-period CAGR.
+        x["observed_only"] = dict(observations=len(paired),
+                                  mean=mean(v for v, _ in paired) if paired else None,
+                                  excess_mean=mean(v-u for v, u in paired) if paired else None)
     return x
 
 
@@ -77,6 +86,9 @@ def study(raw, benchmark, start="2018-01-01", end="2026-12-31"):
     index = raw[benchmark].loc[start:end].adj_close
     if not index.index.is_unique or not index.index.is_monotonic_increasing or not (index > 0).all():
         raise ValueError("invalid benchmark calendar")
+    # Reject synthetic index prints on non-sessions before testing continuity.
+    closed = [d for d in index.index if not trading_end(date.fromisoformat(d))]
+    index = index.drop(closed)
     symbols = sorted(set(raw) - {benchmark})
     frames = {s: indicators(raw[s], index.index) for s in symbols}
     features = pd.concat(frames, names=["symbol", "day"]).swaplevel().sort_index()
@@ -89,6 +101,26 @@ def study(raw, benchmark, start="2018-01-01", end="2026-12-31"):
                   limitations=["fixed membership", "no historic VBTS, auction or fill proof",
                                "benchmark reports coverage of priced constituents",
                                "periods spanning a year boundary omitted from annual slices"])
+    coverage = pd.concat({s: f["valid"] for s, f in frames.items()}, axis=1).sum(axis=1)
+    output["calendar_excluded"] = closed
+    output["thin_sessions"] = {d: int(n) for d, n in coverage.iloc[99:].items() if n < 5}
+    output["source_gaps"] = {}
+    for d in days:
+        counts = {"missing": 0, "invalid": 0, "zero_volume": 0}
+        for s in symbols:
+            f = raw[s]
+            if d < f.index[0]:
+                continue
+            if d not in f.index:
+                counts["missing"] += 1
+            elif not np.isfinite(f.at[d, "volume"]) or f.at[d, "volume"] <= 0:
+                counts["zero_volume"] += 1
+            elif not np.isfinite(frames[s].at[d, "c"]):
+                counts["invalid"] += 1
+        if sum(counts.values()) >= 5:
+            output["source_gaps"][d] = counts
+    print("CALENDAR", closed, "thin days", len(output["thin_sessions"]),
+          "widespread input gaps", list(output["source_gaps"].items())[:15], flush=True)
     for h in HORIZONS:
         samples = {(m, r): [] for m in MODELS for r in WEIGHTS}
         coverage = []
@@ -96,15 +128,13 @@ def study(raw, benchmark, start="2018-01-01", end="2026-12-31"):
             day = days[i]
             x = features.loc[day]
             x = x.loc[x.valid]
-            if len(x) < 5:
-                raise ValueError("insufficient universe on " + day)
             picks, _ = rank(x, "DOWN" if changes[i] < 0 else "UP" if changes[i] > 0 else "SIDEWAYS")
             paths = {s: prices[s][i+1:i+1+h] for s in x.index}
             u = [p[-1, 2]/p[0, 0]-1 for p in paths.values() if np.isfinite(p).all()]
             coverage.append([day, len(u), len(x)])
             for model, slots in picks.items():
                 for rule, weights in WEIGHTS.items():
-                    raw_values = []
+                    raw_values = [] if slots else None
                     for slot, w in zip(slots, weights):
                         path = paths[slot["symbol"]]
                         hit = first_touch(path, stops(slot["atr_frac"]).get(rule))

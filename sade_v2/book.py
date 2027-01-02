@@ -73,7 +73,7 @@ def screen(p, b, values, panel, raw):
                   or abs(f.close.iloc[-1]-bar["c"]) > .005):
                 flags.add("SOURCE_MISMATCH")
             else:
-                x = indicators(f, calendar).iloc[-1]
+                x = indicators(f.iloc[-n:], calendar[-n:]).iloc[-1]
                 recent = f.iloc[-MIN_BARS:]
                 if (not np.isfinite(recent).all().all() or (recent <= 0).any().any()):
                     errors.append("INVALID_OHLCV_100")
