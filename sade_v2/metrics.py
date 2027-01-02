@@ -69,10 +69,23 @@ def evaluate(rows, h, slip):
     paired = [(v, u) for v, u in zip(net_values, bench) if v is not None and u is not None]
     if x["missing"] or u["missing"]:
         # Explicit sensitivity only. Never relabel a subset as full-period CAGR.
-        x["observed_only"] = dict(observations=len(paired),
-                                  mean=mean(v for v, _ in paired) if paired else None,
-                                  excess_mean=mean(v-u for v, u in paired) if paired else None)
+        cohort = statistics([v for v, _ in paired], h)
+        matched = statistics([u for _, u in paired], h)
+        cohort["annualized_observed"] = cohort.pop("cagr")
+        bench_rate = matched["cagr"]
+        cohort["excess_annualized_observed"] = (
+            cohort["annualized_observed"] - bench_rate if bench_rate is not None else None)
+        cohort["omitted"] = len(rows) - len(paired)
+        cohort.pop("missing")
+        x["observed_only"] = cohort
     return x
+
+
+def market_session(day):
+    # BIST cancelled 8 February and suspended the next four working days.
+    # https://www.kap.org.tr/tr/Bildirim/1111497
+    return (not "2023-02-08" <= day <= "2023-02-14"
+            and bool(trading_end(date.fromisoformat(day))))
 
 
 def study(raw, benchmark, start="2018-01-01", end="2026-12-31"):
@@ -87,7 +100,7 @@ def study(raw, benchmark, start="2018-01-01", end="2026-12-31"):
     if not index.index.is_unique or not index.index.is_monotonic_increasing or not (index > 0).all():
         raise ValueError("invalid benchmark calendar")
     # Reject synthetic index prints on non-sessions before testing continuity.
-    closed = [d for d in index.index if not trading_end(date.fromisoformat(d))]
+    closed = [d for d in index.index if not market_session(d)]
     index = index.drop(closed)
     symbols = sorted(set(raw) - {benchmark})
     frames = {s: indicators(raw[s], index.index) for s in symbols}
@@ -119,8 +132,7 @@ def study(raw, benchmark, start="2018-01-01", end="2026-12-31"):
                 counts["invalid"] += 1
         if sum(counts.values()) >= 5:
             output["source_gaps"][d] = counts
-    print("CALENDAR", closed, "thin days", len(output["thin_sessions"]),
-          "widespread input gaps", list(output["source_gaps"].items())[:15], flush=True)
+    output["unpriced"] = {}
     for h in HORIZONS:
         samples = {(m, r): [] for m in MODELS for r in WEIGHTS}
         coverage = []
@@ -147,6 +159,8 @@ def study(raw, benchmark, start="2018-01-01", end="2026-12-31"):
                                                      raw=raw_values))
         output["coverage_H"+str(h)] = coverage
         for (model, rule), rows in samples.items():
+            output["unpriced"][f"{h}/{model}/{rule}"] = [
+                r["day"] for r in rows if r["raw"] is None]
             periods = {"all": rows, "oos": [r for r in rows if r["entry"] >= "2024-01-01"]}
             for y in range(2018, 2027):
                 periods[str(y)] = [r for r in rows if r["entry"][:4] == r["end"][:4] == str(y)]

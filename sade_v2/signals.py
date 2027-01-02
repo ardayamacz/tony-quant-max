@@ -101,7 +101,8 @@ def positive(x):
 def rank(candidates, regime):
     """Equal-weight percentiles. Ties use mean rank, then ascending ticker."""
     if candidates.empty:
-        return {m: [] for m in MODELS}, {"gap_excluded": [], "liquid60": [], "raw_chop": []}
+        return {m: [] for m in MODELS}, {"gap_excluded": [], "liquid60": [], "raw_chop": [],
+                                              "original_chop_slots": [], "rsi_leg_active": regime == "DOWN"}
     x = candidates.sort_index()
     if not x.index.is_unique or not np.isfinite(x[list(REQUIRED)]).all().all():
         raise ValueError("non-finite ranking or duplicate symbol")
@@ -116,14 +117,19 @@ def rank(candidates, regime):
     # Preserve the literal four-factor Round 1-4 list for audit. Outside DOWN
     # neutralize only the inverse-RSI leg in the operational SHADOW comparison.
     active_chop = CHOP if regime == "DOWN" else tuple(k for k in CHOP if k != "rsi14_inv")
+    def details(scores, active):
+        return [{"symbol": s, "score": float(v), "liquid60": s in liquid,
+                 "atr_frac": float(x.at[s, "atr_frac"]),
+                 "factors": {k: float(x.at[s, k]) for k in active},
+                 "overnight_mom_20": float(x.at[s, "overnight_mom_20"])}
+                for s, v in scores.items()]
+
     picks = {}
     for name, factors in MODELS.items():
         active = active_chop if factors == CHOP else factors
         scores = score(active, hot if name == "SADE-2-NOGAP" else ())
-        picks[name] = [{"symbol": s, "score": float(v), "liquid60": s in liquid,
-                        "atr_frac": float(x.at[s, "atr_frac"]),
-                        "factors": {k: float(x.at[s, k]) for k in active},
-                        "overnight_mom_20": float(x.at[s, "overnight_mom_20"])}
-                       for s, v in scores.items()]
+        picks[name] = details(scores, active)
+    original = score(CHOP)
     return picks, {"gap_excluded": list(hot), "liquid60": list(liquid),
-                   "raw_chop": list(score(CHOP)), "rsi_leg_active": regime == "DOWN"}
+                   "raw_chop": list(original), "original_chop_slots": details(original, CHOP),
+                   "rsi_leg_active": regime == "DOWN"}

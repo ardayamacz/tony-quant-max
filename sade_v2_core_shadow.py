@@ -79,12 +79,15 @@ def historical(source, db, out):
     if (report["end"] != "2026-12-31" or not report["start"].startswith("2018-")
             or len(report["series"]) != len(HORIZONS)*len(MODELS)*len(WEIGHTS)*len(SLIPS)):
         raise ValueError("incomplete study")
+    print("CALENDAR", report["calendar_excluded"], "thin days", len(report["thin_sessions"]),
+          "widespread input gaps", list(report["source_gaps"].items())[:15])
     print("STUDY", report["start"], report["end"], report["symbols"], report["days"],
           len(report["series"]), report["kind"])
     for key, item in report["series"].items():
         if key.startswith("10/SADE-2-CORE-V2/") and key.endswith("/10"):
             stats = item["all"]
-            print(key, {k: stats[k] for k in ("n","missing","cagr","sharpe","max_dd","win")})
+            print(key, {k: stats[k] for k in ("n","missing","cagr","sharpe","max_dd","win")},
+                  "observed_only", stats.get("observed_only"))
     if out:
         out.mkdir(parents=True, exist_ok=True)
         freeze(out/"study.json.gz", report)

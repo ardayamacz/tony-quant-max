@@ -54,7 +54,12 @@ def screen(p, b, values, panel, raw):
         s = row["symbol"]
         scan, bar, proof = row.get("scan"), bars.get(s), values[s]
         flags = situation(s, bar, blocked)
+        # Short-history feeds omit RSI and volume ratio by design. They cannot
+        # enter a ranking, but an absent optional field is not a corrupt quote.
         errors = anomalies(scan, bar)
+        if proof["state"] == "WARMUP":
+            errors = [k for k in errors if k == "VOLUME" or k in (scan or {})]
+        bad_dates = []
         if not bar or not scan:
             flags.add("DATA_MISSING")
         if bar and bar.get("action"):
@@ -69,14 +74,20 @@ def screen(p, b, values, panel, raw):
             c = f.adj_close.iloc[-n:]
             if not np.isfinite(c).all() or (c <= 0).any():
                 flags.add("SERIES_GAP")
+                errors.append("INVALID_ADJUSTED_CLOSE")
+                bad_dates = [{"day": d, "fields": ["adj_close"]}
+                             for d in c.index[~np.isfinite(c) | (c <= 0)]]
             elif (digest(list(zip(c.index, c.tolist()))) != proof["sha256"]
                   or abs(f.close.iloc[-1]-bar["c"]) > .005):
                 flags.add("SOURCE_MISMATCH")
             else:
                 x = indicators(f.iloc[-n:], calendar[-n:]).iloc[-1]
                 recent = f.iloc[-MIN_BARS:]
-                if (not np.isfinite(recent).all().all() or (recent <= 0).any().any()):
+                invalid = ~np.isfinite(recent) | (recent <= 0)
+                if invalid.any().any():
                     errors.append("INVALID_OHLCV_100")
+                    bad_dates = [{"day":d, "fields":list(invalid.columns[invalid.loc[d]])}
+                                 for d in recent.index[invalid.any(axis=1)]]
                 if x.bars < MIN_BARS:
                     flags.add("SERIES_GAP")
                 elif (not np.isfinite(x[list(REQUIRED)].astype(float)).all() or
@@ -91,7 +102,7 @@ def screen(p, b, values, panel, raw):
                                    **included[s])
         if errors:
             flags.add("DATA_ANOMALY")
-            problems[s] = dict(reasons=errors, scan={k: (scan or {}).get(k) for k in
+            problems[s] = dict(reasons=errors, bad_dates=bad_dates, scan={k: (scan or {}).get(k) for k in
                                ("rsi14", "momentum_20", "volume_ratio")})
         if flags:
             reasons.update(flags)
@@ -99,7 +110,7 @@ def screen(p, b, values, panel, raw):
     regime = "SIDEWAYS" if p["regime"] == "FLAT" else p["regime"]
     picks, audit = rank(pd.DataFrame.from_dict(included, orient="index"), regime)
     last20 = [panel[d]["bars"] for d in sorted(panel)[-20:]]
-    for slots in picks.values():
+    for slots in (*picks.values(), audit["original_chop_slots"]):
         for i, slot in enumerate(slots):
             s = slot["symbol"]
             hist = [bars_at.get(s) for bars_at in last20]
@@ -177,6 +188,8 @@ def archive(home):
                 and book["targets"] == window(day, 10) and book["policy"] == POLICY
                 and set(book["picks"]) == set(MODELS) and book["gate"]["promoted"] is False):
             raise ValueError("broken SADE-2 chain")
+        if book["gate"]["live"] or book["gate"]["auto_promote"]:
+            raise ValueError("changed SADE-2 scope")
         for outcome in book["matured"]:
             source = books[outcome["day"]]
             if (outcome["pick_hash"] != digest(source) or outcome["h"] not in HORIZONS
@@ -229,8 +242,9 @@ def close(root, db, home, requested, main_sha, code_sha):
                     s = slot["symbol"]
                     bar = current["bars"].get(s, {})
                     o = bar.get("o")
+                    continuous = abs((bar.get("prev") or 0) - slot["close"]) <= .005
                     levels[s] = ({k: o*(1-dist) for k, dist in slot["stops"].items()}
-                                 if o and o > 0 and not bar.get("action") else None)
+                                 if continuous and o and o > 0 and not bar.get("action") else None)
     book.update(parent=parent, main_commit=main_sha, code_commit=code_sha, matured=due,
                 opening_levels=levels, gate=gate(results, book["adaptive_days"]),
                 metrics=forward_stats(results))

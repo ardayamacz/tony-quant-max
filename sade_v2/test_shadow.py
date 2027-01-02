@@ -12,7 +12,7 @@ from feedback_store import freeze, read, window
 from sade_v2 import book
 from sade_v2.exits import (HORIZONS, SLIPS, WEIGHTS, basket, capacity, first_touch,
                            net, outcomes, simulate, stops)
-from sade_v2.metrics import statistics, study
+from sade_v2.metrics import evaluate, market_session, statistics, study
 from sade_v2.signals import (MODELS, REQUIRED, anomalies, indicators, load_db, rank,
                              rma)
 
@@ -87,6 +87,7 @@ class SignalTests(unittest.TestCase):
         base, audit = rank(x, "UP")
         self.assertEqual(set(base), set(MODELS))
         self.assertEqual(audit["gap_excluded"], ["J","I"])
+        self.assertIn("rsi14_inv", audit["original_chop_slots"][0]["factors"])
         self.assertEqual(base["SADE-2-CORE-V2"][0]["symbol"], "J")
         self.assertEqual(base["SADE-2-NOGAP"][0]["symbol"], "H")
         for k in ("relative_20", "scan_relative_20", "scan_momentum_20", "mom20", "amihud_20"):
@@ -205,6 +206,13 @@ class ArchiveTests(unittest.TestCase):
         self.assertTrue(all("VBTS" in codes for codes in x["controls"]["BASE-3"].values()))
         self.assertEqual(x["eligible"],0)
 
+    def test_scan_warmup_and_anomaly_are_distinct(self):
+        p,b,v,panel,_ = book.evidence(ROOT, DAY, "2027-01-02T12:00:00+03:00")
+        x = book.screen(p,b,v,panel,{})
+        self.assertIn("WARMUP",x["rows"]["BKRGY.IS"]["excluded"])
+        self.assertNotIn("BKRGY.IS", x["DATA_ANOMALY"])
+        self.assertIn("ISATR.IS",x["DATA_ANOMALY"])
+
     def test_calendar_and_no_backfill(self):
         self.assertEqual(window(DAY,1),["2027-01-04"])
         for stamp in ("2027-01-02T21:00:00+03:00","2027-01-04T11:00:00+03:00",
@@ -282,6 +290,22 @@ class ArchiveTests(unittest.TestCase):
         x = report["series"]["5/SADE-2-CORE/HOLD/10"]["all"]
         self.assertGreater(x["missing"],0)
         self.assertIsNone(x["cagr"])
+
+    def test_exceptional_bist_closure(self):
+        self.assertTrue(market_session("2023-02-07"))
+        self.assertFalse(market_session("2023-02-08"))
+        self.assertFalse(market_session("2023-02-14"))
+        self.assertTrue(market_session("2023-02-15"))
+        self.assertTrue(market_session("2024-04-09"))
+        self.assertFalse(market_session("2024-04-10"))
+
+    def test_observed_never_overwrites_total(self):
+        rows = [dict(raw=[(1., .005)],universe=.003)]*26 + [dict(raw=None,universe=.1)]
+        stats = evaluate(rows,10,10)
+        self.assertIsNone(stats["cagr"])
+        self.assertEqual(stats["observed_only"]["omitted"],1)
+        self.assertGreater(stats["observed_only"]["annualized_observed"],0)
+        self.assertNotIn("cagr",stats["observed_only"])
 
     def test_fixed_replay(self):
         ds = {str(i):series(121,i) for i in range(9)}
