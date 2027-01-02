@@ -8,6 +8,7 @@ from adaptive_ml.engine import latest, verify
 from adaptive_ml.inputs import frame, outcomes
 from feedback_store import digest, freeze, instant, read, window
 from market_rules import TZ, completed_session, is_calendar_verified
+from shadow_ml_lab.integration import planning, review, trace
 from weighted_book import verify_day
 
 from .capacity import CAPITAL, ROOT, SIZES, history, lots, screen
@@ -86,7 +87,7 @@ def settle(plan, quotes):
     }
 
 
-def settle_archive(root, book, d, at):
+def settle_archive(root, book, d, at, *, lab_results=None):
     """Reconstruct outcome vintages at this run only. Never modify a prior decision."""
     if not book:
         return [], [], {}
@@ -102,6 +103,12 @@ def settle_archive(root, book, d, at):
             or not instant(prior["issued"]) < instant(y["available"]) < instant(at)
         ):
             raise ValueError("decision/outcome mismatch")
+        if prior.get("lab") and (
+            r["symbol"] in ledgers.get(r["day"], {})
+            or (y["id"], y["symbol"], y["n"]) != (r["id"], r["symbol"], 1)
+            or y["entry_day"] != prior["target"]
+        ):
+            raise ValueError("unmatched lab outcome")
         ledgers.setdefault(r["day"], {})[r["symbol"]] = y
     probs = []
     returns = []
@@ -141,6 +148,8 @@ def settle_archive(root, book, d, at):
                         "up": int(y["close"] > y["open"]),
                     }
                 )
+        if lab_results is not None and x.get("lab") and x["target"] <= d:
+            lab_results[day] = results
         if x["target"] == d:
             measurements[day] = results
     return probs, returns, measurements
@@ -154,7 +163,10 @@ def build(root, day, at, book, parent):
     veto = blocked(root, day, p["target"], at)
     if veto is None or not sectors_now or any(not t for t in panel):
         raise ValueError("missing closing inputs")
-    previous, results, settled = settle_archive(root, book, day, at)
+    lab_results = {}
+    previous, results, settled = settle_archive(root, book, day, at, lab_results=lab_results)
+    lab = review(root, p, at, book, can, panel, sectors_now, snap)
+    lab["paired"] = trace(book, lab_results)
     weights = performance(results, at)
     calibration = calibrate(previous, at)
     status, learners = run(root, day, at)
@@ -215,6 +227,7 @@ def build(root, day, at, book, parent):
                 z["scale"],
                 True,
             )
+    planning(lab, add)
     atr = {
         s: prior_atr(root, day, s, panel[-14:])
         for s in {r["symbol"] for pl in plans.values() for r in pl["rows"]}
@@ -239,6 +252,7 @@ def build(root, day, at, book, parent):
             for v in SIZES
         },
         "ml": status,
+        "lab": lab,
         "weights": weights,
         "calibration": calibration,
         "selected_count": count,

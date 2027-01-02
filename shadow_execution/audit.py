@@ -5,6 +5,7 @@ import json
 
 from adaptive_ml.engine import verify
 from ops_xtony import evidence_archive
+from shadow_ml_lab.integration import baseline, brief_replay, compact
 
 from . import (
     capacity,
@@ -42,6 +43,7 @@ def run(xlsx=None, paths=None):
     g = cash.fixed()
     h = diversify.analyse()
     i = ensemble.historical()
+    lab = baseline(paths, root)
     checks = {}
     if xlsx:
         checks = {
@@ -59,6 +61,7 @@ def run(xlsx=None, paths=None):
         "capacity": a,
         "exits": b,
         "ml": c,
+        "lab": lab,
         "execution": d,
         "filter": e,
         "regimes": f,
@@ -77,6 +80,7 @@ def summary(result):
         "passes": result["capacity"]["passed"],
         "paired": {k: v["n"] for k, v in result["exits"]["comparisons"].items()},
         "ml": result["ml"],
+        "lab": brief_replay(result["lab"]),
         "execution": result["execution"]["states"],
         "filter": result["filter"]["hit_ranks"],
         "size": {k: v["net"] for k, v in result["cash"].items()},
@@ -99,6 +103,7 @@ def brief(record):
         "adaptive": record["profile"]["adaptive"],
         "capacity": record["capacity_pass"],
         "ml_days": record["ml"]["days"],
+        "lab": compact(record["lab"]) if record.get("lab") else None,
         "ml_labels": record["ml"]["labels"],
         "calibration": record["calibration"]["state"],
         "state": record["ml"]["state"],

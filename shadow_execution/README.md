@@ -57,3 +57,7 @@ Yüzde puanları her yöntemin kendi eşleşen alt kümesine göre hesaplanır. 
 `shadow_execution/requests/YYYY-MM-DD.json` içinde yalnızca `{"day":"YYYY-MM-DD"}` yer alır. İstek yalnız bu araştırma dalında, İstanbul günüyle eşleşiyorsa işlenir. Testler sabit kaynağı kullanır. Kapanış adımı güncel ana dal verisini ayrı bir klasöre alır ve sadece araştırma dalındaki Python kodunu kullanır. `python -m shadow_execution close` takvim, zaman, kapanış kimliği, kaynak mühürleri ve ayrı araştırma zincirini doğrular. Başarılıysa `observations` altında bir sıkıştırılmış gözlem ve yanında okunabilir özet tutulur. Aynı gün iki kez eklenmez, geciken günler doldurulmaz.
 
 Kapasite veya işlem durumu şüpheliyse getiri eksik tutulur. Önceden nakit bırakılan tutar sıfır getirili sayılır. Seans sonunda önceki karara ait doğrulanmış fiyat uçları varsa standart, ATR, kâr basamakları ve taşıma izlenir. 15 dakikalık erteleme ve takip stopu için tam seri gerekir. Kısa arşivden bu iki sonuç tahmin edilmez. Yeni bir piyasa verisi isteği yapılmaz.
+
+## Ek ML ölçümleri
+
+Aynı SHADOW kapanışında 10 hedef, 8 tekil değişken deneyi, maliyet ve nakit karşılaştırmaları izlenir. [Deney kuralları ve 31 Aralık incelemesi](../shadow_ml_lab/README.md) veri kapsamını, belirsiz örnekleri ve doğrulama komutlarını içerir.
