@@ -1,0 +1,10 @@
+{
+  "days": 2,
+  "minimum": 40,
+  "state": "RESEARCH",
+  "psi": null,
+  "calibration": null,
+  "window": 20,
+  "day": "2026-12-31",
+  "snapshot": "e1ebfc897f9879f6ff682740a6742c6e31cc3963e6d4c51de8edb7cfb613ef23"
+}

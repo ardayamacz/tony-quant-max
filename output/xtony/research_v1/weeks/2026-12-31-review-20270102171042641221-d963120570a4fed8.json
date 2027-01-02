@@ -1,0 +1,6375 @@
+{
+  "day": "2026-12-31",
+  "diagnostics": {
+    "days": [
+      "2026-12-30",
+      "2026-12-29",
+      "2026-12-28",
+      "2026-12-25",
+      "2026-12-24"
+    ],
+    "missing_decisions": [
+      "2026-12-28"
+    ],
+    "errors": {
+      "TN": 338,
+      "FN_CANDIDATE": 401,
+      "CAPACITY": 89,
+      "TP": 3,
+      "FP": 3
+    },
+    "labels": [
+      {
+        "id": "8801f660520fa5719154e542",
+        "day": "2026-12-24",
+        "symbol": "AHGAZ.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS"
+        ]
+      },
+      {
+        "id": "f1248fddf9988452de513736",
+        "day": "2026-12-24",
+        "symbol": "AKFIS.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "cecac7b23769420309aa3817",
+        "day": "2026-12-24",
+        "symbol": "ALTNY.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "d041e0d1c4957715196401b2",
+        "day": "2026-12-24",
+        "symbol": "ANSGR.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "9a4ec91d2956f12a6824cd32",
+        "day": "2026-12-24",
+        "symbol": "AVPGY.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "75234f004836ed782fa5018e",
+        "day": "2026-12-24",
+        "symbol": "BALSU.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "27fdbce8da83f5dfffc4b012",
+        "day": "2026-12-24",
+        "symbol": "BIENY.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "f1a21fcb766712ac657550ab",
+        "day": "2026-12-24",
+        "symbol": "CELHA.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "f24b8f2e8f8cd2b3d07c1008",
+        "day": "2026-12-24",
+        "symbol": "DEVA.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "411a112ee4c89e5b1dd48a50",
+        "day": "2026-12-24",
+        "symbol": "DOHOL.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "b478d3b633b26361889e5760",
+        "day": "2026-12-24",
+        "symbol": "EFOR.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "RANK_BELOW_TOP3"
+        ]
+      },
+      {
+        "id": "f52b348a1c31532ad3b84cc2",
+        "day": "2026-12-24",
+        "symbol": "EGEGY.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "14de4c962c17a1a3c1c478ba",
+        "day": "2026-12-24",
+        "symbol": "ENERY.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS"
+        ]
+      },
+      {
+        "id": "818f1445748116e224905305",
+        "day": "2026-12-24",
+        "symbol": "FRIGO.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "4e127fc73c368b00c669db5f",
+        "day": "2026-12-24",
+        "symbol": "GLYHO.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "993cf699de6e57b4ed39b85b",
+        "day": "2026-12-24",
+        "symbol": "HALKB.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "c96c547679fd0866ee2f2996",
+        "day": "2026-12-24",
+        "symbol": "ISCTR.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "712728fe878803461bd37591",
+        "day": "2026-12-24",
+        "symbol": "KLSYN.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "RANK_BELOW_TOP3"
+        ]
+      },
+      {
+        "id": "5ce55a725538f146e22dd6f8",
+        "day": "2026-12-24",
+        "symbol": "NETGL.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "6b54f7ba266ec0699c7dde9f",
+        "day": "2026-12-24",
+        "symbol": "ONCSM.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "f45459be459a14825a5be415",
+        "day": "2026-12-24",
+        "symbol": "OTTO.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "aaa7129d56cd5edd6365db98",
+        "day": "2026-12-24",
+        "symbol": "QUICK.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "5b656bf6c34915dbb27af83d",
+        "day": "2026-12-24",
+        "symbol": "TATGD.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "5c944287b51fbb2aa7ffbbed",
+        "day": "2026-12-24",
+        "symbol": "TMPOL.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "00c328d45d929ecbfe1fe43f",
+        "day": "2026-12-24",
+        "symbol": "USHOL.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "RANK_BELOW_TOP3"
+        ]
+      },
+      {
+        "id": "56c6c106871c440b6dd7c846",
+        "day": "2026-12-24",
+        "symbol": "VERUS.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "77a2ff175993d0258d92f2f5",
+        "day": "2026-12-25",
+        "symbol": "AHGAZ.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "RANK_BELOW_TOP3"
+        ]
+      },
+      {
+        "id": "ca37c94b6e38ece1ad23144d",
+        "day": "2026-12-25",
+        "symbol": "ANSGR.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "9957bb5bc1c486fee9dc74bb",
+        "day": "2026-12-25",
+        "symbol": "BALSU.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "fd5024f6677da2f988be2799",
+        "day": "2026-12-25",
+        "symbol": "BIENY.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "1b5f630669c13b3d69f34e72",
+        "day": "2026-12-25",
+        "symbol": "BRSAN.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "5bf94d102d399379a20192bb",
+        "day": "2026-12-25",
+        "symbol": "DOCO.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "e003e6a8fe9dd1b81ae5f49a",
+        "day": "2026-12-25",
+        "symbol": "DZGYO.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "12983e5e5c51a2946a73852e",
+        "day": "2026-12-25",
+        "symbol": "ENERY.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "RANK_BELOW_TOP3"
+        ]
+      },
+      {
+        "id": "6bb223a0619cb991d467448b",
+        "day": "2026-12-25",
+        "symbol": "HALKB.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "fcb81fdc507b7db3fcda13af",
+        "day": "2026-12-25",
+        "symbol": "NUHCM.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "bc336eab5bfbe6e5962ce696",
+        "day": "2026-12-25",
+        "symbol": "QUICK.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "03f404cbbac7c28cbb2878f9",
+        "day": "2026-12-25",
+        "symbol": "RTALB.IS",
+        "source": "ARCHIVED_DECISION",
+        "error": "FP",
+        "codes": [
+          "NONPOSITIVE_NET"
+        ]
+      },
+      {
+        "id": "b38c5cbc0f7621c5dce35744",
+        "day": "2026-12-29",
+        "symbol": "A1CAP.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "1bdefb56d9d460a7145de3d1",
+        "day": "2026-12-29",
+        "symbol": "A1YEN.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "06e37de584246dc905dd53d3",
+        "day": "2026-12-29",
+        "symbol": "ACSEL.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "86b31109ec31e3b64f598494",
+        "day": "2026-12-29",
+        "symbol": "ADEL.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "feb3845974ed2d757348d202",
+        "day": "2026-12-29",
+        "symbol": "ADESE.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "e53a6535853923fe89bc1667",
+        "day": "2026-12-29",
+        "symbol": "ADGYO.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "892c1350b4659664a198e66a",
+        "day": "2026-12-29",
+        "symbol": "AEFES.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "780ee5bd8b26e7c34cc30f2e",
+        "day": "2026-12-29",
+        "symbol": "AFYON.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "7a6201343743267adebcb986",
+        "day": "2026-12-29",
+        "symbol": "AGESA.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "fd4626de03555b3e4c6e1969",
+        "day": "2026-12-29",
+        "symbol": "AGHOL.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "0886afe84c7be48c6920cfd7",
+        "day": "2026-12-29",
+        "symbol": "AHSGY.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "ac275beeb3491254698c1750",
+        "day": "2026-12-29",
+        "symbol": "AKBNK.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "7a816fa0f675a89b61c1d11f",
+        "day": "2026-12-29",
+        "symbol": "AKCNS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "757f65155935b0b44dfa6753",
+        "day": "2026-12-29",
+        "symbol": "AKENR.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "6897d85287cb6ec25fe5a40a",
+        "day": "2026-12-29",
+        "symbol": "AKFGY.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "e7f4998aab0931b3dce41502",
+        "day": "2026-12-29",
+        "symbol": "AKFIS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "NOT_POSITIVE_TODAY",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "3699d2dd0ca0dbcb45630992",
+        "day": "2026-12-29",
+        "symbol": "AKFYE.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "983f40ddefd332a5a9765291",
+        "day": "2026-12-29",
+        "symbol": "AKGRT.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "607e5040c97bf33b5f819ce6",
+        "day": "2026-12-29",
+        "symbol": "AKHAN.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "93f462d37342f3f5d1fdb925",
+        "day": "2026-12-29",
+        "symbol": "AKSA.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "0b8c13fd7c7f8c70bd5e5c47",
+        "day": "2026-12-29",
+        "symbol": "AKSEN.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "a5b482df5710a79cba092793",
+        "day": "2026-12-29",
+        "symbol": "AKSGY.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "f59b5042415e127ea198a184",
+        "day": "2026-12-29",
+        "symbol": "AKSUE.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY"
+        ]
+      },
+      {
+        "id": "127be0056872cc4cbd80835d",
+        "day": "2026-12-29",
+        "symbol": "ALARK.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "9baa9d52d50d10bf71f97ae4",
+        "day": "2026-12-29",
+        "symbol": "ALBRK.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "989f9c52ef6056c743bd637b",
+        "day": "2026-12-29",
+        "symbol": "ALBTN.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "6167bab53a06d8ab703f441f",
+        "day": "2026-12-29",
+        "symbol": "ALCAR.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "e298d92465b08562fac9d32b",
+        "day": "2026-12-29",
+        "symbol": "ALCTL.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "3181fb2db16c6ca38afcbf18",
+        "day": "2026-12-29",
+        "symbol": "ALGYO.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "a827c693bb4fdc1c185b6cfb",
+        "day": "2026-12-29",
+        "symbol": "ALKLC.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "d41145d9b9dab2f954964937",
+        "day": "2026-12-29",
+        "symbol": "ALTNY.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "fd051dbf29613f77eebcc1e6",
+        "day": "2026-12-29",
+        "symbol": "ANGEN.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "eb5adec28ebe24b960f0dbe6",
+        "day": "2026-12-29",
+        "symbol": "ARASE.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "64ba6558ae36a0f125a4cf57",
+        "day": "2026-12-29",
+        "symbol": "ARCLK.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "8338e58f4dc105e03c45bb77",
+        "day": "2026-12-29",
+        "symbol": "ARDYZ.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "2d767d6ac682233988ebbb7e",
+        "day": "2026-12-29",
+        "symbol": "ARFYE.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "d88d504abd778061ac6dad16",
+        "day": "2026-12-29",
+        "symbol": "ARSAN.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "365a968148898361845f6b4f",
+        "day": "2026-12-29",
+        "symbol": "ARTMS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "146dd200036d46f27b2634f2",
+        "day": "2026-12-29",
+        "symbol": "ASUZU.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "44294fb5836dc3b667d4553c",
+        "day": "2026-12-29",
+        "symbol": "ATATP.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "b3d106f2476d52b648f13589",
+        "day": "2026-12-29",
+        "symbol": "ATATR.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "28e7b41067a36bb8f959f500",
+        "day": "2026-12-29",
+        "symbol": "AVHOL.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "22ff7ec1a76f16336ad3c652",
+        "day": "2026-12-29",
+        "symbol": "AVPGY.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "788efca87788840bfadedf49",
+        "day": "2026-12-29",
+        "symbol": "AYDEM.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "a5be03e4ba30ded0694ed42e",
+        "day": "2026-12-29",
+        "symbol": "BASGZ.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "37e7e2f6772961da814311c5",
+        "day": "2026-12-29",
+        "symbol": "BERA.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "e8989f0a89238e50edfc678f",
+        "day": "2026-12-29",
+        "symbol": "BESTE.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "35aa94bdede28507732f5f53",
+        "day": "2026-12-29",
+        "symbol": "BETAE.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "d5591992f5f345f25a59e22c",
+        "day": "2026-12-29",
+        "symbol": "BIENY.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "283056ad87d5fdd1e643e156",
+        "day": "2026-12-29",
+        "symbol": "BIGTK.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "97383f08b60e48cf7709a1ae",
+        "day": "2026-12-29",
+        "symbol": "BINHO.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "9ecca09b8703ab700e079fb1",
+        "day": "2026-12-29",
+        "symbol": "BIOEN.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "b4359bbc483501b9efcf5fe2",
+        "day": "2026-12-29",
+        "symbol": "BJKAS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "9a6762314bf3d6613c662f9b",
+        "day": "2026-12-29",
+        "symbol": "BKRGY.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "0cc0b66c84c030a7db9014e1",
+        "day": "2026-12-29",
+        "symbol": "BLCYT.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "a6938f36bbcdc255d0cf40fd",
+        "day": "2026-12-29",
+        "symbol": "BMSTL.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "1e1d4f659c9ac761c5a229f5",
+        "day": "2026-12-29",
+        "symbol": "BORLS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "168442150ac20ded4a6c6da5",
+        "day": "2026-12-29",
+        "symbol": "BRKVY.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "e72cfa75bcccbb3a4a8afab5",
+        "day": "2026-12-29",
+        "symbol": "BRLSM.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "371e8fc1d4c1de87e82797fb",
+        "day": "2026-12-29",
+        "symbol": "BSOKE.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "edefb88e9ab4bc94d0b94f16",
+        "day": "2026-12-29",
+        "symbol": "BTCIM.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "bc42c354411ce90968732fc3",
+        "day": "2026-12-29",
+        "symbol": "BUCIM.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "6549a4023f1aa301488bf86b",
+        "day": "2026-12-29",
+        "symbol": "BULGS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "a1e40ad2b4874fef3cb4ce8d",
+        "day": "2026-12-29",
+        "symbol": "BVSAN.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "a79f404b4a6481140aae449f",
+        "day": "2026-12-29",
+        "symbol": "CANTE.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "29843fae15b6f41aa013c8ed",
+        "day": "2026-12-29",
+        "symbol": "CATES.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "4c57c85ea80deb482ca51f49",
+        "day": "2026-12-29",
+        "symbol": "CCOLA.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "81508094e5b960931924842f",
+        "day": "2026-12-29",
+        "symbol": "CEMZY.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "eb2891ca99f1058af06270b8",
+        "day": "2026-12-29",
+        "symbol": "CGCAM.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "0c09085b392f237d878d5044",
+        "day": "2026-12-29",
+        "symbol": "CIMSA.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "965b2e560dca030def6a2b49",
+        "day": "2026-12-29",
+        "symbol": "CRFSA.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "e67bee98abe1d33fcf2017fa",
+        "day": "2026-12-29",
+        "symbol": "CWENE.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "918435de5f842c5a79b8e175",
+        "day": "2026-12-29",
+        "symbol": "DAPGM.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "55f248b18fe8848691c7abdf",
+        "day": "2026-12-29",
+        "symbol": "DCTTR.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "9d3a6cb6ea90e91356fae773",
+        "day": "2026-12-29",
+        "symbol": "DENGE.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "f4fbf6b25e95c4660b816c75",
+        "day": "2026-12-29",
+        "symbol": "DEVA.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY"
+        ]
+      },
+      {
+        "id": "d4ca5065bc8f03c2a65143b7",
+        "day": "2026-12-29",
+        "symbol": "DGATE.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "a3b53ffd2a15d7b1d2952be5",
+        "day": "2026-12-29",
+        "symbol": "DMSAS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "6796797fcbf020fa2422f497",
+        "day": "2026-12-29",
+        "symbol": "DOAS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "cb5c2ce50ee538c912f88f90",
+        "day": "2026-12-29",
+        "symbol": "DOCO.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "566bd2106ec96cb6d24033dc",
+        "day": "2026-12-29",
+        "symbol": "DOFRB.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "9ac420412ff12fcce8ab3f98",
+        "day": "2026-12-29",
+        "symbol": "DOHOL.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "1d3505dadbd9dff559683ba3",
+        "day": "2026-12-29",
+        "symbol": "DURDO.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "3bc3dc3dddd8eba7a9a50b8a",
+        "day": "2026-12-29",
+        "symbol": "DZGYO.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "aa39d4fe8351f27e83f62d7e",
+        "day": "2026-12-29",
+        "symbol": "ECILC.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "4acc6079068ec6e2c0c92c57",
+        "day": "2026-12-29",
+        "symbol": "ECOGR.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "49e95a9a82309a05fa1a0d3b",
+        "day": "2026-12-29",
+        "symbol": "ECZYT.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "78234ccdb1db91e3c6f68a71",
+        "day": "2026-12-29",
+        "symbol": "EGEEN.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "64fde4430546f7331ea7ff4e",
+        "day": "2026-12-29",
+        "symbol": "EGEPO.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "db48b7633f1c4c4524680496",
+        "day": "2026-12-29",
+        "symbol": "EGGUB.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "2a200b832a716fdfd00bb32e",
+        "day": "2026-12-29",
+        "symbol": "EKDMR.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "b4f4a62437df4e628cecf563",
+        "day": "2026-12-29",
+        "symbol": "EKGYO.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "00fa31aa3bc885d33ef99992",
+        "day": "2026-12-29",
+        "symbol": "EKIM.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "d9d5b523f4df1870c3979111",
+        "day": "2026-12-29",
+        "symbol": "EKOS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "6fdbe2f34e05a023f7fa69bc",
+        "day": "2026-12-29",
+        "symbol": "EMKEL.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "b97e12fb92cc7f50a82cb7b1",
+        "day": "2026-12-29",
+        "symbol": "EMPAE.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "98dd99d355c6d5e3c61ffe07",
+        "day": "2026-12-29",
+        "symbol": "ENDAE.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "b495c2ce472d281b1ff05529",
+        "day": "2026-12-29",
+        "symbol": "ENERY.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS"
+        ]
+      },
+      {
+        "id": "4177de0f4e06f79ac4fa5b56",
+        "day": "2026-12-29",
+        "symbol": "ENJSA.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "44345e3545433e20581aebd7",
+        "day": "2026-12-29",
+        "symbol": "EPLAS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "e1e6ce00c505806fb7b0de7f",
+        "day": "2026-12-29",
+        "symbol": "EREGL.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "39b5648547dd3ee564eac1b4",
+        "day": "2026-12-29",
+        "symbol": "ESCOM.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "234ea7f5b1b9abe5abc6d8fc",
+        "day": "2026-12-29",
+        "symbol": "ESEN.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "5e994ead2d2abaa96e6d1426",
+        "day": "2026-12-29",
+        "symbol": "EUPWR.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "aa7a0e8fc72e01dded252196",
+        "day": "2026-12-29",
+        "symbol": "EUREN.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "da51f706e87e59fc7ed046f1",
+        "day": "2026-12-29",
+        "symbol": "FENER.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "9033f96aaa536a252730af6f",
+        "day": "2026-12-29",
+        "symbol": "FONET.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "9964da78426d3493ec90cf4d",
+        "day": "2026-12-29",
+        "symbol": "FORTE.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "76a7e856aaf508aecf828f3c",
+        "day": "2026-12-29",
+        "symbol": "FRIGO.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "NOT_POSITIVE_TODAY",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "d5974e957dcdc0c312eb1d92",
+        "day": "2026-12-29",
+        "symbol": "FRMPL.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "1b5eb1be7bdc338831ee841c",
+        "day": "2026-12-29",
+        "symbol": "FZLGY.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "dc558730d6c6b4ead1749ca7",
+        "day": "2026-12-29",
+        "symbol": "GARFA.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "fc530392c9c10d644daca99a",
+        "day": "2026-12-29",
+        "symbol": "GENIL.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "6527b0219432a902736d9f18",
+        "day": "2026-12-29",
+        "symbol": "GENKM.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "d50b0886fb78fecd683dd1c0",
+        "day": "2026-12-29",
+        "symbol": "GEREL.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "75a29ed07483f599ec1e058d",
+        "day": "2026-12-29",
+        "symbol": "GESAN.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "5af1416b51ec5ee7230c427e",
+        "day": "2026-12-29",
+        "symbol": "GIPTA.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "5a4e5a4461215dd6c1b879a4",
+        "day": "2026-12-29",
+        "symbol": "GLRMK.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "7b5bfb20b91323e15946d1b5",
+        "day": "2026-12-29",
+        "symbol": "GOKNR.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "2df59ab232079802b4b5d301",
+        "day": "2026-12-29",
+        "symbol": "GOLDA.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "1d2b01602155c89d209b4ec6",
+        "day": "2026-12-29",
+        "symbol": "GOLTS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "8ed68bbd6727121e0528ee8c",
+        "day": "2026-12-29",
+        "symbol": "GOZDE.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY"
+        ]
+      },
+      {
+        "id": "f5e7b5f3dbd2140f27e18f1c",
+        "day": "2026-12-29",
+        "symbol": "GRSEL.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "5dd020501376c708f95ee66a",
+        "day": "2026-12-29",
+        "symbol": "GSDHO.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "5382f8a9c815e68fe8567ea1",
+        "day": "2026-12-29",
+        "symbol": "GSRAY.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "18531aec8cacd47a47efa778",
+        "day": "2026-12-29",
+        "symbol": "GUBRF.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "2f62c6f20ebae8e175b5dd96",
+        "day": "2026-12-29",
+        "symbol": "GWIND.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "5411d1eaec65cb17062347cd",
+        "day": "2026-12-29",
+        "symbol": "GZNMI.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "dd77a549f8b7f9de6f0ed86a",
+        "day": "2026-12-29",
+        "symbol": "HALKB.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "4e373032e6f149ce3ce33d61",
+        "day": "2026-12-29",
+        "symbol": "HATSN.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "f4c2ac0a96efd9fc50495bc3",
+        "day": "2026-12-29",
+        "symbol": "HDFGS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "39680867745bb2cbc4c06e76",
+        "day": "2026-12-29",
+        "symbol": "HEDEF.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "cd77abd48a8d342d4317a64e",
+        "day": "2026-12-29",
+        "symbol": "HEKTS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "d1ae0e48fea88c6eb930952f",
+        "day": "2026-12-29",
+        "symbol": "HKTM.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DAILY_EXCESS",
+          "NOT_POSITIVE_TODAY",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "f1fff8698956bedface2d79d",
+        "day": "2026-12-29",
+        "symbol": "HLGYO.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "c299b32fa686502108ea20b8",
+        "day": "2026-12-29",
+        "symbol": "HOROZ.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "2dee644f88b36fedda28bc10",
+        "day": "2026-12-29",
+        "symbol": "HTTBT.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "31f30d21be912a86c6757cea",
+        "day": "2026-12-29",
+        "symbol": "HUNER.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "3099d9c37d0ec1ceb1d5d01a",
+        "day": "2026-12-29",
+        "symbol": "HURGZ.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "fe1b5a936d7c0e6212316de8",
+        "day": "2026-12-29",
+        "symbol": "ICUGS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "e705e2f1876af1b094f97f10",
+        "day": "2026-12-29",
+        "symbol": "IEYHO.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "7376928540904b1908e94a59",
+        "day": "2026-12-29",
+        "symbol": "IHAAS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "dc2b8c3ea2c625c8519028c9",
+        "day": "2026-12-29",
+        "symbol": "IHLAS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "43100df8cdb4ee5ec312d2e4",
+        "day": "2026-12-29",
+        "symbol": "IHLGM.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "e438ad2497b0d111b8dcf834",
+        "day": "2026-12-29",
+        "symbol": "INDES.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "76dcd5b58339fb2dad96adc2",
+        "day": "2026-12-29",
+        "symbol": "INFO.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "30312d6307c61723ed2f70f4",
+        "day": "2026-12-29",
+        "symbol": "ISFIN.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "a10beedefe57213949342d1f",
+        "day": "2026-12-29",
+        "symbol": "ISGSY.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "4245e5050f09baa9300334ba",
+        "day": "2026-12-29",
+        "symbol": "ISKPL.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "b08e7ab2742d5e66bee1c976",
+        "day": "2026-12-29",
+        "symbol": "ISMEN.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "b26940272fa86423ee1d1d23",
+        "day": "2026-12-29",
+        "symbol": "ISVEA.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "c5e6c06c7e3a052f26873ffc",
+        "day": "2026-12-29",
+        "symbol": "IZENR.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "0a0bce907b51829b8f3f8463",
+        "day": "2026-12-29",
+        "symbol": "IZFAS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "c08c8b9dc3e5b675ac132258",
+        "day": "2026-12-29",
+        "symbol": "IZMDC.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "e00f45540b61ae0881ba6b44",
+        "day": "2026-12-29",
+        "symbol": "JANTS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "5153d1c8045cc9cbf7fd39ca",
+        "day": "2026-12-29",
+        "symbol": "KAPLM.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "940efb87d9fb7ab9a198bd0e",
+        "day": "2026-12-29",
+        "symbol": "KARCL.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "407a47edc9eb1b68e5926b90",
+        "day": "2026-12-29",
+        "symbol": "KAREL.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "0c43f80217e0c5e038d34fc1",
+        "day": "2026-12-29",
+        "symbol": "KARSN.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "0dbcfd64ce8378a8c0d501fd",
+        "day": "2026-12-29",
+        "symbol": "KATMR.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "f526b77564ac60e7105e342d",
+        "day": "2026-12-29",
+        "symbol": "KAYSE.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "8e5da338fc9221553b83e872",
+        "day": "2026-12-29",
+        "symbol": "KBORU.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "764e52df9520fc3714768959",
+        "day": "2026-12-29",
+        "symbol": "KFEIN.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "60a21973de98265578fc4fd9",
+        "day": "2026-12-29",
+        "symbol": "KGYO.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "a539af80ef614e91ff1b8617",
+        "day": "2026-12-29",
+        "symbol": "KLRHO.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "689d2da5dd9f2515e7e87961",
+        "day": "2026-12-29",
+        "symbol": "KMPUR.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "83819bf24f2c5b4a6ad0b886",
+        "day": "2026-12-29",
+        "symbol": "KNFRT.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY"
+        ]
+      },
+      {
+        "id": "67b8ab7fc3360c0a7059c496",
+        "day": "2026-12-29",
+        "symbol": "KOCMT.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "f3cd9cbf363711e50ad89ab3",
+        "day": "2026-12-29",
+        "symbol": "KONYA.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "8c8f55d5e5b4db1d3f32dea3",
+        "day": "2026-12-29",
+        "symbol": "KORDS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "c8f8966875d323be5d357e02",
+        "day": "2026-12-29",
+        "symbol": "KPEKS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "c55376901ad8301d8aeb6250",
+        "day": "2026-12-29",
+        "symbol": "KRDMB.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "a0be7525e322cc0d7bd64577",
+        "day": "2026-12-29",
+        "symbol": "KRGYO.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY"
+        ]
+      },
+      {
+        "id": "0b0fc6ddb1a30cd052780948",
+        "day": "2026-12-29",
+        "symbol": "KRONT.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "e8bb32320c8ff36a1c7a3866",
+        "day": "2026-12-29",
+        "symbol": "KRSTL.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "657383f786fc296596fdd584",
+        "day": "2026-12-29",
+        "symbol": "KTLEV.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY"
+        ]
+      },
+      {
+        "id": "f5bf283277232f5c036095b7",
+        "day": "2026-12-29",
+        "symbol": "KUYAS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "694f8c09f06d6989fa9ddd8a",
+        "day": "2026-12-29",
+        "symbol": "KZBGY.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "2fff4fe304bb44289433f3ef",
+        "day": "2026-12-29",
+        "symbol": "LIDER.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "d27058807b2b8dbe5c973059",
+        "day": "2026-12-29",
+        "symbol": "LILAK.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "3c2c754aa45e236df4009517",
+        "day": "2026-12-29",
+        "symbol": "LMKDC.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "9c5e3b721d296860e1699ba4",
+        "day": "2026-12-29",
+        "symbol": "LOGO.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "6e5abb69e366683bf67ada86",
+        "day": "2026-12-29",
+        "symbol": "LXGYO.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "88674c236441a0475e38c791",
+        "day": "2026-12-29",
+        "symbol": "LYDHO.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "626d6c6914bf6a1f2ce4991f",
+        "day": "2026-12-29",
+        "symbol": "LYDYE.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "df33c0c097ce12731dcc1926",
+        "day": "2026-12-29",
+        "symbol": "MAKIM.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "762fc3aba93ec60bc13c8ab7",
+        "day": "2026-12-29",
+        "symbol": "MAKTK.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "f8d75d188ed34403e45a7bbd",
+        "day": "2026-12-29",
+        "symbol": "MANAS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY"
+        ]
+      },
+      {
+        "id": "24e4d9d98771fee55ceb5acb",
+        "day": "2026-12-29",
+        "symbol": "MARMR.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "562020b5d40b09bc2230d696",
+        "day": "2026-12-29",
+        "symbol": "MARTI.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "f14d175a855df56082c6d623",
+        "day": "2026-12-29",
+        "symbol": "MASFN.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "09052a978db78bde6cc74dc7",
+        "day": "2026-12-29",
+        "symbol": "MAVI.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "a92f42afdd4c637269ff9625",
+        "day": "2026-12-29",
+        "symbol": "MCARD.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "e0558c2635fa2a834441abfc",
+        "day": "2026-12-29",
+        "symbol": "MEGMT.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "7c0b58ecb2cef61463930a0f",
+        "day": "2026-12-29",
+        "symbol": "MERCN.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "ad8bb7b0424910bc1b6837ac",
+        "day": "2026-12-29",
+        "symbol": "MERKO.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY"
+        ]
+      },
+      {
+        "id": "d3d438811e47752abb94f419",
+        "day": "2026-12-29",
+        "symbol": "METEN.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "69694a534ef153c932d5f7a7",
+        "day": "2026-12-29",
+        "symbol": "MEYSU.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "51a3cc99c414dd4d63ca2fe4",
+        "day": "2026-12-29",
+        "symbol": "MHRGY.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS"
+        ]
+      },
+      {
+        "id": "e0c40bf177e316a28a87a98b",
+        "day": "2026-12-29",
+        "symbol": "MIATK.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "ccdf30e91382f800550f16ff",
+        "day": "2026-12-29",
+        "symbol": "MOBTL.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "d11784514d640ac35faa9c4b",
+        "day": "2026-12-29",
+        "symbol": "MOGAN.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "92df6ccc3884f9aeae9eec83",
+        "day": "2026-12-29",
+        "symbol": "MOPAS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "a4f5124d04999ec67eac4510",
+        "day": "2026-12-29",
+        "symbol": "MRGYO.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "736b63f748277feb882cf093",
+        "day": "2026-12-29",
+        "symbol": "NETCD.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "e926c5a8e57567493bbe3520",
+        "day": "2026-12-29",
+        "symbol": "NTGAZ.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "3ee9e58d0459bafeb80aad3c",
+        "day": "2026-12-29",
+        "symbol": "NTHOL.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "68dce3eb44212f678f8220ea",
+        "day": "2026-12-29",
+        "symbol": "NUHCM.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "75815f31cc5c4cafb1221ac3",
+        "day": "2026-12-29",
+        "symbol": "OBAMS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "d6c8cba5980b48bc28fe23d5",
+        "day": "2026-12-29",
+        "symbol": "ODAS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "89386a952fbd6f299b19cb7d",
+        "day": "2026-12-29",
+        "symbol": "ODINE.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "dbc4bb2c6efe578466a5bdc9",
+        "day": "2026-12-29",
+        "symbol": "OFSYM.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "38f38d33c6d03579aaa0a949",
+        "day": "2026-12-29",
+        "symbol": "ORZAX.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "f902ea20339ead119b22e53f",
+        "day": "2026-12-29",
+        "symbol": "OTTO.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "782dffb11086148a38e067df",
+        "day": "2026-12-29",
+        "symbol": "OYAKC.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "a382317c82364c0fe7c48f59",
+        "day": "2026-12-29",
+        "symbol": "OZATD.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "6287d613d8e69e5f94e18b9d",
+        "day": "2026-12-29",
+        "symbol": "OZKGY.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "1dd3f24f55d1d43d09564304",
+        "day": "2026-12-29",
+        "symbol": "OZSUB.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "0766af9a2ec1b240a9ff1af4",
+        "day": "2026-12-29",
+        "symbol": "OZYSR.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS"
+        ]
+      },
+      {
+        "id": "80f52b8b40b18beabd1b0805",
+        "day": "2026-12-29",
+        "symbol": "PAHOL.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "7e01121d013774e89cd388b1",
+        "day": "2026-12-29",
+        "symbol": "PASEU.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "bfae5a1a2ae7ae3218bf43ed",
+        "day": "2026-12-29",
+        "symbol": "PCILT.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "b1dc2ad351bedf67de13b415",
+        "day": "2026-12-29",
+        "symbol": "PENGD.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "f4f8eca6c6ccb795348c0c14",
+        "day": "2026-12-29",
+        "symbol": "PETKM.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "34e7d609b57d2d4673dea363",
+        "day": "2026-12-29",
+        "symbol": "PKENT.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "90f28f4061061c699e341a6c",
+        "day": "2026-12-29",
+        "symbol": "POLHO.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY"
+        ]
+      },
+      {
+        "id": "3cdf301b9af479a0ebf759bc",
+        "day": "2026-12-29",
+        "symbol": "POLTK.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "00c1a2d673c98eba2bad766d",
+        "day": "2026-12-29",
+        "symbol": "PRDGS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "9aca589359c4582ca381c3bd",
+        "day": "2026-12-29",
+        "symbol": "PRKAB.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "c2c2a56ab3492ee9ba7bec0c",
+        "day": "2026-12-29",
+        "symbol": "PSDTC.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "6d84a0c5f1371a840b160fc1",
+        "day": "2026-12-29",
+        "symbol": "PSGYO.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "89edd69af680c2b750a4064c",
+        "day": "2026-12-29",
+        "symbol": "QUAGR.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "60a899db67ed51c948f5a313",
+        "day": "2026-12-29",
+        "symbol": "QUICK.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "NOT_POSITIVE_TODAY"
+        ]
+      },
+      {
+        "id": "d0fd8ff0465d4688f4698e80",
+        "day": "2026-12-29",
+        "symbol": "RAYSG.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "46d9307bc0641a9b693c8294",
+        "day": "2026-12-29",
+        "symbol": "REEDR.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "c1c404335bc16450c6047b5e",
+        "day": "2026-12-29",
+        "symbol": "RTALB.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY"
+        ]
+      },
+      {
+        "id": "38fd9741e292f02518256462",
+        "day": "2026-12-29",
+        "symbol": "RUBNS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "704451a854dbf3e3bceaec53",
+        "day": "2026-12-29",
+        "symbol": "RUZYE.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "dee379df290ec48842891fdf",
+        "day": "2026-12-29",
+        "symbol": "SAFKR.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "992feff7c210ce26fe4f49d1",
+        "day": "2026-12-29",
+        "symbol": "SAHOL.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "bc8e9f1bb6427a9f7414ecf1",
+        "day": "2026-12-29",
+        "symbol": "SANFM.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "0fad25330c007e669a6a5502",
+        "day": "2026-12-29",
+        "symbol": "SARAE.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "d2153458ff6338817498dfd6",
+        "day": "2026-12-29",
+        "symbol": "SARKY.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "e10bf4d1af2e54acac7022e4",
+        "day": "2026-12-29",
+        "symbol": "SASA.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "7e04c956c5cc4c01554ea250",
+        "day": "2026-12-29",
+        "symbol": "SAYAS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "528316d51c06b3ae0716eb8a",
+        "day": "2026-12-29",
+        "symbol": "SEGMN.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "ddfeee2b92cdd54152956a01",
+        "day": "2026-12-29",
+        "symbol": "SERNT.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "c35827566dbdc6e30f0e8ed8",
+        "day": "2026-12-29",
+        "symbol": "SISE.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "4e87725e8984a06f05f1f50a",
+        "day": "2026-12-29",
+        "symbol": "SKBNK.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "7cfc980d6cf34076e98ca8f5",
+        "day": "2026-12-29",
+        "symbol": "SKTAS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY"
+        ]
+      },
+      {
+        "id": "a533299df5131bd9414355d9",
+        "day": "2026-12-29",
+        "symbol": "SKYMD.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "87d3c555593814e4ab791e20",
+        "day": "2026-12-29",
+        "symbol": "SMRTG.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "08e9b99151f54baf30c644d9",
+        "day": "2026-12-29",
+        "symbol": "SMRVA.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "3cecfe54cd23d284ec9e7ca3",
+        "day": "2026-12-29",
+        "symbol": "SNGYO.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "e655978750622d298d2f9119",
+        "day": "2026-12-29",
+        "symbol": "SOHOE.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "fc95419299ffbd8da601a601",
+        "day": "2026-12-29",
+        "symbol": "SOKM.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "cf4be420ce04611826dc78e3",
+        "day": "2026-12-29",
+        "symbol": "SRVGY.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "0b5b7b73ba6e5f4e5f9edc92",
+        "day": "2026-12-29",
+        "symbol": "SSAAT.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "ff7b80a648f18eb107cf30d0",
+        "day": "2026-12-29",
+        "symbol": "SUNTK.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "9a10c20f80f5613c930a0be8",
+        "day": "2026-12-29",
+        "symbol": "SURGY.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "7e63619c0757b6ed03ec3ec6",
+        "day": "2026-12-29",
+        "symbol": "SVGYO.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "2d44b83ac6b8828ec40d9d98",
+        "day": "2026-12-29",
+        "symbol": "TARKM.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "bbd39e7230ece6ab28c5bad1",
+        "day": "2026-12-29",
+        "symbol": "TATEN.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "f8ededbccf102563e8434e02",
+        "day": "2026-12-29",
+        "symbol": "TATGD.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "96200ca82773828c3b913cae",
+        "day": "2026-12-29",
+        "symbol": "TCKRC.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "0c6a6c2a9e987b2816a913f3",
+        "day": "2026-12-29",
+        "symbol": "TEHOL.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "7e6e5e7e7de545f133cbd24a",
+        "day": "2026-12-29",
+        "symbol": "THYAO.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "296c5b318a83a55d0e5c56bd",
+        "day": "2026-12-29",
+        "symbol": "TKFEN.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "6128f5483c3a33df1bd2fa60",
+        "day": "2026-12-29",
+        "symbol": "TKNKA.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "488d8687b2c7106846bd8cda",
+        "day": "2026-12-29",
+        "symbol": "TKNSA.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "7c0e312853f7accd1bb3a32a",
+        "day": "2026-12-29",
+        "symbol": "TMPOL.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "97f03caf18e808ea380cc76e",
+        "day": "2026-12-29",
+        "symbol": "TMSN.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "73d6b19597134a07e3641ae5",
+        "day": "2026-12-29",
+        "symbol": "TNZTP.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "7e6d3dc27fbf27697cf257af",
+        "day": "2026-12-29",
+        "symbol": "TOASO.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "b26b0b92cc06fffb52ceb0a8",
+        "day": "2026-12-29",
+        "symbol": "TRALT.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "de71917dca70d068ba949868",
+        "day": "2026-12-29",
+        "symbol": "TRCAS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "03493b472dc7eb8e95433e1e",
+        "day": "2026-12-29",
+        "symbol": "TRENJ.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "c8f0a181834e8954028e4a64",
+        "day": "2026-12-29",
+        "symbol": "TSKB.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "93b13de5ca59e4add8350c9d",
+        "day": "2026-12-29",
+        "symbol": "TSPOR.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "ff1de51ebdd839bf58de1154",
+        "day": "2026-12-29",
+        "symbol": "TTKOM.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "915c73cefcdefdd0ba9ccc91",
+        "day": "2026-12-29",
+        "symbol": "TUKAS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "313503396ae113304f05d888",
+        "day": "2026-12-29",
+        "symbol": "TUREX.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "ca4180619a0e28f581d27888",
+        "day": "2026-12-29",
+        "symbol": "TURSG.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "23e74f0422236f45e366fdb6",
+        "day": "2026-12-29",
+        "symbol": "UCAYM.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "6ac807a4e7cd6499946af622",
+        "day": "2026-12-29",
+        "symbol": "UFUK.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "151a9bb7fae040f3118f4bd3",
+        "day": "2026-12-29",
+        "symbol": "ULKER.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "042b3cf091405fc9a32acf02",
+        "day": "2026-12-29",
+        "symbol": "ULUFA.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY"
+        ]
+      },
+      {
+        "id": "10f296498687fc6d8375fd0c",
+        "day": "2026-12-29",
+        "symbol": "ULUSE.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "07d26214d1dd3f0f27299487",
+        "day": "2026-12-29",
+        "symbol": "ULUUN.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "aead48a4498e08ec5a07da40",
+        "day": "2026-12-29",
+        "symbol": "VAKBN.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "6fd740ef5c28ab3ab3949eac",
+        "day": "2026-12-29",
+        "symbol": "VAKFA.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "fb0d179756a62ac1abd86461",
+        "day": "2026-12-29",
+        "symbol": "VAKFN.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "a51dcdfdd7768ac3fc0f802a",
+        "day": "2026-12-29",
+        "symbol": "VERUS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "ddbccdc060a5cb19ab382fb9",
+        "day": "2026-12-29",
+        "symbol": "VESTL.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "0d28efe6efac7e9c9cc31dfc",
+        "day": "2026-12-29",
+        "symbol": "VEYAS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "00618a7e25bfb454de7a84b4",
+        "day": "2026-12-29",
+        "symbol": "YATAS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "5775e996f05f9c2068d55119",
+        "day": "2026-12-29",
+        "symbol": "YEOTK.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "391a2b892994d4cae5f1b688",
+        "day": "2026-12-29",
+        "symbol": "YGGYO.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "eebaea56a87420dc9f39f3ba",
+        "day": "2026-12-29",
+        "symbol": "YKBNK.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "3454c2f49eafa41cc63e6a36",
+        "day": "2026-12-29",
+        "symbol": "YKSLN.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "fb44be0841c3147d7c327d92",
+        "day": "2026-12-29",
+        "symbol": "YUNSA.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "4c1edddc61a96a4493431329",
+        "day": "2026-12-29",
+        "symbol": "YYLGD.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY"
+        ]
+      },
+      {
+        "id": "1eea97f4c7ec08ef390464ad",
+        "day": "2026-12-29",
+        "symbol": "ZERGY.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "b674e0d5d907812236fcc051",
+        "day": "2026-12-29",
+        "symbol": "ZGYO.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "b129e14b230be4452007bef2",
+        "day": "2026-12-29",
+        "symbol": "ZOREN.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "0490b8411dcccd68d722e0d9",
+        "day": "2026-12-30",
+        "symbol": "ACSEL.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "2ef3f601f8cc9f03e73d4f17",
+        "day": "2026-12-30",
+        "symbol": "ADESE.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "88659c44fc0a64dbb2b7313a",
+        "day": "2026-12-30",
+        "symbol": "ADGYO.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "f521558e335788c1d946e951",
+        "day": "2026-12-30",
+        "symbol": "AKFGY.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "5d6f58c1ecf261224b33e90c",
+        "day": "2026-12-30",
+        "symbol": "AKFYE.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "d32b4aba4274385443317b2b",
+        "day": "2026-12-30",
+        "symbol": "AKHAN.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "3e6a0a3750c7521241878b94",
+        "day": "2026-12-30",
+        "symbol": "AKSEN.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "c971affc045b091a36c6a8d6",
+        "day": "2026-12-30",
+        "symbol": "AKSGY.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "72a8b76e305bb9c8bd052424",
+        "day": "2026-12-30",
+        "symbol": "AKSUE.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "7658c74333c17b758e6a7377",
+        "day": "2026-12-30",
+        "symbol": "ALARK.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "8469d206bbb3360599d7cbac",
+        "day": "2026-12-30",
+        "symbol": "ALCAR.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "8cfc430d07a217045be238eb",
+        "day": "2026-12-30",
+        "symbol": "ALGYO.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "9ea6bff2f6250121950b57ca",
+        "day": "2026-12-30",
+        "symbol": "ANGEN.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "9b6e263140766f19c1295c6c",
+        "day": "2026-12-30",
+        "symbol": "ANHYT.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "88ac7df5371e43a4aa85d65c",
+        "day": "2026-12-30",
+        "symbol": "ARCLK.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "eb8f38bb164917162330b0a6",
+        "day": "2026-12-30",
+        "symbol": "ARSAN.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "e964c8398a605d8e3e0038f8",
+        "day": "2026-12-30",
+        "symbol": "ARTMS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "f2cf96cc5450cc7452cd59da",
+        "day": "2026-12-30",
+        "symbol": "ASELS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY"
+        ]
+      },
+      {
+        "id": "9f6ac21b064f591310f5c012",
+        "day": "2026-12-30",
+        "symbol": "ASTOR.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "3f92ebc821b8d18f9717d5b5",
+        "day": "2026-12-30",
+        "symbol": "ASUZU.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "6a81718d2329fd0f91a6ee19",
+        "day": "2026-12-30",
+        "symbol": "ATATR.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "5f86308d063f624b57e64dd0",
+        "day": "2026-12-30",
+        "symbol": "AYDEM.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "1d2c635c4286131021df74ab",
+        "day": "2026-12-30",
+        "symbol": "AYGAZ.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY"
+        ]
+      },
+      {
+        "id": "20b735b972c14306058e37e2",
+        "day": "2026-12-30",
+        "symbol": "BALSU.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY"
+        ]
+      },
+      {
+        "id": "d0729e1b6f6c59d05b9df9cf",
+        "day": "2026-12-30",
+        "symbol": "BESLR.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "9a14b8d58cbcac3caa66c810",
+        "day": "2026-12-30",
+        "symbol": "BESTE.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "0162acee432fc191ce5ab682",
+        "day": "2026-12-30",
+        "symbol": "BETAE.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "b5a3596b16e222a62af42933",
+        "day": "2026-12-30",
+        "symbol": "BIGTK.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "069277ed6318af5c5069bab9",
+        "day": "2026-12-30",
+        "symbol": "BIMAS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY"
+        ]
+      },
+      {
+        "id": "01a01ed6da55f92297792ac6",
+        "day": "2026-12-30",
+        "symbol": "BINHO.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "1a0beccfc30270ba64b1a18c",
+        "day": "2026-12-30",
+        "symbol": "BIOEN.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "8643ba09ddc5310c7d8b2831",
+        "day": "2026-12-30",
+        "symbol": "BJKAS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "5d90cbf385bb866c3aac51bf",
+        "day": "2026-12-30",
+        "symbol": "BLCYT.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "c5a9378874e5e13f130fc8e0",
+        "day": "2026-12-30",
+        "symbol": "BLUME.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY"
+        ]
+      },
+      {
+        "id": "503c2f34c96382ad906c94f7",
+        "day": "2026-12-30",
+        "symbol": "BRLSM.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "b5fa82f6198fd0b48658b9cc",
+        "day": "2026-12-30",
+        "symbol": "BULGS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "af7a19c4a34b1668eda0e0c0",
+        "day": "2026-12-30",
+        "symbol": "BURCE.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "0d559a73c1373d32bd9185ca",
+        "day": "2026-12-30",
+        "symbol": "CATES.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "a24f672685ab733f7b2cc3d8",
+        "day": "2026-12-30",
+        "symbol": "CELHA.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "ae65289d33f5ce0ddd61f9ad",
+        "day": "2026-12-30",
+        "symbol": "CGCAM.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "52554ded91affb1fe0ac94cc",
+        "day": "2026-12-30",
+        "symbol": "CLEBI.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "e8dfb408c84edc3166146398",
+        "day": "2026-12-30",
+        "symbol": "CVKMD.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "de921e79cb42deca6fe736c1",
+        "day": "2026-12-30",
+        "symbol": "DCTTR.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "26308ddde2c77c976a519262",
+        "day": "2026-12-30",
+        "symbol": "DMSAS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "142fd5d0bac309d04b7cf2a0",
+        "day": "2026-12-30",
+        "symbol": "DOAS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "691a1f8980794dda0f4ebb66",
+        "day": "2026-12-30",
+        "symbol": "EBEBK.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "03685df643b833b205f24345",
+        "day": "2026-12-30",
+        "symbol": "EFOR.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS"
+        ]
+      },
+      {
+        "id": "c9fcdb085597492c3a9c34bb",
+        "day": "2026-12-30",
+        "symbol": "EGEEN.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "2fcfa57768282006499b748a",
+        "day": "2026-12-30",
+        "symbol": "EGGUB.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "07bb2efe94386a1bf19d6894",
+        "day": "2026-12-30",
+        "symbol": "EKDMR.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "a888993ab8bb9554d9b783a1",
+        "day": "2026-12-30",
+        "symbol": "EMKEL.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "7eee786bc1cd957f198e34f2",
+        "day": "2026-12-30",
+        "symbol": "ENDAE.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "459f370494a92eb7f060e307",
+        "day": "2026-12-30",
+        "symbol": "EPLAS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "0f894a5299dba6d29f635cd6",
+        "day": "2026-12-30",
+        "symbol": "ESCOM.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "2b1f24a54c197fc2827d65aa",
+        "day": "2026-12-30",
+        "symbol": "ESEN.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "ae81986083dbd7a009bdfd99",
+        "day": "2026-12-30",
+        "symbol": "FENER.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "01d139aaa99fedeaa67f53a5",
+        "day": "2026-12-30",
+        "symbol": "FRMPL.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "e7854ca8f55fc11d37951b93",
+        "day": "2026-12-30",
+        "symbol": "FROTO.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "d7ebc8f6110452e34f7a857f",
+        "day": "2026-12-30",
+        "symbol": "FZLGY.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "f911a03872275278d6a31eee",
+        "day": "2026-12-30",
+        "symbol": "GARFA.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "dd1ff2aa50986e00345c8c84",
+        "day": "2026-12-30",
+        "symbol": "GENKM.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "ed1d605b82ad8b5c8a970e0c",
+        "day": "2026-12-30",
+        "symbol": "GIPTA.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "93ca7d474c73b071e1e793be",
+        "day": "2026-12-30",
+        "symbol": "GLYHO.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "782badb25d886be2932ef353",
+        "day": "2026-12-30",
+        "symbol": "GMTAS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "322f865e1ebbe02ce13d696c",
+        "day": "2026-12-30",
+        "symbol": "GOKNR.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "de116142d6f25f34e092f5be",
+        "day": "2026-12-30",
+        "symbol": "GOZDE.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "ef22053e8b4e119b0226a895",
+        "day": "2026-12-30",
+        "symbol": "GRSEL.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "ad6281463e87f20af354ff7f",
+        "day": "2026-12-30",
+        "symbol": "GRTHO.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "47e5e253be558b2e60b1e2e9",
+        "day": "2026-12-30",
+        "symbol": "GSDHO.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "b6c587a8841a33f48d9c4444",
+        "day": "2026-12-30",
+        "symbol": "GSRAY.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "2a2f5a6e5eed06816b452dc5",
+        "day": "2026-12-30",
+        "symbol": "HATSN.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "caa3a42b87f3c7847da804e3",
+        "day": "2026-12-30",
+        "symbol": "HEKTS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "5351a158891d2316f54617b6",
+        "day": "2026-12-30",
+        "symbol": "HTTBT.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "b0a45f5a64aa196a2d25e9b9",
+        "day": "2026-12-30",
+        "symbol": "ICUGS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "f7858074a169509b087fef0f",
+        "day": "2026-12-30",
+        "symbol": "IHAAS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "ddf458814cccfe99ea03b4ae",
+        "day": "2026-12-30",
+        "symbol": "IHLGM.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "561a8364e2268157fea0a1e3",
+        "day": "2026-12-30",
+        "symbol": "ISCTR.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY"
+        ]
+      },
+      {
+        "id": "7c1682432dac9e923984e589",
+        "day": "2026-12-30",
+        "symbol": "ISMEN.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "5b7e72aa66a1cd597147c50f",
+        "day": "2026-12-30",
+        "symbol": "KCAER.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "2810ff405fa0c2b046f74f56",
+        "day": "2026-12-30",
+        "symbol": "KFEIN.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "a64c9dfd92c0896a508e55ed",
+        "day": "2026-12-30",
+        "symbol": "KMPUR.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "9d2cc8962a894994ea412a9c",
+        "day": "2026-12-30",
+        "symbol": "KORDS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "9e3042a58562d813208433f0",
+        "day": "2026-12-30",
+        "symbol": "KPEKS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "395db327c46b8b9b0a15e755",
+        "day": "2026-12-30",
+        "symbol": "KRONT.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "ccecc72d7ee4a808011adba5",
+        "day": "2026-12-30",
+        "symbol": "KRSTL.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "8f049ecb645f412dcc788608",
+        "day": "2026-12-30",
+        "symbol": "KUYAS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "77950a2e365cd255ac91c463",
+        "day": "2026-12-30",
+        "symbol": "KZBGY.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "ec869e9b9094fda732fcb6ed",
+        "day": "2026-12-30",
+        "symbol": "LXGYO.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "ed8d46b8ba289f5f5793ef79",
+        "day": "2026-12-30",
+        "symbol": "MAKIM.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "8fce522dec1d8f0b70255bcf",
+        "day": "2026-12-30",
+        "symbol": "MAKTK.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "ccd135d394c39e95b97b14e4",
+        "day": "2026-12-30",
+        "symbol": "MEGMT.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "cbbfbd3ca8b23fe9fd0ad465",
+        "day": "2026-12-30",
+        "symbol": "MERCN.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "e6c6ae44ef620522729b1936",
+        "day": "2026-12-30",
+        "symbol": "METRO.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "6d315eba50895e9ebc3957d6",
+        "day": "2026-12-30",
+        "symbol": "MGROS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "5b23fc332d3f28fb239ba2ac",
+        "day": "2026-12-30",
+        "symbol": "MHRGY.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FP",
+        "codes": [
+          "BELOW_BENCHMARK"
+        ]
+      },
+      {
+        "id": "e401c4d8c1113e7681a2a9f4",
+        "day": "2026-12-30",
+        "symbol": "MOBTL.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "723f8b3de40ce3e39ff29534",
+        "day": "2026-12-30",
+        "symbol": "MOPAS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "84a79ac6aa0c789ed10dfed7",
+        "day": "2026-12-30",
+        "symbol": "MRGYO.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "2c61e9652d5514c54783d421",
+        "day": "2026-12-30",
+        "symbol": "NETAS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "95f367ed390754f3e49c14a4",
+        "day": "2026-12-30",
+        "symbol": "NTGAZ.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "823798c5d73982ddfd32cc28",
+        "day": "2026-12-30",
+        "symbol": "NUHCM.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "e2ec986b99569d85ab8e6329",
+        "day": "2026-12-30",
+        "symbol": "OBAMS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "72c7ab6d97852eb6ac2b2ec2",
+        "day": "2026-12-30",
+        "symbol": "OFSYM.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "e6e2c3f67bc3b905f3ef9f23",
+        "day": "2026-12-30",
+        "symbol": "OTTO.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "f8246bc08edf4da5e06bdc73",
+        "day": "2026-12-30",
+        "symbol": "OZKGY.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "8246abc8d267172255c16b57",
+        "day": "2026-12-30",
+        "symbol": "OZSUB.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "b31dde3c9ca5cc4eeca8f040",
+        "day": "2026-12-30",
+        "symbol": "OZYSR.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FP",
+        "codes": [
+          "BELOW_BENCHMARK"
+        ]
+      },
+      {
+        "id": "de030469b1a2deccd2d62057",
+        "day": "2026-12-30",
+        "symbol": "PKENT.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "b8911905117f36cb1ec2eb34",
+        "day": "2026-12-30",
+        "symbol": "POLTK.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "8f52372aaf06902bb95204c6",
+        "day": "2026-12-30",
+        "symbol": "PRDGS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "a3b192f8f5c75f82c4451e10",
+        "day": "2026-12-30",
+        "symbol": "PSDTC.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "eaf45a6573704f3000e6d60a",
+        "day": "2026-12-30",
+        "symbol": "PSGYO.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "b78d69998bdd2beb6b3e4bb9",
+        "day": "2026-12-30",
+        "symbol": "QUAGR.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "754d74ece21dc8b625d4dfd8",
+        "day": "2026-12-30",
+        "symbol": "QUICK.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "RANK_BELOW_TOP3"
+        ]
+      },
+      {
+        "id": "43509ffca2dd31324ed8218c",
+        "day": "2026-12-30",
+        "symbol": "RAYSG.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "e3e173979f34531398943746",
+        "day": "2026-12-30",
+        "symbol": "RTALB.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY"
+        ]
+      },
+      {
+        "id": "4ae7804a83f3558210942f05",
+        "day": "2026-12-30",
+        "symbol": "RYGYO.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "63acefcf9dfbc5d3aed190bf",
+        "day": "2026-12-30",
+        "symbol": "RYSAS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "d3023132f22c4ef3114f7e65",
+        "day": "2026-12-30",
+        "symbol": "SAHOL.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "8c10f22424b3b2f00382f51d",
+        "day": "2026-12-30",
+        "symbol": "SANFM.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "537d9bfcb6b48408136183cc",
+        "day": "2026-12-30",
+        "symbol": "SASA.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "601930c59ec796d18d0afa31",
+        "day": "2026-12-30",
+        "symbol": "SEGYO.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "33289a8241f4a8e89c5be315",
+        "day": "2026-12-30",
+        "symbol": "SERNT.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "9a0215cb193f6f797f0e9104",
+        "day": "2026-12-30",
+        "symbol": "SKTAS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "f948544144ae67553bd82c55",
+        "day": "2026-12-30",
+        "symbol": "SKYMD.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "1360cf919846fbad62b43cb7",
+        "day": "2026-12-30",
+        "symbol": "SMRTG.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "56594bc9fd4274bedaa89f91",
+        "day": "2026-12-30",
+        "symbol": "SMRVA.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "be54a4db819256f38595aaad",
+        "day": "2026-12-30",
+        "symbol": "SOHOE.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "4705a33ad032727a4bd92187",
+        "day": "2026-12-30",
+        "symbol": "SUNTK.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "2017d71a3c5cf44e1d62068f",
+        "day": "2026-12-30",
+        "symbol": "SURGY.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "0d10edea3f47489f638fa88a",
+        "day": "2026-12-30",
+        "symbol": "SVGYO.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "4a3716ce905aa75b439dc509",
+        "day": "2026-12-30",
+        "symbol": "TATEN.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "0273eaf8e3354da292fc9d1a",
+        "day": "2026-12-30",
+        "symbol": "TATGD.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "90335ff20d5dc557ea378d4d",
+        "day": "2026-12-30",
+        "symbol": "TAVHL.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "338f69ee250eb637b486fff2",
+        "day": "2026-12-30",
+        "symbol": "TGSAS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "204becaf6df3f66f15b5fc1a",
+        "day": "2026-12-30",
+        "symbol": "TKNSA.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "0866f128e073997f3c8f6f88",
+        "day": "2026-12-30",
+        "symbol": "TRALT.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "d41c0a3a033d33736b87484e",
+        "day": "2026-12-30",
+        "symbol": "TRCAS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "959ee417e6a5d7c8e23cb5da",
+        "day": "2026-12-30",
+        "symbol": "TRGYO.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "1c64a8b0ec5cd7791beeb420",
+        "day": "2026-12-30",
+        "symbol": "TSPOR.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "9f50d028875dd33b8ca7d02e",
+        "day": "2026-12-30",
+        "symbol": "TUPRS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "693474a712a9dfb3c75d91de",
+        "day": "2026-12-30",
+        "symbol": "UCAYM.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "978dbfc8b01debe168c88510",
+        "day": "2026-12-30",
+        "symbol": "ULUFA.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "d915e30143034192a007bffb",
+        "day": "2026-12-30",
+        "symbol": "VESTL.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DAILY_EXCESS",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "NOT_POSITIVE_TODAY",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "03554542dd1bf6b9b8343361",
+        "day": "2026-12-30",
+        "symbol": "VEYAS.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "eddc020949a45a82511c216e",
+        "day": "2026-12-30",
+        "symbol": "YEOTK.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "77c94ac84ac97be5ca3b8217",
+        "day": "2026-12-30",
+        "symbol": "YGGYO.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "742ff4170e547030f4b12e03",
+        "day": "2026-12-30",
+        "symbol": "YKSLN.IS",
+        "source": "TRUE_FORWARD",
+        "error": "CAPACITY",
+        "codes": [
+          "CAPACITY",
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      },
+      {
+        "id": "5173c459c230deb5cc8c8f36",
+        "day": "2026-12-30",
+        "symbol": "YYLGD.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE"
+        ]
+      },
+      {
+        "id": "99aef5f18678a73c85edbb69",
+        "day": "2026-12-30",
+        "symbol": "ZOREN.IS",
+        "source": "TRUE_FORWARD",
+        "error": "FN_CANDIDATE",
+        "codes": [
+          "DOWN_EXCESS",
+          "DOWN_HIT_RATE",
+          "RELATIVE_20"
+        ]
+      }
+    ],
+    "filters": {
+      "DAILY_EXCESS": {
+        "n": 312,
+        "positive": 244,
+        "negative": 68,
+        "flat": 0,
+        "mean_net": 0.01745143678851952
+      },
+      "DOWN_EXCESS": {
+        "n": 433,
+        "positive": 356,
+        "negative": 77,
+        "flat": 0,
+        "mean_net": 0.018741579575703285
+      },
+      "DOWN_HIT_RATE": {
+        "n": 694,
+        "positive": 518,
+        "negative": 176,
+        "flat": 0,
+        "mean_net": 0.014592750787225576
+      },
+      "NOT_POSITIVE_TODAY": {
+        "n": 95,
+        "positive": 71,
+        "negative": 24,
+        "flat": 0,
+        "mean_net": 0.015736583275376432
+      },
+      "RANK_BELOW_TOP3": {
+        "n": 8,
+        "positive": 7,
+        "negative": 1,
+        "flat": 0,
+        "mean_net": 0.016927034224907267
+      },
+      "RELATIVE_20": {
+        "n": 509,
+        "positive": 417,
+        "negative": 92,
+        "flat": 0,
+        "mean_net": 0.01793651007896436
+      }
+    },
+    "excluded": {
+      "GROSS_SETTLEMENT": 192,
+      "EXIT_UNVERIFIED": 21,
+      "INVALID_PATH": 11,
+      "LOCKED": 8,
+      "DATA_MISSING": 26,
+      "OPEN_UNVERIFIED": 1
+    },
+    "pending": 0,
+    "distance": {
+      "SHADOW": {
+        "total": 8,
+        "measured": 5,
+        "blocked": {
+          "CAPACITY": 2,
+          "GROSS_SETTLEMENT": 1
+        },
+        "overlapping": 7,
+        "profitable_breakouts": 1,
+        "avoided_losses": 0,
+        "sole_breakouts": 0,
+        "sole_losses": 0
+      },
+      "REPLAY": {
+        "total": 6,
+        "measured": 5,
+        "blocked": {
+          "EXIT_UNVERIFIED": 1
+        },
+        "overlapping": 5,
+        "profitable_breakouts": 1,
+        "avoided_losses": 1,
+        "sole_breakouts": 1,
+        "sole_losses": 0
+      }
+    },
+    "distance_pending": [
+      {
+        "symbol": "RTALB.IS",
+        "kind": "SHADOW",
+        "target": "2027-01-04",
+        "status": "PENDING",
+        "codes": [
+          "ENTRY_TIMING",
+          "PRIOR_HIGH_DISTANCE"
+        ]
+      },
+      {
+        "symbol": "EFOR.IS",
+        "kind": "SHADOW",
+        "target": "2027-01-04",
+        "status": "PENDING",
+        "codes": [
+          "ENTRY_TIMING",
+          "PRIOR_HIGH_DISTANCE"
+        ]
+      },
+      {
+        "symbol": "DMRGD.IS",
+        "kind": "SHADOW",
+        "target": "2027-01-04",
+        "status": "PENDING",
+        "codes": [
+          "ATR_PCT",
+          "PRIOR_HIGH_DISTANCE"
+        ]
+      },
+      {
+        "symbol": "KLSYN.IS",
+        "kind": "SHADOW",
+        "target": "2027-01-04",
+        "status": "PENDING",
+        "codes": [
+          "ENTRY_TIMING",
+          "PRIOR_HIGH_DISTANCE"
+        ]
+      },
+      {
+        "symbol": "MHRGY.IS",
+        "kind": "SHADOW",
+        "target": "2027-01-04",
+        "status": "PENDING",
+        "codes": [
+          "ENTRY_TIMING",
+          "PRIOR_HIGH_DISTANCE"
+        ]
+      },
+      {
+        "symbol": "DGNMO.IS",
+        "kind": "SHADOW",
+        "target": "2027-01-04",
+        "status": "PENDING",
+        "codes": [
+          "ATR_PCT",
+          "PRIOR_HIGH_DISTANCE"
+        ]
+      },
+      {
+        "symbol": "QUICK.IS",
+        "kind": "SHADOW",
+        "target": "2027-01-04",
+        "status": "PENDING",
+        "codes": [
+          "ENTRY_TIMING",
+          "PRIOR_HIGH_DISTANCE"
+        ]
+      }
+    ]
+  },
+  "asof": "2027-01-02T17:10:42.641221+00:00",
+  "generated_at": "2027-01-02T17:12:17.096835+00:00",
+  "archived_days": 5,
+  "issues": [],
+  "run": "53005009894",
+  "observations": 923,
+  "distinct_days": 2,
+  "needs": 102,
+  "state": "RESEARCH",
+  "model": null,
+  "errors": {
+    "TN": 338,
+    "FN_CANDIDATE": 401,
+    "CAPACITY": 89,
+    "TP": 3,
+    "FP": 3
+  },
+  "hypotheses": [
+    "Brüt takasa giren güçlü hisseleri iki seanslık ayrı bir sepette sına.",
+    "Tek fiyattan kapanan adaylar için ilk serbest açılışı ayrı bir deneyde izle.",
+    "Günlük fark eşiğini eğitim ve doğrulama dönemlerinde yeniden sına.",
+    "Likidite eşiğini eğitim ve doğrulama dönemlerinde yeniden sına."
+  ],
+  "snapshot": "e1ebfc897f9879f6ff682740a6742c6e31cc3963e6d4c51de8edb7cfb613ef23",
+  "review": {
+    "month": "2026-12",
+    "forward": {
+      "paired": 0,
+      "down": 0,
+      "pending": [
+        "2026-12-31"
+      ],
+      "incomplete": {
+        "2026-12-29": {
+          "ADAPT": "PARTIAL",
+          "BASE": "PARTIAL",
+          "ENSEMBLE": "PARTIAL",
+          "EQUAL": "PARTIAL",
+          "EXCESS": "PARTIAL",
+          "HIST": "PARTIAL",
+          "LOGIT": "PARTIAL",
+          "LTR": "PARTIAL",
+          "PULLBACK": "PARTIAL",
+          "REGIME": "PARTIAL",
+          "RIDGE": "PARTIAL",
+          "RS": "PARTIAL",
+          "TREES": "PARTIAL"
+        },
+        "2026-12-30": {
+          "ADAPT": "CAPACITY",
+          "BASE": "CAPACITY",
+          "EQUAL": "CAPACITY",
+          "EXCESS": "CAPACITY",
+          "HIST": "CAPACITY",
+          "PULLBACK": "CAPACITY",
+          "REGIME": "CAPACITY",
+          "RS": "CAPACITY",
+          "TREES": "CAPACITY"
+        }
+      },
+      "models": {
+        "BASE": {
+          "evidence": "TRUE_FORWARD",
+          "paired": 0,
+          "changed": 0,
+          "down": 0,
+          "regimes": [],
+          "mean_delta": null,
+          "ci": null,
+          "p_adjusted": null
+        },
+        "EQUAL": {
+          "evidence": "TRUE_FORWARD",
+          "paired": 0,
+          "changed": 0,
+          "down": 0,
+          "regimes": [],
+          "mean_delta": null,
+          "ci": null,
+          "p_adjusted": null
+        },
+        "RS": {
+          "evidence": "TRUE_FORWARD",
+          "paired": 0,
+          "changed": 0,
+          "down": 0,
+          "regimes": [],
+          "mean_delta": null,
+          "ci": null,
+          "p_adjusted": null
+        },
+        "EXCESS": {
+          "evidence": "TRUE_FORWARD",
+          "paired": 0,
+          "changed": 0,
+          "down": 0,
+          "regimes": [],
+          "mean_delta": null,
+          "ci": null,
+          "p_adjusted": null
+        },
+        "PULLBACK": {
+          "evidence": "TRUE_FORWARD",
+          "paired": 0,
+          "changed": 0,
+          "down": 0,
+          "regimes": [],
+          "mean_delta": null,
+          "ci": null,
+          "p_adjusted": null
+        },
+        "REGIME": {
+          "evidence": "TRUE_FORWARD",
+          "paired": 0,
+          "changed": 0,
+          "down": 0,
+          "regimes": [],
+          "mean_delta": null,
+          "ci": null,
+          "p_adjusted": null
+        },
+        "ADAPT": {
+          "evidence": "TRUE_FORWARD",
+          "paired": 0,
+          "changed": 0,
+          "down": 0,
+          "regimes": [],
+          "mean_delta": null,
+          "ci": null,
+          "p_adjusted": null
+        },
+        "RIDGE": {
+          "evidence": "TRUE_FORWARD",
+          "paired": 0,
+          "changed": 0,
+          "down": 0,
+          "regimes": [],
+          "mean_delta": null,
+          "ci": null,
+          "p_adjusted": null
+        },
+        "LOGIT": {
+          "evidence": "TRUE_FORWARD",
+          "paired": 0,
+          "changed": 0,
+          "down": 0,
+          "regimes": [],
+          "mean_delta": null,
+          "ci": null,
+          "p_adjusted": null
+        },
+        "TREES": {
+          "evidence": "TRUE_FORWARD",
+          "paired": 0,
+          "changed": 0,
+          "down": 0,
+          "regimes": [],
+          "mean_delta": null,
+          "ci": null,
+          "p_adjusted": null
+        },
+        "HIST": {
+          "evidence": "TRUE_FORWARD",
+          "paired": 0,
+          "changed": 0,
+          "down": 0,
+          "regimes": [],
+          "mean_delta": null,
+          "ci": null,
+          "p_adjusted": null
+        },
+        "LTR": {
+          "evidence": "TRUE_FORWARD",
+          "paired": 0,
+          "changed": 0,
+          "down": 0,
+          "regimes": [],
+          "mean_delta": null,
+          "ci": null,
+          "p_adjusted": null
+        },
+        "ENSEMBLE": {
+          "evidence": "TRUE_FORWARD",
+          "paired": 0,
+          "changed": 0,
+          "down": 0,
+          "regimes": [],
+          "mean_delta": null,
+          "ci": null,
+          "p_adjusted": null
+        },
+        "CASH": {
+          "evidence": "TRUE_FORWARD",
+          "paired": 0,
+          "changed": 0,
+          "down": 0,
+          "regimes": [],
+          "mean_delta": null,
+          "ci": null,
+          "p_adjusted": null
+        }
+      },
+      "days": [],
+      "champion": "BASE-3",
+      "promoted": false
+    },
+    "promoted": false
+  }
+}
